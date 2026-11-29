@@ -30,6 +30,15 @@ To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and
 
 ## Headlines (GDELT)
 
-No headlines fetched on 2026-11-29 (the latest fetch is from 2026-11-28; today's fetch failed or has not run).
+Fetched 2026-11-29 18:55 UTC, covering the previous 36 hours.
+
+- [New power station will increase dependence on volatile gas](https://www.asianimage.co.uk/news/national/26772695.new-power-station-will-increase-dependence-volatile-gas/) (asianimage.co.uk)
+- [OPEC puts off contentious production capacity decision](https://www.hindustantimes.com/world-news/opec-puts-off-contentious-production-capacity-decision-101795974508117.html) (hindustantimes.com)
+- [Pakistan to send troops to Saudi Arabia to bolster defenses following Houthi attacks](https://www.aspenpublicradio.org/2026-11-29/pakistan-to-send-troops-to-saudi-arabia-to-bolster-defenses-following-houthi-attacks) (aspenpublicradio.org)
+- [Opec+ fails to agree on key 2027 decisions as rifts emerge](https://www.timeslive.co.za/news/world/2026-11-29-opec-fails-to-agree-on-key-2027-decisions-as-rifts-emerge/) (timeslive.co.za)
+- [Iran currency reaches a record low , and other Mideast news](https://www.wdbo.com/news/world/israel-shoots-kills/4NHNTAVW5MYOXGAY53SIFJGFSQ/) (wdbo.com)
+- [ECONOMIC FREEFALL : Iran Rial Nears 3 Million Per Dollar As Food Prices More Than Double – The Yeshiva World](https://www.theyeshivaworld.com/news/israel-news/2629712/economic-freefall-irans-rial-nears-3-million-per-dollar-as-food-prices-more-than-double.html) (theyeshivaworld.com)
+- [Can Iran regime survive its economic crisis ? – Ya Libnan](https://yalibnan.com/2026/11/29/can-irans-regime-survive-its-economic-crisis/) (yalibnan.com)
+- [Malaysia Gas Dilemma Pits U . S . Allies Against U . S . AI Giants &#124; Peak Oil News and Message Boards](https://peakoil.com/publicpolicy/malaysias-gas-dilemma-pits-u-s-allies-against-u-s-ai-giants) (peakoil.com)
 
 Headlines from the same day are context. They do not prove why a price moved.
