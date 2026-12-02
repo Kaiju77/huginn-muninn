@@ -1,7 +1,413 @@
 {
- "fetched_at": "2026-12-02T03:17:56+00:00",
+ "fetched_at": "2026-12-02T08:20:09+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "articles": [
+  {
+   "title": "Increased prices force Cornwall petrol station to close its pumps",
+   "url": "https://www.bbc.co.uk/news/articles/c3ewv5n0r9n5o",
+   "domain": "bbc.co.uk",
+   "seendate": "20261202T063000Z",
+   "sourcecountry": "United Kingdom"
+  },
+  {
+   "title": "Andy Burnham U - turns and Peter Mandelson peerage",
+   "url": "https://www.thenational.scot/politics/26778296.andy-burnhams-u-turns-peter-mandelsons-peerage/",
+   "domain": "thenational.scot",
+   "seendate": "20261202T063000Z",
+   "sourcecountry": "United Kingdom"
+  },
+  {
+   "title": "Saudi Arabia , Qatar sign defence cooperation agreement",
+   "url": "https://pajhwok.com/2026/12/02/saudi-arabia-qatar-sign-defence-cooperation-agreement/",
+   "domain": "pajhwok.com",
+   "seendate": "20261202T063000Z",
+   "sourcecountry": "Afghanistan"
+  },
+  {
+   "title": "Oil prices extend gains on shipping attacks in Strait of Hormuz",
+   "url": "https://tribune.com.pk/story/2643471/oil-prices-extend-gains-on-shipping-attacks-in-strait-of-hormuz",
+   "domain": "tribune.com.pk",
+   "seendate": "20261202T063000Z",
+   "sourcecountry": "Pakistan"
+  },
+  {
+   "title": "Sensex falls over 740 points , Nifty sheds 0 . 76 % as crude surges , RBI policy caution weighs on sentiment",
+   "url": "http://www.mexicostar.com/news/279478700/sensex-falls-over-740-points-nifty-sheds-076-as-crude-surges-rbi-policy-caution-weighs-on-sentiment",
+   "domain": "mexicostar.com",
+   "seendate": "20261202T063000Z",
+   "sourcecountry": "Mexico"
+  },
+  {
+   "title": "Iraqi Security Forces Announce Continued Crackdown on Oil Smuggling",
+   "url": "https://english.aawsat.com/arab-world/5348022-iraqi-security-forces-announce-continued-crackdown-oil-smuggling",
+   "domain": "english.aawsat.com",
+   "seendate": "20261202T063000Z",
+   "sourcecountry": "Syria"
+  },
+  {
+   "title": "Sensex falls over 740 points , Nifty sheds 0 . 76 % as crude surges , RBI policy caution weighs on sentiment",
+   "url": "http://www.hongkongherald.com/news/279478700/sensex-falls-over-740-points-nifty-sheds-076-as-crude-surges-rbi-policy-caution-weighs-on-sentiment",
+   "domain": "hongkongherald.com",
+   "seendate": "20261202T063000Z",
+   "sourcecountry": "China"
+  },
+  {
+   "title": "Asian stocks bounce while dollar climbs on hawkish Fed bets",
+   "url": "https://www.asiaone.com:443/money/asian-stocks-bounce-while-dollar-climbs-hawkish-fed-bets",
+   "domain": "asiaone.com",
+   "seendate": "20261202T063000Z",
+   "sourcecountry": "Singapore"
+  },
+  {
+   "title": "Oil prices extend gains on shipping attacks in Strait of Hormuz",
+   "url": "https://www.asiaone.com:443/money/oil-prices-extend-gains-shipping-attacks-strait-hormuz",
+   "domain": "asiaone.com",
+   "seendate": "20261202T063000Z",
+   "sourcecountry": "Singapore"
+  },
+  {
+   "title": "India , France need stronger naval coordination amid West Asia conflict : French admiral",
+   "url": "https://economictimes.indiatimes.com/news/defence/india-france-need-stronger-naval-coordination-amid-west-asia-conflict-french-admiral/articleshow/136360843.cms",
+   "domain": "economictimes.indiatimes.com",
+   "seendate": "20261202T063000Z",
+   "sourcecountry": "India"
+  },
+  {
+   "title": "Ghosts of Bataan : Inside Philippine high - stakes gamble to revive its mothballed nuclear plant",
+   "url": "https://www.businesstimes.com.sg/international/asean/ghosts-bataan-inside-philippines-high-stakes-gamble-revive-its-mothballed-nuclear-plant",
+   "domain": "businesstimes.com.sg",
+   "seendate": "20261202T063000Z",
+   "sourcecountry": "Singapore"
+  },
+  {
+   "title": "Rupee Falls 38 Paise to 92 . 80 Against US Dollar in Early Trade",
+   "url": "https://www.asianage.com/business/economics/rupee-falls-38-paise-to-9280-against-us-dollar-in-early-trade-2009963",
+   "domain": "asianage.com",
+   "seendate": "20261202T063000Z",
+   "sourcecountry": "India"
+  },
+  {
+   "title": "Progressive Charlestown : Tribal elders speak out against Sen . Whitehouse bill to fast track permitting",
+   "url": "https://www.progressive-charlestown.com/2026/12/tribal-elders-speak-out-against-sen.html",
+   "domain": "progressive-charlestown.com",
+   "seendate": "20261202T053000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "SA recession averted but investment and jobs remain scarce",
+   "url": "https://www.businessday.co.za/economy/2026-12-02-sa-inc-bleeds-as-recession-averted-but-jobs-crisis-persists/",
+   "domain": "businessday.co.za",
+   "seendate": "20261202T053000Z",
+   "sourcecountry": "South Africa"
+  },
+  {
+   "title": "SA plans state - run fuel stations to rival multinationals",
+   "url": "https://www.businessday.co.za/news/2026-12-02-sa-plans-state-run-fuel-stations-to-rival-multinationals-in-r100bn-project/",
+   "domain": "businessday.co.za",
+   "seendate": "20261202T053000Z",
+   "sourcecountry": "South Africa"
+  },
+  {
+   "title": "Oil is still flowing from the Mideast . But the situation is fragile and vulnerable to escalation",
+   "url": "http://www.goskagit.com/news/world/oil-is-still-flowing-from-the-mideast-but-the-situation-is-fragile-and-vulnerable-to/article_ed34fa57-a515-526b-bc7f-dc2cb22bd86e.html",
+   "domain": "goskagit.com",
+   "seendate": "20261202T053000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Sensex falls over 740 points , Nifty sheds 0 . 76 % as crude surges , RBI policy caution weighs on sentiment",
+   "url": "http://www.laosnews.net/news/279478700/sensex-falls-over-740-points-nifty-sheds-076-as-crude-surges-rbi-policy-caution-weighs-on-sentiment",
+   "domain": "laosnews.net",
+   "seendate": "20261202T053000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Australia GDP : Economy grows but experts warn of storm ahead",
+   "url": "https://www.geelongadvertiser.com.au/business/breaking-news/slowing-gdp-growth-lifts-australian-economy-before-full-impact-of-rate-hikes-hits/news-story/a5b2c333489d4a0b05ce4206791d5c94?nk=5010e1c0a914b7dc2ed63a0e16aba448-1796188620",
+   "domain": "geelongadvertiser.com.au",
+   "seendate": "20261202T053000Z",
+   "sourcecountry": "Australia"
+  },
+  {
+   "title": "Oil prices extend gains on shipping attacks in Strait of Hormuz",
+   "url": "https://www.emirates247.com/business/oil-prices-extend-gains-on-shipping-attacks-in-strait-of-hormuz/8379",
+   "domain": "emirates247.com",
+   "seendate": "20261202T053000Z",
+   "sourcecountry": "United Arab Emirates"
+  },
+  {
+   "title": "Former oil worker launches renewable energy workshops",
+   "url": "https://www.hamhigh.co.uk/news/26769057.former-oil-worker-launches-renewable-energy-workshops/",
+   "domain": "hamhigh.co.uk",
+   "seendate": "20261202T053000Z",
+   "sourcecountry": "United Kingdom"
+  },
+  {
+   "title": "Business activity and new sales orders slump : Absa PMI",
+   "url": "https://www.businessday.co.za/economy/2026-12-02-absa-pmi-stuck-in-negative-territory-as-business-activity-new-sales-orders-slump/",
+   "domain": "businessday.co.za",
+   "seendate": "20261202T053000Z",
+   "sourcecountry": "South Africa"
+  },
+  {
+   "title": "Stability is not yet prosperity - Pakistan Observer",
+   "url": "https://pakobserver.net/stability-is-not-yet-prosperity/",
+   "domain": "pakobserver.net",
+   "seendate": "20261202T043000Z",
+   "sourcecountry": "Pakistan"
+  },
+  {
+   "title": "Daily World Briefing , Dec . 2",
+   "url": "http://www.russiaherald.com/news/279478329/daily-world-briefing-dec-2",
+   "domain": "russiaherald.com",
+   "seendate": "20261202T043000Z",
+   "sourcecountry": "Russia"
+  },
+  {
+   "title": "MESSAGE H . E . Salem Mohamed Al Zaabi The Ambassador of the United Arab Emirates Islamabad - Pakistan",
+   "url": "https://pakobserver.net/message-h-e-salem-mohamed-al-zaabi-the-ambassador-of-the-united-arab-emirates-islamabad-pakistan/",
+   "domain": "pakobserver.net",
+   "seendate": "20261202T043000Z",
+   "sourcecountry": "Pakistan"
+  },
+  {
+   "title": "Truck stop company Pilot drove up California gas prices , state says",
+   "url": "https://www.dailygazette.com/leader_herald/ap/business/truck-stop-company-pilot-drove-up-california-gas-prices-state-says/article_a394b683-2d98-590d-b1b2-d86c581160b1.html",
+   "domain": "dailygazette.com",
+   "seendate": "20261202T043000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "UAE and Pakistan Relations - Pakistan Observer",
+   "url": "https://pakobserver.net/uae-and-pakistan-relations-2/",
+   "domain": "pakobserver.net",
+   "seendate": "20261202T043000Z",
+   "sourcecountry": "Pakistan"
+  },
+  {
+   "title": "Asian stocks bounce while dollar climbs on hawkish Fed bets",
+   "url": "https://www.aol.com/articles/asian-stocks-bounce-while-dollar-025309000.html",
+   "domain": "aol.com",
+   "seendate": "20261202T043000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Keeping a car on the road in Gaza has become an extraordinary challenge",
+   "url": "https://www.kedm.org/2026-12-01/keeping-a-car-on-the-road-in-gaza-has-become-an-extraordinary-challenge",
+   "domain": "kedm.org",
+   "seendate": "20261202T043000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Dollar holds near 21 - month high , yen faces rising intervention risk",
+   "url": "https://www.aol.com/articles/dollar-holds-near-21-month-023436000.html",
+   "domain": "aol.com",
+   "seendate": "20261202T043000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "ExxonMobil Eyes Record Output and $20 Billion in Buybacks for 2027",
+   "url": "https://oilprice.com/Company-News/ExxonMobil-Eyes-Record-Output-and-20-Billion-in-Buybacks-for-2027.html",
+   "domain": "oilprice.com",
+   "seendate": "20261202T043000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Keeping a car on the road in Gaza has become an extraordinary challenge",
+   "url": "https://www.iowapublicradio.org/news-from-npr/2026-12-01/keeping-a-car-on-the-road-in-gaza-has-become-an-extraordinary-challenge",
+   "domain": "iowapublicradio.org",
+   "seendate": "20261202T043000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "BP Expands Venezuelan Offshore Portfolio With New Exploration License",
+   "url": "https://oilprice.com/Company-News/BP-Expands-Venezuelan-Offshore-Portfolio-With-New-Exploration-License.html",
+   "domain": "oilprice.com",
+   "seendate": "20261202T043000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Truck stop company Pilot drove up California gas prices , state says",
+   "url": "https://www.dailygazette.com/the_recorder/ap/business/truck-stop-company-pilot-drove-up-california-gas-prices-state-says/article_a394b683-2d98-590d-b1b2-d86c581160b1.html",
+   "domain": "dailygazette.com",
+   "seendate": "20261202T043000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Buzzing stocks : Tata Steel , Choice International , Welspun Corp , Poonawalla Fincorp and others",
+   "url": "https://www.thehindubusinessline.com/markets/buzzing-stocks-tata-steel-physicswallah-tata-consumer-paytm-lenskart-and-8-other-stocks-in-focus/article71767669.ece",
+   "domain": "thehindubusinessline.com",
+   "seendate": "20261202T040000Z",
+   "sourcecountry": "India"
+  },
+  {
+   "title": "Keeping a car on the road in Gaza has become an extraordinary challenge",
+   "url": "https://www.delawarepublic.org/2026-12-01/keeping-a-car-on-the-road-in-gaza-has-become-an-extraordinary-challenge",
+   "domain": "delawarepublic.org",
+   "seendate": "20261202T040000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Asian stocks rise as dollar climbs on Fed bets",
+   "url": "https://www.straitstimes.com/business/asian-stocks-bounce-while-dollar-climbs-on-hawkish-fed-bets",
+   "domain": "straitstimes.com",
+   "seendate": "20261202T040000Z",
+   "sourcecountry": "Singapore"
+  },
+  {
+   "title": "Asian stocks bounce while dollar climbs on hawkish Fed bets",
+   "url": "https://ksevradio.com/asian-stocks-bounce-while-dollar-climbs-on-hawkish-fed-bets/",
+   "domain": "ksevradio.com",
+   "seendate": "20261202T040000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Saudi Arabia , Qatar sign defence cooperation agreement",
+   "url": "https://www.aljazeera.com/news/2026/12/2/saudi-arabia-qatar-sign-defence-cooperation-agreement",
+   "domain": "aljazeera.com",
+   "seendate": "20261202T040000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Keeping a car on the road in Gaza has become an extraordinary challenge",
+   "url": "https://www.wxxinews.org/npr-news/2026-12-01/keeping-a-car-on-the-road-in-gaza-has-become-an-extraordinary-challenge",
+   "domain": "wxxinews.org",
+   "seendate": "20261202T033000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "🎥Trump : U . S . no longer looking for a peace agreement with Iran",
+   "url": "https://salinapost.com/posts/5af7cf85-4464-4fc6-8aa7-4c36e8edf67b",
+   "domain": "salinapost.com",
+   "seendate": "20261202T033000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Keeping a car on the road in Gaza has become an extraordinary challenge",
+   "url": "https://www.kazu.org/npr-news/2026-12-01/keeping-a-car-on-the-road-in-gaza-has-become-an-extraordinary-challenge",
+   "domain": "kazu.org",
+   "seendate": "20261202T033000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Trump backs Iraqi PM disarmament , anti - smuggling efforts",
+   "url": "http://www.asiabulletin.com/news/279478341/trump-backs-iraqi-pm-disarmament-anti-smuggling-efforts",
+   "domain": "asiabulletin.com",
+   "seendate": "20261202T033000Z",
+   "sourcecountry": "China"
+  },
+  {
+   "title": "Warren Buffett Children Given 8 Years To Donate His Remaining Fortune ; Here Where The Money Could Go",
+   "url": "https://www.freepressjournal.in/business/warren-buffetts-children-given-8-years-to-donate-his-remaining-fortune-heres-where-the-money-could-go",
+   "domain": "freepressjournal.in",
+   "seendate": "20261202T033000Z",
+   "sourcecountry": "India"
+  },
+  {
+   "title": "Who Benefits When Satellites Can Read The Global Economy ? - OpEd",
+   "url": "https://www.eurasiareview.com/02122026-who-benefits-when-satellites-can-read-the-global-economy-oped/",
+   "domain": "eurasiareview.com",
+   "seendate": "20261202T033000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Trump backs Iraqi PM disarmament , anti - smuggling efforts",
+   "url": "http://www.kenyastar.com/news/279478341/trump-backs-iraqi-pm-disarmament-anti-smuggling-efforts",
+   "domain": "kenyastar.com",
+   "seendate": "20261202T033000Z",
+   "sourcecountry": "Kenya"
+  },
+  {
+   "title": "Column : The US big question in the Middle East will come after the war ends",
+   "url": "https://www.chicagotribune.com/2026/12/01/column-iran-war-us-history-middle-east-depetris/",
+   "domain": "chicagotribune.com",
+   "seendate": "20261202T033000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Daily World Briefing , Dec . 2",
+   "url": "http://www.kenyastar.com/news/279478329/daily-world-briefing-dec-2",
+   "domain": "kenyastar.com",
+   "seendate": "20261202T033000Z",
+   "sourcecountry": "Kenya"
+  },
+  {
+   "title": "GIFT Nifty down 227 pts ; IGI , Tata Steel , APL Apollo , Lenskart , Meesho , Paytm among stocks in focus",
+   "url": "https://www.businesstoday.in/markets/trending-stocks/story/gift-nifty-down-227-pts-igi-tata-steel-apl-apollo-lenskart-meesho-paytm-among-top-stocks-in-focus-570624-2026-12-02",
+   "domain": "businesstoday.in",
+   "seendate": "20261202T030000Z",
+   "sourcecountry": "India"
+  },
+  {
+   "title": "Stocks to watch : Tata Steel , APL Apollo , Paytm , Emcure Pharma , Eicher , CESC",
+   "url": "https://www.business-standard.com/markets/news/stocks-to-watch-december-2-tata-steel-apl-apollo-paytm-emcure-pharma-eicher-cesc-126120200098_1.html",
+   "domain": "business-standard.com",
+   "seendate": "20261202T030000Z",
+   "sourcecountry": "India"
+  },
+  {
+   "title": "Truck stop company Pilot drove up California gas prices , state says",
+   "url": "https://mymotherlode.com/news/state/11356540/truck-stop-company-pilot-drove-up-california-gas-prices-state-says.html",
+   "domain": "mymotherlode.com",
+   "seendate": "20261202T030000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Daily World Briefing , Dec . 2",
+   "url": "http://www.austinglobe.com/news/279478329/daily-world-briefing-dec-2",
+   "domain": "austinglobe.com",
+   "seendate": "20261202T030000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Keeping a car on the road in Gaza has become an extraordinary challenge",
+   "url": "https://www.wkyufm.org/2026-12-01/keeping-a-car-on-the-road-in-gaza-has-become-an-extraordinary-challenge",
+   "domain": "wkyufm.org",
+   "seendate": "20261202T030000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Wawa uses AI software to illegally hike gas prices , lawsuit says",
+   "url": "https://www.inquirer.com/news/pennsylvania/wawa-gas-prices-kalibrate-class-action-lawsuit-20261201.html",
+   "domain": "inquirer.com",
+   "seendate": "20261202T030000Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "🎥Trump : U . S . no longer looking for a peace agreement with Iran",
+   "url": "https://hayspost.com/posts/5af7cf85-4464-4fc6-8aa7-4c36e8edf67b",
+   "domain": "hayspost.com",
+   "seendate": "20261202T030000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Trump backs Iraqi PM disarmament , anti - smuggling efforts",
+   "url": "http://www.austinglobe.com/news/279478341/trump-backs-iraqi-pm-disarmament-anti-smuggling-efforts",
+   "domain": "austinglobe.com",
+   "seendate": "20261202T030000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Oil Price Today ( December 2 ): Brent crude rises to $95 as fresh attacks raise supply fears . What are experts saying ? ",
+   "url": "https://economictimes.indiatimes.com/markets/commodities/news/oil-price-today-december-2-brent-crude-rises-to-95-as-fresh-attacks-raise-supply-fears-what-are-experts-saying/articleshow/136355233.cms",
+   "domain": "economictimes.indiatimes.com",
+   "seendate": "20261202T030000Z",
+   "sourcecountry": "India"
+  },
+  {
+   "title": "Truck stop company Pilot drove up California gas prices , state says",
+   "url": "https://www.clickondetroit.com/business/2026/12/02/truck-stop-company-pilot-drove-up-california-gas-prices-state-says/",
+   "domain": "clickondetroit.com",
+   "seendate": "20261202T030000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Keeping a car on the road in Gaza has become an extraordinary challenge",
+   "url": "https://news.wjct.org/2026-12-01/keeping-a-car-on-the-road-in-gaza-has-become-an-extraordinary-challenge",
+   "domain": "news.wjct.org",
+   "seendate": "20261202T030000Z",
+   "sourcecountry": "United States"
+  },
   {
    "title": "Truck stop company Pilot drove up California gas prices , state says",
    "url": "http://www.stardem.com/ap/nation/truck-stop-company-pilot-drove-up-california-gas-prices-state-says/article_4c5a4457-2eb4-5eb0-9d21-3598a22b9ab3.html",
@@ -66,13 +472,6 @@
    "sourcecountry": "United States"
   },
   {
-   "title": "Malaysia agrees to US chip export rule for American firms , draws line on non - US investors",
-   "url": "https://asianews.network/malaysia-agrees-to-us-chip-export-rule-for-american-firms-draws-line-on-non-us-investors/",
-   "domain": "asianews.network",
-   "seendate": "20261202T023000Z",
-   "sourcecountry": "China"
-  },
-  {
    "title": "Trump backs Iraqi PM disarmament , anti - smuggling efforts",
    "url": "http://www.iraqsun.com/news/279478341/trump-backs-iraqi-pm-disarmament-anti-smuggling-efforts",
    "domain": "iraqsun.com",
@@ -127,405 +526,6 @@
    "domain": "wsls.com",
    "seendate": "20261202T023000Z",
    "sourcecountry": "United States"
-  },
-  {
-   "title": "Truck stop company Pilot drove up California gas prices , state says",
-   "url": "https://www.clickorlando.com/business/2026/12/02/truck-stop-company-pilot-drove-up-california-gas-prices-state-says/",
-   "domain": "clickorlando.com",
-   "seendate": "20261202T023000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Daily World Briefing , Dec . 2",
-   "url": "http://www.middleeaststar.com/news/279478329/daily-world-briefing-dec-2",
-   "domain": "middleeaststar.com",
-   "seendate": "20261202T023000Z",
-   "sourcecountry": "Syria"
-  },
-  {
-   "title": "Daily World Briefing , Dec . 2",
-   "url": "http://www.calcuttanews.net/news/279478329/daily-world-briefing-dec-2",
-   "domain": "calcuttanews.net",
-   "seendate": "20261202T021500Z",
-   "sourcecountry": "India"
-  },
-  {
-   "title": "Aasu protests in Dibrugarh over pricier essentials",
-   "url": "https://timesofindia.indiatimes.com/city/guwahati/aasu-protests-in-dibrugarh-over-pricier-essentials/articleshow/136344303.cms",
-   "domain": "timesofindia.indiatimes.com",
-   "seendate": "20261202T021500Z",
-   "sourcecountry": "India"
-  },
-  {
-   "title": "Keeping a car on the road in Gaza has become an extraordinary challenge",
-   "url": "https://www.wqcs.org/2026-12-01/keeping-a-car-on-the-road-in-gaza-has-become-an-extraordinary-challenge",
-   "domain": "wqcs.org",
-   "seendate": "20261202T021500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Iraq Reaffirms OPEC Commitment | Iraq Business News",
-   "url": "https://www.iraq-businessnews.com/2026/12/02/iraq-reaffirms-opec-commitment/",
-   "domain": "iraq-businessnews.com",
-   "seendate": "20261202T021500Z",
-   "sourcecountry": "Iraq"
-  },
-  {
-   "title": "OGJ survey reveals an increase in global oil and gas reserves  | Peak Oil News and Message Boards",
-   "url": "https://peakoil.com/geology/ogj-survey-reveals-an-increase-in-global-oil-and-gas-reserves",
-   "domain": "peakoil.com",
-   "seendate": "20261202T021500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Gas prices fall below $3 . 50 for the first time since early days of Iran war",
-   "url": "https://ktvz.com/news/2026/12/01/gas-prices-fall-below-3-50-for-the-first-time-since-early-days-of-iran-war/",
-   "domain": "ktvz.com",
-   "seendate": "20261202T021500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Aussie shares trim early gains as economic growth slows",
-   "url": "https://www.perthnow.com.au/news/business/aussie-shares-trim-early-gains-as-economic-growth-slows-c-23241823",
-   "domain": "perthnow.com.au",
-   "seendate": "20261202T021500Z",
-   "sourcecountry": "Australia"
-  },
-  {
-   "title": "Truck stop company Pilot drove up California gas prices , state says",
-   "url": "https://abcnews.com/US/wireStory/truck-stop-company-pilot-drove-california-gas-prices-138584206",
-   "domain": "abcnews.com",
-   "seendate": "20261202T021500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Truck stop company Pilot drove up California gas prices , state says",
-   "url": "https://abcnews.com/Business/wireStory/truck-stop-company-pilot-drove-california-gas-prices-138584213",
-   "domain": "abcnews.com",
-   "seendate": "20261202T021500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Dow Adds 112 , Nasdaq Rallies 321 , S & P 500 Rises 59",
-   "url": "https://tvnewscheck.com/business/article/dow-adds-112-nasdaq-rallies-321-sp-500-rises-59/",
-   "domain": "tvnewscheck.com",
-   "seendate": "20261202T021500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Former Industry Minister Arrested in Corruption Probe",
-   "url": "https://www.iraq-businessnews.com/2026/12/02/former-industry-minister-arrested-in-corruption-probe/",
-   "domain": "iraq-businessnews.com",
-   "seendate": "20261202T021500Z",
-   "sourcecountry": "Iraq"
-  },
-  {
-   "title": "Venezuela interim president announces pardons for jailed protesters | Politics News",
-   "url": "https://www.aljazeera.com/news/2026/12/2/venezuelas-interim-president-announces-pardons-for-jailed-protesters",
-   "domain": "aljazeera.com",
-   "seendate": "20261202T021500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Iraq and Egypt to Form Joint Technical Cmte on Oil Sector",
-   "url": "https://www.iraq-businessnews.com/2026/12/02/iraq-and-egypt-to-form-joint-technical-cmte-on-oil-sector/",
-   "domain": "iraq-businessnews.com",
-   "seendate": "20261202T021500Z",
-   "sourcecountry": "Iraq"
-  },
-  {
-   "title": "Keeping a car on the road in Gaza has become an extraordinary challenge",
-   "url": "https://www.ksmu.org/2026-12-01/keeping-a-car-on-the-road-in-gaza-has-become-an-extraordinary-challenge",
-   "domain": "ksmu.org",
-   "seendate": "20261202T021500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Robinson Energy Limited Announces DTC Eligibility Allowing for Electronic Settlement of Trades in the United States and Provides Operations Update",
-   "url": "https://www.cantechletter.com/newswires/robinson-energy-limited-announces-dtc-eligibility-allowing-for-electronic-settlement-of-trades-in-the-united-states-and-provides-operations-update/",
-   "domain": "cantechletter.com",
-   "seendate": "20261202T003000Z",
-   "sourcecountry": "Canada"
-  },
-  {
-   "title": "U . S . stocks close higher as AI rally extends into December - Xinhua",
-   "url": "https://english.news.cn/20261202/1a11ce1d94a9415b9220284b23925317/c.html",
-   "domain": "english.news.cn",
-   "seendate": "20261202T003000Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Mortgage Rates Jump Higher",
-   "url": "https://www.mortgagenewsdaily.com:443/markets/mortgage-rates-12012026",
-   "domain": "mortgagenewsdaily.com",
-   "seendate": "20261202T003000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "U . S . stocks close higher as AI rally extends into December - Xinhua",
-   "url": "https://english.news.cn/northamerica/20261202/81d665813b55466b9882d4a16e41c875/c.html",
-   "domain": "english.news.cn",
-   "seendate": "20261202T003000Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "3 tankers hit mines near Strait of Hormuz , Iran says",
-   "url": "https://article.wn.com/view/2026/12/01/3_tankers_hit_mines_near_Strait_of_Hormuz_Iran_says/",
-   "domain": "article.wn.com",
-   "seendate": "20261201T223000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "U . S . Dollar Advances As Fed Rate Hike Bets Continue To Increase",
-   "url": "https://www.rttnews.com/3719630/u-s-dollar-advances-as-fed-rate-hike-bets-continue-to-increase.aspx",
-   "domain": "rttnews.com",
-   "seendate": "20261201T223000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Streeting : united kingdom must overhaul defence procurement to be  warfighting ready  ",
-   "url": "https://www.dunmowbroadcast.co.uk/news/national/26780280.streeting-uk-must-overhaul-defence-procurement-warfighting-ready/",
-   "domain": "dunmowbroadcast.co.uk",
-   "seendate": "20261201T223000Z",
-   "sourcecountry": "United Kingdom"
-  },
-  {
-   "title": "Ten - Year Treasury Yield Spikes Back Above 5 % ",
-   "url": "https://www.rttnews.com/3719594/ten-year-treasury-yield-spikes-back-above-5.aspx",
-   "domain": "rttnews.com",
-   "seendate": "20261201T223000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "MABUX : Bunker Market Could Trend Downwards in December | Hellenic Shipping News Worldwide",
-   "url": "https://www.hellenicshippingnews.com/mabux-bunker-market-could-trend-downwards-in-december/",
-   "domain": "hellenicshippingnews.com",
-   "seendate": "20261201T223000Z",
-   "sourcecountry": "China"
-  },
-  {
-   "title": "Ontario gas prices to rise this week : Toronto area forecast",
-   "url": "https://www.mississauga.com/news/ontario-gas-price-prediction-for-dec-2-3/article_9f5019b6-a6a9-5364-987a-7184721daea1.html",
-   "domain": "mississauga.com",
-   "seendate": "20261201T223000Z",
-   "sourcecountry": "Canada"
-  },
-  {
-   "title": "After key deal , Gadi Eisenkot says he close to forming new Israeli government",
-   "url": "https://www.koaa.com/world/middle-east/after-key-deal-gadi-eisenkot-says-hes-close-to-forming-new-israeli-government",
-   "domain": "koaa.com",
-   "seendate": "20261201T223000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Human remains discovered inside vehicle following alleged road rage incident : Police",
-   "url": "https://abc30.com/story/human-remains-discovered-inside-vehicle-following-alleged-road-rage-incident-police/20107504/",
-   "domain": "abc30.com",
-   "seendate": "20261201T223000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Indiana gas taxes poised to resume Saturday at 62 . 5 cents a gallon – Inside INdiana Business",
-   "url": "https://www.insideindianabusiness.com/articles/indianas-gas-taxes-poised-to-resume-saturday-at-62-5-cents-a-gallon",
-   "domain": "insideindianabusiness.com",
-   "seendate": "20261201T223000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Nvidia and other AI stocks recover more of their losses as Wall Street winning streak hits 3 days",
-   "url": "http://www.hngnews.com/nation_world/nvidia-and-other-ai-stocks-recover-more-of-their-losses-as-wall-streets-winning-streak/article_8a71ab85-2b3f-5a32-9098-7f721717e7af.html",
-   "domain": "hngnews.com",
-   "seendate": "20261201T223000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Streeting : united kingdom must overhaul defence procurement to be  warfighting ready  ",
-   "url": "https://www.newsandstar.co.uk/news/national/26780280.streeting-uk-must-overhaul-defence-procurement-warfighting-ready/",
-   "domain": "newsandstar.co.uk",
-   "seendate": "20261201T223000Z",
-   "sourcecountry": "United Kingdom"
-  },
-  {
-   "title": "Trump says he and Israeli opposition leader Eisenkot are on the  same wavelength  on Iran",
-   "url": "https://www.wsls.com/news/world/2026/12/01/trump-says-he-and-israeli-opposition-leader-eisenkot-are-on-the-same-wavelength-on-iran/",
-   "domain": "wsls.com",
-   "seendate": "20261201T213000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "White House touts record number of flights , spending over Thanksgiving week",
-   "url": "https://wpde.com/news/nation-world/white-house-touts-record-number-of-flights-spending-over-thanksgiving-week-gas-prices-black-friday-cyber-monday-gdp-sean-duffy-gasbuddy-rrt",
-   "domain": "wpde.com",
-   "seendate": "20261201T213000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Streeting : united kingdom must overhaul defence procurement to be  warfighting ready  ",
-   "url": "https://www.bridportnews.co.uk/news/national/26780280.streeting-uk-must-overhaul-defence-procurement-warfighting-ready/",
-   "domain": "bridportnews.co.uk",
-   "seendate": "20261201T213000Z",
-   "sourcecountry": "United Kingdom"
-  },
-  {
-   "title": "India growth momentum holds firm as key economic indicators signal resilience",
-   "url": "http://www.indiagazette.com/news/279477746/india-growth-momentum-holds-firm-as-key-economic-indicators-signal-resilience",
-   "domain": "indiagazette.com",
-   "seendate": "20261201T213000Z",
-   "sourcecountry": "India"
-  },
-  {
-   "title": "Trump says he and Eisenkot are on the  same wavelength  on Iran",
-   "url": "https://www.sun-sentinel.com/2026/12/01/trump-eisenkot-phone-call/",
-   "domain": "sun-sentinel.com",
-   "seendate": "20261201T213000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Nvidia and other AI stocks recover more of their losses as Wall Street winning streak hits 3 days",
-   "url": "http://www.rockymounttelegram.com/news/world/nvidia-and-other-ai-stocks-recover-more-of-their-losses-as-wall-streets-winning-streak/article_8dc43d00-3348-511d-9cd0-96bd1f9ed6ee.html",
-   "domain": "rockymounttelegram.com",
-   "seendate": "20261201T213000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "The 25 Defining Art Events of 2026",
-   "url": "https://www.artnews.com/list/art-news/news/2026-defining-art-events-1234807889/",
-   "domain": "artnews.com",
-   "seendate": "20261201T213000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Streeting : united kingdom must overhaul defence procurement to be  warfighting ready  ",
-   "url": "https://www.whtimes.co.uk/news/national/26780280.streeting-uk-must-overhaul-defence-procurement-warfighting-ready/",
-   "domain": "whtimes.co.uk",
-   "seendate": "20261201T213000Z",
-   "sourcecountry": "United Kingdom"
-  },
-  {
-   "title": "USD 200 billion by 2032 could be achieved , as there is desire from both sides : UAE Amb to India Al Nuaimi",
-   "url": "http://www.indiagazette.com/news/279477979/usd-200-billion-by-2032-could-be-achieved-as-there-is-desire-from-both-sides-uae-amb-to-india-al-nuaimi",
-   "domain": "indiagazette.com",
-   "seendate": "20261201T213000Z",
-   "sourcecountry": "India"
-  },
-  {
-   "title": "Streeting : united kingdom must overhaul defence procurement to be  warfighting ready  ",
-   "url": "https://www.timesandstar.co.uk/news/national/26780280.streeting-uk-must-overhaul-defence-procurement-warfighting-ready/",
-   "domain": "timesandstar.co.uk",
-   "seendate": "20261201T213000Z",
-   "sourcecountry": "United Kingdom"
-  },
-  {
-   "title": "Why Scott Bessent is seen as a  transformational  Treasury Secretary",
-   "url": "https://www.npr.org/transcripts/nx-s1-6059522",
-   "domain": "npr.org",
-   "seendate": "20261201T213000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Why Scott Bessent is seen as a  transformational  Treasury Secretary",
-   "url": "https://www.wsiu.org/economy/2026-12-01/why-scott-bessent-is-seen-as-a-transformational-treasury-secretary",
-   "domain": "wsiu.org",
-   "seendate": "20261201T213000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "India growth momentum holds firm as key economic indicators signal resilience",
-   "url": "http://www.londonmercury.com/news/279477746/india-growth-momentum-holds-firm-as-key-economic-indicators-signal-resilience",
-   "domain": "londonmercury.com",
-   "seendate": "20261201T213000Z",
-   "sourcecountry": "United Kingdom"
-  },
-  {
-   "title": "Nvidia and other AI stocks recover more of their losses as Wall Street winning streak hits 3 days",
-   "url": "https://www.erienewsnow.com/news/international/nvidia-and-other-ai-stocks-recover-more-of-their-losses-as-wall-streets-winning-streak/article_eb4deb34-071c-59ff-b9bc-6560001d05c0.html",
-   "domain": "erienewsnow.com",
-   "seendate": "20261201T213000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Pakistan sends troops to Saudi Arabia to defend against Houthi attacks",
-   "url": "https://www.foxnews.com/world/iran-backed-attacks-saudi-arabia-nuclear-armed-nation-sends-troops",
-   "domain": "foxnews.com",
-   "seendate": "20261201T213000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Why Scott Bessent is seen as a  transformational  Treasury Secretary",
-   "url": "https://www.npr.org/2026/12/01/nx-s1-6059522/why-scott-bessent-is-seen-as-a-transformational-treasury-secretary",
-   "domain": "npr.org",
-   "seendate": "20261201T213000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Syria , Italy discuss developing olive sector , enhancing oil quality",
-   "url": "https://sana.sy/en/syria/2363568/",
-   "domain": "sana.sy",
-   "seendate": "20261201T213000Z",
-   "sourcecountry": "Syria"
-  },
-  {
-   "title": "Streeting : united kingdom must overhaul defence procurement to be  warfighting ready  ",
-   "url": "https://www.gazette-news.co.uk/news/national/26780280.streeting-uk-must-overhaul-defence-procurement-warfighting-ready/",
-   "domain": "gazette-news.co.uk",
-   "seendate": "20261201T213000Z",
-   "sourcecountry": "United Kingdom"
-  },
-  {
-   "title": "Streeting : united kingdom must overhaul defence procurement to be  warfighting ready  ",
-   "url": "https://www.stourbridgenews.co.uk/news/national/26780280.streeting-uk-must-overhaul-defence-procurement-warfighting-ready/",
-   "domain": "stourbridgenews.co.uk",
-   "seendate": "20261201T213000Z",
-   "sourcecountry": "United Kingdom"
-  },
-  {
-   "title": "Streeting : united kingdom must overhaul defence procurement to be  warfighting ready  ",
-   "url": "https://www.andoveradvertiser.co.uk/news/national/26780280.streeting-uk-must-overhaul-defence-procurement-warfighting-ready/",
-   "domain": "andoveradvertiser.co.uk",
-   "seendate": "20261201T213000Z",
-   "sourcecountry": "United Kingdom"
-  },
-  {
-   "title": "Canadian dollar steadies against US counterpart as oil prices jump",
-   "url": "http://www.kitco.com/news/off-the-wire/2026-12-01/canadian-dollar-steadies-against-us-counterpart-oil-prices-jump",
-   "domain": "kitco.com",
-   "seendate": "20261201T213000Z",
-   "sourcecountry": "China"
-  },
-  {
-   "title": "A Non - Unity Government and the Challenges of Hanukkah",
-   "url": "https://pjmedia.com/rabbi-michael-barclay/2026/12/01/a-non-unity-government-and-the-challenges-of-hanukkah-n4959902",
-   "domain": "pjmedia.com",
-   "seendate": "20261201T213000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Russia , Pakistan strengthen economic cooperation",
-   "url": "http://www.southeastasiapost.com/news/279477881/russia-pakistan-strengthen-economic-cooperation",
-   "domain": "southeastasiapost.com",
-   "seendate": "20261201T213000Z",
-   "sourcecountry": "Pakistan"
-  },
-  {
-   "title": "White House touts record number of flights , spending over Thanksgiving week",
-   "url": "https://fox4beaumont.com/news/nation-world/white-house-touts-record-number-of-flights-spending-over-thanksgiving-week-gas-prices-black-friday-cyber-monday-gdp-sean-duffy-gasbuddy-rrt",
-   "domain": "fox4beaumont.com",
-   "seendate": "20261201T203000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Russia , Pakistan strengthen economic cooperation",
-   "url": "http://www.heraldglobe.com/news/279477881/russia-pakistan-strengthen-economic-cooperation",
-   "domain": "heraldglobe.com",
-   "seendate": "20261201T203000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Streeting : united kingdom must overhaul defence procurement to be  warfighting ready  | Burnham and Highbridge Weekly News",
-   "url": "https://www.burnhamandhighbridgeweeklynews.co.uk/news/national/26780280.streeting-uk-must-overhaul-defence-procurement-warfighting-ready/",
-   "domain": "burnhamandhighbridgeweeklynews.co.uk",
-   "seendate": "20261201T203000Z",
-   "sourcecountry": "United Kingdom"
   }
  ]
 }

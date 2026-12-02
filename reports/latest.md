@@ -21,19 +21,23 @@ No catalog events in the last 90 days. Latest: US and Israel strike Iran; 2026 I
 
 AI screen unavailable today; the keyword screen was used (an escalation word plus a region, 3+ sites).
 
-No new conflict escalation found today.
+**Possible new events (need your approval):**
+
+- `c-20261202-hormuz-gulf`: [Oil prices extend gains on shipping attacks in Strait of Hormuz](https://www.emirates247.com/business/oil-prices-extend-gains-on-shipping-attacks-in-strait-of-hormuz/8379) (3 sites)
+
+To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-02 03:17 UTC, covering the previous 36 hours.
+Fetched 2026-12-02 08:20 UTC, covering the previous 36 hours.
 
-- [Truck stop company Pilot drove up California gas prices , state says](http://www.stardem.com/ap/nation/truck-stop-company-pilot-drove-up-california-gas-prices-state-says/article_4c5a4457-2eb4-5eb0-9d21-3598a22b9ab3.html) (stardem.com)
-- [Keeping a car on the road in Gaza has become an extraordinary challenge](https://www.kuaf.com/npr-news/2026-12-01/keeping-a-car-on-the-road-in-gaza-has-become-an-extraordinary-challenge) (kuaf.com)
-- [Trump backs Iraqi PM disarmament , anti - smuggling efforts](http://www.iraqsun.com/news/279478341/trump-backs-iraqi-pm-disarmament-anti-smuggling-efforts) (iraqsun.com)
-- [Colorado gas prices fall , but Grand Junction pays more than Denver](https://www.kjct8.com/news/local-news/colorado-gas-prices-fall-but-grand-junction-pays-more-than-denver) (kjct8.com)
-- [Iraq Reaffirms OPEC Commitment &#124; Iraq Business News](https://www.iraq-businessnews.com/2026/12/02/iraq-reaffirms-opec-commitment/) (iraq-businessnews.com)
-- [OGJ survey reveals an increase in global oil and gas reserves &#124; Peak Oil News and Message Boards](https://peakoil.com/geology/ogj-survey-reveals-an-increase-in-global-oil-and-gas-reserves) (peakoil.com)
-- [Gas prices fall below $3 . 50 for the first time since early days of Iran war](https://ktvz.com/news/2026/12/01/gas-prices-fall-below-3-50-for-the-first-time-since-early-days-of-iran-war/) (ktvz.com)
-- [Iraq and Egypt to Form Joint Technical Cmte on Oil Sector](https://www.iraq-businessnews.com/2026/12/02/iraq-and-egypt-to-form-joint-technical-cmte-on-oil-sector/) (iraq-businessnews.com)
+- [Saudi Arabia , Qatar sign defence cooperation agreement](https://pajhwok.com/2026/12/02/saudi-arabia-qatar-sign-defence-cooperation-agreement/) (pajhwok.com)
+- [Oil prices extend gains on shipping attacks in Strait of Hormuz](https://tribune.com.pk/story/2643471/oil-prices-extend-gains-on-shipping-attacks-in-strait-of-hormuz) (tribune.com.pk)
+- [Sensex falls over 740 points , Nifty sheds 0 . 76 &#37; as crude surges , RBI policy caution weighs on sentiment](http://www.mexicostar.com/news/279478700/sensex-falls-over-740-points-nifty-sheds-076-as-crude-surges-rbi-policy-caution-weighs-on-sentiment) (mexicostar.com)
+- [Iraqi Security Forces Announce Continued Crackdown on Oil Smuggling](https://english.aawsat.com/arab-world/5348022-iraqi-security-forces-announce-continued-crackdown-oil-smuggling) (english.aawsat.com)
+- [SA plans state - run fuel stations to rival multinationals](https://www.businessday.co.za/news/2026-12-02-sa-plans-state-run-fuel-stations-to-rival-multinationals-in-r100bn-project/) (businessday.co.za)
+- [Oil is still flowing from the Mideast . But the situation is fragile and vulnerable to escalation](http://www.goskagit.com/news/world/oil-is-still-flowing-from-the-mideast-but-the-situation-is-fragile-and-vulnerable-to/article_ed34fa57-a515-526b-bc7f-dc2cb22bd86e.html) (goskagit.com)
+- [Former oil worker launches renewable energy workshops](https://www.hamhigh.co.uk/news/26769057.former-oil-worker-launches-renewable-energy-workshops/) (hamhigh.co.uk)
+- [MESSAGE H . E . Salem Mohamed Al Zaabi The Ambassador of the United Arab Emirates Islamabad - Pakistan](https://pakobserver.net/message-h-e-salem-mohamed-al-zaabi-the-ambassador-of-the-united-arab-emirates-islamabad-pakistan/) (pakobserver.net)
 
 Headlines from the same day are context. They do not prove why a price moved.
