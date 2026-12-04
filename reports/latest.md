@@ -29,7 +29,7 @@ To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-04 15:09 UTC, covering the previous 36 hours.
+Fetched 2026-12-04 19:29 UTC, covering the previous 36 hours.
 
 - [UN Urges Removal of Aid Barriers in Gaza Amid Floods](https://www.miragenews.com/un-urges-removal-of-aid-barriers-in-gaza-amid-1788762/) (miragenews.com)
 - [OECD lifts global growth forecasts as economy weathers energy shock](https://www.aol.com/articles/oecd-lifts-global-growth-forecasts-100521000.html) (aol.com)
