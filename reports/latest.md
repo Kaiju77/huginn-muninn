@@ -1,4 +1,4 @@
-# Daily market brief, 2026-12-04
+# Daily market brief, 2026-12-05
 
 _Historical base rates and headlines. Not a forecast or advice. You make the decisions._
 
@@ -29,15 +29,11 @@ To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-04 19:29 UTC, covering the previous 36 hours.
+Fetched 2026-12-05 15:49 UTC, covering the previous 36 hours.
 
-- [UN Urges Removal of Aid Barriers in Gaza Amid Floods](https://www.miragenews.com/un-urges-removal-of-aid-barriers-in-gaza-amid-1788762/) (miragenews.com)
-- [OECD lifts global growth forecasts as economy weathers energy shock](https://www.aol.com/articles/oecd-lifts-global-growth-forecasts-100521000.html) (aol.com)
-- [Tajikistan , Iran discuss cooperation in energy , transport and investment](https://www.trend.az/casia/tajikistan/4253967.html) (trend.az)
-- [Trump , admit your defeat - IRGC shock in Hormuz , hell for 150 tankers - The US split in three over Iran and the $100 bomb](https://www.bankingnews.gr/diethni/articles/914930/trump-admit-your-defeat-irgc-shock-in-hormuz-hell-for-150-tankers-the-us-split-in-three-over-iran-and-the-100-bomb) (bankingnews.gr)
-- [Iran says 3 oil tankers exploded in Strait of Hormuz after striking naval mines](https://aa.com.tr/en/middle-east/iran-says-3-oil-tankers-exploded-in-strait-of-hormuz-after-striking-naval-mines/4147668) (aa.com.tr)
-- [Action in Iran Has Had A Big Impact On The Housing Market &#124; NewsRadio 740 KTRH &#124; KTRH Local Houston and Texas News](https://ktrh.iheart.com/featured/houston-texas-news/content/2026-12-03-action-in-iran-has-had-a-big-impact-on-the-housing-market/) (ktrh.iheart.com)
-- [Iran courts its neighbors as it seeks relief from the US blockade and sanctions](http://www.sitkasentinel.com/stories/iran-courts-its-neighbors-as-it-seeks-relief-from-the-us-blockade-and-sanctions,190751) (sitkasentinel.com)
-- [Iran welcomes regional security framework addressing concerns of all countries : Ghalibaf](https://tribune.com.pk/story/2643860/iran-welcomes-regional-security-framework-addressing-concerns-of-all-countries-ghalibaf) (tribune.com.pk)
+- [Saudi Arabia accuses Houthis of port attack , and other Mideast news](http://www.dailyadvance.com/news/national/saudi-arabia-accuses-houthis-of-port-attack-and-other-mideast-news/article_eed4bfab-9924-557f-90d3-6ad20ed4cd77.html) (dailyadvance.com)
+- [US F - 16 aircraft downed near Hormuz : What happened and how ?](https://www.aljazeera.com/news/2026/12/5/us-f-16-aircraft-downed-near-hormuz-what-happened-and-how) (aljazeera.com)
+- [Leaders at Doha Forum voice frustration as US - Iran war and Gaza strikes drag on](http://www.dailyadvance.com/news/world/leaders-at-doha-forum-voice-frustration-as-us-iran-war-and-gaza-strikes-drag-on/article_bf1aa528-5b5f-503d-aa97-9214ccb5f933.html) (dailyadvance.com)
+- [Saudi Arabia accuses Houthis of port attack , and other Mideast news – Winnipeg Free Press](https://www.winnipegfreepress.com/world/2026/12/05/saudi-arabia-accuses-houthis-of-port-attack-and-other-mideast-news) (winnipegfreepress.com)
 
 Headlines from the same day are context. They do not prove why a price moved.
