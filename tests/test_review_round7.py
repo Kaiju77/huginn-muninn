@@ -3,6 +3,7 @@
 import json
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from datetime import date, datetime, timezone
@@ -120,7 +121,7 @@ class P3Vocabulary(unittest.TestCase):
 
 class P3StrictDate(unittest.TestCase):
     def test_compact_date_rejected(self):
-        out = subprocess.run(['python3', 'scripts/approve_event.py', 'c-x', '--date', '20261111'],
+        out = subprocess.run([sys.executable, 'scripts/approve_event.py', 'c-x', '--date', '20261111'],
                              cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(out.returncode, 1)
         self.assertIn('YYYY-MM-DD', out.stderr)
