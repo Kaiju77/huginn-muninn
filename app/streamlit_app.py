@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.huginn_muninn import report  # noqa: E402
+from src.huginn_muninn import ceo_exit, report  # noqa: E402
 from src.huginn_muninn.assets import ASSETS  # noqa: E402
 from src.huginn_muninn.catalog import first_per_episode, load_catalog  # noqa: E402
 from src.huginn_muninn.prices import load_closes  # noqa: E402
@@ -24,6 +24,27 @@ from src.huginn_muninn.study import AFTER_NEWS, BEFORE_NEWS, DEFAULT_HORIZONS  #
 EVENTS = ROOT / 'data' / 'events' / 'mideast-conflict.csv'
 
 st.set_page_config(page_title='Huginn & Muninn: event base rates', layout='wide')
+category = st.sidebar.radio('Category', ['Middle East conflicts (oil, gas, NOK)', 'Sudden CEO exits (stocks)'])
+
+if category.startswith('Sudden'):
+    st.title('What happened to a stock after its CEO suddenly left?')
+    st.caption('Historical base rates, not a forecast or advice. You make the decisions.')
+    ceo_study = ceo_exit.load_study()
+    if ceo_study is None:
+        st.info('No stock prices yet. They need the Tiingo key (TIINGO_API_KEY) and the fetch-prices '
+                'workflow; the case list is in data/events/ceo-exit.csv.')
+        st.stop()
+    st.write(f'**{len(ceo_study.cases)} cases** with prices, stock measured against SPY, '
+             f'prices to {ceo_study.prices_to}.')
+    st.subheader('Base rates')
+    st.dataframe(pd.DataFrame(report.ceo_aggregate_rows(ceo_study)), hide_index=True, width='stretch')
+    st.caption('Fewer than 8 cases: no percentage. CI = Wilson 95% interval. Baseline = the same stocks '
+               'on ordinary days.')
+    st.subheader('Cases')
+    st.dataframe(pd.DataFrame(report.ceo_case_rows(ceo_study)), hide_index=True, width='stretch')
+    st.caption('The case list was picked by hand and may overstate effects. See data/events/README.md.')
+    st.stop()
+
 st.title('What happened after Middle East conflicts?')
 st.caption('Historical base rates, not a forecast or advice. You make the decisions.')
 

@@ -4,6 +4,7 @@
     python scripts/event_study.py
     python scripts/event_study.py --assets brent wti --entry before_news
     python scripts/event_study.py --era 2015-01-01:2026-12-31
+    python scripts/event_study.py --category ceo-exit [--write-report]
 """
 
 import argparse
@@ -15,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from src.huginn_muninn import ceo_exit  # noqa: E402
 from src.huginn_muninn.assets import ASSETS, BY_ID  # noqa: E402
 from src.huginn_muninn.catalog import first_per_episode, load_catalog  # noqa: E402
 from src.huginn_muninn.prices import load_closes  # noqa: E402
@@ -26,8 +28,30 @@ def parse_era(text):
     return date.fromisoformat(start), date.fromisoformat(end)
 
 
+def run_ceo_exit(prices_dir, write_report, events_path=None, reports_dir=None, today=None):
+    """Print the ceo-exit study; with ``write_report`` also write reports/ceo-exit.md.
+    No stock prices (no Tiingo key yet) is a clear message and exit 0."""
+    events = ceo_exit.load_ceo_catalog(events_path or ceo_exit.EVENTS)
+    prices, _missing = ceo_exit.load_prices(events, prices_dir or ceo_exit.STOCK_PRICES)
+    if ceo_exit.BENCHMARK not in prices or not any(e.ticker in prices for e in events):
+        print(f'{len(events)} ceo-exit cases in the catalog, but no stock prices yet '
+              '(needs TIINGO_API_KEY and scripts/fetch_stock_prices.py). Nothing written.')
+        return 0
+    study = ceo_exit.run_ceo_study(events, prices)
+    print('\n'.join(ceo_exit.format_text(study)))
+    print('\nHistorical base rates, not a forecast or advice.')
+    if write_report:
+        out = Path(reports_dir or ROOT / 'reports')
+        out.mkdir(parents=True, exist_ok=True)
+        text = ceo_exit.render_markdown(study, events, today or date.today())
+        (out / 'ceo-exit.md').write_text(text, encoding='utf-8')
+    return 0
+
+
 def main(argv=None):
     p = argparse.ArgumentParser()
+    p.add_argument('--category', choices=('mideast-conflict', 'ceo-exit'), default='mideast-conflict')
+    p.add_argument('--write-report', action='store_true', help='ceo-exit: write reports/ceo-exit.md')
     p.add_argument('--events', type=Path, default=ROOT / 'data/events/mideast-conflict.csv')
     p.add_argument('--assets', nargs='*', choices=sorted(BY_ID))
     p.add_argument('--prices-dir', type=Path, help='read <asset>.csv from here instead')
@@ -36,6 +60,8 @@ def main(argv=None):
     p.add_argument('--all-events', action='store_true',
                    help='count every event, not one per episode')
     a = p.parse_args(argv)
+    if a.category == 'ceo-exit':
+        return run_ceo_exit(a.prices_dir, a.write_report)
     catalog = load_catalog(a.events)
     chosen = catalog if a.all_events else first_per_episode(catalog)
     events = [e.to_event() for e in chosen]

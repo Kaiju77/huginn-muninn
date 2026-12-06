@@ -24,6 +24,11 @@ QUERY = ('(oil OR crude OR brent OR opec OR "natural gas" OR lng) '
          '(iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon '
          'OR syria OR hormuz OR "red sea" OR qatar OR uae OR libya '
          'OR norway OR equinor OR "north sea") sourcelang:english')
+# A second, separate query for the ceo-exit category; its failure never fails the run.
+CEO_QUERY = ('(ceo OR "chief executive") (resigns OR resigned OR ousted OR "steps down" '
+             'OR fired OR "forced out" OR "dies" OR leaves OR ouster OR replaced OR "steps aside") '
+             'sourcelang:english')
+CEO_OUT = ROOT / 'data' / 'news' / 'ceo.json'
 
 
 def url(query=QUERY, timespan='1d', maxrecords=75):
@@ -93,7 +98,25 @@ def main():
                'query': QUERY, 'articles': articles}
     OUT.write_text(json.dumps(payload, indent=1, ensure_ascii=False), encoding='utf-8')
     print(f'{len(articles)} articles')
+    fetch_ceo()
     return 0
+
+
+def fetch_ceo(out=CEO_OUT, getter=None, sleep=time.sleep):
+    """Headlines about CEOs leaving, for the ceo-exit candidates in the brief."""
+    getter = getter or get
+    sleep(6)   # GDELT asks for one request every 5 seconds
+    try:
+        articles = getter(url(CEO_QUERY, maxrecords=100)) if getter is get else getter()
+    except FAILURES as err:
+        print(f'ceo headlines not written: {describe(err)}', file=sys.stderr)
+        return False
+    payload = {'fetched_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+               'query': CEO_QUERY, 'articles': articles}
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(payload, indent=1, ensure_ascii=False), encoding='utf-8')
+    print(f'{len(articles)} ceo headlines')
+    return True
 
 
 if __name__ == '__main__':

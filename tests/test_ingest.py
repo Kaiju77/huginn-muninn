@@ -112,6 +112,7 @@ class ClientContractTest(unittest.TestCase):
                 'data-api.ecb.europa.eu',
                 'data.ssb.no',
                 'data.sec.gov',
+                'api.tiingo.com',
             )),
         )
         for host in HOSTS:

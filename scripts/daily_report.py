@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.huginn_muninn import daily  # noqa: E402
+from src.huginn_muninn import ceo_exit, daily  # noqa: E402
 from src.huginn_muninn.mdsafe import md, url  # noqa: E402
 from src.huginn_muninn.assets import ASSETS, BY_ID  # noqa: E402
 from src.huginn_muninn.catalog import first_per_episode, load_catalog  # noqa: E402
@@ -104,8 +104,33 @@ def candidate_lines(today, path, ai_path=AI):
     return out
 
 
+def ceo_lines(today, ceo_news_path, ceo_events_path=None, stock_dir=None):
+    """Headlines about a CEO leaving a catalog or well-known large company, each
+    with the ceo-exit base rate. A pointer for a person; it sets no probability."""
+    out = ['## CEO exits', '']
+    try:
+        events = ceo_exit.load_ceo_catalog(ceo_events_path or ceo_exit.EVENTS)
+        news = json.loads(Path(ceo_news_path).read_text(encoding='utf-8'))
+        fetched = daily.parse_fetched(news['fetched_at'])
+        articles = daily.in_window(news['articles'], fetched)
+    except (OSError, ValueError, KeyError, TypeError):
+        return out + ['CEO-exit headlines unavailable today.', '']
+    if fetched.astimezone(timezone.utc).date() != today:
+        return out + [f'No CEO-exit headlines fetched on {today.isoformat()}.', '']
+    found = ceo_exit.ceo_candidates(articles, events)
+    if not found:
+        return out + ['No headline today about a CEO leaving a large listed company.', '']
+    study = ceo_exit.load_study(ceo_events_path or ceo_exit.EVENTS, stock_dir or ceo_exit.STOCK_PRICES)
+    out += ['**Possible CEO exits (check the headline; a person decides):**', '']
+    for title, link, ticker in found:
+        out.append(f'- [{md(title)}]({url(link)}) ({md(ticker)})')
+    out += ['', ceo_exit.base_rate_line(study), '']
+    return out
+
+
 def build(today, prices_dir=None, events_path=EVENTS, news_path=NEWS, recent_days=90,
-          candidates_path=None, ai_path=None):
+          candidates_path=None, ai_path=None, ceo_news_path=None, ceo_events_path=None,
+          stock_dir=None):
     candidates_path = candidates_path or CANDIDATES
     ai_path = ai_path or AI
     lines = [f'# Daily market brief, {today.isoformat()}', '', DISCLAIMER, '']
@@ -153,6 +178,8 @@ def build(today, prices_dir=None, events_path=EVENTS, news_path=NEWS, recent_day
             lines.append('')
 
     lines += candidate_lines(today, candidates_path, ai_path)
+    lines += ceo_lines(today, ceo_news_path or Path(news_path).parent / 'ceo.json',
+                       ceo_events_path, stock_dir)
     lines += ['## Headlines (GDELT)', '']
     lines += news_lines(today, news_path)
     lines += ['', 'Headlines from the same day are context. They do not prove why a price moved.', '']

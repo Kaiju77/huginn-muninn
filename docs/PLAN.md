@@ -29,6 +29,19 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Needs from Kai:* (a) OK to add `ceo-exit` as a category; (b) OK to use Tiingo, then a free Tiingo account and its key as the repo secret `TIINGO_API_KEY`.
 
+   **Built 6 December 2026** (not yet committed or run with real prices; needs the `TIINGO_API_KEY` secret first). Catalog `data/events/ceo-exit.csv` (21 cases after review, every source opened; selection rule and exclusions in `data/events/README.md`); `src/huginn_muninn/ceo_exit.py` (the study), `ingest/tiingo.py` and `scripts/fetch_stock_prices.py` (key in a header, files in gitignored `data/prices/stocks/`, skips with exit 0 without a key); `scripts/event_study.py --category ceo-exit [--write-report]` writes `reports/ceo-exit.md`; the daily workflow runs these only when the secret exists; the brief has a "CEO exits" section fed by a second GDELT query (`data/news/ceo.json`); the Streamlit page has a category switch (not run here: streamlit is not installed on this machine).
+
+   *Decisions inside item 3:*
+   1. Prices are Tiingo adjusted closes for everything, including the "back at the pre-news price" question (raw prices are not stored). Dividends are therefore not read as drops.
+   2. `date_public` in the catalog is the first trading day whose session could react (after-close and weekend news go to the next trading day), the same rule as the conflict catalog; the real announcement date is in `notes`.
+   3. Drop to the low = lowest close from the entry through 60 trading days against the close before the news (0 if it never fell below it); days to the low only for cases that did fall.
+   4. Recovery is judged only for cases whose entry close was below the pre-news close, and means a close at or above it within 20 or 60 trading days after the entry. Cases that rose on day 1 have nothing to recover and are not counted.
+   5. Baseline: the same stocks, non-overlapping windows from each stock's first close, dropping any window that overlaps an event window (entry minus 1 to entry plus 250). For drop and recovery each window start plays the close before the news and the next close the entry.
+   6. The `reports/ceo-exit.md` report is not added to the public site (the site still publishes only the four reports). It contains only computed figures, so adding it is allowed by the design; say if you want it on the site.
+   7. The catalog is 21 cases (22 built; Intel 2018 removed in review as it came with a raised forecast). Nvidia is dated 12 November (the press release's date; Wikipedia says the board acted on 11 November) and was reversed on 23 November; kept in with a note.
+   8. The headline screen for the brief uses its own GDELT query (`fetch_news.py` writes `data/news/ceo.json`) because the existing oil/Middle East query would never return CEO headlines. A hit needs "CEO" or "chief executive", a leaving word, and a company from a fixed list (the catalog's companies plus about 45 well-known large ones). Recall first; a person reads each hit.
+   9. `load_catalog` now accepts the two extra columns `ticker` and `reason` (conflict catalogs unchanged).
+
    *Afterwards (v2b, not designed yet):* tech and security shocks (the quantum-encryption case: Bitcoin down, security stocks up) and M&A (acquirer and target).
 
 ## Later ideas (not scheduled)

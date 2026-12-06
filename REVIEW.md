@@ -1,5 +1,16 @@
 # Review log
 
+## 2026-12-06: review round 14 (Opus 5.5; CEO exits, PLAN item 3; 514 tests ran, all OK; nothing important found)
+
+Checked and held: entry and horizon windows, relative returns against SPY on the same dates, the too-few rule, the baseline skipping event windows, the Tiingo key kept to a header, raw stock prices gitignored and unpublished, markup escaped in the brief, the conflict path unchanged. Four nits, all fixed with tests in `tests/test_ceo_exit.py` (`ReviewFixesTest`):
+
+1. The CEO headline screen missed "leaves", "ouster", "step aside", "replaced"; added to the word list and the GDELT query.
+2. A missing SPY close was reported as "too few days since the news"; the reason now names both causes.
+3. The drop-to-the-low row said "median" but showed only the range; it now shows the median (and the baseline median) when n is 8 or more.
+4. Intel 2018 was announced with a raised forecast, which the selection rule excludes; removed (21 cases).
+
+Open, to check once the Tiingo key exists: whether HPQ's adjusted closes handle the 2015 HP/HPE split (it would only affect one baseline window).
+
 ## 2026-11-14: review round 13 (Fable 5.2; public page, news retry, README; 466 tests ran, all OK)
 
 All 10 findings fixed; regression tests in `tests/test_review_round13.py`.

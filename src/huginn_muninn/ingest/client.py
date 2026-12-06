@@ -19,6 +19,7 @@ ALLOWLIST = frozenset((
     'data-api.ecb.europa.eu',
     'data.ssb.no',
     'data.sec.gov',
+    'api.tiingo.com',
 ))
 
 RETRY_STATUSES = frozenset((429, 500, 502, 503, 504))

@@ -55,3 +55,55 @@ def paths(catalog_events, closes, days, entry):
 
 def study(catalog_events, closes, entry, era=None):
     return run_study([e.to_event() for e in catalog_events], closes, entry=entry, era=era)
+
+
+def _share_cells(s):
+    return {
+        'n': s.n,
+        'share %': None if s.too_few else _pct(s.share),
+        '95% CI %': None if s.too_few else f'{_pct(s.ci_low)}-{_pct(s.ci_high)}',
+        'range %': None if s.n == 0 or s.median is None else f'{_pct(s.low)} to {_pct(s.high)}',
+    }
+
+
+def ceo_aggregate_rows(study):
+    """Rows for the ceo-exit page: each share with n, CI and range, and its baseline."""
+    from src.huginn_muninn.ceo_exit import LOW_DAYS
+    a = study.aggregates
+    rows = []
+
+    def add(label, pair):
+        s, b = pair
+        row = {'figure': label, **_share_cells(s)}
+        row['baseline n'] = b.n
+        row['baseline share %'] = None if b.too_few else _pct(b.share)
+        rows.append(row)
+
+    for h, (s, b, excluded) in a.horizons.items():
+        add(f'stock higher than SPY after {h} trading days (left out: {excluded})', (s, b))
+    add('first day: stock higher than SPY', a.first_day)
+    for d, pair in a.recovery.items():
+        add(f'back at the pre-news price within {d} days', pair)
+    s, b = a.drop
+    rng = None if s.n == 0 else f'{_pct(s.low)} to {_pct(s.high)}'
+    if rng and not s.too_few and s.median is not None:
+        rng = f'median {_pct(s.median)}; {rng}'
+    rows.append({'figure': f'drop to the low within {LOW_DAYS} days (median and range; baseline: median)',
+                 'n': s.n, 'share %': None, '95% CI %': None, 'range %': rng,
+                 'baseline n': b.n,
+                 'baseline share %': None if b.too_few or b.median is None else _pct(b.median)})
+    return rows
+
+
+def ceo_case_rows(study):
+    """One row per case: relative returns (percent), drop and days to the low."""
+    rows = []
+    for c in sorted(study.cases, key=lambda c: c.date_public):
+        row = {'date': c.date_public.isoformat(), 'ticker': c.ticker, 'reason': c.reason,
+               'event': c.title, 'first day %': _pct(c.first_day) if c.first_day is not None else None}
+        for h, v in c.relative:
+            row[f'{h}d vs SPY %'] = None if v is None else _pct(v)
+        row['drop to low %'] = None if c.drop_to_low is None else _pct(c.drop_to_low)
+        row['days to low'] = c.days_to_low
+        rows.append(row)
+    return rows

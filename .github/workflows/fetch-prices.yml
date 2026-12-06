@@ -2,6 +2,7 @@ name: fetch-prices
 
 # Daily: prices (EIA: Brent, WTI, Henry Hub; Norges Bank: USD/NOK) into data/prices/,
 # headlines (GDELT) into data/news/, and the brief into reports/latest.md.
+# With the secret TIINGO_API_KEY: stock prices (not committed) and reports/ceo-exit.md.
 # EIA publishes with a lag of a few days; a daily run keeps the file current.
 
 on:
@@ -22,6 +23,8 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    env:
+      TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}   # stock prices; the steps below skip without it
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,11 +36,21 @@ jobs:
         env:
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
         run: python scripts/fetch_prices.py
+      - name: Fetch stock prices (Tiingo; only when the secret exists)
+        if: env.TIINGO_API_KEY != ''
+        continue-on-error: true   # the oil data and the brief still go out
+        # Personal-use plan: the prices stay in data/prices/stocks/ (gitignored, never published);
+        # only the computed figures in reports/ceo-exit.md are committed.
+        run: python scripts/fetch_stock_prices.py
       - name: Run event study on the new data
         shell: bash
         run: |
           set -o pipefail   # a failing study must fail the step, not hide behind tee
           python scripts/event_study.py | tee study.txt
+      - name: CEO-exit study (computed figures only)
+        if: env.TIINGO_API_KEY != ''
+        continue-on-error: true
+        run: python scripts/event_study.py --category ceo-exit --write-report
       - name: Add study to the run summary
         run: |
           echo '```' >> "$GITHUB_STEP_SUMMARY"
@@ -77,6 +90,7 @@ jobs:
             git reset -q --hard origin/main
             cp -r /tmp/fetched/prices /tmp/fetched/news data/
             python scripts/suggest_events.py || true
+            python scripts/event_study.py --category ceo-exit --write-report > /dev/null || true
             python scripts/daily_report.py > /dev/null
             python scripts/backtest.py > /dev/null || true
             rm -f /tmp/predlog_failed

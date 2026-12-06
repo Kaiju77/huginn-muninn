@@ -6,3 +6,6 @@ codex-review-output.txt
 codex-review-status.json
 codex-review.lock
 site/
+
+# Stock prices from Tiingo (free plan: personal use, never published)
+data/prices/stocks/

@@ -20,6 +20,8 @@ COLUMNS = (
     'event_id', 'date_public', 'title', 'category', 'region',
     'episode', 'source_url', 'source_checked', 'notes',
 )
+# A stock catalog (ceo-exit) adds the ticker and the reason after ``notes``.
+STOCK_COLUMNS = COLUMNS + ('ticker', 'reason')
 
 
 class CatalogEvent(NamedTuple):
@@ -32,6 +34,8 @@ class CatalogEvent(NamedTuple):
     source_url: str
     source_checked: bool
     notes: str
+    ticker: str = ''
+    reason: str = ''
 
     def to_event(self) -> Event:
         return Event(self.event_id, self.date_public, self.title)
@@ -49,8 +53,9 @@ def load_catalog(path, category=None, today=None):
             header = tuple(reader.fieldnames or ())
         except csv.Error as err:
             raise ValueError(f'{path.name}: bad CSV header ({err})') from None
-        if header != COLUMNS:
+        if header not in (COLUMNS, STOCK_COLUMNS):
             raise ValueError(f'{path.name}: columns must be {",".join(COLUMNS)}')
+        has_stock = header == STOCK_COLUMNS
         events, seen = [], set()
         rows = iter(reader)
         while True:
@@ -63,7 +68,7 @@ def load_catalog(path, category=None, today=None):
             line = reader.line_num
             where = f'{path.name} line {line}'
             if None in row or any(value is None for value in row.values()):
-                raise ValueError(f'{where}: expected {len(COLUMNS)} fields')
+                raise ValueError(f'{where}: expected {len(header)} fields')
             for col in ('event_id', 'date_public', 'title', 'category', 'episode', 'source_url'):
                 if not (row[col] or '').strip():
                     raise ValueError(f'{where}: {col} is empty')
@@ -86,6 +91,8 @@ def load_catalog(path, category=None, today=None):
                 row['event_id'], day, row['title'], row['category'], row['region'],
                 row['episode'], row['source_url'], row['source_checked'] == 'yes',
                 row['notes'],
+                row['ticker'].strip() if has_stock else '',
+                row['reason'].strip() if has_stock else '',
             ))
     return sorted(events, key=lambda e: (e.date_public, e.event_id))
 
