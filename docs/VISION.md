@@ -25,8 +25,11 @@ Kai, for his own decisions. The public site is a portfolio piece framed as "hist
 - **2026-11-14:** v1.0 is public: the clean repo `Kaiju77/huginn-muninn` with Pages on; the old repo is private as `Kaiju77/huginn-muninn-archive`.
 - **2026-12-06:** the project moves to Kai's way of working (these docs, the builder, Codex testing). The local folder is `projects/huginn-muninn`, a fresh clone of GitHub `main`.
 
+- **2026-12-06:** next event type is `ceo-exit` (sudden CEO exits on large stocks, measured against the market), as designed in PLAN item 3.
+- **2026-12-06:** Tiingo (free account, personal use) is the price source for stocks and crypto; the public site shows only computed figures, not raw Tiingo prices.
+
 ## Still open
 
-- New event types, first `ceo-exit` (designed in PLAN item 3); needs Kai's OK and his OK on Tiingo as the free stock-price source.
+- Event types after `ceo-exit`: tech/security shocks, M&A (v2b).
 - Anthropic API for the headline screen (paid, small) or the free screens only.
 - Candidate event `c-20261112-hormuz-gulf`: approve or reject.
