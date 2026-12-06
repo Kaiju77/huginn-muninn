@@ -1,4 +1,4 @@
-# Daily market brief, 2026-12-05
+# Daily market brief, 2026-12-06
 
 _Historical base rates and headlines. Not a forecast or advice. You make the decisions._
 
@@ -21,19 +21,14 @@ No catalog events in the last 90 days. Latest: US and Israel strike Iran; 2026 I
 
 AI screen unavailable today; the keyword screen was used (an escalation word plus a region, 3+ sites).
 
-**Possible new events (need your approval):**
+No new conflict escalation found today.
 
-- `c-20261204-iran`: [Israel Issues Global Travel Alert Ahead of Hanukkah , Warns of Iran - Backed Terror Attacks on Jewish Gatherings](https://www.algemeiner.com/2026/12/03/israel-issues-global-travel-alert-ahead-hanukkah-warns-iran-backed-terror-attacks-jewish-gatherings/) (9 sites)
+## CEO exits
 
-To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
+CEO-exit headlines unavailable today.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-05 15:49 UTC, covering the previous 36 hours.
-
-- [Saudi Arabia accuses Houthis of port attack , and other Mideast news](http://www.dailyadvance.com/news/national/saudi-arabia-accuses-houthis-of-port-attack-and-other-mideast-news/article_eed4bfab-9924-557f-90d3-6ad20ed4cd77.html) (dailyadvance.com)
-- [US F - 16 aircraft downed near Hormuz : What happened and how ?](https://www.aljazeera.com/news/2026/12/5/us-f-16-aircraft-downed-near-hormuz-what-happened-and-how) (aljazeera.com)
-- [Leaders at Doha Forum voice frustration as US - Iran war and Gaza strikes drag on](http://www.dailyadvance.com/news/world/leaders-at-doha-forum-voice-frustration-as-us-iran-war-and-gaza-strikes-drag-on/article_bf1aa528-5b5f-503d-aa97-9214ccb5f933.html) (dailyadvance.com)
-- [Saudi Arabia accuses Houthis of port attack , and other Mideast news – Winnipeg Free Press](https://www.winnipegfreepress.com/world/2026/12/05/saudi-arabia-accuses-houthis-of-port-attack-and-other-mideast-news) (winnipegfreepress.com)
+No headlines fetched on 2026-12-06 (the latest fetch is from 2026-12-05; today's fetch failed or has not run).
 
 Headlines from the same day are context. They do not prove why a price moved.
