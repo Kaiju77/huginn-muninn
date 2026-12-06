@@ -29,6 +29,15 @@ CEO-exit headlines unavailable today.
 
 ## Headlines (GDELT)
 
-No headlines fetched on 2026-12-06 (the latest fetch is from 2026-12-05; today's fetch failed or has not run).
+Fetched 2026-12-06 18:55 UTC, covering the previous 36 hours.
+
+- [Gulf mediators urge US Democrats not to let Iran think pressure is lifting](https://www.theguardian.com/world/2026/dec/06/gulf-mediators-us-democrats-iran-pressure) (theguardian.com)
+- [ðŸŽ¥U . S . forces destroy another Iranian sea drone in Straight of Hormuz](https://hayspost.com/posts/8ccd3727-a6ce-4199-ad37-9f18f7c73fbe) (hayspost.com)
+- [Israel electricity prices to rise by 2 . 17 &#37; in January 2027](http://www.jpost.com/business-and-innovation/energy-and-infrastructure/article-917287) (jpost.com)
+- [Armenia ties with Iran draw scrutiny on Capitol Hill amid US sanctions push](http://www.jpost.com/middle-east/iran-news/article-917289) (jpost.com)
+- [CIA chief says Russia wont end Ukraine war this winter , touts Trump strategic patience on Iran](http://www.bozemandailychronicle.com/wire/news/cia-chief-says-russia-wont-end-ukraine-war-this-winter-touts-trump-s-strategic-patience/article_d9498c9e-e313-5dda-81a5-a7cc4d8189eb.html) (bozemandailychronicle.com)
+- [CIA chief says Russia wont end Ukraine war this winter , touts Trump strategic patience on Iran &#124; Nation](http://www.cecildaily.com/ap/nation/cia-chief-says-russia-wont-end-ukraine-war-this-winter-touts-trump-s-strategic-patience/article_884ce61b-9033-57d2-8ce3-d3340fa68af5.html) (cecildaily.com)
+- [CIA chief says Russia wont end Ukraine war this winter , touts Trump strategic patience on Iran &#124; National](https://www.union-bulletin.com/news/national/cia-chief-says-russia-wont-end-ukraine-war-this-winter-touts-trump-s-strategic-patience/article_95ccf562-e7a9-5708-a98f-0968078687c9.html) (union-bulletin.com)
+- [Five oil tankers catch fire in Strait of Hormuz , Iran says &#124; Peak Oil News and Message Boards](https://peakoil.com/publicpolicy/five-oil-tankers-catch-fire-in-strait-of-hormuz-iran-says) (peakoil.com)
 
 Headlines from the same day are context. They do not prove why a price moved.
