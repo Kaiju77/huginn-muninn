@@ -27,6 +27,6 @@ Kai, for his own decisions. The public site is a portfolio piece framed as "hist
 
 ## Still open
 
-- New event types, first `ceo-exit-scandal` (`ideas.md`); needs Kai's OK and a free stock-price source.
+- New event types, first `ceo-exit` (designed in PLAN item 3); needs Kai's OK and his OK on Tiingo as the free stock-price source.
 - Anthropic API for the headline screen (paid, small) or the free screens only.
 - Candidate event `c-20261112-hormuz-gulf`: approve or reject.

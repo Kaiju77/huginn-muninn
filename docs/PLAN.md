@@ -11,8 +11,25 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 ## Next
 
 1. **Kai's open setup (from NEXT.md 14i2), check first.** Secrets `EIA_API_KEY` and `GROQ_API_KEY` on the new repo (without them prices and the AI screen stop updating; the daily runs on GitHub show whether they work); the UCDP token request, then `UCDP_TOKEN`; decide candidate `c-20261112-hormuz-gulf`. The next session checks the latest daily run and the brief, and asks Kai only for what is still missing.
-2. **One test fails on Windows:** `test_review_round7.P3StrictDate.test_compact_date_rejected` gets exit code 9009 (a command not found on Windows). Make it start Python with `sys.executable` so it passes on Kai's PC and on GitHub.
-3. **v2: more events, more assets** (`ROADMAP.md`): the next category, with Kai choosing which (`ceo-exit-scandal` in `ideas.md`, M&A, sanctions, central bank surprises). Design it here before building.
+   - 6 December check: the repo has no secrets at all (`gh secret list` is empty) and `fetch-prices` failed on 5 December; the brief still shows oil closes from 11 November and "AI screen unavailable". Waiting on Kai.
+2. **One test fails on Windows.** Built 6 December: the test starts Python with `sys.executable`; 473 run, all pass.
+3. **v2a: sudden CEO exits on large stocks** (design 6 December; building waits for Kai's OK on the questions below).
+
+   *Why first:* it is Kai's own case (Nvidia, 12 November 2026) and asks the clearest question: after a sudden CEO exit, does the stock fall and come back, how far and how often?
+
+   *Category* `ceo-exit`: a CEO of a large listed company (S&P 500 or similar) leaves with no announced succession plan: scandal, firing, sudden death or illness. Planned retirements are excluded. Hand list of 20 to 40 cases since about 2000, each with the public date and a source link (start: HP 2010, Uber 2017, Intel 2018, Wynn 2018, CBS 2018, McDonald's 2019, Boeing 2019, Nvidia 2026). Each case records ticker, date, reason (scandal / fired / health) and source; `data/events/ceo-exit.csv` with the same rules as the conflict catalog.
+
+   *Asset:* the company's own stock, measured against the market (SPY) so a falling market is not read as an event effect. Entry `after_news`.
+
+   *Figures per case and in total* (each with n, 95% CI and range; "too few" below n = 8): share of cases higher relative to the market after 5, 20, 60 and 250 trading days; the first-day move; the drop to the low and how many days that took; and the share that got back to the pre-news price within 20 and 60 days (the "dip and rebound" question). Baseline: the same stock on random days with no event.
+
+   *Prices:* a new free source for stocks. Proposal: Tiingo, free account with a key (about 1,000 requests a day, adjusted daily prices back decades, also covers crypto, which v2b needs; limits to be confirmed on its pricing page). The free plan is for personal use, so the public site shows only the computed figures, never the raw Tiingo prices, and the price files stay out of the repo if its terms require it. Secret `TIINGO_API_KEY`; host `api.tiingo.com` added to the allowlist. Rejected: Yahoo/yfinance (unofficial, terms do not allow it, breaks without notice); Alpha Vantage (25 requests a day is too few); CoinGecko free (crypto only, one year of history).
+
+   *Brief and page:* when a headline in the daily screen names a CEO leaving a listed company, the brief shows it as a candidate with that stock's base rate next to it. The Streamlit page gets the category.
+
+   *Needs from Kai:* (a) OK to add `ceo-exit` as a category; (b) OK to use Tiingo, then a free Tiingo account and its key as the repo secret `TIINGO_API_KEY`.
+
+   *Afterwards (v2b, not designed yet):* tech and security shocks (the quantum-encryption case: Bitcoin down, security stocks up) and M&A (acquirer and target).
 
 ## Later ideas (not scheduled)
 
