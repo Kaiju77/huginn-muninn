@@ -1,12 +1,47 @@
-# CLAUDE.md
+# Working on Huginn & Muninn (for any coding agent or developer)
 
-- Product: event study and historical base rates for market-moving events. Read `PROJECT_STATE.md` (method rules) and `ROADMAP.md` (current sprint = v1) first.
-- Current sprint: one category (`mideast-conflict`) and one asset (Brent). Don't widen it without Kai's OK. Put new ideas in `ideas.md`.
-- Python, standard library only. Live fetches run in GitHub Actions (`.github/workflows/`), with keys stored as repo secrets. Never print a URL that contains a key.
-- Assets are listed in `src/huginn_muninn/assets.py`. `scripts/fetch_prices.py` writes `data/prices/<asset>.csv` (runs in the `fetch-prices` workflow). Study: `python scripts/event_study.py`.
-- Every probability shown has n, a 95% CI and a range. No look-ahead.
-- Tests: `python -m unittest discover -s tests`.
-- The parked ledger code (`ledger.py`, `onboarding.py`, `prototype.py`, `desk.py`) stays and keeps its tests passing. Build no new features on it.
-- Pushing to `main` in this repo: standing OK from Kai (2026-11-11). Every push must pass the tests first. Still ask before deleting data, force-pushing, deploying, publishing or using paid APIs.
-- Reviews: after each change set, run an independent reviewer agent (fresh context, runs all tests, tries to break things), fix every finding with a regression test, and log it in `REVIEW.md`. Codex on Kai's PC is optional, for an outside check (`docs/CODEX_AUTOMATION.md`).
-- End each session by updating `NEXT.md`.
+Read `docs/VISION.md` (what it is and what Kai has decided), `docs/PLAN.md` (what to build, in order) and `docs/HANDOFF.md` (where things stand) first, and the method rules in `PROJECT_STATE.md`. The way of working is in `~/.claude/CLAUDE.md`.
+
+## Run and test
+
+```
+git pull                                     the daily workflow commits to main every day
+python -m unittest discover -s tests         all tests pass before and after every change
+python scripts/event_study.py --category mideast-conflict --asset brent
+streamlit run app/streamlit_app.py           the results page (requirements-app.txt)
+```
+
+Python, standard library only for the core (Streamlit only for the page).
+
+## Layout
+
+| Path | What it is | Rule of thumb |
+| --- | --- | --- |
+| `src/huginn_muninn/study.py`, `calibration.py`, `compare.py`, `predictions.py` | Event study, backtest, catalog comparison, prediction log | Pure functions; every probability with n, 95% CI and range; no look-ahead |
+| `src/huginn_muninn/catalog.py`, `candidates.py`, `ai_screen.py`, `ucdp_events.py` | Event catalogs, headline screening, suggested events | Model output is validated before use; it never sets a probability |
+| `src/huginn_muninn/prices.py`, `assets.py`, `ingest/` | Price series and the allowlisted fetch client | New hosts go on the allowlist; never print a URL with a key |
+| `src/huginn_muninn/ledger.py`, `onboarding.py`, `prototype.py`, `desk.py` (and accounting, snapshot, allocation, evidence) | The parked ledger prototype | Keep its tests passing; no new features |
+| `scripts/` | Command-line entry points used by the workflows | Thin; logic lives in `src/` |
+| `data/`, `reports/` | Events, prices, the daily brief and reports | Written by the workflows; the site publishes only the four reports |
+| `.github/workflows/` | Tests, daily prices and brief, UCDP, approve-event, Pages | Keys are repo secrets only |
+| `docs/` | VISION, PLAN, HANDOFF, TESTING-NOTES; older docs and `docs/archive/` | Kai's decisions go in VISION, dated |
+| `PROJECT_STATE.md`, `ROADMAP.md`, `NEXT.md`, `REVIEW.md`, `ideas.md` | Method rules, older roadmap, history, review log, ideas | New ideas go in `ideas.md`; review findings in `REVIEW.md` |
+
+## Conventions
+
+- Every probability shown has n, a 95% CI and a range; below n = 8, "too few" and no percentage. No look-ahead. Compare with the baseline.
+- Base rates are history, never "buy now". Investor quotes are labelled commentary, never an input.
+- Plain, functional names in code (the product name stays as Kai chose it).
+- Reviews: after each change set, an independent reviewer agent (fresh context, runs all tests, tries to break things); fix every finding with a regression test and log it in `REVIEW.md`. Codex is optional for an outside check (`docs/CODEX_AUTOMATION.md`).
+- Commit small, with a message that says what changed for Kai. Pushing to `main` has Kai's standing OK once the tests pass.
+
+## Things that have bitten us
+
+- Old QA once "passed" with 0 tests run. Check the test count.
+- Tests that start `python3` fail on Windows (exit 9009); use `sys.executable`.
+- A headline injected markup into the public page (review round 13); escape everything published (`mdsafe.py`).
+- GitHub starts scheduled runs hours late.
+
+## Ask Kai before
+
+Changing a decision in `docs/VISION.md`, adding a dependency or external service, anything that costs money (paid APIs included), deleting data, force-pushing, deploying or publishing anything new, widening the sprint (a new category or asset). Never commit keys, private financial data or personal details: the repo is public.

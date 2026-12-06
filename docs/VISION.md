@@ -1,0 +1,32 @@
+# Huginn & Muninn: vision
+
+## What it is
+
+A personal market-intelligence tool. It collects events that can move markets (wars and conflicts, mergers, sanctions, central bank decisions), finds similar events in the past, measures what prices did afterwards, and reports a historical base rate, for example:
+
+> In 18 comparable events, Brent rose within 20 days in 11 (61%, 95% CI 39-80%). Median +4.2%, range -6% to +14%.
+
+It names the assets an event is likely to affect and gives each its own figures. Kai makes every decision; the tool gives no guarantees and places no trades. A public site shows the reports: https://kaiju77.github.io/huginn-muninn/
+
+The method rules are in `PROJECT_STATE.md` ("Method rules (non-negotiable)"): no look-ahead, always n with a 95% CI and a range, a baseline, era split, calibration before trust.
+
+## Who it is for
+
+Kai, for his own decisions. The public site is a portfolio piece framed as "historical base rates", never advice to others.
+
+## Decided
+
+- **2026-11-11:** the product is event study plus historical base rates, with probabilities. This overrides the earlier "no forecasts / no recommendations" rule for Kai's own use.
+- **2026-11-11:** the personal ledger, valuation and performance work is parked, not deleted; its code keeps its tests passing and gets no new features. The ingest code is reused. (The old October ledger repos and worktrees are in `projects/archive/huginn-muninn-old/`.)
+- **2026-11-11:** quotes and heuristics from well-known investors are labelled commentary next to the numbers, never an input to a probability.
+- **2026-11-11:** entry rule `after_news` by default (first close on or after the public date, at most 5 days later); `before_news` is an option, labelled.
+- **2026-11-11:** pushing to `main` has Kai's standing OK, once the tests pass.
+- **2026-11-12:** the keyword headline screen is recall-first (false alarms accepted). The AI screen uses Groq's free plan first, GitHub Models second.
+- **2026-11-14:** v1.0 is public: the clean repo `Kaiju77/huginn-muninn` with Pages on; the old repo is private as `Kaiju77/huginn-muninn-archive`.
+- **2026-12-06:** the project moves to Kai's way of working (these docs, the builder, Codex testing). The local folder is `projects/huginn-muninn`, a fresh clone of GitHub `main`.
+
+## Still open
+
+- New event types, first `ceo-exit-scandal` (`ideas.md`); needs Kai's OK and a free stock-price source.
+- Anthropic API for the headline screen (paid, small) or the free screens only.
+- Candidate event `c-20261112-hormuz-gulf`: approve or reject.
