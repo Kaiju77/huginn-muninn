@@ -11,7 +11,7 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 
 ## Next
 
-PLAN item 3 (CEO exits) is built, reviewed (round 14) and pushed, but not yet run on real prices. Waiting on Kai: the repo secret `TIINGO_API_KEY`, and whether `reports/ceo-exit.md` goes on the public site (decision 6; asked 6 December). Then run the fetch-prices workflow, check `reports/ceo-exit.md` and the HPQ split note in REVIEW.md round 14. Then Codex tests the new TESTING-NOTES line. Also item 1: the next daily run fetches oil prices again once `EIA_API_KEY` is in.
+PLAN item 3 (CEO exits) is built, reviewed (round 14) and pushed, but not yet run on real prices. Waiting on Kai: the repo secret `TIINGO_API_KEY`, (the report is on the public site from then on). Then run the fetch-prices workflow, check `reports/ceo-exit.md` and the HPQ split note in REVIEW.md round 14. Then Codex tests the new TESTING-NOTES line. Also item 1: the next daily run fetches oil prices again once `EIA_API_KEY` is in.
 
 ## Known loose ends
 

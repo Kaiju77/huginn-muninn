@@ -20,6 +20,7 @@ PAGES = (
     ('calibration.md', 'calibration.md', 'Is it right? (backtest)'),
     ('prediction-log.md', 'prediction-log.md', 'Live prediction log'),
     ('catalog-comparison.md', 'catalog-comparison.md', 'Hand-picked vs UCDP list'),
+    ('ceo-exit.md', 'ceo-exit.md', 'CEO exits'),
 )
 REPO = 'https://github.com/Kaiju77/huginn-muninn'
 FOOTER = ('_Huginn & Muninn reports what prices did after comparable past events, with n, '

@@ -232,17 +232,20 @@ class PublicationTest(unittest.TestCase):
         self.assertIn('not a forecast or advice', text)
         self.assertIn('&lt;script&gt;', text)
 
-    def test_site_does_not_publish_the_ceo_report_or_stock_files(self):
-        self.assertNotIn('ceo-exit.md', [src for src, _, _ in build_site.PAGES])
+    def test_site_publishes_the_ceo_report_but_no_stock_files(self):
+        # Kai, 2026-12-06: the CEO-exit report (computed figures only) goes on the site.
+        self.assertIn('ceo-exit.md', [src for src, _, _ in build_site.PAGES])
         with tempfile.TemporaryDirectory() as tmp:
             reports = Path(tmp) / 'reports'
             reports.mkdir()
-            (reports / 'ceo-exit.md').write_text('RAW 123.456', encoding='utf-8')
+            (reports / 'ceo-exit.md').write_text('# CEO exits {{ x }}', encoding='utf-8')
             out = Path(tmp) / 'site'
             build_site.build(out, reports)
-            for path in out.rglob('*'):
-                if path.is_file():
-                    self.assertNotIn('123.456', path.read_text(encoding='utf-8'))
+            page = (out / 'ceo-exit.md').read_text(encoding='utf-8')
+            self.assertIn('{% raw %}', page)
+            self.assertIn('CEO exits', page)
+            names = [p.name for p in out.rglob('*') if p.is_file()]
+            self.assertFalse(any(n.endswith('.csv') for n in names))
 
     def test_stock_price_files_are_gitignored(self):
         lines = (ROOT / '.gitignore').read_text(encoding='utf-8').splitlines()

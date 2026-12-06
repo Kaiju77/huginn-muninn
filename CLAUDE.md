@@ -22,7 +22,7 @@ Python, standard library only for the core (Streamlit only for the page).
 | `src/huginn_muninn/prices.py`, `assets.py`, `ingest/` | Price series and the allowlisted fetch client | New hosts go on the allowlist; never print a URL with a key |
 | `src/huginn_muninn/ledger.py`, `onboarding.py`, `prototype.py`, `desk.py` (and accounting, snapshot, allocation, evidence) | The parked ledger prototype | Keep its tests passing; no new features |
 | `scripts/` | Command-line entry points used by the workflows | Thin; logic lives in `src/` |
-| `data/`, `reports/` | Events, prices, the daily brief and reports | Written by the workflows; the site publishes only the four reports |
+| `data/`, `reports/` | Events, prices, the daily brief and reports | Written by the workflows; the site publishes only the five reports in `scripts/build_site.py` PAGES |
 | `.github/workflows/` | Tests, daily prices and brief, UCDP, approve-event, Pages | Keys are repo secrets only |
 | `docs/` | VISION, PLAN, HANDOFF, TESTING-NOTES; older docs and `docs/archive/` | Kai's decisions go in VISION, dated |
 | `PROJECT_STATE.md`, `ROADMAP.md`, `NEXT.md`, `REVIEW.md`, `ideas.md` | Method rules, older roadmap, history, review log, ideas | New ideas go in `ideas.md`; review findings in `REVIEW.md` |

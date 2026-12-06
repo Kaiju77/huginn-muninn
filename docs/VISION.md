@@ -27,6 +27,7 @@ Kai, for his own decisions. The public site is a portfolio piece framed as "hist
 
 - **2026-12-06:** next event type is `ceo-exit` (sudden CEO exits on large stocks, measured against the market), as designed in PLAN item 3.
 - **2026-12-06:** Tiingo (free account, personal use) is the price source for stocks and crypto; the public site shows only computed figures, not raw Tiingo prices.
+- **2026-12-06:** the CEO-exit report (computed figures only) is published on the public site.
 
 ## Still open
 
