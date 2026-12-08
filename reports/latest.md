@@ -1,4 +1,4 @@
-# Daily market brief, 2026-12-07
+# Daily market brief, 2026-12-08
 
 _Historical base rates and headlines. Not a forecast or advice. You make the decisions._
 
@@ -29,6 +29,6 @@ CEO-exit headlines unavailable today.
 
 ## Headlines (GDELT)
 
-No headlines fetched on 2026-12-07 (the latest fetch is from 2026-12-06; today's fetch failed or has not run).
+No headlines fetched on 2026-12-08 (the latest fetch is from 2026-12-06; today's fetch failed or has not run).
 
 Headlines from the same day are context. They do not prove why a price moved.
