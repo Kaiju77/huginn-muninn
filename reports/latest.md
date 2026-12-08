@@ -9,7 +9,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 | Brent | 2026-11-11 | 92.14 USD/barrel | +2.2% | +0.3% | normal |
 | WTI | 2026-11-11 | 89.62 USD/barrel | +0.0% | -2.3% | normal |
 | Henry Hub gas | 2026-11-11 | 3 USD/MMBtu | +0.0% | +14.1% | normal |
-| USD/NOK | 2026-12-07 | 9.8886 NOK per USD | -0.6% | +0.6% | normal |
+| USD/NOK | 2026-12-08 | 9.8612 NOK per USD | -0.3% | +0.6% | normal |
 
 EIA publishes a few days late, so the latest close can be several days old.
 
