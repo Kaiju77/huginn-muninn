@@ -1,188 +1,307 @@
 {
- "fetched_at": "2026-12-08T22:08:23+00:00",
+ "fetched_at": "2026-12-10T23:15:45+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "articles": [
   {
-   "title": "The Latest : US indictment alleges Megaspeed facilitated the smuggling of Nvidia AI chips to China",
-   "url": "https://www.nvdaily.com/associated_press_national/the-latest-us-indictment-alleges-megaspeed-facilitated-the-smuggling-of-nvidia-ai-chips-to-china/article_1d7364f0-e002-5966-a4e9-335ddd107294.html",
-   "domain": "nvdaily.com",
-   "seendate": "20261208T171500Z",
+   "title": "The Dems are weaponizing government spending",
+   "url": "https://www.americanthinker.com/blog/2026/12/the-dems-are-weaponizing-government-spending/",
+   "domain": "americanthinker.com",
+   "seendate": "20261210T150000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "India allows refiners to use China , Hong Kong vessels to import oil , gas",
-   "url": "https://www.thehindubusinessline.com/economy/india-allows-refiners-to-use-china-hong-kong-vessels-to-import-oil-gas/article71792075.ece",
-   "domain": "thehindubusinessline.com",
-   "seendate": "20261208T171500Z",
-   "sourcecountry": "India"
-  },
-  {
-   "title": "Syria Fights to Avoid Payment of Assad - Era  Odious Debt to Iran and Russia",
-   "url": "https://www.breitbart.com/middle-east/2026/12/08/syria-fights-to-avoid-payment-of-assad-era-odious-debts-to-iran-and-russia/",
-   "domain": "breitbart.com",
-   "seendate": "20261208T171500Z",
+   "title": "Daily Gold Trading Report - Thursday , December 10 , 2026",
+   "url": "https://www.investorideas.com/news/2026/mining/12101-daily-gold-trading-report-thursday-december-10-2026.asp",
+   "domain": "investorideas.com",
+   "seendate": "20261210T150000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "Wall Street opens higher , ending two - day sell - off",
-   "url": "https://www.sentinelandenterprise.com/2026/12/08/wall-street-ai-stocks/",
-   "domain": "sentinelandenterprise.com",
-   "seendate": "20261208T171500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Here are the latest news and big news to follow",
-   "url": "https://www.thehindu.com/newsletter/the-morning-brew/here-are-the-latest-news-and-big-news-to-follow/article71792770.ece",
-   "domain": "thehindu.com",
-   "seendate": "20261208T171500Z",
-   "sourcecountry": "India"
-  },
-  {
-   "title": "Iran economy is  in a depression : Bessent marks 100 days of Operation Economic Outcast",
-   "url": "https://weartv.com/news/nation-world/iran-economy-in-a-depression-bessent-marks-100-days-operation-economic-outcast-war-strait-of-hormuz-oil-terrorism-nuclear-weapon-treasury-national-intelligence-jay-clayton-worde-trade-economy",
-   "domain": "weartv.com",
-   "seendate": "20261208T171500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Bessent Updates Operation Outcast Against Iran",
-   "url": "https://kste.iheart.com/content/2026-12-08-bessent-updates-operation-outcast-against-iran/",
-   "domain": "kste.iheart.com",
-   "seendate": "20261208T171500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "The Latest : US indictment alleges Megaspeed facilitated the smuggling of Nvidia AI chips to China",
-   "url": "https://www.news4jax.com/news/politics/2026/12/08/the-latest-rep-alexandria-ocasio-cortez-announces-2028-campaign-to-replace-sen-schumer/",
-   "domain": "news4jax.com",
-   "seendate": "20261208T171500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Bessent Updates Operation Outcast Against Iran",
-   "url": "https://wtag.iheart.com/content/2026-12-08-bessent-updates-operation-outcast-against-iran/",
-   "domain": "wtag.iheart.com",
-   "seendate": "20261208T171500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "UAE condemns Iranian attack on Qatar Umm Salal LNG tanker",
-   "url": "https://gulfnews.com/uae/government/uae-strongly-condemns-iranian-attack-on-qatari-lng-tanker-umm-salal-1.500776003",
-   "domain": "gulfnews.com",
-   "seendate": "20261208T171500Z",
-   "sourcecountry": "United Arab Emirates"
-  },
-  {
-   "title": "Massachusetts Opens Applications for Up to $680 in Heating Oil Aid for Middle - Income Households",
-   "url": "https://hot969boston.com/2026/12/08/massachusetts-opens-applications-for-up-to-680-in-heating-oil-aid-for-middle-income-households/",
-   "domain": "hot969boston.com",
-   "seendate": "20261208T171500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "The jungle playbook : How the EU can adapt to survive – European Council on Foreign Relations",
-   "url": "https://ecfr.eu/publication/the-jungle-playbook-how-the-eu-can-adapt-to-survive/",
-   "domain": "ecfr.eu",
-   "seendate": "20261208T171500Z",
-   "sourcecountry": "Russia"
-  },
-  {
-   "title": "Wall Street wobbles under the weight of big technology companies following a two - day sell - off",
-   "url": "https://www.nvdaily.com/associated_press_national/wall-street-wobbles-under-the-weight-of-big-technology-companies-following-a-two-day-sell/article_53e6a3a3-7e26-5a1e-bf79-ba9b33c6d254.html",
-   "domain": "nvdaily.com",
-   "seendate": "20261208T171500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Chinese experts installed machinery at Iranian factory run by aerospace firm subject to US sanctions , Reuters – Ya Libnan",
-   "url": "https://yalibnan.com/2026/12/08/chinese-experts-installed-machinery-at-iranian-factory-run-by-aerospace-firm-subject-to-us-sanctions-reuters/",
-   "domain": "yalibnan.com",
-   "seendate": "20261208T171500Z",
+   "title": "Imran Riza | Seeking a New Day in Lebanon ( S14 - E3 ) ",
+   "url": "https://www.un.org/en/awake-at-night/s14-imran-riza-seeking-a-new-day-in-lebanon",
+   "domain": "un.org",
+   "seendate": "20261210T150000Z",
    "sourcecountry": "Syria"
   },
   {
-   "title": "Redding Chico Eureka",
-   "url": "https://krcrtv.com/news/nation-world/iran-economy-in-a-depression-bessent-marks-100-days-operation-economic-outcast-war-strait-of-hormuz-oil-terrorism-nuclear-weapon-treasury-national-intelligence-jay-clayton-worde-trade-economy",
-   "domain": "krcrtv.com",
-   "seendate": "20261208T171500Z",
+   "title": "Links 12 / 10 / 2026 | naked capitalism",
+   "url": "https://www.nakedcapitalism.com/2026/12/links-12-10-2026.html",
+   "domain": "nakedcapitalism.com",
+   "seendate": "20261210T150000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "Bessent Updates Operation Outcast Against Iran",
-   "url": "https://knst.iheart.com/content/2026-12-08-bessent-updates-operation-outcast-against-iran/",
-   "domain": "knst.iheart.com",
-   "seendate": "20261208T171500Z",
+   "title": "Inflation stays high at 3 . 7 % in November even as gas prices fall",
+   "url": "https://radio.wpsu.org/2026-12-10/inflation-stays-high-at-3-7-in-november-even-as-gas-prices-fall",
+   "domain": "radio.wpsu.org",
+   "seendate": "20261210T150000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "The Latest : US indictment alleges Megaspeed facilitated the smuggling of Nvidia AI chips to China",
-   "url": "https://www.weny.com/wires/the-latest-us-indictment-alleges-megaspeed-facilitated-the-smuggling-of-nvidia-ai-chips-to-china/article_bfdb422c-bc4c-5ced-9379-b3dab17ec639.html",
-   "domain": "weny.com",
-   "seendate": "20261208T171500Z",
+   "title": "Bessent : US economic pressure campaign has halted Iran oil trade – The American Israelite Newspaper",
+   "url": "https://americanisraelite.com/bessent-us-economic-pressure-campaign-has-halted-irans-oil-trade/",
+   "domain": "americanisraelite.com",
+   "seendate": "20261210T150000Z",
+   "sourcecountry": "Israel"
+  },
+  {
+   "title": "GOP leaders at odds on how to fund government . And , Israel to swear in a new government",
+   "url": "https://www.wxxinews.org/npr-news/2026-12-10/gop-leaders-at-odds-on-how-to-fund-government-and-israel-to-swear-in-a-new-government",
+   "domain": "wxxinews.org",
+   "seendate": "20261210T150000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "Alexandria Ocasio - Cortez launches 2028 bid for Schumer Senate seat | Ap",
-   "url": "https://www.romesentinel.com/ap/national/alexandria-ocasio-cortez-launches-2028-bid-for-schumer-s-senate-seat/article_574c2e1b-3a3e-530f-8318-4bd5340d5e54.html",
-   "domain": "romesentinel.com",
-   "seendate": "20261208T171500Z",
+   "title": "Qatar 2027 budget projects QR189bn in revenue , QR19 . 7bn deficit – Doha News",
+   "url": "https://dohanews.co/qatars-2027-budget-projects-qr189bn-in-revenue-qr19-7bn-deficit/",
+   "domain": "dohanews.co",
+   "seendate": "20261210T150000Z",
+   "sourcecountry": "Qatar"
+  },
+  {
+   "title": "Inflation report will land a day after Fed hikes rates",
+   "url": "https://abc7ny.com/story/inflation-report-will-land-day-fed-hikes-rates/20141343/",
+   "domain": "abc7ny.com",
+   "seendate": "20261210T150000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "Bessent Updates Operation Outcast Against Iran | News Radio 101 . 9 Big WAAX",
-   "url": "https://1019bigwaax.iheart.com/content/2026-12-08-bessent-updates-operation-outcast-against-iran/",
-   "domain": "1019bigwaax.iheart.com",
-   "seendate": "20261208T171500Z",
+   "title": "Inflation stays high at 3 . 7 % in November even as gas prices fall",
+   "url": "https://www.kenw.org/npr-news/2026-12-10/inflation-stays-high-at-3-7-in-november-even-as-gas-prices-fall",
+   "domain": "kenw.org",
+   "seendate": "20261210T150000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "Turkey - Africa summit delay exposes Ankara diplomatic tightrope in Libya - International report",
-   "url": "https://www.rfi.fr/en/podcasts/international-report/20261208-turkey-africa-summit-delay-exposes-ankara-s-diplomatic-tightrope-in-libya",
-   "domain": "rfi.fr",
-   "seendate": "20261208T171500Z",
-   "sourcecountry": "France"
-  },
-  {
-   "title": "Iran economy is  in a depression : Bessent marks 100 days of Operation Economic Outcast",
-   "url": "https://fox11online.com/news/nation-world/iran-economy-in-a-depression-bessent-marks-100-days-operation-economic-outcast-war-strait-of-hormuz-oil-terrorism-nuclear-weapon-treasury-national-intelligence-jay-clayton-worde-trade-economy",
-   "domain": "fox11online.com",
-   "seendate": "20261208T171500Z",
+   "title": "GOP leaders at odds on how to fund government . And , Israel to swear in a new government",
+   "url": "https://www.wglt.org/2026-12-10/gop-leaders-at-odds-on-how-to-fund-government-and-israel-to-swear-in-a-new-government",
+   "domain": "wglt.org",
+   "seendate": "20261210T150000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "Fed interest rate hike anticipated with inflation remaining stubbornly persistent",
-   "url": "https://www.abccolumbia.com/2026/12/08/fed-interest-rate-hike-anticipated-with-inflation-remaining-stubbornly-persistent/",
-   "domain": "abccolumbia.com",
-   "seendate": "20261208T171500Z",
+   "title": "Inflation stays high at 3 . 7 % in November even as gas prices fall",
+   "url": "https://www.northernpublicradio.org/2026-12-10/inflation-stays-high-at-3-7-in-november-even-as-gas-prices-fall",
+   "domain": "northernpublicradio.org",
+   "seendate": "20261210T150000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "Bessent Updates Operation Outcast Against Iran",
-   "url": "https://wiod.iheart.com/content/2026-12-08-bessent-updates-operation-outcast-against-iran/",
-   "domain": "wiod.iheart.com",
-   "seendate": "20261208T171500Z",
+   "title": "Ancient coins , modern lessons : Unearthing the Jewish roots of Chanukah – The American Israelite Newspaper",
+   "url": "https://americanisraelite.com/ancient-coins-modern-lessons-unearthing-the-jewish-roots-of-chanukah/",
+   "domain": "americanisraelite.com",
+   "seendate": "20261210T150000Z",
+   "sourcecountry": "Israel"
+  },
+  {
+   "title": "Inflation stays high at 3 . 7 % in November even as gas prices fall",
+   "url": "https://www.wglt.org/2026-12-10/inflation-stays-high-at-3-7-in-november-even-as-gas-prices-fall",
+   "domain": "wglt.org",
+   "seendate": "20261210T150000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "Iran economy is  in a depression : Bessent marks 100 days of Operation Economic Outcast",
-   "url": "https://wsbt.com/news/nation-world/iran-economy-in-a-depression-bessent-marks-100-days-operation-economic-outcast-war-strait-of-hormuz-oil-terrorism-nuclear-weapon-treasury-national-intelligence-jay-clayton-worde-trade-economy",
-   "domain": "wsbt.com",
-   "seendate": "20261208T171500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Fed poised to raise interest rates despite Trump demands for cuts",
-   "url": "https://www.wptv.com/life/money/fed-poised-to-raise-interest-rates-despite-trumps-demands-for-cuts",
-   "domain": "wptv.com",
-   "seendate": "20261208T171500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Arab News | Chinese experts installed machinery at Iranian factory run by aerospace firm subject to US sanctions : sources",
-   "url": "https://www.arabnews.com/middle-east/chinese-experts-installed-machinery-at-iranian-factory-run-by-aerospace-firm-subject-to-us-sanctions-sources-3015674",
-   "domain": "arabnews.com",
-   "seendate": "20261208T171500Z",
+   "title": "Crescent Petroleum CEO highlights need for energy system resilience",
+   "url": "https://oilreviewmiddleeast.com/industry/crescent-petroleum-ceo-highlights-need-for-energy-system-resilience",
+   "domain": "oilreviewmiddleeast.com",
+   "seendate": "20261210T150000Z",
    "sourcecountry": "Saudi Arabia"
+  },
+  {
+   "title": "Yemen Iran - backed Houthi rebels strike a second skyscraper in the Saudi capital",
+   "url": "https://www.texarkanagazette.com/news/2026/dec/10/yemens-iran-backed-houthi-rebels-strike-a-second/",
+   "domain": "texarkanagazette.com",
+   "seendate": "20261210T150000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "BPCL expects two Qatar LNG cargoes this month ; third possible",
+   "url": "https://www.thehindu.com/business/Industry/bpcl-expects-two-qatar-lng-cargoes-this-month-third-possible/article71800203.ece",
+   "domain": "thehindu.com",
+   "seendate": "20261210T150000Z",
+   "sourcecountry": "India"
+  },
+  {
+   "title": "Soft inflation report does little to reduce inflation concerns",
+   "url": "https://www.aol.com/articles/soft-inflation-report-does-little-140739000.html",
+   "domain": "aol.com",
+   "seendate": "20261210T150000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Inflation report will land a day after Fed hikes rates",
+   "url": "https://abc7chicago.com/story/inflation-report-will-land-day-fed-hikes-rates/20141343/",
+   "domain": "abc7chicago.com",
+   "seendate": "20261210T150000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "US stocks fall following latest reminder that inflation remains high",
+   "url": "https://www.bostonherald.com/2026/12/10/us-markets-fed-rate-hike/",
+   "domain": "bostonherald.com",
+   "seendate": "20261210T150000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Residents pay double amid 10 - month halt on new LPG connections",
+   "url": "https://timesofindia.indiatimes.com/city/ranchi/residents-pay-double-amid-10-month-halt-on-new-lpg-connections/articleshow/136626958.cms",
+   "domain": "timesofindia.indiatimes.com",
+   "seendate": "20261210T150000Z",
+   "sourcecountry": "India"
+  },
+  {
+   "title": "Inflation stays high at 3 . 7 % in November even as gas prices fall",
+   "url": "https://www.wxxinews.org/npr-news/2026-12-10/inflation-stays-high-at-3-7-in-november-even-as-gas-prices-fall",
+   "domain": "wxxinews.org",
+   "seendate": "20261210T150000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Fed rate rise targets shock that was already fading - The Royal Gazette | Bermuda News , Business , Sports , Events , & Community",
+   "url": "https://www.royalgazette.com/general/business/article/20261210/bryan-dooley-feds-rate-rise-targets-shock-that-was-already-fading/",
+   "domain": "royalgazette.com",
+   "seendate": "20261210T150000Z",
+   "sourcecountry": "Bermuda"
+  },
+  {
+   "title": "GOP leaders at odds on how to fund government . And , Israel to swear in a new government",
+   "url": "https://www.northernpublicradio.org/2026-12-10/gop-leaders-at-odds-on-how-to-fund-government-and-israel-to-swear-in-a-new-government",
+   "domain": "northernpublicradio.org",
+   "seendate": "20261210T150000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Refilling the Strategic Petroleum Reserves Should Be a Priority",
+   "url": "https://hotair.com/tree-hugging-sister/2026/12/09/refilling-the-strategic-petroleum-reserves-should-be-a-priority-n3821759",
+   "domain": "hotair.com",
+   "seendate": "20261209T234500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Using Waste Heat to Turn Fish By - Products Into Valuable Marine Oil",
+   "url": "https://maritime-executive.com/editorials/using-waste-heat-to-turn-fish-by-products-into-valuable-marine-oil",
+   "domain": "maritime-executive.com",
+   "seendate": "20261209T234500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "The best cookbooks of 2026 for every kind of home cook",
+   "url": "https://www.wfdd.org/arts/2026-12-09/the-best-cookbooks-of-2026-for-every-kind-of-home-cook",
+   "domain": "wfdd.org",
+   "seendate": "20261209T234500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Sri Lanka Quiet Drift towards the US and Israel – Sri Lanka Guardian",
+   "url": "https://slguardian.org/sri-lankas-quiet-drift-towards-the-us-and-israel/",
+   "domain": "slguardian.org",
+   "seendate": "20261209T234500Z",
+   "sourcecountry": "Sri Lanka"
+  },
+  {
+   "title": "Live updates : Federal Reserve lifts key interest rate , signals more hikes despite Trump pressure | National & World",
+   "url": "http://www.dailyadvance.com/news/national/live-updates-federal-reserve-lifts-key-interest-rate-signals-more-hikes-despite-trump-s-pressure/article_577e31ff-9202-5028-92a1-554ea4efe118.html",
+   "domain": "dailyadvance.com",
+   "seendate": "20261209T234500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "DIFC becomes the region largest Chinese financial services cluster as more than 200 Chinese firms scale from Dubai",
+   "url": "http://www.beijingbulletin.com/news/279493348/difc-becomes-the-region-largest-chinese-financial-services-cluster-as-more-than-200-chinese-firms-scale-from-dubai",
+   "domain": "beijingbulletin.com",
+   "seendate": "20261209T234500Z",
+   "sourcecountry": "China"
+  },
+  {
+   "title": "Rubio says US economic pressure against Iran will continue  for the foreseeable future  ",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/rubio-says-us-economic-pressure-against-iran-will-continue-foreseeable",
+   "domain": "middleeasteye.net",
+   "seendate": "20261209T234500Z",
+   "sourcecountry": "Israel"
+  },
+  {
+   "title": "Iran imposes public - sector shutdown amid gas shortages as US ramps up economic pressure",
+   "url": "https://kesq.com/news/national-world/cnn-world/2026/12/09/iran-imposes-public-sector-shutdown-amid-gas-shortages-as-us-ramps-up-economic-pressure/",
+   "domain": "kesq.com",
+   "seendate": "20261209T234500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Aussie fossil fuel giants lead world in pollution rise",
+   "url": "https://www.dailyadvertiser.com.au/story/9406426/aussie-fossil-fuel-giants-lead-world-in-pollution-rise/",
+   "domain": "dailyadvertiser.com.au",
+   "seendate": "20261209T234500Z",
+   "sourcecountry": "Australia"
+  },
+  {
+   "title": "CIDAN Market Research for the WE 03 - 12 - 26",
+   "url": "http://www.businessghana.com/site/news/business/361213/CIDAN-Market-Research-for-the-WE-03-12-26",
+   "domain": "businessghana.com",
+   "seendate": "20261209T234500Z",
+   "sourcecountry": "Ghana"
+  },
+  {
+   "title": "Iran IRGC says 2",
+   "url": "http://www.iranherald.com/news/279493557/iran-irgc-says-2-violating-vessels-exploded-in-hormuz-strait",
+   "domain": "iranherald.com",
+   "seendate": "20261209T234500Z",
+   "sourcecountry": "Iran"
+  },
+  {
+   "title": "Ambrey Warns of Hazard from Drifting USVs and More Ukrainian Attacks",
+   "url": "https://maritime-executive.com/article/ambrey-warns-of-hazard-from-drifting-usvs-and-more-ukrainian-attacks",
+   "domain": "maritime-executive.com",
+   "seendate": "20261209T234500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Missouri lawsuit claims a fertilizer industry cartel is driving up farm and food costs",
+   "url": "https://www.wsls.com/business/2026/12/09/missouri-lawsuit-claims-a-fertilizer-industry-cartel-is-driving-up-farm-and-food-costs/",
+   "domain": "wsls.com",
+   "seendate": "20261209T234500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "What the Fed interest rate hike really means for Black households",
+   "url": "https://thegrio.com/2026/12/09/what-the-feds-interest-rate-hike-really-means-for-black-households/",
+   "domain": "thegrio.com",
+   "seendate": "20261209T234500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Rubio says US pressure on Iran will continue",
+   "url": "http://www.newzealandstar.com/news/279493755/rubio-says-us-pressure-on-iran-will-continue-for-foreseeable-future",
+   "domain": "newzealandstar.com",
+   "seendate": "20261209T234500Z",
+   "sourcecountry": "New Zealand"
+  },
+  {
+   "title": "Rubio says US pressure on Iran will continue",
+   "url": "http://www.russiaherald.com/news/279493755/rubio-says-us-pressure-on-iran-will-continue-for-foreseeable-future",
+   "domain": "russiaherald.com",
+   "seendate": "20261209T234500Z",
+   "sourcecountry": "Russia"
+  },
+  {
+   "title": "Rubio says US pressure on Iran will continue",
+   "url": "http://www.myanmarnews.net/news/279493755/rubio-says-us-pressure-on-iran-will-continue-for-foreseeable-future",
+   "domain": "myanmarnews.net",
+   "seendate": "20261209T234500Z",
+   "sourcecountry": "Myanmar"
+  },
+  {
+   "title": "What the Fed interest rate hike really means for Black households",
+   "url": "https://www.aol.com/articles/fed-interest-rate-hike-really-222717000.html",
+   "domain": "aol.com",
+   "seendate": "20261209T234500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Did the Past Make Sense to Them ? ",
+   "url": "https://slguardian.org/did-the-past-make-sense-to-them/",
+   "domain": "slguardian.org",
+   "seendate": "20261209T234500Z",
+   "sourcecountry": "Sri Lanka"
   }
  ]
 }
