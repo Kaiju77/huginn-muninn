@@ -7,5 +7,5 @@
  "notes": [],
  "rejected": 0,
  "error": "no relevant headlines",
- "provider": "github-models"
+ "provider": "groq"
 }

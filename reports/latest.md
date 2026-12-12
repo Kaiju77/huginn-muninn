@@ -6,9 +6,9 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 | Asset | Latest close | Price | 1 day | 5 days | 1-day move vs history |
 |---|---|---|---|---|---|
-| Brent | 2026-11-11 | 92.14 USD/barrel | +2.2% | +0.3% | normal |
-| WTI | 2026-11-11 | 89.62 USD/barrel | +0.0% | -2.3% | normal |
-| Henry Hub gas | 2026-11-11 | 3 USD/MMBtu | +0.0% | +14.1% | normal |
+| Brent | 2026-12-08 | 101.36 USD/barrel | +6.5% | +3.1% | **larger than 98% of days** |
+| WTI | 2026-12-08 | 84.21 USD/barrel | +0.8% | -2.9% | normal |
+| Henry Hub gas | 2026-12-08 | 3.09 USD/MMBtu | +21.7% | -1.6% | **larger than 99% of days** |
 | USD/NOK | 2026-12-11 | 9.9131 NOK per USD | +1.1% | -0.4% | larger than 89% of days |
 
 EIA publishes a few days late, so the latest close can be several days old.
@@ -19,7 +19,7 @@ No catalog events in the last 90 days. Latest: US and Israel strike Iran; 2026 I
 
 ## Event screen
 
-AI screen (github-models ) read 0 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq ) read 0 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 No new conflict escalation found today.
 
