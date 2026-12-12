@@ -1,10 +1,11 @@
 {
- "date": "2026-12-10",
- "ok": false,
+ "date": "2026-12-12",
+ "ok": true,
  "model": "",
- "headlines": 16,
+ "headlines": 0,
  "candidates": [],
  "notes": [],
  "rejected": 0,
- "error": "github-models: openai/gpt-4.1-mini: ValueError: HTTP 200 non-JSON response: 'OK\\n' '' | openai/gpt-4.1-mini: ValueError: HTTP 200 non-JSON response: 'OK\\n' '' | openai/gpt-4o-mini: ValueError: HTTP 200 non-JSON response: 'OK\\n' '' | openai/gpt-4o-mini: ValueError: HTTP 200 non-JSON response: 'OK\\n' ''"
+ "error": "no relevant headlines",
+ "provider": "github-models"
 }

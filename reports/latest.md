@@ -19,7 +19,7 @@ No catalog events in the last 90 days. Latest: US and Israel strike Iran; 2026 I
 
 ## Event screen
 
-AI screen unavailable today; the keyword screen was used (an escalation word plus a region, 3+ sites).
+AI screen (github-models ) read 0 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 No new conflict escalation found today.
 
@@ -29,6 +29,6 @@ CEO-exit headlines unavailable today.
 
 ## Headlines (GDELT)
 
-No headlines fetched on 2026-12-12 (the latest fetch is from 2026-12-10; today's fetch failed or has not run).
+News unavailable (the fetch returned no usable headlines).
 
 Headlines from the same day are context. They do not prove why a price moved.
