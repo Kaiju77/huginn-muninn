@@ -53,6 +53,10 @@ jobs:
         if: env.TIINGO_API_KEY != ''
         continue-on-error: true
         run: python scripts/event_study.py --category ceo-exit --write-report
+      - name: Tech-shock study (computed figures only)
+        if: env.TIINGO_API_KEY != ''
+        continue-on-error: true
+        run: python scripts/event_study.py --category tech-shock --write-report
       - name: Add study to the run summary
         run: |
           echo '```' >> "$GITHUB_STEP_SUMMARY"
@@ -93,6 +97,7 @@ jobs:
             cp -r /tmp/fetched/prices /tmp/fetched/news data/
             python scripts/suggest_events.py --today "$RUN_DATE" || true
             python scripts/event_study.py --category ceo-exit --write-report > /dev/null || true
+            python scripts/event_study.py --category tech-shock --write-report > /dev/null || true
             python scripts/daily_report.py --today "$RUN_DATE" > /dev/null
             python scripts/backtest.py > /dev/null || true
             rm -f /tmp/predlog_failed

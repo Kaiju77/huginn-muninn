@@ -54,7 +54,11 @@ BY_ID = {a.asset_id: a for a in ALL_ASSETS}
 CATEGORY_ASSETS = {
     'mideast-conflict': ('brent', 'wti', 'henry_hub', 'usd_nok', 'gold', 'spy', 'energy', 'defence'),
     'ceo-exit': ('spy',),
+    'tech-shock': ('btc', 'cyber', 'tech', 'qqq', 'spy'),
 }
+# The default catalog of each category.
+CATEGORY_EVENTS = {name: ROOT / 'data' / 'events' / f'{name}.csv'
+                   for name in ('mideast-conflict', 'ceo-exit', 'tech-shock')}
 
 
 def category_assets(name):
