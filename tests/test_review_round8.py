@@ -142,8 +142,14 @@ class F6SportVerbs(unittest.TestCase):
 class F7BacktestCountsAreComputed(unittest.TestCase):
     def test_no_hardcoded_counts(self):
         text = build()
-        self.assertIn('there are 12 comparisons', text)  # 4 assets x 3 horizons today
-        self.assertIn('10 to 13 predictions per row', text)
+        # Computed from the table, so approving a new event cannot break this test
+        # (it did on 13 December 2026: 13 became 14).
+        rows = [r.split('|') for r in text.splitlines()
+                if r.startswith('| ') and r.split('|')[3].strip().isdigit()]
+        counts = [int(r[3]) for r in rows]
+        self.assertEqual(len(rows), 12)  # 4 assets x 3 horizons today
+        self.assertIn(f'there are {len(rows)} comparisons', text)
+        self.assertIn(f'{min(counts)} to {max(counts)} predictions per row', text)
         src = (ROOT / 'scripts' / 'backtest.py').read_text()
         self.assertNotIn("'12 comparisons", src)
 
