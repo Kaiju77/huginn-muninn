@@ -7,7 +7,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from scripts import build_site, event_study, fetch_news, fetch_stock_prices
-from scripts.daily_report import build as build_brief
+from scripts.daily_report import build as build_brief, ceo_lines
 from src.huginn_muninn import ceo_exit, report
 from src.huginn_muninn.assets import MARKET_ASSETS
 from src.huginn_muninn.catalog import CatalogEvent, load_catalog
@@ -503,6 +503,41 @@ class BriefTest(unittest.TestCase):
             text = build_brief(date(2026, 12, 6), prices_dir=tmp / 'none', news_path=tmp / 'latest.json',
                                candidates_path=tmp / 'cand.csv', ai_path=tmp / 'ai.json')
         self.assertIn('CEO-exit headlines unavailable today.', text)
+        self.assertIn('SEC filings not checked (no EDGAR contact set yet).', text)
+
+    def test_filing_status_and_base_rate_without_headlines(self):
+        today = date(2026, 12, 13)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+
+            def render(day, hits):
+                filings = [dict(company='<b>{{x}}', ticker=ticker, filing_date='2026-12-12',
+                                url='https://www.sec.gov/(x)', mentions_ceo=hit)
+                           for ticker, hit in hits]
+                (tmp / 'sec_8k.json').write_text(json.dumps(dict(fetched_at=day, filings=filings)))
+                return '\n'.join(ceo_lines(today, tmp / 'ceo.json', stock_dir=tmp))
+
+            day = today.isoformat()
+            self.assertIn('SEC filings not fetched on 2026-12-13.', render('2026-12-12', []))
+            self.assertIn('No 8-K item 5.02 filing', render(day, []))
+            hits = [('BA', None), ('MS', False), ('IBM', False)]
+            text = render(day, hits)
+            self.assertIn('(BA): could not be read; check it', text)
+            self.assertIn('Other officer or director filings: MS (2026-12-12), IBM (2026-12-12)', text)
+            self.assertNotIn('Base rate', text)
+            hits.append(('AAPL', True))
+            text = render(day, hits)
+            self.assertIn('(AAPL): names the chief executive', text)
+            self.assertNotIn('<b>', text)
+            self.assertNotIn('{{x}}', text)
+            self.assertIn('https://www.sec.gov/%28x%29', text)
+            self.assertEqual(text.count('Base rate not available yet'), 1)
+            article = dict(title='Tesla CEO resigns', url='https://a.example/t', seendate='20261213T060000Z')
+            (tmp / 'ceo.json').write_text(json.dumps(dict(fetched_at=day + 'T07:00:00Z', articles=[article])))
+            text = render(day, hits)
+            self.assertLess(text.index('(TSLA)'), text.index('Filed with the SEC'))
+            self.assertLess(text.index('(AAPL)'), text.index('Base rate'))
+            self.assertEqual(text.count('Base rate not available yet'), 1)
 
     def test_base_rate_line_uses_the_too_few_rule(self):
         events, prices = StudyTest().build(7)

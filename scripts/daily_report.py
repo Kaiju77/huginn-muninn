@@ -110,27 +110,73 @@ def candidate_lines(today, path, ai_path=AI):
 
 
 def ceo_lines(today, ceo_news_path, ceo_events_path=None, stock_dir=None):
-    """Headlines about a CEO leaving a catalog or well-known large company, each
-    with the ceo-exit base rate. A pointer for a person; it sets no probability."""
+    """Independent headline and filing checks, with one shared base rate."""
     out = ['## CEO exits', '']
+    found = []
     try:
         events = ceo_exit.load_ceo_catalog(ceo_events_path or ceo_exit.EVENTS)
         news = json.loads(Path(ceo_news_path).read_text(encoding='utf-8'))
         fetched = daily.parse_fetched(news['fetched_at'])
         articles = daily.in_window(news['articles'], fetched)
     except (OSError, ValueError, KeyError, TypeError):
-        return out + ['CEO-exit headlines unavailable today.', '']
-    if fetched.astimezone(timezone.utc).date() != today:
-        return out + [f'No CEO-exit headlines fetched on {today.isoformat()}.', '']
-    found = ceo_exit.ceo_candidates(articles, events)
-    if not found:
-        return out + ['No headline today about a CEO leaving a large listed company.', '']
-    study = ceo_exit.load_study(ceo_events_path or ceo_exit.EVENTS, stock_dir or ceo_exit.STOCK_PRICES)
-    out += ['**Possible CEO exits (check the headline; a person decides):**', '']
-    for title, link, ticker in found:
-        out.append(f'- [{md(title)}]({url(link)}) ({md(ticker)})')
-    out += ['', ceo_exit.base_rate_line(study), '']
+        out += ['CEO-exit headlines unavailable today.', '']
+    else:
+        if fetched.astimezone(timezone.utc).date() != today:
+            out += [f'No CEO-exit headlines fetched on {today.isoformat()}.', '']
+        else:
+            found = ceo_exit.ceo_candidates(articles, events)
+            if not found:
+                out += ['No headline today about a CEO leaving a large listed company.', '']
+    if found:
+        out += ['**Possible CEO exits (check the headline; a person decides):**', '']
+        for title, link, ticker in found:
+            out.append(f'- [{md(title)}]({url(link)}) ({md(ticker)})')
+        out.append('')
+    lines, ceo_hit = _filing_lines(today, Path(ceo_news_path).with_name('sec_8k.json'))
+    out += lines
+    if found or ceo_hit:
+        study = ceo_exit.load_study(ceo_events_path or ceo_exit.EVENTS, stock_dir or ceo_exit.STOCK_PRICES)
+        out += [ceo_exit.base_rate_line(study), '']
     return out
+
+
+def _filing_lines(today, path):
+    unavailable = [f'SEC filings not fetched on {today.isoformat()}.', '']
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+        if daily.parse_fetched(data['fetched_at']).date() != today:
+            return unavailable, False
+        filings = data['filings']
+        if not isinstance(filings, list):
+            return unavailable, False
+    except FileNotFoundError:
+        return ['SEC filings not checked (no EDGAR contact set yet).', ''], False
+    except (OSError, ValueError, KeyError, TypeError, OverflowError):
+        return unavailable, False
+    if not filings:
+        return ['No 8-K item 5.02 filing from these companies in the last 3 days.', ''], False
+    out = ['**Filed with the SEC (8-K item 5.02: an officer or director leaves or joins; '
+           'a person reads the filing):**', '']
+    others = []
+    ceo_hit = False
+    for filing in filings:
+        if not isinstance(filing, dict) or not all(
+                key in filing for key in ('ticker', 'filing_date', 'company', 'url', 'mentions_ceo')):
+            return unavailable, False
+        ticker, filed = md(filing['ticker']), md(filing['filing_date'])
+        if filing['mentions_ceo'] is False:
+            others.append(f'{ticker} ({filed})')
+            continue
+        if filing['mentions_ceo'] is True:
+            ceo_hit = True
+            note = 'names the chief executive'
+        else:
+            note = 'could not be read; check it'
+        out.append(f'- [{md(filing["company"])}, 8-K filed {filed}]({url(filing["url"])}) '
+                   f'({ticker}): {note}')
+    if others:
+        out += ['', 'Other officer or director filings: ' + ', '.join(others)]
+    return out + [''], ceo_hit
 
 
 def _share_text(result):
