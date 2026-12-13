@@ -1,13 +1,45 @@
 {
- "fetched_at": "2026-12-12T23:13:13+00:00",
+ "fetched_at": "2026-12-13T00:35:11+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
+ "sources": {
+  "gdelt": "failed",
+  "feeds": 9
+ },
  "articles": [
   {
-   "title": "Profiles Of Valor : Guardian Angels Of The Chattanooga Choo Choo",
-   "url": "https://www.chattanoogan.com/2026/12/11/527218/Profiles-Of-Valor-Guardian-Angels-Of.aspx",
-   "domain": "chattanoogan.com",
-   "seendate": "20261212T013000Z",
-   "sourcecountry": "United States"
+   "title": "Gaza doctors save baby delivered from mother killed in Israeli air strike",
+   "url": "https://www.bbc.co.uk/news/articles/c6y4jkvm2lkvo?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261212T124439Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Oil price falls to lowest since August on US-Iran war peace hopes",
+   "url": "https://www.bbc.co.uk/news/articles/c3vg2qy2v857o?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261211T135336Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Gaza baby saved by C-section after Israeli airstrike kills mother",
+   "url": "https://www.theguardian.com/world/2026/dec/12/gaza-baby-saved-by-c-section-after-israeli-airstrike-kills-mother",
+   "domain": "theguardian.com",
+   "seendate": "20261212T163524Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Israeli strikes kill 10 in Gaza on Gadi Eisenkot’s first day as PM",
+   "url": "https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in-gaza-on-eisenkots-first-day-as-pm",
+   "domain": "theguardian.com",
+   "seendate": "20261212T115021Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue",
+   "url": "https://www.cnbc.com/2026/12/11/iran-oil-trump-blockade-strait-hormuz.html",
+   "domain": "cnbc.com",
+   "seendate": "20261211T202320Z",
+   "sourcecountry": ""
   }
  ]
 }
