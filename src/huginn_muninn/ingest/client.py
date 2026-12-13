@@ -19,6 +19,7 @@ ALLOWLIST = frozenset((
     'data-api.ecb.europa.eu',
     'data.ssb.no',
     'data.sec.gov',
+    'www.sec.gov',
     'api.tiingo.com',
     # Public news feeds (ingest/feeds.py)
     'feeds.bbci.co.uk',
