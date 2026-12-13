@@ -66,6 +66,10 @@ jobs:
         id: news
         continue-on-error: true   # the brief says "news unavailable" instead
         run: python scripts/fetch_news.py
+      - name: Fetch SEC 8-K filings (only when the secret exists)
+        env:
+          EDGAR_CONTACT: ${{ secrets.EDGAR_CONTACT }}
+        run: python scripts/fetch_sec_filings.py --today "$RUN_DATE"
       - name: AI screen of headlines (Groq, then GitHub Models)
         continue-on-error: true   # the brief falls back to the keyword screen
         # Runs even if this fetch failed: an earlier fetch from today may exist.
