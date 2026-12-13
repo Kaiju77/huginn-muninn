@@ -68,6 +68,7 @@ def render_markdown(title, catalog, asset_results, rule, today=None, prices_to=N
         lines.append(f'| {e.date_public.isoformat()} | {md(e.region)} | {md(e.title)} | '
                      + (f'[source]({src})' if src else '') + ' |')
     lines += ['', '## Selection rule', '', md(rule), '',
-              'Known bias: the case list was picked by hand with hindsight and may overstate effects; '
+              'Known bias: cases picked by hand (all but rule-based lists such as the DeFiLlama thefts) '
+              'were chosen with hindsight and may overstate effects; '
               'see `data/events/README.md`. The raw prices are not published.', '']
     return '\n'.join(lines)

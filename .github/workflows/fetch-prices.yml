@@ -54,6 +54,8 @@ jobs:
         continue-on-error: true
         run: python scripts/event_study.py --category ceo-exit --write-report
       - name: Crypto thefts (DeFiLlama)
+        continue-on-error: true   # the old catalog stays; the study still runs
+        timeout-minutes: 5
         run: python scripts/build_crypto_hacks.py --today "$RUN_DATE"
       - name: Tech-shock study (computed figures only)
         if: env.TIINGO_API_KEY != ''

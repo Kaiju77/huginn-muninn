@@ -31,13 +31,13 @@ class RuleTests(unittest.TestCase):
                 row(amount='150000000'), row(1), row(name='LuBian'), row(name=' \t'),
                 row(name=None), None, dict(row(), date='0'), dict(row(), date=True),
                 dict(row(), date=10**50), dict(row(), date=1577836800 + 86399)]
-        cases, skipped = hacks.parse_rows(rows, START)
-        self.assertEqual(skipped, len(rows) - 3)
+        cases, skipped, excluded = hacks.parse_rows(rows, START)
+        self.assertEqual((skipped, excluded), (len(rows) - 4, 1))
         self.assertEqual([c.amount for c in cases], [100_000_000, 100_000_000, 100_000_000.5])
         self.assertTrue(all(c.day == START for c in cases))
 
     def test_episodes_use_first_day_inclusive(self):
-        cases, _ = hacks.parse_rows([row(31), row(30), row()], TODAY)
+        cases, _, _ = hacks.parse_rows([row(31), row(30), row()], TODAY)
         a, b, c = hacks.to_catalog_rows(cases)
         self.assertEqual(a['episode'], 'dl-2020-01-01-exchange')
         self.assertEqual(b['episode'], a['event_id'])
@@ -46,7 +46,7 @@ class RuleTests(unittest.TestCase):
 
     def test_slug_collisions_and_field_limits(self):
         names = ['A!', 'A', 'A-2', 'x' * 90, 'x' * 91, '!!!']
-        cases, _ = hacks.parse_rows([row(name=n) for n in names], TODAY)
+        cases, _, _ = hacks.parse_rows([row(name=n) for n in names], TODAY)
         rows = hacks.to_catalog_rows(cases)
         ids = {r['event_id'] for r in rows}
         self.assertEqual(len(ids), len(names))
@@ -121,8 +121,8 @@ class CatalogTests(unittest.TestCase):
         for unsafe in ('<script>', '{{', '[link]', '\x00', 'bad.example'):
             self.assertNotIn(unsafe, text)
         self.assertIn('&lt;script&gt;', text)
-        self.assertIn('LuBian', text)
-        self.assertIn('August 2025', text)
+        self.assertIn('LuBian exclusion did not apply', text)
+        self.assertNotIn('August 2025', text)
 
     def test_hand_fallback_and_replacement(self):
         self.assertEqual(hacks.tech_shock_catalog(self.hand, self.out), load_catalog(self.hand))
@@ -168,3 +168,76 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual(event_study.main(args + ['--events', str(self.hand)]), 0)
             self.assertIn('n=3', daily_report.tech_figure_lines(TODAY, self.root, self.hand)[0])
             self.assertEqual(combined.call_count, 2)
+
+
+class ReviewRound20(unittest.TestCase):
+    """Review round 20 (6c): fallback, exclusion, dates, partial answers, workflow."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.hand = self.root / 'hand.csv'
+        self.hand.write_text(','.join(COLUMNS) + '\n'
+                             'h,2020-01-08,Seven,tech-shock,crypto-hack,h,https://example.org,no,\n',
+                             encoding='utf-8')
+        self.out = self.root / 'rule.csv'
+        self.report = self.root / 'comparison.md'
+
+    def refresh(self, rows):
+        log = io.StringIO()
+        with redirect_stdout(log), redirect_stderr(log):
+            code = build.main(['--today', TODAY.isoformat()], out=self.out, report=self.report,
+                              hand=self.hand, prices=self.root / 'none.csv',
+                              transport=Mock(return_value=response(rows)), sleep=Mock())
+        self.assertEqual(code, 0)
+        return log.getvalue()
+
+    def test_damaged_or_future_rule_file_falls_back_to_hand_list(self):
+        hand = load_catalog(self.hand)
+        self.out.write_text('not,a,catalog\n', encoding='utf-8')
+        self.assertEqual(hacks.tech_shock_catalog(self.hand, self.out), hand)
+        future = date.today() + timedelta(days=1)
+        self.out.write_text(','.join(COLUMNS) + f'\ndl-x,{future},X,tech-shock,crypto-hack,dl-x,'
+                            'https://defillama.com/hacks,no,\n', encoding='utf-8')
+        self.assertEqual(hacks.tech_shock_catalog(self.hand, self.out), hand)
+
+    def test_lubian_variants_are_excluded_and_reported(self):
+        rows = [row(361, name=n) for n in ('LuBian', 'LuBian Mining Pool', 'lubian.com')]
+        cases, skipped, excluded = hacks.parse_rows(rows + [row(name='LuBian', amount=1)], TODAY)
+        self.assertEqual((cases, skipped, excluded), ([], 1, 3))
+        self.refresh([row(i * 40) for i in range(10)] + [row(361, name='LuBian')])
+        text = self.report.read_text(encoding='utf-8')
+        self.assertIn('August 2025', text)
+        self.assertNotIn('did not apply', text)
+
+    def test_dates_before_bitcoin_are_skipped(self):
+        rows = [dict(row(), date=0), dict(row(), date=-10**12), dict(row(), date=1230940799)]
+        cases, skipped, _ = hacks.parse_rows(rows + [dict(row(), date=1230940800)], TODAY)
+        self.assertEqual([c.day for c in cases], [date(2009, 1, 3)])
+        self.assertEqual(skipped, 3)
+
+    def test_partial_answer_keeps_full_catalog(self):
+        self.refresh([row(i * 40) for i in range(15)])
+        full = self.out.read_bytes()
+        log = self.refresh([row(i * 40) for i in range(11)])
+        self.assertEqual(self.out.read_bytes(), full)
+        self.assertIn('old catalog kept (11 cases now, 15 before)', log)
+        self.refresh([row(i * 40) for i in range(12)])  # 12 of 15 is 80%: replaced
+        self.assertEqual(len(load_catalog(self.out)), 12)
+
+    def test_report_failure_leaves_catalog_and_report_alone(self):
+        self.refresh([row(i * 40) for i in range(10)])
+        before = (self.out.read_bytes(), self.report.read_bytes())
+        with patch.object(hacks, 'comparison_markdown', side_effect=RuntimeError):
+            log = self.refresh([row(i * 30) for i in range(12)])
+        self.assertEqual((self.out.read_bytes(), self.report.read_bytes()), before)
+        self.assertIn('old catalog and report kept (RuntimeError)', log)
+        self.assertFalse(self.out.with_suffix('.tmp').exists())
+
+    def test_workflow_step_cannot_fail_or_stall_the_run(self):
+        text = (Path(__file__).resolve().parent.parent / '.github/workflows/fetch-prices.yml').read_text(
+            encoding='utf-8')
+        step = text.split('- name: Crypto thefts (DeFiLlama)')[1].split('- name:')[0]
+        self.assertIn('continue-on-error: true', step)
+        self.assertIn('timeout-minutes: 5', step)

@@ -39,7 +39,9 @@ def fetch(transport=client.live_transport, sleep=time.sleep):
         sleep(5)
 
 
-def write_catalog(rows, out, today):
+def write_catalog(rows, out, today, render=None):
+    """Check and move the catalog into place; return its events and the text
+    render(events) gives, built before the move so a failure changes nothing."""
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_suffix('.tmp')
     try:
@@ -48,8 +50,9 @@ def write_catalog(rows, out, today):
             writer.writeheader()
             writer.writerows(rows)
         events = load_catalog(tmp, category='tech-shock', today=today)
+        text = render(events) if render else None
         tmp.replace(out)
-        return events
+        return events, text
     finally:
         tmp.unlink(missing_ok=True)
 
@@ -60,21 +63,29 @@ def main(argv=None, out=hacks.RULE, report=REPORT, hand=hacks.HAND,
     parser.add_argument('--today', default=datetime.now(timezone.utc).date().isoformat())
     try:
         today = date.fromisoformat(parser.parse_args(argv).today)
-        cases, skipped = hacks.parse_rows(fetch(**options), today)
-        print(f'{len(cases)} cases, {skipped} skipped')
-        if len(cases) < 10:
+        cases, skipped, excluded = hacks.parse_rows(fetch(**options), today)
+        print(f'{len(cases)} cases, {skipped} skipped, {excluded} excluded (LuBian)')
+        old = 0
+        if out.exists():
+            with out.open(encoding='utf-8') as handle:
+                old = max(sum(1 for _ in handle) - 1, 0)
+        if len(cases) < 10 or len(cases) < hacks.KEEP_SHARE * old:
+            print(f'old catalog kept ({len(cases)} cases now, {old} before)')
             return 0
-        events = write_catalog(hacks.to_catalog_rows(cases), out, today)
-        print(f'{len(first_per_episode(events))} episodes')
-        hand_events = load_catalog(hand, category='tech-shock')
+        rows = hacks.to_catalog_rows(cases)
+        hand_events = load_catalog(hand, category='tech-shock', today=today)
         closes = [c for c in load_closes(prices) if c.on <= today] if prices.exists() else None
-        text = hacks.comparison_markdown(events, hand_events, closes)
+        # The report is built before the catalog moves, so they never disagree.
+        events, text = write_catalog(
+            rows, out, today,
+            render=lambda ev: hacks.comparison_markdown(ev, hand_events, closes, excluded))
+        print(f'{len(first_per_episode(events))} episodes')
         report.parent.mkdir(parents=True, exist_ok=True)
         report.write_text(text, encoding='utf-8')
     except SystemExit:
         return 0
-    except Exception:
-        print('0 completed refreshes', file=sys.stderr)
+    except Exception as err:
+        print(f'crypto thefts: old catalog and report kept ({type(err).__name__})', file=sys.stderr)
     return 0
 
 

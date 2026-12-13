@@ -15,6 +15,9 @@ HAND = CATEGORY_EVENTS['tech-shock']
 RULE = HAND.with_name('tech-shock-defillama.csv')
 MIN_AMOUNT = 100_000_000
 EPOCH = date(1970, 1, 1)
+# The first Bitcoin block: an earlier date is a data error, not a theft.
+FIRST_DAY = date(2009, 1, 3)
+KEEP_SHARE = 0.8
 EXCLUSION = ('LuBian (28 December 2020) became public only in August 2025, '
              'so markets could not react on the theft date.')
 
@@ -33,10 +36,11 @@ def _clean(value):
 
 
 def parse_rows(rows, today):
-    """Return qualifying thefts in deterministic order and the number skipped."""
+    """Return qualifying thefts in deterministic order, the number skipped and
+    the number removed by the LuBian exclusion."""
     if not isinstance(rows, list):
         raise ValueError('expected a list')
-    cases = []
+    cases, excluded = [], 0
     for row in rows:
         if not isinstance(row, dict):
             continue
@@ -51,14 +55,15 @@ def parse_rows(rows, today):
         except (ValueError, OverflowError):
             continue
         name = _clean(row.get('name'))
-        if not name or day > today:
+        if not name or day > today or day < FIRST_DAY:
             continue
         # See EXCLUSION: the public disclosure came years after the theft.
-        if name.casefold() == 'lubian':
+        if name.casefold().startswith('lubian') and day.year == 2020:
+            excluded += 1
             continue
         fields = (_clean(row.get(key)) for key in ('classification', 'technique', 'targetType'))
         cases.append(Theft(day, name[:80], amount, ('DeFiLlama: ' + '; '.join(fields))[:160]))
-    return sorted(cases), len(rows) - len(cases)
+    return sorted(cases), len(rows) - len(cases) - excluded, excluded
 
 
 def to_catalog_rows(cases):
@@ -93,7 +98,8 @@ def tech_shock_catalog(hand_path=HAND, rule_path=RULE):
     hand = load_catalog(hand_path, category='tech-shock')
     try:
         rule = load_catalog(rule_path, category='tech-shock')
-    except FileNotFoundError:
+    except (FileNotFoundError, ValueError):
+        # Missing, damaged or (on a clock behind UTC) one day ahead: the hand list stands.
         return hand
     combined = [e for e in hand if e.region != 'crypto-hack'] + rule
     return sorted(combined, key=lambda e: (e.date_public, e.event_id))
@@ -112,13 +118,14 @@ def share_text(result):
     return text
 
 
-def comparison_markdown(rule, hand, closes=None):
+def comparison_markdown(rule, hand, closes=None, excluded=1):
     lists = [('DeFiLlama', first_per_episode(rule)),
              ('Hand list', first_per_episode(e for e in hand if e.region == 'crypto-hack'))]
     lines = ['# Crypto thefts compared', '',
              'DeFiLlama includes thefts of at least USD 100 million. The first theft starts '
              'an episode that includes the next 30 days. Episodes match within 7 days.', '',
-             f'Excluded from DeFiLlama: {md(EXCLUSION)}', '']
+             (f'Excluded from DeFiLlama: {md(EXCLUSION)}' if excluded
+              else 'The LuBian exclusion did not apply: DeFiLlama no longer lists that row.'), '']
     for i, (label, episodes) in enumerate(lists):
         other = lists[1 - i][1]
         unmatched = [e for e in episodes if not any(

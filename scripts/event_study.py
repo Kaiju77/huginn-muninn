@@ -141,7 +141,8 @@ def main(argv=None):
                       'grouped within 30 days of the first theft, excluding LuBian)')
         else:
             source = 'the hand list (major exchanges, over USD 100 million)'
-        rule = f"Crypto thefts from {source}, {kinds['crypto-hack']} episodes. {TECH_SHOCK_RULE}"
+        unit = 'cases' if a.all_events else 'episodes'
+        rule = f"Crypto thefts from {source}, {kinds['crypto-hack']} {unit}. {TECH_SHOCK_RULE}"
         text = category_report.render_markdown(TECH_SHOCK_TITLE, chosen, report_rows + kind_rows,
                                                rule, date.today(), latest)
         (out / 'tech-shock.md').write_text(text, encoding='utf-8')
