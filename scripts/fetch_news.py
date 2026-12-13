@@ -92,6 +92,7 @@ def main():
         articles = get(url())
     except FAILURES as err:
         print(f'news not written: {describe(err)}', file=sys.stderr)
+        fetch_ceo()   # independent query: still try it
         return 1
     OUT.parent.mkdir(parents=True, exist_ok=True)
     payload = {'fetched_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),

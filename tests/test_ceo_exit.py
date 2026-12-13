@@ -510,3 +510,17 @@ class RunDateTest(unittest.TestCase):
             self.assertTrue(calls)
             for line in calls:
                 self.assertIn('--today "$RUN_DATE"', line, line)
+
+
+class CeoFetchIndependentTest(unittest.TestCase):
+    """2026-12-13: GDELT refused the main query (HTTP 429) and the CEO query was
+    never tried, so the brief had no CEO headlines."""
+
+    def test_ceo_query_runs_when_main_query_fails(self):
+        from unittest import mock
+        calls = []
+        with mock.patch.object(fetch_news, 'get', side_effect=OSError('429')), \
+                mock.patch.object(fetch_news, 'fetch_ceo', side_effect=lambda: calls.append(1)), \
+                contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(fetch_news.main(), 1)
+        self.assertEqual(calls, [1])

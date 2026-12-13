@@ -7,7 +7,7 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 - v1.0 is public and the daily runs on GitHub keep committing data and the brief to `main` (latest seen: "Daily data and brief 2026-12-05").
 - 6 December: this folder is a fresh clone of GitHub `main`. The old local copies (`hm-review`, `hm-event`, the October ledger repo, `hm-01`) are in `projects/archive/huginn-muninn-old/`, with their git branches intact. Nothing in them is missing from GitHub except the parked ledger branches, which stay there.
 - Tests: 519 run, all pass.
-- 13 December: all three secrets are on the repo and a manual daily run succeeded; oil, stock prices and the Groq screen work again. `reports/ceo-exit.md` has its first real figures.
+- 13 December: all three secrets are on the repo and a manual daily run succeeded; oil and stock prices work again. GDELT headlines fail on most runs (HTTP 429), so the AI screen and the CEO headline section are often empty; a second headline source is asked of Kai. `reports/ceo-exit.md` has its first real figures.
 
 ## Next
 
