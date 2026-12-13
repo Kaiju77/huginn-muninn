@@ -112,6 +112,7 @@ class ClientContractTest(unittest.TestCase):
                 'data-api.ecb.europa.eu',
                 'data.ssb.no',
                 'data.sec.gov',
+                'www.sec.gov',
                 'api.tiingo.com',
                 'feeds.bbci.co.uk',
                 'www.theguardian.com',
