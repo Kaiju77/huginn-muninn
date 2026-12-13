@@ -91,6 +91,14 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
    - *Site:* the report goes on the public site only after Kai's OK (asked when built).
    - Not in 5b-1: the brief's radar (5c) and headline matching for this category.
 
+   *5b-1 built 13 December:* catalog `data/events/tech-shock.csv` (24 rows, 23 episodes, 2014-2026: 8 cyberattacks, 5 crypto thefts, 4 flaws, 4 quantum, 1 outage, 1 AI; every source opened); `category_report.py`; `event_study.py --category tech-shock [--write-report]`; the daily run writes `reports/tech-shock.md` once Tiingo prices exist. No real figures yet: the prices live only on the GitHub runner. Review round 17 fixes are in. Codex was out of allowance, so the builder subagent built the code.
+   Decisions inside 5b-1:
+   1. The newest case is Kai's own: the NSA/CISA/ONCD encryption warning, dated Thursday 3 December 2026 (stocks moved that day; the statement came Wednesday at an unknown time).
+   2. DeepSeek is dated 27 January 2025, the market's first reaction, not the model's release a week earlier (a hindsight choice, named in the README).
+   3. Kinds with 8 or more cases get their own table per asset; today only cyberattacks (8).
+   4. `--write-report` only with the default method (after_news, full period, one per episode, the mapped assets), so the published text always matches its figures.
+   5. The report is not on the public site; that waits for Kai.
+
    *5c. Radar at the top of the daily brief:* each new event from the screen is placed in a category; for each affected asset the historical base rate (share up/down after 5 and 20 days, median move, n, 95% CI, range, against the baseline). Ranked by how large and how consistent the past moves were; below n = 8 it says "too few" and shows no ranking score.
 
    *5d. Analyst note per radar event* (needs Kai's OK on the model, below): a short written note, as an analyst would write it: what happened, which assets are exposed and why, the tool's own figures quoted, what would change the picture, and the main risks. The numbers come only from the tool and are checked by code against it; the note never invents a probability and never says buy or sell.

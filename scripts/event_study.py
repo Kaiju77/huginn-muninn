@@ -77,8 +77,16 @@ def main(argv=None):
     p.add_argument('--all-events', action='store_true',
                    help='count every event, not one per episode')
     a = p.parse_args(argv)
+    if a.write_report:
+        if a.category == 'mideast-conflict':
+            p.error('--write-report works for ceo-exit and tech-shock only')
+        # The published report states one method; a variant run must not overwrite it.
+        if a.entry != 'after_news' or a.era or a.all_events or a.assets:
+            p.error('--write-report writes the published report: use it without '
+                    '--entry, --era, --all-events or --assets')
     if a.category == 'ceo-exit':
-        return run_ceo_exit(a.prices_dir, a.write_report)
+        return run_ceo_exit(a.prices_dir, a.write_report, events_path=a.events,
+                            reports_dir=a.reports_dir)
     catalog = load_catalog(a.events or CATEGORY_EVENTS[a.category])
     chosen = catalog if a.all_events else first_per_episode(catalog)
     events = [e.to_event() for e in chosen]

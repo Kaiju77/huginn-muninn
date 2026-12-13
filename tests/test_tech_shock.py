@@ -166,5 +166,40 @@ class TechShockKindTests(unittest.TestCase):
             self.assertNotIn('outage cases only', text)
 
 
+
+class ReviewRound17Test(unittest.TestCase):
+    def assert_refused(self, args):
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), self.assertRaises(SystemExit) as caught:
+            event_study.main(args)
+        self.assertEqual(caught.exception.code, 2)
+        return err.getvalue()
+
+    def test_variant_runs_cannot_overwrite_the_report(self):
+        for extra in (['--entry', 'before_news'], ['--era', '2020-01-01:2026-12-31'],
+                      ['--all-events'], ['--assets', 'btc']):
+            with self.subTest(extra=extra):
+                self.assertIn('published report',
+                              self.assert_refused(['--category', 'tech-shock', '--write-report'] + extra))
+
+    def test_mideast_write_report_is_refused(self):
+        self.assertIn('ceo-exit and tech-shock only', self.assert_refused(['--write-report']))
+
+    def test_ceo_exit_gets_reports_dir_and_events(self):
+        seen = {}
+        original = event_study.run_ceo_exit
+        event_study.run_ceo_exit = lambda *a, **k: seen.update(k) or 0
+        try:
+            event_study.main(['--category', 'ceo-exit', '--write-report',
+                              '--reports-dir', 'X', '--events', 'E.csv'])
+        finally:
+            event_study.run_ceo_exit = original
+        self.assertEqual(seen, {'events_path': Path('E.csv'), 'reports_dir': Path('X')})
+
+    def test_catalog_crypto_thefts_are_over_the_line(self):
+        ids = {e.event_id for e in load_catalog(CATEGORY_EVENTS['tech-shock'], category='tech-shock')}
+        self.assertNotIn('ts-2016-bitfinex', ids)
+
+
 if __name__ == '__main__':
     unittest.main()

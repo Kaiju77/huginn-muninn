@@ -1,5 +1,15 @@
 # Review log
 
+## 2026-12-13: review round 17 (Opus 5.5 reviewer agent; tech and security shocks, PLAN item 5b-1; 562 tests ran, all OK)
+
+Checked and held: escaping of titles, kinds, labels and URLs; too-few rule (no percentage below n = 8, also in the per-kind tables); no raw prices; the workflow step cannot block the daily commit; no catalog date on a weekend or US holiday. Findings, all fixed (tests in `tests/test_tech_shock.py`, `ReviewRound17Test`):
+1. `--write-report` with `--entry`, `--era`, `--all-events` or `--assets` wrote a report whose text described the default method. Now refused (exit 2).
+2. Bitfinex (2016, about USD 72 million) broke the catalog's own USD 100 million line for crypto thefts. Removed; listed under "Left out".
+3. The December 2026 encryption warning is dated on Thursday's reaction; the statement's time of day was not found. Noted in the row and in the README's known bias.
+4. Meltdown is dated on the joint disclosure, a day after the first Register report. Noted the same way.
+5. `--reports-dir` and `--events` were ignored for ceo-exit. Now passed through.
+6. `--write-report` with mideast-conflict did nothing silently. Now refused.
+
 ## 2026-12-13: review round 16 (Sonnet 5.5; market assets, PLAN item 5a; 549 tests ran, all OK; nothing to fix)
 
 - Tried malformed Tiingo crypto bodies (not JSON, wrong shape, wrong ticker, bool/None/non-finite closes, duplicate and future dates, too few weekday rows): each raises `TiingoError`, no crash.
