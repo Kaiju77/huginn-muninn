@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fetch the last day's oil and Middle East headlines.
 
-    python scripts/fetch_news.py            # writes data/news/latest.json and ceo.json
+    python scripts/fetch_news.py            # writes data/news/latest.json, ceo.json and tech.json
 
 Two sources, no key: the GDELT DOC API and a fixed list of public news feeds
 (src/huginn_muninn/ingest/feeds.py). GDELT often refuses shared runner
@@ -41,6 +41,8 @@ CEO_QUERY = ('(ceo OR "chief executive") (resigns OR resigned OR ousted OR "step
              'OR fired OR "forced out" OR "dies" OR leaves OR ouster OR replaced OR "steps aside") '
              'sourcelang:english')
 CEO_OUT = ROOT / 'data' / 'news' / 'ceo.json'
+# Tech, security and crypto headlines (item 6a): feeds only, no GDELT query.
+TECH_OUT = ROOT / 'data' / 'news' / 'tech.json'
 
 
 def url(query=QUERY, timespan='1d', maxrecords=75):
@@ -135,6 +137,35 @@ def ceo_relevant(title):
     return ceo_exit.leaving_ceo(low)
 
 
+TECH_WORDS = ('hack', 'hacks', 'hacked', 'hacker', 'hacking', 'ransomware', 'zero-day',
+              'cyberattack', 'cyber-attack', 'cyber attack', 'malware', 'vulnerability',
+              'exploit', 'exploited', 'quantum', 'encryption')
+BREACH_WORDS = ('breach', 'breached')
+BREACH_CONTEXT = ('data', 'security', 'cyber', 'customer', 'records', 'systems')
+CRYPTO_WORDS = ('crypto', 'bitcoin', 'ethereum', 'exchange', 'defi', 'wallet', 'token')
+THEFT_WORDS = ('stolen', 'drained', 'heist', 'theft')
+NOT_AN_OUTAGE = ('power', 'electricity', 'blackout')
+# CISA's routine catalog notices ("Adds One Known Exploited Vulnerability to Catalog").
+_CISA_ROUTINE = re.compile(r'\badds\b.*known exploited vulnerabilit.*\bto catalog\b')
+
+
+def tech_relevant(title):
+    """Feed headline kept for tech.json: a hack, ransomware, zero-day, cyberattack,
+    malware, vulnerability, exploit, quantum or encryption word; a breach with a
+    data/security word; an outage that is not a power cut; or a crypto word with
+    a theft word."""
+    low = title.lower()
+    if _CISA_ROUTINE.search(low):
+        return False
+    if _has_word(low, TECH_WORDS):
+        return True
+    if _has_word(low, BREACH_WORDS) and _has_word(low, BREACH_CONTEXT):
+        return True
+    if _has_word(low, ('outage',)) and not _has_word(low, NOT_AN_OUTAGE):
+        return True
+    return _has_word(low, CRYPTO_WORDS) and _has_word(low, THEFT_WORDS)
+
+
 def merge(first, extra):
     return feeds.dedupe(list(first) + list(extra))
 
@@ -146,7 +177,7 @@ def write(path, query, articles, sources):
     path.write_text(json.dumps(payload, indent=1, ensure_ascii=False), encoding='utf-8')
 
 
-def main(out=OUT, fetch_feeds=feeds.fetch_all):
+def main(out=OUT, fetch_feeds=feeds.fetch_all, tech_out=None):
     gdelt = None
     try:
         gdelt = get(url())
@@ -157,6 +188,11 @@ def main(out=OUT, fetch_feeds=feeds.fetch_all):
     except Exception as err:   # feeds never fail the run
         print(f'feeds failed: {type(err).__name__}', file=sys.stderr)
         items, n_ok = [], 0
+    tech_out = tech_out or TECH_OUT
+    if n_ok > 0:   # written even with zero hits; with every feed failed the old file stays
+        tech = [a for a in items if tech_relevant(a['title'])]
+        write(tech_out, 'feeds only (tech_relevant)', tech, {'gdelt': 'none', 'feeds': n_ok})
+        print(f'{len(tech)} tech headlines')
     if gdelt is None and n_ok == 0:
         print('news not written: GDELT and every feed failed', file=sys.stderr)
         fetch_ceo()   # independent query: still try it
