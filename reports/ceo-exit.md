@@ -2,7 +2,7 @@
 
 _Historical base rates, not a forecast or advice. You make the decisions._
 
-Generated 2026-12-12; prices to 2026-12-11.
+Generated 2026-12-13; prices to 2026-12-11.
 
 21 cases with prices.
 Entry is the first close on or after the public date. "Higher" means the stock beat SPY over the same days (adjusted closes). Below n = 8 there is no percentage. The baseline is the same stocks on ordinary days (non-overlapping windows that avoid the event windows). The case list was picked by hand and may overstate effects; see `data/events/README.md`.

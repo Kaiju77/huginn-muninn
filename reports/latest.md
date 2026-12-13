@@ -1,4 +1,4 @@
-# Daily market brief, 2026-12-12
+# Daily market brief, 2026-12-13
 
 _Historical base rates and headlines. Not a forecast or advice. You make the decisions._
 
@@ -19,7 +19,7 @@ No catalog events in the last 90 days. Latest: US and Israel strike Iran; 2026 I
 
 ## Event screen
 
-AI screen (groq ) read 0 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen unavailable today; the keyword screen was used (an escalation word plus a region, 3+ sites).
 
 No new conflict escalation found today.
 
@@ -29,6 +29,6 @@ CEO-exit headlines unavailable today.
 
 ## Headlines (GDELT)
 
-News unavailable (the fetch returned no usable headlines).
+No headlines fetched on 2026-12-13 (the latest fetch is from 2026-12-12; today's fetch failed or has not run).
 
 Headlines from the same day are context. They do not prove why a price moved.
