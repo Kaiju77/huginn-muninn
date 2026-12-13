@@ -1,9 +1,11 @@
 import json
 import tempfile
 import unittest
+from unittest import mock
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from scripts import daily_report
 from scripts.daily_report import build
 from scripts.fetch_news import parse, url
 from scripts.fetch_prices import write_csv
@@ -145,6 +147,88 @@ class CodexRound4Test(unittest.TestCase):
                      b'{"articles": []}', b'{"articles": "x"}', b'[]'):
             with self.assertRaises(ValueError, msg=body):
                 parse(body)
+
+
+class TechLinesTest(unittest.TestCase):
+    TODAY = date(2026, 12, 13)
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = Path(tmp.name)
+        self.news = self.dir / 'tech.json'
+
+    def write(self, articles, fetched='2026-12-13T08:00:00+00:00'):
+        self.news.write_text(json.dumps({'fetched_at': fetched, 'articles': articles}),
+                             encoding='utf-8')
+
+    def art(self, title, hour, url='https://www.bleepingcomputer.com/n/1', domain='bleepingcomputer.com'):
+        return {'title': title, 'url': url, 'domain': domain,
+                'seendate': f'20261213T{hour:02d}0000Z', 'sourcecountry': ''}
+
+    def text(self, **kw):
+        return '\n'.join(daily_report.tech_lines(self.TODAY, self.news, **kw))
+
+    def test_unavailable_and_not_fetched_today_and_no_hit(self):
+        self.assertIn('unavailable', self.text())
+        self.write([], fetched='2026-12-12T08:00:00+00:00')
+        self.assertIn('No tech and security headlines fetched on 2026-12-13', self.text())
+        self.write([])
+        text = self.text()
+        self.assertIn('No tech or security headline today', text)
+        self.assertIn('not published yet', text)
+
+    def test_hits_newest_first_capped_at_ten_with_domain(self):
+        self.write([self.art(f'Ransomware hit {i}', i % 7 + 1, f'https://x.example/{i}') for i in range(12)])
+        text = self.text()
+        self.assertEqual(text.count('\n- ['), 10)
+        self.assertIn('(bleepingcomputer.com)', text)
+        self.assertLess(text.index('Ransomware hit 6'), text.index('Ransomware hit 5'))
+
+    def test_malicious_title_link_and_domain_are_escaped(self):
+        self.write([self.art('Hack <script>alert(1)</script> [x](javascript:alert(1)) {{ y }}', 5,
+                             url='javascript:alert(1)', domain='evil<b>.example')])
+        text = self.text()
+        self.assertIn('Hack', text)
+        for bad in ('<script', '](javascript:', '{{', '<b>'):
+            self.assertNotIn(bad, text)
+
+    def test_switch_off_loads_no_prices(self):
+        self.write([self.art('Zero-day in router firmware', 5)])
+        with mock.patch.object(daily_report, 'TECH_FIGURES_IN_BRIEF', False), \
+                mock.patch.object(daily_report, 'load_closes', side_effect=AssertionError('prices read')):
+            text = self.text(prices_dir=self.dir)
+        self.assertIn('Zero-day', text)
+        self.assertIn('Base rates for tech and security shocks are not published yet', text)
+        self.assertNotIn('95% CI', text)
+
+    def test_switch_on_shows_figure_lines(self):
+        self.write([self.art('Zero-day in router firmware', 5)])
+        events = self.dir / 'events.csv'
+        rows = ['event_id,date_public,title,category,region,episode,source_url,source_checked,notes']
+        days = weekdays(date(2015, 1, 5), 20 * 40)
+        starts = days[10::60][:10]
+        for i, d in enumerate(starts):
+            rows.append(f'e{i},{d.isoformat()},Event {i},tech-shock,vulnerability,ep{i},'
+                        'https://example.com/x,yes,test')
+        events.write_text('\n'.join(rows) + '\n', encoding='utf-8')
+        write_csv([(d, 100 + i * 0.1) for i, d in enumerate(days)], self.dir / 'btc.csv', 'USD')
+        write_csv([(d, 100 + i * 0.1) for i, d in enumerate(days[:80])], self.dir / 'qqq.csv', 'USD')
+        with mock.patch.object(daily_report, 'TECH_FIGURES_IN_BRIEF', True):
+            text = self.text(prices_dir=self.dir, events_path=events)
+        self.assertNotIn('not published yet', text)
+        self.assertIn('historical, not a forecast', text)
+        btc = [l for l in text.splitlines() if l.startswith('- Bitcoin')][0]
+        self.assertIn('5 days: 100% (n=10', btc)
+        self.assertIn('95% CI', btc)
+        self.assertIn('20 days', btc)
+        self.assertIn('too few comparable events', [l for l in text.splitlines() if 'Nasdaq' in l][0])
+        self.assertIn('no price file yet', [l for l in text.splitlines() if 'ybersecurity' in l][0])
+
+    def test_build_includes_section_after_ceo(self):
+        text = build(self.TODAY, self.dir, EVENTS, self.dir / 'latest.json', tech_news_path=self.news)
+        self.assertLess(text.index('## CEO exits'), text.index('## Tech and security'))
+        self.assertLess(text.index('## Tech and security'), text.index('## Headlines (GDELT)'))
 
 
 if __name__ == '__main__':

@@ -19,15 +19,20 @@ if str(ROOT) not in sys.path:
 
 from src.huginn_muninn import ceo_exit, daily  # noqa: E402
 from src.huginn_muninn.mdsafe import md, url  # noqa: E402
-from src.huginn_muninn.assets import ASSETS, BY_ID  # noqa: E402
+from src.huginn_muninn.assets import ASSETS, BY_ID, CATEGORY_EVENTS  # noqa: E402
 from src.huginn_muninn.catalog import first_per_episode, load_catalog  # noqa: E402
 from src.huginn_muninn.prices import load_closes  # noqa: E402
-from src.huginn_muninn.study import format_result  # noqa: E402
+from src.huginn_muninn.study import format_result, run_study  # noqa: E402
 from scripts.suggest_events import AI, CANDIDATES, ai_status, read_candidates  # noqa: E402
 
 EVENTS = ROOT / 'data' / 'events' / 'mideast-conflict.csv'
 NEWS = ROOT / 'data' / 'news' / 'latest.json'
 REPORTS = ROOT / 'reports'
+# Off until Kai has tested the tech-shock report: the brief is public, so the
+# base-rate figures stay out of it. When off, no price file is read for this section.
+TECH_FIGURES_IN_BRIEF = False
+TECH_FIGURE_ASSETS = ('btc', 'cyber', 'qqq')
+TECH_MAX_HITS = 10
 DISCLAIMER = '_Historical base rates and headlines. Not a forecast or advice. You make the decisions._'
 
 
@@ -128,9 +133,67 @@ def ceo_lines(today, ceo_news_path, ceo_events_path=None, stock_dir=None):
     return out
 
 
+def _share_text(summary, horizon):
+    if summary.too_few or summary.share is None:
+        return f'{horizon} days: too few comparable events (n={summary.n})'
+    return (f'{horizon} days: {summary.share * 100:.0f}% (n={summary.n}, 95% CI '
+            f'{summary.ci_low * 100:.0f}-{summary.ci_high * 100:.0f}%)')
+
+
+def tech_figure_lines(today, prices_dir=None, events_path=None):
+    """One line per asset: share higher after 5 and 20 trading days following
+    past tech-shock events (the tech-shock study, entry after_news)."""
+    catalog = [e for e in first_per_episode(load_catalog(events_path or CATEGORY_EVENTS['tech-shock']))
+               if e.date_public <= today]
+    events = [e.to_event() for e in catalog]
+    out = []
+    for asset_id in TECH_FIGURE_ASSETS:
+        asset = BY_ID[asset_id]
+        path = (prices_dir / f'{asset_id}.csv') if prices_dir else asset.csv_path
+        if not path.exists():
+            out.append(f'- {asset.label}: no price file yet.')
+            continue
+        closes = [c for c in load_closes(path) if c.on <= today]
+        if len(closes) < 2:
+            out.append(f'- {asset.label}: no price file yet.')
+            continue
+        results = {r.horizon: r for r in run_study(events, closes, horizons=(5, 20))}
+        out.append(f'- {md(asset.label)}, share higher after '
+                   f'{_share_text(results[5].events, 5)}; {_share_text(results[20].events, 20)}.')
+    return out
+
+
+def tech_lines(today, tech_news_path, prices_dir=None, events_path=None):
+    """Headlines about hacks, breaches, ransomware, outages, quantum and crypto
+    thefts from the tech and security feeds. A pointer for a person; it sets no
+    probability. The base-rate figures only appear when TECH_FIGURES_IN_BRIEF."""
+    out = ['## Tech and security', '']
+    try:
+        news = json.loads(Path(tech_news_path).read_text(encoding='utf-8'))
+        fetched = daily.parse_fetched(news['fetched_at'])
+        articles = daily.in_window(news['articles'], fetched)
+    except (OSError, ValueError, KeyError, TypeError):
+        return out + ['Tech and security headlines unavailable today.', '']
+    if fetched.astimezone(timezone.utc).date() != today:
+        return out + [f'No tech and security headlines fetched on {today.isoformat()}.', '']
+    if not articles:
+        out += ['No tech or security headline today.', '']
+    else:
+        articles.sort(key=daily.seen_at, reverse=True)
+        out += ['**Tech and security headlines (check the headline; a person decides):**', '']
+        for a in articles[:TECH_MAX_HITS]:
+            out.append(f'- [{md(a.get("title", ""))}]({url(a.get("url", ""))}) ({md(a.get("domain", ""))})')
+        out.append('')
+    if not TECH_FIGURES_IN_BRIEF:
+        return out + ['Base rates for tech and security shocks are not published yet.', '']
+    out += ['After comparable past tech and security shocks (historical, not a forecast):', '']
+    out += tech_figure_lines(today, prices_dir, events_path)
+    return out + ['']
+
+
 def build(today, prices_dir=None, events_path=EVENTS, news_path=NEWS, recent_days=90,
           candidates_path=None, ai_path=None, ceo_news_path=None, ceo_events_path=None,
-          stock_dir=None):
+          stock_dir=None, tech_news_path=None, tech_events_path=None):
     candidates_path = candidates_path or CANDIDATES
     ai_path = ai_path or AI
     lines = [f'# Daily market brief, {today.isoformat()}', '', DISCLAIMER, '']
@@ -180,6 +243,8 @@ def build(today, prices_dir=None, events_path=EVENTS, news_path=NEWS, recent_day
     lines += candidate_lines(today, candidates_path, ai_path)
     lines += ceo_lines(today, ceo_news_path or Path(news_path).parent / 'ceo.json',
                        ceo_events_path, stock_dir)
+    lines += tech_lines(today, tech_news_path or Path(news_path).parent / 'tech.json',
+                        prices_dir, tech_events_path)
     lines += ['## Headlines (GDELT)', '']
     lines += news_lines(today, news_path)
     lines += ['', 'Headlines from the same day are context. They do not prove why a price moved.', '']
