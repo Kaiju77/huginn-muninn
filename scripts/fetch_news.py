@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-"""Fetch the last day's oil and Middle East headlines from the GDELT DOC API.
+"""Fetch the last day's oil and Middle East headlines.
 
-    python scripts/fetch_news.py            # writes data/news/latest.json
+    python scripts/fetch_news.py            # writes data/news/latest.json and ceo.json
 
-No key needed. On failure the old file is kept and the exit code is 1;
-the report then says news is unavailable.
+Two sources, no key: the GDELT DOC API and a fixed list of public news feeds
+(src/huginn_muninn/ingest/feeds.py). GDELT often refuses shared runner
+addresses (HTTP 429), so feed items that pass the relevance filters are merged
+in, and when GDELT fails the feeds alone fill the files. Only when GDELT and
+every feed fail is the old file kept and the exit code 1; the report then says
+news is unavailable.
 """
 
 import http.client
 import json
+import re
 import sys
 import time
 import urllib.error
@@ -18,6 +23,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.huginn_muninn import candidates  # noqa: E402
+from src.huginn_muninn import ceo_exit  # noqa: E402
+from src.huginn_muninn.ceo_exit import CEO_WORDS, LEAVES  # noqa: E402,F401
+from src.huginn_muninn.ingest import feeds  # noqa: E402
 OUT = ROOT / 'data' / 'news' / 'latest.json'
 ENDPOINT = 'https://api.gdeltproject.org/api/v2/doc/doc'
 QUERY = ('(oil OR crude OR brent OR opec OR "natural gas" OR lng) '
@@ -87,35 +99,93 @@ def describe(err):
     return f'{type(err).__name__} {code}' if isinstance(code, int) else type(err).__name__
 
 
-def main():
+ENERGY = ('oil', 'crude', 'brent', 'opec', 'gas', 'natural gas', 'lng', 'pipeline', 'refinery', 'tanker')
+# Oil-market words that are relevant with no region word (Brent, WTI, OPEC moves).
+OIL_MARKET = ('crude', 'brent', 'wti', 'opec')
+NORWAY = ('norway', 'norwegian', 'equinor', 'north sea')
+
+
+def _word_pattern(w):
+    """Whole word, plurals allowed: tanker(s), refinery/refineries."""
+    stem = re.escape(w[:-1]) + r'(?:y|ies)' if w.endswith('y') else re.escape(w) + r'(?:s|es)?'
+    return r'(?<![a-z])' + stem + r'(?![a-z])'
+
+
+def _has_word(low, words):
+    return any(re.search(_word_pattern(w), low) for w in words)
+
+
+def conflict_relevant(title):
+    """Feed headline kept for latest.json: a Middle East/Gulf region word AND an
+    escalation word or an energy word, or a Norway/North Sea word AND an energy
+    word. About what GDELT's QUERY asks for, without all of world news."""
+    low = title.lower()
+    energy = _has_word(low, ENERGY)
+    if candidates.regions_of(title):
+        return energy or candidates.is_escalation(title)
+    if _has_word(low, OIL_MARKET) or _has_word(low, ('equinor',)):
+        return True
+    return energy and _has_word(low, NORWAY)
+
+
+def ceo_relevant(title):
+    """Feed headline kept for ceo.json: CEO words and a leaving word (the
+    company check happens later in ceo_candidates)."""
+    low = title.lower() + ' '
+    return ceo_exit.leaving_ceo(low)
+
+
+def merge(first, extra):
+    return feeds.dedupe(list(first) + list(extra))
+
+
+def write(path, query, articles, sources):
+    payload = {'fetched_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+               'query': query, 'sources': sources, 'articles': articles}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=1, ensure_ascii=False), encoding='utf-8')
+
+
+def main(out=OUT, fetch_feeds=feeds.fetch_all):
+    gdelt = None
     try:
-        articles = get(url())
+        gdelt = get(url())
     except FAILURES as err:
-        print(f'news not written: {describe(err)}', file=sys.stderr)
+        print(f'GDELT news failed: {describe(err)}', file=sys.stderr)
+    try:
+        items, n_ok = fetch_feeds()
+    except Exception as err:   # feeds never fail the run
+        print(f'feeds failed: {type(err).__name__}', file=sys.stderr)
+        items, n_ok = [], 0
+    if gdelt is None and n_ok == 0:
+        print('news not written: GDELT and every feed failed', file=sys.stderr)
         fetch_ceo()   # independent query: still try it
         return 1
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    payload = {'fetched_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
-               'query': QUERY, 'articles': articles}
-    OUT.write_text(json.dumps(payload, indent=1, ensure_ascii=False), encoding='utf-8')
-    print(f'{len(articles)} articles')
-    fetch_ceo()
+    sources = {'gdelt': 'ok' if gdelt is not None else 'failed', 'feeds': n_ok}
+    articles = merge(gdelt or [], [a for a in items if conflict_relevant(a['title'])])
+    write(out, QUERY, articles, sources)
+    print(f'{len(articles)} articles (gdelt {sources["gdelt"]}, {n_ok} feeds)')
+    fetch_ceo(extra=[a for a in items if ceo_relevant(a['title'])], sources_feeds=n_ok)
     return 0
 
 
-def fetch_ceo(out=CEO_OUT, getter=None, sleep=time.sleep):
-    """Headlines about CEOs leaving, for the ceo-exit candidates in the brief."""
+def fetch_ceo(out=CEO_OUT, getter=None, sleep=time.sleep, extra=(), sources_feeds=0):
+    """Headlines about CEOs leaving, for the ceo-exit candidates in the brief.
+    ``extra`` are feed items already filtered; with them the file is written
+    even when the GDELT CEO query fails."""
     getter = getter or get
     sleep(6)   # GDELT asks for one request every 5 seconds
+    gdelt = None
     try:
-        articles = getter(url(CEO_QUERY, maxrecords=100)) if getter is get else getter()
+        gdelt = getter(url(CEO_QUERY, maxrecords=100)) if getter is get else getter()
     except FAILURES as err:
-        print(f'ceo headlines not written: {describe(err)}', file=sys.stderr)
+        print(f'ceo headlines from GDELT failed: {describe(err)}', file=sys.stderr)
+    if gdelt is None and not sources_feeds:
+        print('ceo headlines not written', file=sys.stderr)
         return False
-    payload = {'fetched_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
-               'query': CEO_QUERY, 'articles': articles}
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(payload, indent=1, ensure_ascii=False), encoding='utf-8')
+    articles = merge(gdelt or [], extra)
+    write(out, CEO_QUERY, articles,
+          {'gdelt': 'ok' if gdelt is not None else 'failed', 'feeds': sources_feeds})
     print(f'{len(articles)} ceo headlines')
     return True
 

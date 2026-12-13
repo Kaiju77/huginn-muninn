@@ -520,7 +520,7 @@ class CeoFetchIndependentTest(unittest.TestCase):
         from unittest import mock
         calls = []
         with mock.patch.object(fetch_news, 'get', side_effect=OSError('429')), \
-                mock.patch.object(fetch_news, 'fetch_ceo', side_effect=lambda: calls.append(1)), \
+                mock.patch.object(fetch_news, 'fetch_ceo', side_effect=lambda *a, **k: calls.append(1)), \
                 contextlib.redirect_stderr(io.StringIO()):
-            self.assertEqual(fetch_news.main(), 1)
+            self.assertEqual(fetch_news.main(fetch_feeds=lambda: ([], 0)), 1)
         self.assertEqual(calls, [1])

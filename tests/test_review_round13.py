@@ -67,7 +67,7 @@ class FetchTest(unittest.TestCase):
         old = fetch_news.get
         fetch_news.get = lambda *_a, **_k: (_ for _ in ()).throw(http.client.IncompleteRead(b''))
         try:
-            self.assertEqual(fetch_news.main(), 1)
+            self.assertEqual(fetch_news.main(fetch_feeds=lambda: ([], 0)), 1)
         finally:
             fetch_news.get = old
 

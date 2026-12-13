@@ -52,6 +52,15 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
    *What:* `src/huginn_muninn/ingest/feeds.py` reads a fixed list of public RSS/Atom feeds (world and business sections of a few large outlets; each feed opened and checked before it goes on the list; no key, no account). Standard library only (`xml.etree`), with a size cap and any document with a DOCTYPE or entity refused. Each feed host goes on the allowlist. Items become the same article records GDELT gives (title, url, domain, seendate), keep only the last 48 hours, are de-duplicated by URL and title, and are merged into `data/news/latest.json` (the conflict query's keyword filter applied) and `data/news/ceo.json` (the CEO words applied). A failing feed is skipped and logged without the URL query; the run never fails because of a feed. When GDELT fails, the feeds alone fill the files, so the brief has fresh headlines.
 
    *Rules kept:* headlines are escaped where published; the 3+ sites rule for suggestions is unchanged (feeds count by their own domain); a feed never sets a probability.
+
+   *Built (13 December 2026):* `ingest/feeds.py` (9 feeds, all opened and valid on 13 December: BBC World and Business, Guardian World and UK Business, Al Jazeera all, NYT World and Business, CNBC World and Business; France 24 and NPR also worked but were left out to keep the list short; none dropped as broken). `fetch_news.py` now runs GDELT, then the feeds once, then writes `latest.json` and `ceo.json` with `"sources": {"gdelt": "ok"|"failed", "feeds": n}`. GDELT failing with any feed ok gives fresh files and exit 0; exit 1 only when GDELT and every feed fail (old file kept). 16 new tests in `tests/test_feeds.py`; three older tests got the feed fetch injected so they never touch the network.
+
+   Decisions inside item 4:
+   1. Relevance filter for feed items in `latest.json`: a region word from `candidates.REGIONS` and (an escalation word or an energy word: oil, crude, brent, opec, natural gas, lng, pipeline, refinery, tanker), or a Norway/North Sea word and an energy word. Mirrors GDELT's QUERY without all of world news.
+   2. Filter for `ceo.json`: a CEO word and a leaving word (`ceo_exit.CEO_WORDS`, `LEAVES`); the company check stays in `ceo_candidates`.
+   3. Feed fetch uses its own small fetch in `feeds.py` (https only, allowlisted host, no redirects, 2 MB cap, 20 s timeout) rather than `ingest.client.Client`, which writes a response cache and caps at 1 MB (the Guardian feeds are about 150 KB, but the cache is not wanted for news). The five feed hosts are on `ALLOWLIST`; `test_ingest.py` asserts the exact list and was updated.
+   4. Feed `domain` is the article link's host without `www.` (as GDELT gives it); `sourcecountry` is empty. The 3+ sites rule is unchanged.
+   5. If GDELT's CEO query fails but feeds worked, `ceo.json` is still written (even with zero items), so the brief reads "no CEO headline today" rather than "unavailable".
  (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).

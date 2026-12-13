@@ -437,6 +437,16 @@ def _company_names(events):
     return names
 
 
+def leaving_ceo(low):
+    """A CEO word and a leaving word, each starting at a word boundary
+    ("exit" must not match inside "Brexit")."""
+    import re
+
+    def starts(w):
+        return re.search(r'(?<![a-z])' + re.escape(w), low)
+    return any(starts(w) for w in CEO_WORDS) and any(starts(w) for w in LEAVES)
+
+
 def ceo_candidates(articles, events):
     """[(title, url, ticker)] for headlines that say a CEO leaves a company in the
     catalog or the large-company list. It never sets a probability."""
@@ -450,7 +460,7 @@ def ceo_candidates(articles, events):
         low = title.lower() + ' '
         if not title or title.lower() in seen:
             continue
-        if not any(w in low for w in CEO_WORDS) or not any(w in low for w in LEAVES):
+        if not leaving_ceo(low):
             continue
         ticker = None
         for name, tk in names.items():

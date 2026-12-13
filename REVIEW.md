@@ -1,5 +1,16 @@
 # Review log
 
+## 2026-12-13: review round 15 (Opus 5.5; news feeds, PLAN item 4; 536 tests ran, all OK)
+
+Checked and held: DOCTYPE/ENTITY refusal in every encoding tried, size cap while reading, https and allowlist only, no redirects, GDELT date format, run outcomes (exit 1 only when GDELT and every feed fail), escaping of feed titles, no test touches the network or `data/news`. Findings, all fixed with tests in `tests/test_feeds.py` (`ReviewRound15Test`):
+
+1. Important: one item dated year 9999 raised OverflowError and discarded every feed; dates now fail per item and any error fails only its own feed.
+2. Title tag stripping was quadratic on many `<`; pattern fixed.
+3. The relevance filter missed plurals, "gas", Equinor and pure oil-market headlines (Brent, crude, WTI, OPEC); widened, generic news still rejected.
+4. Atom used `updated` before `published`, so edited old stories looked new; now `published` first.
+5. The per-read timeout let a slow feed hold the run; a 60-second limit per download, and a refused redirect's error is closed.
+6. "exit" matched inside "Brexit" in the CEO check; leaving words now start at a word boundary (feeds and `ceo_candidates`).
+
 ## 2026-12-06: review round 14 (Opus 5.5; CEO exits, PLAN item 3; 514 tests ran, all OK; nothing important found)
 
 Checked and held: entry and horizon windows, relative returns against SPY on the same dates, the too-few rule, the baseline skipping event windows, the Tiingo key kept to a header, raw stock prices gitignored and unpublished, markup escaped in the brief, the conflict path unchanged. Four nits, all fixed with tests in `tests/test_ceo_exit.py` (`ReviewFixesTest`):

@@ -20,6 +20,12 @@ ALLOWLIST = frozenset((
     'data.ssb.no',
     'data.sec.gov',
     'api.tiingo.com',
+    # Public news feeds (ingest/feeds.py)
+    'feeds.bbci.co.uk',
+    'www.theguardian.com',
+    'www.aljazeera.com',
+    'rss.nytimes.com',
+    'search.cnbc.com',
 ))
 
 RETRY_STATUSES = frozenset((429, 500, 502, 503, 504))

@@ -113,6 +113,11 @@ class ClientContractTest(unittest.TestCase):
                 'data.ssb.no',
                 'data.sec.gov',
                 'api.tiingo.com',
+                'feeds.bbci.co.uk',
+                'www.theguardian.com',
+                'www.aljazeera.com',
+                'rss.nytimes.com',
+                'search.cnbc.com',
             )),
         )
         for host in HOSTS:
