@@ -105,7 +105,7 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Decided 13 December:* Claude Opus 5.5 writes the notes (paid API). Build and test 5d against a stand-in; ask Kai to open the API account (with a monthly spend limit) and add the `ANTHROPIC_API_KEY` secret only when it is ready to go live.
 
-6. **Self-check and learning** (Kai, 13 December; design waits for his answer on how it learns).
+6. **Self-check and learning** (Kai, 13 December; rule-based trust chosen the same day, full design next).
 
    *Today:* the walk-forward backtest (`calibration.py`) and the live prediction log (`predictions.py`) already score base rates against what happened, but only for the Middle East category and the oil series, and the live log has 0 rows so far.
 
