@@ -1,5 +1,14 @@
 # Review log
 
+## 2026-12-13: review round 19 (Opus 5.5 reviewer agent; SEC 8-K item 5.02 filings, PLAN item 6b; 584 tests ran, all OK; 585 after fixes)
+
+Checked and held: the `EDGAR_CONTACT` value never reaches stdout, stderr, files or error text (HTTP errors, redirects, CRLF in the contact, an echoed User-Agent); the fetch script exits 0 on hostile JSON; the 3-day window; markup in company, ticker and date is escaped; a malformed `sec_8k.json` falls back to "not fetched". Findings, all fixed (tests in `tests/test_ceo_exit.py` and `tests/test_sec_filings.py`):
+1. A filing link was any http(s) URL from the file. Now only `https://www.sec.gov/Archives/edgar/data/` links; anything else is shown as text without a link.
+2. A deeply nested `sec_8k.json` or `ceo.json` crashed the whole brief (RecursionError). Now "unavailable".
+3. An echoed contact in another letter case would have been written to the public file. The check ignores case.
+4. Non-ASCII digits passed the accession number check. Now ASCII digits only.
+5. The workflow step could fail or stall the daily run. Now `continue-on-error` and a 10-minute limit.
+
 ## 2026-12-13: review round 18 (Opus 5.5 reviewer agent; tech and security headlines, PLAN item 6a; 574 tests ran, all OK; 576 after fixes)
 
 Checked and held: escaping of hostile titles, links and domains in the brief; malformed `tech.json` never crashes the section; no look-ahead in the figure lines; old `tech.json` kept when every feed fails. Found by Claude before the review: the figure lines looked for Bitcoin and Nasdaq prices beside the oil series, not in `data/prices/stocks/` (fixed, test). Review findings, all fixed with tests in `tests/test_feeds.py` and `tests/test_daily_report.py`:

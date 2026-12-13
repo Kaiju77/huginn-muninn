@@ -135,6 +135,12 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
    - Brief: the "CEO exits" section keeps its headline lines as they are, then adds a filings part in every case: file missing: "SEC filings not checked (no EDGAR contact set yet)."; fetched on another day: "SEC filings not fetched on <date>."; no filing in the last 3 days: "No 8-K item 5.02 filing from these companies in the last 3 days."; otherwise "**Filed with the SEC (8-K item 5.02: an officer or director leaves or joins; a person reads the filing):**" and one line per filing with `mentions_ceo` true or null: "- [Company, 8-K filed <date>](url) (TICKER): names the chief executive" (or "could not be read; check it"), and one line "Other officer or director filings: TICKER (date), ..." for the false ones. The ceo-exit base-rate line appears once, after headlines or filings, when either part has a CEO hit. Everything escaped (`mdsafe`).
    - The ledger-era `ingest/edgar.py` stays as it is.
 
+   *6b built 13 December:* `src/huginn_muninn/sec_filings.py`, `scripts/fetch_sec_filings.py`, a workflow step, and a filings part in the brief's "CEO exits" section; `www.sec.gov` on the allowlist. Built by Codex (Astra 6.3); its commits were recovered from a bundle because its sandbox could not write git. Review round 19 fixes are in; 585 tests. It does nothing until Kai adds the `EDGAR_CONTACT` secret.
+   Decisions inside 6b:
+   1. The 3-day window is the run date and the two days before it.
+   2. A malformed company response counts as failed; a document cut off or too large counts as "could not be read".
+   3. Only links to SEC filing documents are shown; any other link in the file is shown as plain text.
+
    *6c. Rule-based case lists.* (i) Crypto thefts from DeFiLlama's public hacks data (free, no key): every theft over USD 100 million becomes a `crypto-hack` case automatically, replacing the hand-picked rows of that kind (the hand list stays for comparison, as with UCDP). (ii) UCDP for conflicts, already built, waits only on Kai's `UCDP_TOKEN`. (iii) Later: EDGAR 8-K 5.02 history as a rule-based CEO list.
 
    Not in item 6: intraday prices (paid), central bank and sanctions sources (with their event types in 5b).
