@@ -1,5 +1,16 @@
 # Review log
 
+## 2026-12-13: review round 20 (Opus 5.5 reviewer agent; DeFiLlama crypto thefts, PLAN item 6c(i); 595 tests ran, all OK; 601 after fixes)
+
+Checked and held: hostile rows (non-dict, bool, NaN, inf, huge or millisecond timestamps, line separators, markup and CSV-breaking characters in names) are skipped or cleaned and the CSV round-trips through `load_catalog`; slug clashes stay unique; episodes group within 30 days of the first theft; the comparison report is escaped; oversized bodies are refused; the exit code is always 0; the commit loop carries only changed files. Findings, all fixed (tests in `tests/test_crypto_hacks.py`, class `ReviewRound20`):
+1. A slowly trickling answer could stall the daily run (the timeout is per read). The step now has `continue-on-error` and a 5-minute limit.
+2. A damaged or (on a clock behind UTC) future-dated theft file crashed the tech-shock study. Now it falls back to the hand list.
+3. The LuBian exclusion matched the exact name only. Now any name starting with "lubian" in 2020; the count is printed and the report claims the exclusion only when it applied.
+4. Dates before 3 January 2009 (Bitcoin's first block) were accepted. Now skipped.
+5. A partial answer with 10 to 40 cases replaced the full list. Now the old file is kept when the new list has under 80% of its rows.
+6. When the comparison report failed, the new catalog was kept next to an old report with a wrong message. The report is now built before the catalog moves; both stay as they were, and the message says so.
+7. Wording: the tech-shock report says "cases" with `--all-events`, and the hindsight note now says rule-based lists are the exception.
+
 ## 2026-12-13: review round 19 (Opus 5.5 reviewer agent; SEC 8-K item 5.02 filings, PLAN item 6b; 584 tests ran, all OK; 585 after fixes)
 
 Checked and held: the `EDGAR_CONTACT` value never reaches stdout, stderr, files or error text (HTTP errors, redirects, CRLF in the contact, an echoed User-Agent); the fetch script exits 0 on hostile JSON; the 3-day window; markup in company, ticker and date is escaped; a malformed `sec_8k.json` falls back to "not fetched". Findings, all fixed (tests in `tests/test_ceo_exit.py` and `tests/test_sec_filings.py`):

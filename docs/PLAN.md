@@ -153,6 +153,13 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
    - Comparison report `reports/crypto-hack-comparison.md` (not on the public site): rule episodes and hand `crypto-hack` episodes, matched when the dates are within 7 days; each unmatched case on both sides listed; Bitcoin share higher after 5 and 20 days for each list (n, 95% CI, range, normal-period share; "too few" below 8), or "no Bitcoin price file yet"; the exclusion and its reason. Everything escaped (`mdsafe`).
    - Workflow: in the daily run, a step "Crypto thefts (DeFiLlama)" before "Tech-shock study", `--today "$RUN_DATE"`; the commit step adds `data/events/tech-shock-defillama.csv` (reports are already added).
 
+   *6c(i) built 13 December:* `src/huginn_muninn/crypto_hacks.py`, `scripts/build_crypto_hacks.py`, a daily step before the tech-shock study, and the tech-shock study and brief lines now take crypto thefts from DeFiLlama (hand list as fallback). Built by Codex (Astra 6.3; commits recovered from a bundle again). A real fetch on 13 December: 43 thefts in 32 episodes; all 5 hand episodes match within 7 days. Review round 20 fixes are in; 601 tests. (ii) waits on `UCDP_TOKEN`; (iii) stays later.
+   Decisions inside 6c:
+   1. In the comparison, one episode may match more than one episode of the other list.
+   2. Clashing slugs get a number suffix within the 40 characters.
+   3. The daily commit loop carries the new theft file and report across retries only when they changed.
+   4. From the review: the old file is kept when a new list has under 80% of its rows; dates before 3 January 2009 are skipped; LuBian is matched by any name starting with "lubian" in 2020.
+
    Not in item 6: intraday prices (paid), central bank and sanctions sources (with their event types in 5b).
 
    *Needs from Kai:* for 6b, the repo secret `EDGAR_CONTACT` (an email of his choice) before its first real run; 6b skips cleanly without it.
