@@ -135,6 +135,7 @@ class MainTest(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         out, ceo_out = Path(tmp.name) / 'latest.json', Path(tmp.name) / 'ceo.json'
+        self.tech_out = Path(tmp.name) / 'tech.json'
         if with_old:
             out.write_text('OLD', encoding='utf-8')
         calls = iter([gdelt, ceo])
@@ -151,7 +152,7 @@ class MainTest(unittest.TestCase):
                                   lambda **k: real_ceo(ceo_out, getter=lambda: get(None),
                                                        sleep=lambda s: None, **k)), \
                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            code = fetch_news.main(out=out, fetch_feeds=lambda: feed_result)
+            code = fetch_news.main(out=out, fetch_feeds=lambda: feed_result, tech_out=self.tech_out)
         return code, out, ceo_out
 
     def test_filters(self):
@@ -162,6 +163,49 @@ class MainTest(unittest.TestCase):
         self.assertFalse(fetch_news.conflict_relevant('Iran wins football match'))
         self.assertTrue(fetch_news.ceo_relevant('Acme CEO steps down'))
         self.assertFalse(fetch_news.ceo_relevant('CEO announces new product'))
+
+    def test_tech_filter(self):
+        yes = ('Hacked exchange loses $200m', 'Hackers hit bank', 'Major cyber-attack on hospitals',
+               'New zero-day in Chrome', 'Cyber attacks rise', 'Data breach at retailer',
+               'Security breaches up', 'Ransomware gang leaks files', 'Quantum computer record',
+               'Cloud outage hits AWS', 'Crypto exchange funds stolen', 'Bitcoin wallet drained',
+               'Critical vulnerabilities in routers', 'Hacking group arrested', 'Exploited flaw patched')
+        no = ('Power outage hits Texas', 'Blackout and outage in Kyiv', 'Ceasefire breach in Gaza',
+              'CISA Adds One Known Exploited Vulnerability to Catalog',
+              'CISA Adds Two Known Exploited Vulnerabilities to Catalog',
+              'Stock exchange hits record high', 'Hackney council budget', 'Election results in France')
+        for t in yes:
+            self.assertTrue(fetch_news.tech_relevant(t), t)
+        for t in no:
+            self.assertFalse(fetch_news.tech_relevant(t), t)
+
+    def test_tech_json_written_from_feeds_even_with_gdelt_failing(self):
+        feed_items = [item('Ransomware hits hospital'), item('Local bake sale', 'https://www.bbc.com/n/2')]
+        code, _, _ = self.run_main(OSError('429'), OSError('429'), (feed_items, 4))
+        self.assertEqual(code, 0)
+        data = json.loads(self.tech_out.read_text(encoding='utf-8'))
+        self.assertEqual([a['title'] for a in data['articles']], ['Ransomware hits hospital'])
+        self.assertEqual(data['sources'], {'gdelt': 'none', 'feeds': 4})
+        self.assertIn('fetched_at', data)
+
+    def test_tech_json_written_with_zero_items_when_a_feed_worked(self):
+        code, _, _ = self.run_main(OSError('429'), OSError('429'), ([item('Local bake sale')], 1))
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(self.tech_out.read_text(encoding='utf-8'))['articles'], [])
+
+    def test_tech_json_not_written_when_every_feed_failed(self):
+        code, _, _ = self.run_main([item('Oil up')], OSError('x'), ([], 0))
+        self.assertEqual(code, 0)   # exit code rule unchanged: GDELT worked
+        self.assertFalse(self.tech_out.exists())
+        code, _, _ = self.run_main(OSError('429'), OSError('429'), ([], 0))
+        self.assertEqual(code, 1)
+        self.assertFalse(self.tech_out.exists())
+
+    def test_new_feeds_present(self):
+        for host in ('therecord.media', 'www.bleepingcomputer.com', 'www.cisa.gov', 'decrypt.co'):
+            self.assertTrue(any(urlsplit(u).hostname == host for u in feeds.FEEDS), host)
+        self.assertIn('https://feeds.bbci.co.uk/news/technology/rss.xml', feeds.FEEDS)
+        self.assertIn('https://www.theguardian.com/uk/technology/rss', feeds.FEEDS)
 
     def test_gdelt_failed_feeds_ok_writes_files_and_exits_zero(self):
         feed_items = [item('Iran missile attack hits tanker'), item('Local bake sale'),
