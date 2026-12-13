@@ -118,7 +118,7 @@ def ceo_lines(today, ceo_news_path, ceo_events_path=None, stock_dir=None):
         news = json.loads(Path(ceo_news_path).read_text(encoding='utf-8'))
         fetched = daily.parse_fetched(news['fetched_at'])
         articles = daily.in_window(news['articles'], fetched)
-    except (OSError, ValueError, KeyError, TypeError):
+    except (OSError, ValueError, KeyError, TypeError, RecursionError):
         out += ['CEO-exit headlines unavailable today.', '']
     else:
         if fetched.astimezone(timezone.utc).date() != today:
@@ -140,6 +140,9 @@ def ceo_lines(today, ceo_news_path, ceo_events_path=None, stock_dir=None):
     return out
 
 
+SEC_FILING_PREFIX = 'https://www.sec.gov/Archives/edgar/data/'
+
+
 def _filing_lines(today, path):
     unavailable = [f'SEC filings not fetched on {today.isoformat()}.', '']
     try:
@@ -151,7 +154,7 @@ def _filing_lines(today, path):
             return unavailable, False
     except FileNotFoundError:
         return ['SEC filings not checked (no EDGAR contact set yet).', ''], False
-    except (OSError, ValueError, KeyError, TypeError, OverflowError):
+    except (OSError, ValueError, KeyError, TypeError, OverflowError, RecursionError):
         return unavailable, False
     if not filings:
         return ['No 8-K item 5.02 filing from these companies in the last 3 days.', ''], False
@@ -172,8 +175,11 @@ def _filing_lines(today, path):
             note = 'names the chief executive'
         else:
             note = 'could not be read; check it'
-        out.append(f'- [{md(filing["company"])}, 8-K filed {filed}]({url(filing["url"])}) '
-                   f'({ticker}): {note}')
+        label = f'{md(filing["company"])}, 8-K filed {filed}'
+        link = filing['url']
+        if isinstance(link, str) and link.startswith(SEC_FILING_PREFIX):
+            label = f'[{label}]({url(link)})'   # only SEC filing documents are linked
+        out.append(f'- {label} ({ticker}): {note}')
     if others:
         out += ['', 'Other officer or director filings: ' + ', '.join(others)]
     return out + [''], ceo_hit

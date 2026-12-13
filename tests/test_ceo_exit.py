@@ -512,7 +512,7 @@ class BriefTest(unittest.TestCase):
 
             def render(day, hits):
                 filings = [dict(company='<b>{{x}}', ticker=ticker, filing_date='2026-12-12',
-                                url='https://www.sec.gov/(x)', mentions_ceo=hit)
+                                url='https://www.sec.gov/Archives/edgar/data/(x)', mentions_ceo=hit)
                            for ticker, hit in hits]
                 (tmp / 'sec_8k.json').write_text(json.dumps(dict(fetched_at=day, filings=filings)))
                 return '\n'.join(ceo_lines(today, tmp / 'ceo.json', stock_dir=tmp))
@@ -530,8 +530,21 @@ class BriefTest(unittest.TestCase):
             self.assertIn('(AAPL): names the chief executive', text)
             self.assertNotIn('<b>', text)
             self.assertNotIn('{{x}}', text)
-            self.assertIn('https://www.sec.gov/%28x%29', text)
+            self.assertIn('https://www.sec.gov/Archives/edgar/data/%28x%29', text)
             self.assertEqual(text.count('Base rate not available yet'), 1)
+            # Review round 19: only SEC filing documents are linked.
+            for bad in ('https://evil.example/phish', 'http://www.sec.gov/x', 'javascript:alert(1)'):
+                (tmp / 'sec_8k.json').write_text(json.dumps(dict(fetched_at=day, filings=[dict(
+                    company='Apple', ticker='AAPL', filing_date='2026-12-12', url=bad, mentions_ceo=True)])))
+                text = '\n'.join(ceo_lines(today, tmp / 'ceo.json', stock_dir=tmp))
+                self.assertIn('- Apple, 8-K filed 2026-12-12 (AAPL): names the chief executive', text)
+                self.assertNotIn('](', text.split('Filed with the SEC')[1])
+            # Review round 19: a deeply nested file does not crash the brief.
+            (tmp / 'sec_8k.json').write_text('[' * 100000 + ']' * 100000)
+            (tmp / 'ceo.json').write_text('[' * 100000 + ']' * 100000)
+            text = '\n'.join(ceo_lines(today, tmp / 'ceo.json', stock_dir=tmp))
+            self.assertIn('SEC filings not fetched on 2026-12-13.', text)
+            self.assertIn('CEO-exit headlines unavailable today.', text)
             article = dict(title='Tesla CEO resigns', url='https://a.example/t', seendate='20261213T060000Z')
             (tmp / 'ceo.json').write_text(json.dumps(dict(fetched_at=day + 'T07:00:00Z', articles=[article])))
             text = render(day, hits)

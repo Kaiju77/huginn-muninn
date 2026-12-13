@@ -87,7 +87,7 @@ def recent_filings(data, ticker, cik, today):
         number = accession.replace('-', '')
         if not isinstance(accepted, str) or not isinstance(data['name'], str):
             raise ValueError('invalid filing metadata')
-        if not number.isdigit() or not re.fullmatch(r'[A-Za-z0-9_-][A-Za-z0-9_.-]*', document):
+        if not re.fullmatch(r'[0-9]+', number) or not re.fullmatch(r'[A-Za-z0-9_-][A-Za-z0-9_.-]*', document):
             raise ValueError('invalid filing path')
         hits.append(dict(ticker=ticker, company=data['name'], cik=cik, filing_date=filed,
                          accepted=accepted, accession=accession, items=items,
@@ -109,7 +109,7 @@ def fetch(today, contact, *, ciks=CIKS, opener=None, sleep=time.sleep, clock=Non
                 continue
             hits = recent_filings(data, ticker, cik, today)
             # Never copy a reflected User-Agent into the public file.
-            if any(contact in value for hit in hits for value in hit.values() if isinstance(value, str)):
+            if any(contact.lower() in value.lower() for hit in hits for value in hit.values() if isinstance(value, str)):
                 raise ValueError('reflected contact')
         except Exception:
             failed.append(ticker)

@@ -57,6 +57,18 @@ class FilingsTest(unittest.TestCase):
                 self.assertNotIn(CONTACT.encode(), path.read_bytes())
         return opener, waits, out.getvalue().strip()
 
+    def test_reflected_contact_any_case_and_non_ascii_accession(self):
+        # Review round 19: an upper-cased echo of the contact is caught too.
+        responses = [submissions(('8-K', '2026-12-13', '5.02'), name='X ' + CONTACT.upper()),
+                     submissions(ticker='AMD')]
+        self.run_script(responses, dict(APPLE, AMD=2488))
+        self.assertNotIn(CONTACT.upper(), self.path.read_text())
+        self.assertEqual(json.loads(self.path.read_text())['companies_failed'], ['AAPL'])
+        data = json.loads(submissions(('8-K', '2026-12-13', '5.02')).read())
+        data['filings']['recent']['accessionNumber'] = ['\u0661\u0662']
+        with self.assertRaises(ValueError):
+            sec.recent_filings(data, 'AAPL', 320193, datetime(2026, 12, 13).date())
+
     def test_coverage(self):
         self.assertEqual(set(sec.CIKS), set(ceo_exit.LARGE_COMPANIES.values()) |
                          set(ceo_exit.CATALOG_NAMES))
