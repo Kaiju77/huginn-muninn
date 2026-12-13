@@ -496,3 +496,17 @@ class ReviewFixesTest(unittest.TestCase):
     def test_exit_with_raised_forecast_is_not_in_catalog(self):
         ids = {e.event_id for e in ceo_exit.load_ceo_catalog(CATALOG)}
         self.assertNotIn('ce-2018-intc-krzanich', ids)
+
+
+class RunDateTest(unittest.TestCase):
+    """2026-12-13: a run that crossed midnight UTC dated the brief a day after its
+    headlines and AI screen, so the brief said "AI screen unavailable"."""
+
+    def test_brief_and_suggestions_use_one_run_date(self):
+        text = (ROOT / '.github' / 'workflows' / 'fetch-prices.yml').read_text(encoding='utf-8')
+        self.assertIn('RUN_DATE=$(date -u +%F)', text)
+        for script in ('scripts/suggest_events.py', 'scripts/daily_report.py'):
+            calls = [line for line in text.splitlines() if script in line]
+            self.assertTrue(calls)
+            for line in calls:
+                self.assertIn('--today "$RUN_DATE"', line, line)

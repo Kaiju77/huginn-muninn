@@ -6,12 +6,12 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 
 - v1.0 is public and the daily runs on GitHub keep committing data and the brief to `main` (latest seen: "Daily data and brief 2026-12-05").
 - 6 December: this folder is a fresh clone of GitHub `main`. The old local copies (`hm-review`, `hm-event`, the October ledger repo, `hm-01`) are in `projects/archive/huginn-muninn-old/`, with their git branches intact. Nothing in them is missing from GitHub except the parked ledger branches, which stay there.
-- Tests: 518 run, all pass (review round 14 fixes included).
-- The repo has no secrets: oil and gas prices stopped at 11 November and the AI screen is off. Kai has to add `EIA_API_KEY` and `GROQ_API_KEY`.
+- Tests: 519 run, all pass.
+- 13 December: all three secrets are on the repo and a manual daily run succeeded; oil, stock prices and the Groq screen work again. `reports/ceo-exit.md` has its first real figures.
 
 ## Next
 
-PLAN item 3 (CEO exits) is built, reviewed (round 14) and pushed, but not yet run on real prices. Waiting on Kai: the repo secret `TIINGO_API_KEY`; from then on the report also shows on the public site. Then run the fetch-prices workflow, check `reports/ceo-exit.md` and the HPQ split note in REVIEW.md round 14. Then Codex tests the new TESTING-NOTES line. Also item 1: the next daily run fetches oil prices again once `EIA_API_KEY` is in.
+PLAN item 3 (CEO exits) runs on real prices. Left: Codex tests the TESTING-NOTES lines; the HPQ split note in REVIEW.md round 14 (stock files live only on the runner, so check it in a run log). Then design v2b (tech/security shocks or M&A) with Kai. Item 1 leftovers for Kai: UCDP token, candidate `c-20261112-hormuz-gulf`.
 
 ## Known loose ends
 

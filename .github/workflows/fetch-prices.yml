@@ -27,6 +27,8 @@ jobs:
       TIINGO_API_KEY: ${{ secrets.TIINGO_API_KEY }}   # stock prices; the steps below skip without it
     steps:
       - uses: actions/checkout@v4
+      - name: Fix the run date (one date for the whole run, even past midnight UTC)
+        run: echo "RUN_DATE=$(date -u +%F)" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -70,11 +72,11 @@ jobs:
         run: python scripts/ai_screen.py
       - name: Suggest new events from headlines
         continue-on-error: true   # never block the day's commit
-        run: python scripts/suggest_events.py
+        run: python scripts/suggest_events.py --today "$RUN_DATE"
       - name: Write the daily brief
         run: |
           mkdir -p data/news reports
-          python scripts/daily_report.py > /dev/null
+          python scripts/daily_report.py --today "$RUN_DATE" > /dev/null
       - name: Backtest (is the tool right?)
         continue-on-error: true
         run: python scripts/backtest.py > /dev/null
@@ -89,9 +91,9 @@ jobs:
             git fetch -q origin main
             git reset -q --hard origin/main
             cp -r /tmp/fetched/prices /tmp/fetched/news data/
-            python scripts/suggest_events.py || true
+            python scripts/suggest_events.py --today "$RUN_DATE" || true
             python scripts/event_study.py --category ceo-exit --write-report > /dev/null || true
-            python scripts/daily_report.py > /dev/null
+            python scripts/daily_report.py --today "$RUN_DATE" > /dev/null
             python scripts/backtest.py > /dev/null || true
             rm -f /tmp/predlog_failed
             python scripts/prediction_log.py > /dev/null || { echo '::error::prediction log failed'; touch /tmp/predlog_failed; }
