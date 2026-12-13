@@ -61,6 +61,20 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
    3. Feed fetch uses its own small fetch in `feeds.py` (https only, allowlisted host, no redirects, 2 MB cap, 20 s timeout) rather than `ingest.client.Client`, which writes a response cache and caps at 1 MB (the Guardian feeds are about 150 KB, but the cache is not wanted for news). The five feed hosts are on `ALLOWLIST`; `test_ingest.py` asserts the exact list and was updated.
    4. Feed `domain` is the article link's host without `www.` (as GDELT gives it); `sourcecountry` is empty. The 3+ sites rule is unchanged.
    5. If GDELT's CEO query fails but feeds worked, `ceo.json` is still written (even with zero items), so the brief reads "no CEO headline today" rather than "unavailable".
- (not scheduled)
+   *First real run 13 December:* GDELT refused both queries (HTTP 429); the 9 feeds gave 5 relevant headlines, the Groq screen read them and suggested `c-20261212-gaza` (approved by Kai, dated 11 December). Review round 15 fixes are in (REVIEW.md).
+
+5. **Market-impact radar** (design 13 December, from Kai's goal in VISION). Built in four steps, each its own session:
+
+   *5a. More assets* (Tiingo, already approved): gold (GLD), S&P 500 (SPY), Nasdaq 100 (QQQ), Bitcoin (Tiingo crypto), and sector funds: energy (XLE), defence (ITA), cybersecurity (CIBR), technology (XLK), banks (KBE). Each category gets a category-to-assets table, so an event is measured on every asset it plausibly touches.
+
+   *5b. More event types*, each with a hand list of past cases (n >= 8 before a percentage is shown): tech and security shocks (the quantum-encryption case), mergers and takeovers (acquirer and target), central bank surprises, sanctions and trade restrictions. One per session, Kai picks the order.
+
+   *5c. Radar at the top of the daily brief:* each new event from the screen is placed in a category; for each affected asset the historical base rate (share up/down after 5 and 20 days, median move, n, 95% CI, range, against the baseline). Ranked by how large and how consistent the past moves were; below n = 8 it says "too few" and shows no ranking score.
+
+   *5d. Analyst note per radar event* (needs Kai's OK on the model, below): a short written note, as an analyst would write it: what happened, which assets are exposed and why, the tool's own figures quoted, what would change the picture, and the main risks. The numbers come only from the tool and are checked by code against it; the note never invents a probability and never says buy or sell.
+
+   *Needs from Kai:* which AI writes the notes in 5d.
+
+## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).

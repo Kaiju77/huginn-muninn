@@ -29,6 +29,7 @@ Kai, for his own decisions. The public site is a portfolio piece framed as "hist
 - **2026-12-06:** Tiingo (free account, personal use) is the price source for stocks and crypto; the public site shows only computed figures, not raw Tiingo prices.
 - **2026-12-06:** the CEO-exit report (computed figures only) is published on the public site.
 - **2026-12-13:** free public news feeds (RSS/Atom, no key, no account) from a few large outlets are a second headline source next to GDELT.
+- **2026-12-13:** the main goal: each day, the news events that history says have a good chance of moving stocks and other markets (oil, gold and so on), named with the assets they hit, so Kai can prepare to move assets. The tool still gives base rates and analysis, never orders; Kai decides.
 
 ## Still open
 
