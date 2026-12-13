@@ -35,6 +35,14 @@ FEEDS = (
     'https://rss.nytimes.com/services/xml/rss/nyt/Business.xml',
     'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100727362',
     'https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10001147',
+    # Tech, security and crypto feeds, opened on 13 December 2026 (HTTP 200, valid RSS,
+    # no DOCTYPE, under 1 MB). Item 6a; they feed data/news/tech.json.
+    'https://feeds.bbci.co.uk/news/technology/rss.xml',
+    'https://www.theguardian.com/uk/technology/rss',
+    'https://therecord.media/feed',
+    'https://www.bleepingcomputer.com/feed/',
+    'https://www.cisa.gov/cybersecurity-advisories/alerts.xml',
+    'https://decrypt.co/feed',
 )
 MAX_BYTES = 2_000_000
 TIMEOUT = 20

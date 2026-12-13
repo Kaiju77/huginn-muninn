@@ -26,6 +26,11 @@ ALLOWLIST = frozenset((
     'www.aljazeera.com',
     'rss.nytimes.com',
     'search.cnbc.com',
+    # Tech, security and crypto feeds (item 6a)
+    'therecord.media',
+    'www.bleepingcomputer.com',
+    'www.cisa.gov',
+    'decrypt.co',
 ))
 
 RETRY_STATUSES = frozenset((429, 500, 502, 503, 504))

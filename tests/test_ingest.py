@@ -118,6 +118,10 @@ class ClientContractTest(unittest.TestCase):
                 'www.aljazeera.com',
                 'rss.nytimes.com',
                 'search.cnbc.com',
+                'therecord.media',
+                'www.bleepingcomputer.com',
+                'www.cisa.gov',
+                'decrypt.co',
             )),
         )
         for host in HOSTS:
