@@ -1,0 +1,66 @@
+{
+ "fetched_at": "2026-12-13T22:06:00+00:00",
+ "query": "feeds only (tech_relevant)",
+ "sources": {
+  "gdelt": "none",
+  "feeds": 15
+ },
+ "articles": [
+  {
+   "title": "Ryanair and Jet2 hit by data breach on 575,000 passengers",
+   "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261212T111455Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Woolworths warns of pre-Christmas produce ‘gaps’ as fallout from cyber-attacks continues",
+   "url": "https://www.theguardian.com/business/2026/dec/13/woolworths-warns-of-pre-christmas-produce-gaps-as-fallout-from-cyber-attacks-continues",
+   "domain": "theguardian.com",
+   "seendate": "20261213T064325Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Premier Inn, Gumtree and Jet2 among companies hit by latest cyber-attacks",
+   "url": "https://www.theguardian.com/technology/2026/dec/12/premier-inn-gumtree-jet2-cyber-attacks",
+   "domain": "theguardian.com",
+   "seendate": "20261212T112222Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Anthony Albanese tells AI business leaders they must be a solution to cyber-attacks, ‘not an accelerant’",
+   "url": "https://www.theguardian.com/world/2026/dec/13/anthony-albanese-tells-ai-business-leaders-they-must-be-a-solution-to-cyber-attacks-not-an-accelerant",
+   "domain": "theguardian.com",
+   "seendate": "20261213T034604Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Maryland declares state of emergency as cyber-attacks affect government websites across US",
+   "url": "https://www.theguardian.com/us-news/2026/dec/11/maryland-ai-emergency-wes-moore",
+   "domain": "theguardian.com",
+   "seendate": "20261212T031327Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "EVE Online data breach exposes players' real-world identities",
+   "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261212T175056Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
+   "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261212T151654Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "What Are Hash-Based Signatures? Crypto's Back-to-Basics Quantum Fix",
+   "url": "https://decrypt.co/resources/what-are-hash-based-signatures-cryptos-back-to-basics-quantum-fix",
+   "domain": "decrypt.co",
+   "seendate": "20261213T150103Z",
+   "sourcecountry": ""
+  }
+ ]
+}

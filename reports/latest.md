@@ -65,7 +65,7 @@ Source: https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 4 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 8 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 No new conflict escalation found today.
 
@@ -73,13 +73,36 @@ No new conflict escalation found today.
 
 No headline today about a CEO leaving a large listed company.
 
+**Filed with the SEC (8-K item 5.02: an officer or director leaves or joins; a person reads the filing):**
+
+
+Other officer or director filings: BBY (2026-12-11)
+
+## Tech and security
+
+**Tech and security headlines (check the headline; a person decides):**
+
+- [What Are Hash-Based Signatures? Crypto's Back-to-Basics Quantum Fix](https://decrypt.co/resources/what-are-hash-based-signatures-cryptos-back-to-basics-quantum-fix) (decrypt.co)
+- [Woolworths warns of pre-Christmas produce ‘gaps’ as fallout from cyber-attacks continues](https://www.theguardian.com/business/2026/dec/13/woolworths-warns-of-pre-christmas-produce-gaps-as-fallout-from-cyber-attacks-continues) (theguardian.com)
+- [Anthony Albanese tells AI business leaders they must be a solution to cyber-attacks, ‘not an accelerant’](https://www.theguardian.com/world/2026/dec/13/anthony-albanese-tells-ai-business-leaders-they-must-be-a-solution-to-cyber-attacks-not-an-accelerant) (theguardian.com)
+- [EVE Online data breach exposes players' real-world identities](https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/) (bleepingcomputer.com)
+- [AI-powered cyberattacks can be disrupted by Tetris, Breakout](https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/) (bleepingcomputer.com)
+- [Premier Inn, Gumtree and Jet2 among companies hit by latest cyber-attacks](https://www.theguardian.com/technology/2026/dec/12/premier-inn-gumtree-jet2-cyber-attacks) (theguardian.com)
+- [Ryanair and Jet2 hit by data breach on 575,000 passengers](https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
+
+Base rates for tech and security shocks are not published yet.
+
 ## Headlines (GDELT)
 
-Fetched 2026-12-13 02:28 UTC, covering the previous 36 hours.
+Fetched 2026-12-13 22:06 UTC, covering the previous 36 hours.
 
+- [U.S. disputes Iran's claim that five oil tankers hit mines and caught fire in the Strait of Hormuz](https://www.cnbc.com/2026/12/13/iran-strait-of-hormuz-tankers-mine-strikes.html) (cnbc.com)
+- [Israeli forces kill Palestinian girl as deadly attacks continue in Gaza](https://www.aljazeera.com/news/2026/12/13/israeli-forces-kill-palestinian-girl-as-deadly-attacks-continue-in-gaza?traffic_source=rss) (aljazeera.com)
+- [Iran’s authorities defiant as US eyes squeezed Chinese oil exports](https://www.aljazeera.com/economy/2026/12/13/irans-authorities-defiant-as-us-eyes-squeezed-chinese-oil-exports?traffic_source=rss) (aljazeera.com)
+- [Eisenkot takes over as autopilot strikes hit Gaza’s shrinking ‘kill zone’](https://www.aljazeera.com/news/2026/12/13/eisenkot-takes-over-as-autopilot-strikes-hit-gazas-shrinking-kill?traffic_source=rss) (aljazeera.com)
+- [Aston Martin F1 staff quit over deal with Israeli military drone maker Ondas](https://www.theguardian.com/sport/2026/dec/13/aston-martin-f1-staff-quit-israeli-military-drone-maker-ondas) (theguardian.com)
 - [Gaza baby saved by C-section after Israeli airstrike kills mother](https://www.theguardian.com/world/2026/dec/12/gaza-baby-saved-by-c-section-after-israeli-airstrike-kills-mother) (theguardian.com)
 - [Gaza doctors save baby delivered from mother killed in Israeli air strike](https://www.bbc.co.uk/news/articles/c6y4jkvm2lkvo?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
 - [Israeli strikes kill 10 in Gaza on Gadi Eisenkot’s first day as PM](https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in-gaza-on-eisenkots-first-day-as-pm) (theguardian.com)
-- [U.S. naval blockade against Iran could trigger escalation as Tehran runs out of oil revenue](https://www.cnbc.com/2026/12/11/iran-oil-trump-blockade-strait-hormuz.html) (cnbc.com)
 
 Headlines from the same day are context. They do not prove why a price moved.

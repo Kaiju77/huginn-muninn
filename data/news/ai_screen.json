@@ -2,18 +2,18 @@
  "date": "2026-12-13",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 4,
+ "headlines": 8,
  "candidates": [
   {
    "candidate_id": "c-20261212-gaza",
    "date_public": "2026-12-12",
-   "title": "Israeli airstrikes in Gaza cause civilian casualties",
+   "title": "Israeli airstrikes kill civilians in Gaza, including mother and girl",
    "region": "gaza",
-   "episode_hint": "",
+   "episode_hint": "2026-gaza-1211",
    "source_url": "https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in-gaza-on-eisenkots-first-day-as-pm",
-   "n_sites": 2,
+   "n_sites": 3,
    "status": "pending",
-   "urls": "https://www.bbc.co.uk/news/articles/c6y4jkvm2lkvo?at_medium=RSS&at_campaign=rss|https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in-gaza-on-eisenkots-first-day-as-pm|https://www.theguardian.com/world/2026/dec/12/gaza-baby-saved-by-c-section-after-israeli-airstrike-kills-mother",
+   "urls": "https://www.aljazeera.com/news/2026/12/13/eisenkot-takes-over-as-autopilot-strikes-hit-gazas-shrinking-kill?traffic_source=rss|https://www.aljazeera.com/news/2026/12/13/israeli-forces-kill-palestinian-girl-as-deadly-attacks-continue-in-gaza?traffic_source=rss|https://www.bbc.co.uk/news/articles/c6y4jkvm2lkvo?at_medium=RSS&at_campaign=rss|https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in-gaza-on-eisenkots-first-day-as-pm|https://www.theguardian.com/world/2026/dec/12/gaza-baby-saved-by-c-section-after-israeli-airstrike-kills-mother",
    "event_type": "airstrike"
   }
  ],
