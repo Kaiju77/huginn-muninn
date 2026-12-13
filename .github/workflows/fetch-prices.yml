@@ -53,6 +53,8 @@ jobs:
         if: env.TIINGO_API_KEY != ''
         continue-on-error: true
         run: python scripts/event_study.py --category ceo-exit --write-report
+      - name: Crypto thefts (DeFiLlama)
+        run: python scripts/build_crypto_hacks.py --today "$RUN_DATE"
       - name: Tech-shock study (computed figures only)
         if: env.TIINGO_API_KEY != ''
         continue-on-error: true
@@ -97,10 +99,21 @@ jobs:
           # Keep what this run fetched; everything derived is rebuilt on top of
           # the latest main, so an approval pushed meanwhile is never overwritten.
           mkdir -p /tmp/fetched && cp -r data/prices data/news /tmp/fetched/
+          # Carry only changed outputs across resets. A failed fetch leaves main's files alone.
+          thefts=data/events/tech-shock-defillama.csv
+          comparison=reports/crypto-hack-comparison.md
+          for file in "$thefts" "$comparison"; do
+            if [[ -f "$file" && -n "$(git ls-files -mo -- "$file")" ]]; then
+              cp --parents "$file" /tmp/fetched/
+            fi
+          done
           for attempt in 1 2 3; do
             git fetch -q origin main
             git reset -q --hard origin/main
             cp -r /tmp/fetched/prices /tmp/fetched/news data/
+            for file in "$thefts" "$comparison"; do
+              if [[ -f "/tmp/fetched/$file" ]]; then cp "/tmp/fetched/$file" "$file"; fi
+            done
             python scripts/suggest_events.py --today "$RUN_DATE" || true
             python scripts/event_study.py --category ceo-exit --write-report > /dev/null || true
             python scripts/event_study.py --category tech-shock --write-report > /dev/null || true
@@ -109,6 +122,7 @@ jobs:
             rm -f /tmp/predlog_failed
             python scripts/prediction_log.py > /dev/null || { echo '::error::prediction log failed'; touch /tmp/predlog_failed; }
             git add -A data/prices data/news data/events/candidates.csv data/predictions reports
+            if [[ -f "$thefts" ]]; then git add "$thefts"; fi
             if git diff --cached --quiet; then echo 'Nothing new.'; exit 0; fi
             git commit -q -m "Daily data and brief $(date -u +%F)"
             if git push -q origin HEAD:main; then exit 0; fi
