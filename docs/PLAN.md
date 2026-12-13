@@ -45,6 +45,13 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Afterwards (v2b, not designed yet):* tech and security shocks (the quantum-encryption case: Bitcoin down, security stocks up) and M&A (acquirer and target).
 
-## Later ideas (not scheduled)
+4. **Second headline source: free news feeds** (design 13 December; Kai approved the feeds the same day).
+
+   *Why:* GDELT refused the fetch (HTTP 429) on most daily runs from 8 to 13 December, so the AI screen, the event suggestions and the CEO section had no headlines.
+
+   *What:* `src/huginn_muninn/ingest/feeds.py` reads a fixed list of public RSS/Atom feeds (world and business sections of a few large outlets; each feed opened and checked before it goes on the list; no key, no account). Standard library only (`xml.etree`), with a size cap and any document with a DOCTYPE or entity refused. Each feed host goes on the allowlist. Items become the same article records GDELT gives (title, url, domain, seendate), keep only the last 48 hours, are de-duplicated by URL and title, and are merged into `data/news/latest.json` (the conflict query's keyword filter applied) and `data/news/ceo.json` (the CEO words applied). A failing feed is skipped and logged without the URL query; the run never fails because of a feed. When GDELT fails, the feeds alone fill the files, so the brief has fresh headlines.
+
+   *Rules kept:* headlines are escaped where published; the 3+ sites rule for suggestions is unchanged (feeds count by their own domain); a feed never sets a probability.
+ (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).
