@@ -1,5 +1,14 @@
 # Review log
 
+## 2026-12-13: review round 18 (Opus 5.5 reviewer agent; tech and security headlines, PLAN item 6a; 574 tests ran, all OK; 576 after fixes)
+
+Checked and held: escaping of hostile titles, links and domains in the brief; malformed `tech.json` never crashes the section; no look-ahead in the figure lines; old `tech.json` kept when every feed fails. Found by Claude before the review: the figure lines looked for Bitcoin and Nasdaq prices beside the oil series, not in `data/prices/stocks/` (fixed, test). Review findings, all fixed with tests in `tests/test_feeds.py` and `tests/test_daily_report.py`:
+1. An error writing `tech.json` crashed the news run before `latest.json` and `ceo.json` were written. Now logged and skipped.
+2. Bare "exchange" counted as a crypto word ("stock exchange ... theft"). Removed; "stablecoin" added.
+3. Missed: phishing, "security flaw", "hackers stole". Added (a flaw or bug counts only with a security, software or chip word). Left as is, recall first: bare "quantum" and "hacks" can catch off-topic headlines; a person reads each hit.
+4. An item with no title or link printed as "[None]()". Now dropped.
+5. The figure lines (switched off) showed share, n and CI only. Now also the range and the normal-period share, as every probability must.
+
 ## 2026-12-13: review round 17 (Opus 5.5 reviewer agent; tech and security shocks, PLAN item 5b-1; 562 tests ran, all OK)
 
 Checked and held: escaping of titles, kinds, labels and URLs; too-few rule (no percentage below n = 8, also in the per-kind tables); no raw prices; the workflow step cannot block the daily commit; no catalog date on a weekend or US holiday. Findings, all fixed (tests in `tests/test_tech_shock.py`, `ReviewRound17Test`):
