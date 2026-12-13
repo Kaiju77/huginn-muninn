@@ -15,17 +15,35 @@ EIA publishes a few days late, so the latest close can be several days old.
 
 ## Recent events (last 90 days)
 
-No catalog events in the last 90 days. Latest: US and Israel strike Iran; 2026 Iran war begins (2026-02-28).
+### Israeli airstrikes in Gaza causing civilian casualties (2026-12-11)
+
+Source: https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in-gaza-on-eisenkots-first-day-as-pm
+
+**Brent**: 0 trading days since the news, n/a since then. After comparable past events:
+- 5 trading days: in 21 comparable events, Brent rose in 11 (52%, 95% CI 32-72%). Median +1.0%, range -6.5% to +22.2%. Baseline: 2007 non-overlapping 5-day windows, 1058 rose (53%, 95% CI 51-55%), median +0.3%, range -41.6% to +68.5%.
+- 20 trading days: in 21 comparable events, Brent rose in 8 (38%, 95% CI 21-59%). Median -4.4%, range -16.4% to +57.8%. Baseline: 501 non-overlapping 20-day windows, 267 rose (53%, 95% CI 49-58%), median +0.9%, range -61.8% to +82.1%.
+- 60 trading days: in 21 comparable events, Brent rose in 8 (38%, 95% CI 21-59%). Median -2.9%, range -67.6% to +47.9%. Baseline: 167 non-overlapping 60-day windows, 93 rose (56%, 95% CI 48-63%), median +1.6%, range -67.1% to +107.3%.
+
+**WTI**: 0 trading days since the news, n/a since then. After comparable past events:
+- 5 trading days: in 21 comparable events, WTI rose in 12 (57%, 95% CI 37-76%). Median +0.9%, range -8.3% to +33.1%. Baseline: 2059 non-overlapping 5-day windows, 1092 rose (53%, 95% CI 51-55%), median +0.3%, range -38.6% to +83.2%.
+- 20 trading days: in 21 comparable events, WTI rose in 10 (48%, 95% CI 28-68%). Median -2.0%, range -20.5% to +47.2%. Baseline: 515 non-overlapping 20-day windows, 282 rose (55%, 95% CI 50-59%), median +0.7%, range -32.4% to +80.2%.
+- 60 trading days: in 21 comparable events, WTI rose in 8 (38%, 95% CI 21-59%). Median -6.1%, range -67.4% to +44.9%. Baseline: 171 non-overlapping 60-day windows, 96 rose (56%, 95% CI 49-63%), median +2.3%, range -59.9% to +92.7%.
+
+**Henry Hub gas**: 0 trading days since the news, n/a since then. After comparable past events:
+- 5 trading days: in 18 comparable events, Henry Hub gas rose in 6 (33%, 95% CI 16-56%). Median -3.0%, range -12.0% to +32.1%. Baseline: 1504 non-overlapping 5-day windows, 736 rose (49%, 95% CI 46-51%), median +0.0%, range -82.2% to +380.0%.
+- 20 trading days: in 18 comparable events, Henry Hub gas rose in 5 (28%, 95% CI 12-51%). Median -3.9%, range -40.1% to +49.6%. Baseline: 376 non-overlapping 20-day windows, 187 rose (50%, 95% CI 45-55%), median +0.0%, range -82.4% to +408.6%.
+- 60 trading days: in 18 comparable events, Henry Hub gas rose in 10 (56%, 95% CI 34-75%). Median +0.3%, range -20.7% to +78.9%. Baseline: 125 non-overlapping 60-day windows, 60 rose (48%, 95% CI 39-57%), median -2.4%, range -53.8% to +80.0%.
+
+**USD/NOK**: 0 trading days since the news, +0.0% since then. After comparable past events:
+- 5 trading days: in 21 comparable events, USD/NOK rose in 16 (76%, 95% CI 55-89%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2318 non-overlapping 5-day windows, 1150 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
+- 20 trading days: in 21 comparable events, USD/NOK rose in 10 (48%, 95% CI 28-68%). Median -0.1%, range -4.3% to +4.7%. Baseline: 579 non-overlapping 20-day windows, 298 rose (51%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
+- 60 trading days: in 21 comparable events, USD/NOK rose in 11 (52%, 95% CI 32-72%). Median +1.1%, range -6.4% to +20.4%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
 
 ## Event screen
 
 AI screen (groq openai/gpt-oss-120b) read 4 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
-**Possible new events (need your approval):**
-
-- `c-20261212-gaza`: [Israeli airstrikes in Gaza causing civilian casualties](https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in-gaza-on-eisenkots-first-day-as-pm) (airstrike,2 sites)
-
-To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
+No new conflict escalation found today.
 
 ## CEO exits
 
