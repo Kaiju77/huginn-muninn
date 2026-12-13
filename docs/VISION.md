@@ -30,6 +30,7 @@ Kai, for his own decisions. The public site is a portfolio piece framed as "hist
 - **2026-12-06:** the CEO-exit report (computed figures only) is published on the public site.
 - **2026-12-13:** free public news feeds (RSS/Atom, no key, no account) from a few large outlets are a second headline source next to GDELT.
 - **2026-12-13:** the main goal: each day, the news events that history says have a good chance of moving stocks and other markets (oil, gold and so on), named with the assets they hit, so Kai can prepare to move assets. The tool still gives base rates and analysis, never orders; Kai decides.
+- **2026-12-13:** PLAN 5b starts with tech and security shocks (the quantum-encryption kind); the other event types follow later.
 - **2026-12-13:** analyst notes (PLAN 5d) are written by Claude Opus 5.5 through the paid Anthropic API (about $7 a month). The API account is opened only once 5a to 5c work and 5d is tested with a stand-in; until then nothing is paid.
 
 ## Still open
