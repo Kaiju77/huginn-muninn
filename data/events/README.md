@@ -48,3 +48,16 @@ Built by `scripts/build_ucdp_catalog.py` from `data/ucdp/ged_mideast.csv`, which
 - Campbell / Morrison (May 2018): announced together with a profit warning.
 
 **Known bias.** Picked by hand and with hindsight (the cases are the ones people remember), the sample is small and the companies differ a lot. Some exits came with the successor named (Disney, Starbucks, Intel 2024) and the stock moved on the successor as much as on the exit. Nvidia (12 November 2026) was reversed: the board reinstated Huang on 23 November, and there are under 250 trading days of data, so only the short horizons count. Prices are Tiingo adjusted closes (splits and dividends), stored in `data/prices/stocks/` (gitignored: the free plan is for personal use, so the site never shows them).
+
+## tech-shock.csv (hand-picked, tech and security shocks)
+
+25 rows in 24 episodes, 2014-2026 (Mt. Gox has two rows; the study counts its first). Standard columns; the `region` column holds the **kind**: `cyberattack` (8 episodes), `crypto-hack` (6), `vulnerability` (4), `quantum` (4), `outage` (1), `ai` (1). Every source was opened and the date checked (13 December 2026).
+
+**Selection rule.** A sudden, unscheduled, public technology or security event that the financial press reported as moving a sector or the market, not one company's results: large cyberattacks or breaches with wide reach; critical flaws in widely used software or chips; thefts from major crypto exchanges (over USD 100 million); quantum-computing milestones reported as a step toward breaking encryption; outages of global reach; AI releases that hit tech stocks. Excluded: scheduled launches and conferences, events announced with earnings, slow stories with no clear first public day.
+
+- `date_public` follows the `ceo-exit` rule: the first US trading day whose session could react (the real date and time, where known, are in `notes`). Where the time of day was unclear (Log4Shell), the first full session after it is used.
+- Measured on Bitcoin, cybersecurity (CIBR), technology (XLK), Nasdaq 100 and the S&P 500. Cases before an asset's first close are skipped for that asset (CIBR starts in 2015, so the 2014 cases count only on the others).
+
+**Left out, and why:** FTX (November 2022, a fraud and collapse rather than a hack); ChatGPT's launch (30 November 2022, no market reaction on the day); single-company breaches with little reach beyond the company (Sony Pictures 2014, Anthem 2015, Change Healthcare 2024); the formal Nature paper on Google's quantum supremacy (23 October 2019, five weeks after the leak, same episode).
+
+**Known bias.** Picked by hand and with hindsight: the cases people remember are the ones where something moved. DeepSeek is dated on the market's first reaction (27 January 2025), not on the model's release a week earlier. The kinds differ a lot, so the pooled figures mix very different events; read the per-kind counts before trusting a pooled share. The newest case (3 December 2026) has too few days for the longer horizons.
