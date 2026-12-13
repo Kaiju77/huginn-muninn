@@ -11,7 +11,7 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 
 ## Next
 
-Items 3 (CEO exits) and 4 (news feeds) are built, reviewed and running on GitHub. Left: Codex tests the unchecked TESTING-NOTES lines (its allowance was spent on 13 December); the HPQ split note in REVIEW.md round 14. Then design v2b (tech/security shocks or M&A) with Kai. For Kai: candidates `c-20261112-hormuz-gulf` and `c-20261212-gaza`, the UCDP token.
+PLAN item 5 (market-impact radar), one step per session: 5a (more assets) first, then 5b, 5c, 5d. Kai chose Claude Opus 5.5 for the notes; no API account until 5d is tested with a stand-in. Open from item 3: the HPQ split note (REVIEW.md round 14), the Streamlit page check. For Kai: the UCDP token.
 
 ## Known loose ends
 

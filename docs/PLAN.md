@@ -73,7 +73,7 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *5d. Analyst note per radar event* (needs Kai's OK on the model, below): a short written note, as an analyst would write it: what happened, which assets are exposed and why, the tool's own figures quoted, what would change the picture, and the main risks. The numbers come only from the tool and are checked by code against it; the note never invents a probability and never says buy or sell.
 
-   *Needs from Kai:* which AI writes the notes in 5d.
+   *Decided 13 December:* Claude Opus 5.5 writes the notes (paid API). Build and test 5d against a stand-in; ask Kai to open the API account (with a monthly spend limit) and add the `ANTHROPIC_API_KEY` secret only when it is ready to go live.
 
 ## Later ideas (not scheduled)
 
