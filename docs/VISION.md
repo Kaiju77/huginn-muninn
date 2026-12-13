@@ -32,8 +32,11 @@ Kai, for his own decisions. The public site is a portfolio piece framed as "hist
 - **2026-12-13:** the main goal: each day, the news events that history says have a good chance of moving stocks and other markets (oil, gold and so on), named with the assets they hit, so Kai can prepare to move assets. The tool still gives base rates and analysis, never orders; Kai decides.
 - **2026-12-13:** PLAN 5b starts with tech and security shocks (the quantum-encryption kind); the other event types follow later.
 - **2026-12-13:** analyst notes (PLAN 5d) are written by Claude Opus 5.5 through the paid Anthropic API (about $7 a month). The API account is opened only once 5a to 5c work and 5d is tested with a stand-in; until then nothing is paid.
+- **2026-12-13:** new reports (starting with tech shocks) stay off the public site until Kai has tested them and seen what they tell him.
+- **2026-12-13:** the tool must analyse itself: every base rate it shows is checked later against what happened, and the tool improves from that record. Kai's view: with enough data the predictions can become sound, so collecting more data is central.
 
 ## Still open
 
-- Event types after `ceo-exit`: tech/security shocks, M&A (v2b).
+- Event types after tech shocks: M&A, central bank surprises, sanctions.
+- How the tool improves from its own record (PLAN item 6, asked 13 December).
 - Candidate event `c-20261112-hormuz-gulf`: approve or reject.

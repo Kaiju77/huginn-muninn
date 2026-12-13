@@ -105,6 +105,12 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Decided 13 December:* Claude Opus 5.5 writes the notes (paid API). Build and test 5d against a stand-in; ask Kai to open the API account (with a monthly spend limit) and add the `ANTHROPIC_API_KEY` secret only when it is ready to go live.
 
+6. **Self-check and learning** (Kai, 13 December; design waits for his answer on how it learns).
+
+   *Today:* the walk-forward backtest (`calibration.py`) and the live prediction log (`predictions.py`) already score base rates against what happened, but only for the Middle East category and the oil series, and the live log has 0 rows so far.
+
+   *Wanted:* every base rate the radar shows (all categories and assets) is logged on the day and scored when its horizon passes; a scorecard shows per category, asset and horizon whether the tool beat the baseline (Brier score, hit rate, calibration), with n. The tool then improves from that record. Open question for Kai: rule-based trust (categories and assets that have not beaten the baseline out of sample are marked and ranked lower; nothing is fitted) or a fitted model on the outcomes (needs far more data, risks fitting noise). More data: rule-based catalogs (like UCDP) where they exist, so the case lists grow without hand-picking.
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).
