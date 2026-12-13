@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.huginn_muninn import ceo_exit, category_report  # noqa: E402
+from src.huginn_muninn import ceo_exit, category_report, crypto_hacks  # noqa: E402
 from src.huginn_muninn.assets import BY_ID, CATEGORY_ASSETS, CATEGORY_EVENTS, category_assets  # noqa: E402
 from src.huginn_muninn.catalog import first_per_episode, load_catalog  # noqa: E402
 from src.huginn_muninn.prices import load_closes  # noqa: E402
@@ -53,9 +53,10 @@ def run_ceo_exit(prices_dir, write_report, events_path=None, reports_dir=None, t
 MIN_KIND_CASES = 8
 TECH_SHOCK_TITLE = 'Technology and security shocks: what happened to Bitcoin, security stocks, tech and the market'
 TECH_SHOCK_RULE = (
-    'A sudden, unscheduled, public technology or security event that the financial press reported as moving '
+    'For other shocks, the hand list uses a sudden, unscheduled, public technology or security event '
+    'that the financial press reported as moving '
     'a sector or the market, not one company\'s results: large cyberattacks or breaches with wide reach; '
-    'critical flaws in widely used software or chips; thefts from major crypto exchanges (over USD 100 million); '
+    'critical flaws in widely used software or chips; '
     'quantum-computing milestones reported as a step toward breaking encryption; outages of global reach; '
     'AI releases that hit tech stocks. Excluded: scheduled launches and conferences, events announced with '
     'earnings, and slow stories with no clear first public day. The public date is the first US trading day '
@@ -87,7 +88,10 @@ def main(argv=None):
     if a.category == 'ceo-exit':
         return run_ceo_exit(a.prices_dir, a.write_report, events_path=a.events,
                             reports_dir=a.reports_dir)
-    catalog = load_catalog(a.events or CATEGORY_EVENTS[a.category])
+    if a.category == 'tech-shock' and a.events is None:
+        catalog = crypto_hacks.tech_shock_catalog()
+    else:
+        catalog = load_catalog(a.events or CATEGORY_EVENTS[a.category])
     chosen = catalog if a.all_events else first_per_episode(catalog)
     events = [e.to_event() for e in chosen]
     assets = [BY_ID[i] for i in a.assets] if a.assets else category_assets(a.category)
@@ -130,9 +134,16 @@ def main(argv=None):
         out = Path(a.reports_dir or ROOT / 'reports')
         out.mkdir(parents=True, exist_ok=True)
         latest = max(r[2] for r in report_rows if r[1] is not None)
+        if a.events:
+            source = f'the supplied catalog ({a.events.name})'
+        elif any(e.region == 'crypto-hack' and e.event_id.startswith('dl-') for e in chosen):
+            source = ('DeFiLlama (at least USD 100 million, UTC theft dates, '
+                      'grouped within 30 days of the first theft, excluding LuBian)')
+        else:
+            source = 'the hand list (major exchanges, over USD 100 million)'
+        rule = f"Crypto thefts from {source}, {kinds['crypto-hack']} episodes. {TECH_SHOCK_RULE}"
         text = category_report.render_markdown(TECH_SHOCK_TITLE, chosen, report_rows + kind_rows,
-                                               TECH_SHOCK_RULE,
-                                               date.today(), latest)
+                                               rule, date.today(), latest)
         (out / 'tech-shock.md').write_text(text, encoding='utf-8')
     return 0
 

@@ -17,9 +17,9 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.huginn_muninn import ceo_exit, daily  # noqa: E402
+from src.huginn_muninn import ceo_exit, crypto_hacks, daily  # noqa: E402
 from src.huginn_muninn.mdsafe import md, url  # noqa: E402
-from src.huginn_muninn.assets import ASSETS, BY_ID, CATEGORY_EVENTS  # noqa: E402
+from src.huginn_muninn.assets import ASSETS, BY_ID  # noqa: E402
 from src.huginn_muninn.catalog import first_per_episode, load_catalog  # noqa: E402
 from src.huginn_muninn.prices import load_closes  # noqa: E402
 from src.huginn_muninn.study import format_result, run_study  # noqa: E402
@@ -185,26 +185,11 @@ def _filing_lines(today, path):
     return out + [''], ceo_hit
 
 
-def _share_text(result):
-    """Share higher with n, 95% CI and range, next to the asset's normal-period
-    baseline; "too few" and no percentage below n = 8."""
-    s, b, h = result.events, result.baseline, result.horizon
-    if s.too_few or s.share is None:
-        return f'{h} days: too few comparable events (n={s.n})'
-    text = (f'{h} days: {s.share * 100:.0f}% (n={s.n}, 95% CI '
-            f'{s.ci_low * 100:.0f}-{s.ci_high * 100:.0f}%, range '
-            f'{s.low * 100:+.1f}% to {s.high * 100:+.1f}%)')
-    if b.share is not None:
-        text += f', normal periods {b.share * 100:.0f}% (n={b.n})'
-    return text
-
-
 def tech_figure_lines(today, stock_dir=None, events_path=None):
     """One line per asset: share higher after 5 and 20 trading days following
     past tech-shock events (the tech-shock study, entry after_news)."""
-    catalog = [e for e in first_per_episode(load_catalog(events_path or CATEGORY_EVENTS['tech-shock']))
-               if e.date_public <= today]
-    events = [e.to_event() for e in catalog]
+    catalog = load_catalog(events_path) if events_path else crypto_hacks.tech_shock_catalog()
+    events = [e.to_event() for e in first_per_episode(catalog) if e.date_public <= today]
     out = []
     for asset_id in TECH_FIGURE_ASSETS:
         asset = BY_ID[asset_id]
@@ -219,7 +204,7 @@ def tech_figure_lines(today, stock_dir=None, events_path=None):
             continue
         results = {r.horizon: r for r in run_study(events, closes, horizons=(5, 20))}
         out.append(f'- {md(asset.label)}, share higher after '
-                   f'{_share_text(results[5])}; {_share_text(results[20])}.')
+                   f'{crypto_hacks.share_text(results[5])}; {crypto_hacks.share_text(results[20])}.')
     return out
 
 
