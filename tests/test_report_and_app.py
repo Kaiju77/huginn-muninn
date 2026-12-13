@@ -1,9 +1,12 @@
+import tempfile
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
+from unittest.mock import patch
 
-from src.huginn_muninn import report
+from src.huginn_muninn import assets, report
 from src.huginn_muninn.catalog import first_per_episode, load_catalog
+from src.huginn_muninn.ingest.tiingo import write_prices
 from src.huginn_muninn.study import Close
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -69,6 +72,17 @@ class AppSmokeTest(unittest.TestCase):
         self.assertGreaterEqual(len(app.dataframe), 2)
         app.sidebar.radio[0].set_value(app.sidebar.radio[0].options[1]).run()
         self.assertEqual(len(app.exception), 0, app.exception)
+
+    def test_picker_lists_only_assets_with_files_and_can_select_bitcoin(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(assets, 'PRICES', Path(tmp)):
+            rows = [(close.on, close.value) for close in rising(date(2015, 1, 1), 2500)]
+            for asset_id in ('brent', 'btc'):
+                write_prices(rows, assets.BY_ID[asset_id].csv_path)
+            app = AppTest.from_file(str(ROOT / 'app' / 'streamlit_app.py'), default_timeout=60).run()
+            self.assertEqual(app.sidebar.selectbox[0].options, ['Brent (USD/barrel)', 'Bitcoin (USD)'])
+            app.sidebar.selectbox[0].set_value(assets.BY_ID['btc']).run()
+            self.assertEqual(len(app.exception), 0, app.exception)
+            self.assertTrue(any('Bitcoin' in heading.value for heading in app.subheader))
 
 
 if __name__ == '__main__':

@@ -11,14 +11,16 @@ class Asset(NamedTuple):
     asset_id: str
     label: str
     unit: str
-    source: str        # 'eia' or 'norges-bank'
+    source: str        # 'eia', 'norges-bank', 'tiingo', or 'tiingo-crypto'
     route: str         # EIA route or Norges Bank series path
-    series: str        # EIA series id ('' for Norges Bank)
+    series: str        # EIA series id or Tiingo ticker ('' for Norges Bank)
     starts_by: str = '2000-01-01'  # a full history must begin on or before this date
     allow_nonpositive: bool = False
 
     @property
     def csv_path(self) -> Path:
+        if self.source in ('tiingo', 'tiingo-crypto'):
+            return PRICES / 'stocks' / f'{self.series}.csv'
         return PRICES / f'{self.asset_id}.csv'
 
 
@@ -34,4 +36,26 @@ ASSETS = (
     Asset('usd_nok', 'USD/NOK', 'NOK per USD', 'norges-bank', 'EXR/B.USD.NOK.SP', ''),
 )
 
-BY_ID = {a.asset_id: a for a in ASSETS}
+MARKET_ASSETS = (
+    Asset('gold', 'Gold, GLD fund', 'USD', 'tiingo', '', 'GLD', starts_by='2004-12-31'),
+    Asset('spy', 'S&P 500', 'USD', 'tiingo', '', 'SPY'),
+    Asset('qqq', 'Nasdaq 100', 'USD', 'tiingo', '', 'QQQ'),
+    # Request from the first year of BTC/USD trading to include all Tiingo has.
+    Asset('btc', 'Bitcoin', 'USD', 'tiingo-crypto', '', 'btcusd', starts_by='2010-01-01'),
+    Asset('energy', 'Energy (XLE)', 'USD', 'tiingo', '', 'XLE'),
+    Asset('defence', 'Defence (ITA)', 'USD', 'tiingo', '', 'ITA', starts_by='2006-12-31'),
+    Asset('cyber', 'Cybersecurity (CIBR)', 'USD', 'tiingo', '', 'CIBR', starts_by='2015-12-31'),
+    Asset('tech', 'Technology (XLK)', 'USD', 'tiingo', '', 'XLK'),
+    Asset('banks', 'Banks (KBE)', 'USD', 'tiingo', '', 'KBE', starts_by='2005-12-31'),
+)
+
+ALL_ASSETS = ASSETS + MARKET_ASSETS
+BY_ID = {a.asset_id: a for a in ALL_ASSETS}
+CATEGORY_ASSETS = {
+    'mideast-conflict': ('brent', 'wti', 'henry_hub', 'usd_nok', 'gold', 'spy', 'energy', 'defence'),
+    'ceo-exit': ('spy',),
+}
+
+
+def category_assets(name):
+    return tuple(BY_ID[asset_id] for asset_id in CATEGORY_ASSETS[name])

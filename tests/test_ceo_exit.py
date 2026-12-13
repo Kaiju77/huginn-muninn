@@ -9,6 +9,7 @@ from pathlib import Path
 from scripts import build_site, event_study, fetch_news, fetch_stock_prices
 from scripts.daily_report import build as build_brief
 from src.huginn_muninn import ceo_exit, report
+from src.huginn_muninn.assets import MARKET_ASSETS
 from src.huginn_muninn.catalog import CatalogEvent, load_catalog
 from src.huginn_muninn.ingest import tiingo
 from src.huginn_muninn.ingest.client import ALLOWLIST, FetchRequest, TransportResponse
@@ -288,6 +289,14 @@ class TiingoTest(unittest.TestCase):
         return json.dumps([{'date': d.isoformat() + 'T00:00:00.000Z', 'adjClose': 10 + i * 0.1,
                             'close': 999.0} for i, d in enumerate(weekdays(start, n))]).encode()
 
+    def crypto_body(self):
+        friday = date(2020, 10, 23)
+        return json.dumps([{'ticker': 'BTCUSD', 'priceData': [
+            {'date': (friday + timedelta(days=i)).isoformat() + 'T00:00:00.000Z',
+             'close': 400 + i, 'adjClose': 999}
+            for i in range(1, -297, -1)
+        ]}]).encode()
+
     def test_host_is_on_the_allowlist_and_url_has_no_key(self):
         self.assertIn('api.tiingo.com', ALLOWLIST)
         url = tiingo.prices_url('NVDA')
@@ -342,6 +351,52 @@ class TiingoTest(unittest.TestCase):
         with self.assertRaises(tiingo.TiingoError):
             tiingo.fetch_ticker('SPY', KEY, date(2026, 12, 6), get=lambda r: self.body(10))
 
+    def test_fetch_crypto_uses_the_daily_endpoint_and_keeps_weekday_closes(self):
+        def get(request):
+            self.assertEqual(request.url, 'https://api.tiingo.com/tiingo/crypto/prices?'
+                             'tickers=btcusd&startDate=2010-01-01&resampleFreq=1day')
+            self.assertNotIn(KEY, request.url)
+            self.assertIn(('Authorization', f'Token {KEY}'), request.headers)
+            return self.crypto_body()
+
+        rows = tiingo.fetch_crypto('btcusd', KEY, date(2020, 12, 6),
+                                   start='2010-01-01', get=get)
+        self.assertEqual(len(rows), 213)
+        self.assertEqual(rows[:4], [(date(2020, 1, day), price)
+                                    for day, price in [(1, 104), (2, 105), (3, 106), (6, 109)]])
+        self.assertTrue(all(day.weekday() < 5 for day, _ in rows))
+
+    def test_crypto_rejects_malformed_responses_without_echoing_them(self):
+        row = {'date': '2020-01-01', 'close': 1}
+        pair = {'ticker': 'btcusd', 'priceData': [row]}
+        payloads = [
+            {'error': KEY}, [], [None], [pair, pair], [{'priceData': [row]}],
+            [{**pair, 'ticker': KEY}], [{**pair, 'priceData': row}],
+        ]
+        payloads += [[{**pair, 'priceData': bad_rows}] for bad_rows in (
+            [None], [{}], [{'date': row['date']}], [{'close': 1}], [row, row],
+        )]
+        payloads += [[{**pair, 'priceData': [{**row, 'date': bad_date}]}]
+                     for bad_date in (None, 123, '2020-02-31', '2020-01-01 garbage')]
+        payloads += [[{**pair, 'priceData': [{**row, 'close': close}]}]
+                     for close in (KEY, '1', False, None, 0, -1, float('nan'), float('inf'), 10**400)]
+        bodies = [b'not json', b'\xff', None] + [json.dumps(value) for value in payloads]
+        for index, body in enumerate(bodies):
+            with self.subTest(index=index):
+                with self.assertRaises(tiingo.TiingoError) as ctx:
+                    tiingo.parse_crypto_prices(body)
+                self.assertNotIn(KEY, str(ctx.exception))
+
+    def test_crypto_checks_minimum_after_filtering_and_rejects_future_weekends(self):
+        today = date(2020, 10, 23)
+        with self.assertRaisesRegex(tiingo.TiingoError, 'future'):
+            tiingo.fetch_crypto('btcusd', KEY, today, get=lambda _: self.crypto_body())
+        rows = [{'date': (date(2020, 1, 1) + timedelta(days=i)).isoformat(), 'close': 1}
+                for i in range(200)]
+        body = json.dumps([{'ticker': 'btcusd', 'priceData': rows}])
+        with self.assertRaisesRegex(tiingo.TiingoError, 'only .* rows'):
+            tiingo.fetch_crypto('btcusd', KEY, today, get=lambda _: body)
+
 
 class FetchScriptTest(unittest.TestCase):
     def run_main(self, env, get, tmp, events=None):
@@ -360,19 +415,23 @@ class FetchScriptTest(unittest.TestCase):
             code, out, _ = self.run_main({'TIINGO_API_KEY': '  '}, lambda r: self.fail('x'), tmp)
             self.assertEqual(code, 0)
 
-    def test_fetches_catalog_tickers_and_spy_and_never_prints_the_key(self):
+    def test_fetches_catalog_and_market_tickers_once_and_never_prints_the_key(self):
         events = [event(date(2020, 3, 2), 'AAA'), event(date(2020, 4, 1), 'BBB')]
         asked = []
 
         def get(request):
             asked.append(request.url)
+            if '/crypto/prices?' in request.url:
+                return TiingoTest().crypto_body()
             return TiingoTest().body()
 
         with tempfile.TemporaryDirectory() as tmp:
             code, out, err = self.run_main({'TIINGO_API_KEY': KEY}, get, tmp, events)
             self.assertEqual(code, 0)
-            self.assertEqual(sorted(p.name for p in Path(tmp).iterdir()), ['AAA.csv', 'BBB.csv', 'SPY.csv'])
-            self.assertEqual(len(asked), 3)
+            expected = {'AAA.csv', 'BBB.csv'} | {f'{asset.series}.csv' for asset in MARKET_ASSETS}
+            self.assertEqual({p.name for p in Path(tmp).iterdir()}, expected)
+            self.assertEqual(len(asked), len(expected))
+            self.assertEqual(len(set(asked)), len(expected))
             for text in (out, err, *asked):
                 self.assertNotIn(KEY, text)
             self.assertEqual(ceo_exit.load_prices(events, tmp)[1], [])
@@ -383,13 +442,20 @@ class FetchScriptTest(unittest.TestCase):
         def get(request):
             if '/aaa/' in request.url:
                 raise tiingo.TiingoError(f'boom {KEY}')
+            if '/crypto/prices?' in request.url:
+                return json.dumps({'error': KEY})
             return TiingoTest().body()
 
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / 'AAA.csv').write_text('date,adj_close\n2020-01-01,5\n', encoding='utf-8')
+            btc_file = Path(tmp) / 'btcusd.csv'
+            tiingo.write_prices([(date(2020, 1, 1), 100)], btc_file)
+            before = btc_file.read_bytes()
             code, out, err = self.run_main({'TIINGO_API_KEY': KEY}, get, tmp, events)
             self.assertEqual(code, 1)
             self.assertNotIn(KEY, err)
+            self.assertIn('btcusd: not written', err)
+            self.assertEqual(btc_file.read_bytes(), before)
             self.assertEqual((Path(tmp) / 'AAA.csv').read_text(encoding='utf-8'),
                              'date,adj_close\n2020-01-01,5\n')
             self.assertTrue((Path(tmp) / 'SPY.csv').exists())

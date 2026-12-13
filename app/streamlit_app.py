@@ -16,7 +16,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.huginn_muninn import ceo_exit, report  # noqa: E402
-from src.huginn_muninn.assets import ASSETS  # noqa: E402
+from src.huginn_muninn.assets import ALL_ASSETS  # noqa: E402
 from src.huginn_muninn.catalog import first_per_episode, load_catalog  # noqa: E402
 from src.huginn_muninn.prices import load_closes  # noqa: E402
 from src.huginn_muninn.study import AFTER_NEWS, BEFORE_NEWS, DEFAULT_HORIZONS  # noqa: E402
@@ -24,7 +24,7 @@ from src.huginn_muninn.study import AFTER_NEWS, BEFORE_NEWS, DEFAULT_HORIZONS  #
 EVENTS = ROOT / 'data' / 'events' / 'mideast-conflict.csv'
 
 st.set_page_config(page_title='Huginn & Muninn: event base rates', layout='wide')
-category = st.sidebar.radio('Category', ['Middle East conflicts (oil, gas, NOK)', 'Sudden CEO exits (stocks)'])
+category = st.sidebar.radio('Category', ['Middle East conflicts', 'Sudden CEO exits (stocks)'])
 
 if category.startswith('Sudden'):
     st.title('What happened to a stock after its CEO suddenly left?')
@@ -48,7 +48,7 @@ if category.startswith('Sudden'):
 st.title('What happened after Middle East conflicts?')
 st.caption('Historical base rates, not a forecast or advice. You make the decisions.')
 
-available = [a for a in ASSETS if a.csv_path.exists()]
+available = [a for a in ALL_ASSETS if a.csv_path.is_file()]
 if not available:
     st.error('No price files yet. Run the fetch-prices workflow first.')
     st.stop()

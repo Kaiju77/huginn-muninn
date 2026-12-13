@@ -2,15 +2,17 @@ import io
 import json
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from datetime import date, timedelta
 from pathlib import Path
+from unittest.mock import patch
 
-from scripts import event_study
+from scripts import event_study, fetch_prices
 from scripts.fetch_prices import (
     PAGE, eia_url, fetch_eia, fetch_norges, fetch_one, parse_eia, validate, write_csv,
 )
 from src.huginn_muninn.assets import ASSETS, BY_ID
+from src.huginn_muninn.ingest.tiingo import write_prices
 from src.huginn_muninn.prices import load_closes
 from src.huginn_muninn.study import Close, Event, event_path
 
@@ -198,6 +200,7 @@ class CliTest(unittest.TestCase):
             days = weekdays(date(1987, 5, 20), 10500)
             write_csv([(d, 20 + i * 0.001) for i, d in enumerate(days)], tmp / 'brent.csv',
                       'USD/barrel')
+            write_prices([(d, 100 + i) for i, d in enumerate(days[-5500:])], tmp / 'SPY.csv')
             buf = io.StringIO()
             with redirect_stdout(buf):
                 code = event_study.main(['--prices-dir', str(tmp)])
@@ -209,7 +212,29 @@ class CliTest(unittest.TestCase):
         self.assertIn('Brent (USD/barrel)', text)
         self.assertIn('20 trading days: in ', text)
         self.assertIn('WTI: no price file yet', text)
+        self.assertIn('S&P 500 (USD), prices', text)
+        self.assertIn('Gold, GLD fund: no price file yet (GLD.csv)', text)
+        self.assertIn('Energy (XLE): no price file yet (XLE.csv)', text)
+        self.assertIn('Defence (ITA): no price file yet (ITA.csv)', text)
+        self.assertNotIn('Bitcoin', text)
         self.assertIn('not a forecast or advice', text)
+
+    def test_cli_accepts_every_market_id_explicitly(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = io.StringIO()
+            with redirect_stdout(out):
+                code = event_study.main(['--prices-dir', tmp, '--assets',
+                                         'gold', 'spy', 'qqq', 'btc', 'energy', 'defence',
+                                         'cyber', 'tech', 'banks'])
+        self.assertEqual(code, 0)
+        self.assertEqual(out.getvalue().count('no price file yet'), 9)
+
+    def test_public_price_fetcher_rejects_tiingo_ids(self):
+        out = io.StringIO()
+        with redirect_stderr(out), patch.object(fetch_prices, 'fetch_one') as fetch_one:
+            self.assertEqual(fetch_prices.main(['spy']), 2)
+            fetch_one.assert_not_called()
+        self.assertIn('Unknown asset(s): spy', out.getvalue())
 
 
 class PriceCsvStrictnessTest(unittest.TestCase):

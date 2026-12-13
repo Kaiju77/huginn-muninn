@@ -1,4 +1,4 @@
-"""Tiingo daily stock prices (adjusted close). Free plan: personal use only.
+"""Tiingo daily stock (adjusted close) and crypto (close) prices.
 
 The key goes in an ``Authorization: Token ...`` header, never in the URL, so no
 URL, log line or error message in this repo can contain it. The prices are
@@ -7,11 +7,12 @@ figures computed from them are.
 """
 
 import csv
+import http.client
 import json
 import math
 import time
-from datetime import date
-from urllib.parse import quote, urlsplit
+from datetime import date, datetime
+from urllib.parse import quote, urlencode, urlsplit
 
 from src.huginn_muninn.ingest.client import ALLOWLIST, FetchRequest, TransportError, live_transport
 
@@ -30,18 +31,31 @@ def prices_url(ticker, start=START):
             f'?startDate={start}&format=json')
 
 
+def crypto_prices_url(ticker, start=START):
+    query = urlencode({'tickers': ticker.strip().lower(), 'startDate': start,
+                       'resampleFreq': '1day'})
+    return f'https://{HOST}/tiingo/crypto/prices?{query}'
+
+
 def auth_headers(key):
+    if not key.isascii() or not key.isprintable():
+        raise TiingoError('invalid API key format')
     return (('Authorization', f'Token {key}'), ('Content-Type', 'application/json'))
+
+
+def _price_list(body):
+    try:
+        data = json.loads(body.decode('utf-8') if isinstance(body, bytes) else body)
+    except (ValueError, TypeError, RecursionError):
+        raise TiingoError('response is not JSON') from None
+    if not isinstance(data, list):
+        raise TiingoError('unexpected response shape (no price list)')
+    return data
 
 
 def parse_prices(body):
     """[(date, adjusted close)] sorted, from a Tiingo daily-prices JSON body."""
-    try:
-        data = json.loads(body.decode('utf-8') if isinstance(body, bytes) else body)
-    except (ValueError, UnicodeDecodeError):
-        raise TiingoError('response is not JSON') from None
-    if not isinstance(data, list):
-        raise TiingoError('unexpected response shape (no price list)')
+    data = _price_list(body)
     rows, seen = [], set()
     for item in data:
         try:
@@ -58,6 +72,39 @@ def parse_prices(body):
     return sorted(rows)
 
 
+def parse_crypto_prices(body, ticker='btcusd'):
+    """Sorted daily closes for the single crypto ticker requested."""
+    data = _price_list(body)
+    if len(data) != 1 or not isinstance(data[0], dict):
+        raise TiingoError('expected one crypto ticker in the response')
+    pair = data[0]
+    symbol, prices = pair.get('ticker'), pair.get('priceData')
+    if not isinstance(symbol, str) or symbol.lower() != ticker.strip().lower():
+        raise TiingoError('unexpected crypto ticker')
+    if not isinstance(prices, list):
+        raise TiingoError('expected a crypto price list')
+
+    rows = {}
+    for row in prices:
+        if not isinstance(row, dict):
+            raise TiingoError('expected a crypto price object')
+        timestamp, close = row.get('date'), row.get('close')
+        try:
+            day = (date.fromisoformat(timestamp) if len(timestamp) == 10
+                   else datetime.fromisoformat(timestamp).date())
+            if type(close) not in (int, float):
+                raise ValueError
+            price = float(close)
+        except (TypeError, ValueError, OverflowError):
+            raise TiingoError('a crypto price row has no usable date or close') from None
+        if not math.isfinite(price) or price <= 0:
+            raise TiingoError('invalid crypto close')
+        if day in rows:
+            raise TiingoError('duplicate crypto price date')
+        rows[day] = price
+    return sorted(rows.items())
+
+
 def live_get(request, sleep=time.sleep, transport=live_transport, waits=(5, 20)):
     """The response body of one allowlisted GET; retries 429 and 5xx."""
     host = (urlsplit(request.url).hostname or '').lower()
@@ -68,7 +115,7 @@ def live_get(request, sleep=time.sleep, transport=live_transport, waits=(5, 20))
             response = transport(request)
         except TimeoutError:
             status = None
-        except TransportError:
+        except (TransportError, OSError, http.client.HTTPException, ValueError):
             raise TiingoError('network error') from None
         else:
             status = response.status
@@ -85,7 +132,19 @@ def fetch_ticker(ticker, key, today, start=START, get=live_get):
     """Validated [(date, adjusted close)] for one ticker. ``get`` takes a
     FetchRequest and returns the body bytes."""
     request = FetchRequest(prices_url(ticker, start), 30, auth_headers(key))
-    rows = parse_prices(get(request))
+    return _validate_history(parse_prices(get(request)), today)
+
+
+def fetch_crypto(ticker, key, today, start=START, get=live_get):
+    """Validated weekday closes for one crypto ticker."""
+    request = FetchRequest(crypto_prices_url(ticker, start), 30, auth_headers(key))
+    rows = parse_crypto_prices(get(request), ticker)
+    if rows and rows[-1][0] > today:
+        raise TiingoError('future crypto price date')
+    return _validate_history([row for row in rows if row[0].weekday() < 5], today)
+
+
+def _validate_history(rows, today):
     if len(rows) < MIN_ROWS:
         raise TiingoError(f'only {len(rows)} rows')
     if rows[-1][0] > today:

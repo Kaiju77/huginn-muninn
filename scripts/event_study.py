@@ -17,7 +17,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.huginn_muninn import ceo_exit  # noqa: E402
-from src.huginn_muninn.assets import ASSETS, BY_ID  # noqa: E402
+from src.huginn_muninn.assets import BY_ID, CATEGORY_ASSETS, category_assets  # noqa: E402
 from src.huginn_muninn.catalog import first_per_episode, load_catalog  # noqa: E402
 from src.huginn_muninn.prices import load_closes  # noqa: E402
 from src.huginn_muninn.study import ENTRY_RULES, format_result, run_study  # noqa: E402
@@ -50,7 +50,7 @@ def run_ceo_exit(prices_dir, write_report, events_path=None, reports_dir=None, t
 
 def main(argv=None):
     p = argparse.ArgumentParser()
-    p.add_argument('--category', choices=('mideast-conflict', 'ceo-exit'), default='mideast-conflict')
+    p.add_argument('--category', choices=CATEGORY_ASSETS, default='mideast-conflict')
     p.add_argument('--write-report', action='store_true', help='ceo-exit: write reports/ceo-exit.md')
     p.add_argument('--events', type=Path, default=ROOT / 'data/events/mideast-conflict.csv')
     p.add_argument('--assets', nargs='*', choices=sorted(BY_ID))
@@ -65,11 +65,15 @@ def main(argv=None):
     catalog = load_catalog(a.events)
     chosen = catalog if a.all_events else first_per_episode(catalog)
     events = [e.to_event() for e in chosen]
-    assets = [BY_ID[i] for i in a.assets] if a.assets else list(ASSETS)
+    assets = [BY_ID[i] for i in a.assets] if a.assets else category_assets(a.category)
     print(f'{len(chosen)} events ({len(catalog)} in catalog), entry {a.entry}'
           + (f', era {a.era[0]} to {a.era[1]}' if a.era else ''))
     for asset in assets:
-        path = (a.prices_dir / f'{asset.asset_id}.csv') if a.prices_dir else asset.csv_path
+        path = asset.csv_path
+        if a.prices_dir:
+            path = a.prices_dir / f'{asset.asset_id}.csv'
+            if not path.exists():
+                path = a.prices_dir / asset.csv_path.name
         if not path.exists():
             print(f'\n{asset.label}: no price file yet ({path.name}).')
             continue

@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.huginn_muninn.assets import ASSETS, BY_ID  # noqa: E402
+from src.huginn_muninn.assets import ASSETS  # noqa: E402
 from src.huginn_muninn.ingest.norges import parse_exr  # noqa: E402
 
 EIA_BASE = 'https://api.eia.gov/v2/'
@@ -172,15 +172,16 @@ def fetch_one(asset, api_key, today, get=http_get):
 
 
 def main(argv=None):
-    ids = (argv if argv is not None else sys.argv[1:]) or [a.asset_id for a in ASSETS]
-    unknown = [i for i in ids if i not in BY_ID]
+    public_assets = {asset.asset_id: asset for asset in ASSETS}
+    ids = (argv if argv is not None else sys.argv[1:]) or list(public_assets)
+    unknown = [i for i in ids if i not in public_assets]
     if unknown:
         print(f'Unknown asset(s): {", ".join(unknown)}', file=sys.stderr)
         return 2
     api_key = os.environ.get('EIA_API_KEY', '').strip()
     today, failed = date.today(), 0
     for asset_id in ids:
-        asset = BY_ID[asset_id]
+        asset = public_assets[asset_id]
         try:
             rows = fetch_one(asset, api_key, today)
         except (RuntimeError, ValueError, KeyError) as err:
