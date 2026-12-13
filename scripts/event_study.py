@@ -9,6 +9,7 @@
 """
 
 import argparse
+from collections import Counter
 import sys
 from datetime import date
 from pathlib import Path
@@ -49,6 +50,7 @@ def run_ceo_exit(prices_dir, write_report, events_path=None, reports_dir=None, t
     return 0
 
 
+MIN_KIND_CASES = 8
 TECH_SHOCK_TITLE = 'Technology and security shocks: what happened to Bitcoin, security stocks, tech and the market'
 TECH_SHOCK_RULE = (
     'A sudden, unscheduled, public technology or security event that the financial press reported as moving '
@@ -83,7 +85,10 @@ def main(argv=None):
     assets = [BY_ID[i] for i in a.assets] if a.assets else category_assets(a.category)
     print(f'{len(chosen)} events ({len(catalog)} in catalog), entry {a.entry}'
           + (f', era {a.era[0]} to {a.era[1]}' if a.era else ''))
-    report_rows, any_prices = [], False
+    report_rows, kind_rows, any_prices = [], [], False
+    # A kind gets its own figures once it has MIN_KIND_CASES cases in the study.
+    kinds = Counter(e.region for e in chosen) if a.category == 'tech-shock' else Counter()
+    big_kinds = sorted(k for k, n in kinds.items() if n >= MIN_KIND_CASES)
     for asset in assets:
         path = asset.csv_path
         if a.prices_dir:
@@ -99,6 +104,11 @@ def main(argv=None):
         print(f'\n{asset.label} ({asset.unit}), prices {closes[0].on} to {closes[-1].on}')
         results = run_study(events, closes, entry=a.entry, era=a.era)
         report_rows.append((asset.label, results, closes[-1].on.isoformat()))
+        for kind in big_kinds:
+            subset = [e.to_event() for e in chosen if e.region == kind]
+            kind_rows.append((f'{asset.label}: {kind} cases only',
+                              run_study(subset, closes, entry=a.entry, era=a.era),
+                              closes[-1].on.isoformat()))
         for result in results:
             print(format_result(result, asset.label))
             for event_id, reason in result.skipped:
@@ -112,7 +122,8 @@ def main(argv=None):
         out = Path(a.reports_dir or ROOT / 'reports')
         out.mkdir(parents=True, exist_ok=True)
         latest = max(r[2] for r in report_rows if r[1] is not None)
-        text = category_report.render_markdown(TECH_SHOCK_TITLE, chosen, report_rows, TECH_SHOCK_RULE,
+        text = category_report.render_markdown(TECH_SHOCK_TITLE, chosen, report_rows + kind_rows,
+                                               TECH_SHOCK_RULE,
                                                date.today(), latest)
         (out / 'tech-shock.md').write_text(text, encoding='utf-8')
     return 0

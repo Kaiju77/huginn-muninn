@@ -61,7 +61,7 @@ def render_markdown(title, catalog, asset_results, rule, today=None, prices_to=N
     kinds = Counter(e.region for e in catalog)
     lines += ['## Cases per kind', '', '| Kind | Cases |', '|---|---|']
     lines += [f'| {md(k)} | {n} |' for k, n in sorted(kinds.items())]
-    lines += ['', 'A kind gets figures of its own only when it reaches n = 8.', '',
+    lines += ['', 'A kind gets figures of its own (the "cases only" tables above) once it has 8 cases.', '',
               '## Cases', '', '| Date | Kind | Event | Source |', '|---|---|---|---|']
     for e in sorted(catalog, key=lambda e: (e.date_public, e.event_id)):
         src = url(e.source_url)

@@ -147,5 +147,24 @@ class TechShockTests(unittest.TestCase):
             self.assertIn(f'({n} in catalog)', out)
 
 
+class TechShockKindTests(unittest.TestCase):
+    def test_kind_with_eight_cases_gets_its_own_table(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            base = date(2020, 1, 6)
+            rows = [((base + timedelta(days=30 * i)).isoformat(), f'Case {i}',
+                     'cyberattack' if i < 8 else 'outage', 'https://example.com/a') for i in range(11)]
+            write_catalog(d / 'c.csv', rows)
+            (d / 'prices').mkdir()
+            write_prices(d / 'prices' / 'spy.csv')
+            code, _ = run_main(['--category', 'tech-shock', '--events', str(d / 'c.csv'),
+                                '--prices-dir', str(d / 'prices'), '--write-report',
+                                '--reports-dir', str(d / 'reports')])
+            self.assertEqual(code, 0)
+            text = (d / 'reports' / 'tech-shock.md').read_text(encoding='utf-8')
+            self.assertIn('S&amp;P 500: cyberattack cases only', text)
+            self.assertNotIn('outage cases only', text)
+
+
 if __name__ == '__main__':
     unittest.main()
