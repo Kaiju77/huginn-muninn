@@ -2,12 +2,12 @@
  "date": "2026-12-13",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 5,
+ "headlines": 4,
  "candidates": [
   {
    "candidate_id": "c-20261212-gaza",
    "date_public": "2026-12-12",
-   "title": "Israeli airstrikes in Gaza causing civilian casualties",
+   "title": "Israeli airstrikes in Gaza cause civilian casualties",
    "region": "gaza",
    "episode_hint": "",
    "source_url": "https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in-gaza-on-eisenkots-first-day-as-pm",
@@ -17,15 +17,7 @@
    "event_type": "airstrike"
   }
  ],
- "notes": [
-  {
-   "title": "US‑Iran peace hopes reduce war risk",
-   "region": "iran",
-   "event_type": "de_escalation",
-   "url": "https://www.bbc.co.uk/news/articles/c3vg2qy2v857o?at_medium=RSS&at_campaign=rss",
-   "sites": 1
-  }
- ],
+ "notes": [],
  "rejected": 1,
  "error": "",
  "provider": "groq"
