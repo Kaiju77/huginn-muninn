@@ -105,7 +105,21 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Decided 13 December:* Claude Opus 5.5 writes the notes (paid API). Build and test 5d against a stand-in; ask Kai to open the API account (with a monthly spend limit) and add the `ANTHROPIC_API_KEY` secret only when it is ready to go live.
 
-6. **Self-check and learning** (Kai, 13 December; rule-based trust chosen the same day, full design next).
+6. **Wider data coverage** (Kai, 13 December: before the self-check). Design 13 December; building waits for Kai's OK on the new sources (asked the same day).
+
+   *Why:* the screen only catches Middle East/energy and CEO headlines from general world and business feeds; tech and security news is missed (the 3 December encryption warning would not have been caught); the case lists are small and hand-picked.
+
+   *6a. Tech, security and crypto headlines.* Add public RSS feeds to `ingest/feeds.py` (each opened and checked at build, short list): technology sections of outlets already used (BBC, Guardian), a security news site (for example The Record or BleepingComputer), CISA's advisories feed, and one crypto news feed (for example CoinDesk). A third headline file `data/news/tech.json` with a tech-shock filter (hack, breach, ransomware, zero-day, vulnerability, outage, quantum, encryption, exchange plus stolen/hacked). The brief gets a "Tech and security" section listing hits with the tech-shock base rates for Bitcoin, cybersecurity and Nasdaq next to them (the 5c radar later ranks them).
+
+   *6b. SEC filings for CEO exits.* EDGAR (free, official) publishes every 8-K; item 5.02 is "departure of officers". A daily fetch of the 8-K index, filtered to item 5.02 and the companies in the CEO screen's list, adds a filing-based CEO hit to the brief (more reliable than headlines). EDGAR requires a User-Agent with a contact email: stored as the repo secret `EDGAR_CONTACT`, never in the code. Host `www.sec.gov` on the allowlist.
+
+   *6c. Rule-based case lists.* (i) Crypto thefts from DeFiLlama's public hacks data (free, no key): every theft over USD 100 million becomes a `crypto-hack` case automatically, replacing the hand-picked rows of that kind (the hand list stays for comparison, as with UCDP). (ii) UCDP for conflicts, already built, waits only on Kai's `UCDP_TOKEN`. (iii) Later: EDGAR 8-K 5.02 history as a rule-based CEO list.
+
+   Not in item 6: intraday prices (paid), central bank and sanctions sources (with their event types in 5b).
+
+   *Needs from Kai:* OK to add the three sources (the extra feeds, SEC EDGAR with a contact email of his choice as a secret, DeFiLlama hacks data).
+
+7. **Self-check and learning** (Kai, 13 December; rule-based trust chosen the same day, full design next; after item 6).
 
    *Today:* the walk-forward backtest (`calibration.py`) and the live prediction log (`predictions.py`) already score base rates against what happened, but only for the Middle East category and the oil series, and the live log has 0 rows so far.
 

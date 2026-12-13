@@ -13,7 +13,7 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 
 ## Next
 
-PLAN item 5b, next event type (M&A, central bank surprises or sanctions), one per session; Kai picks the order. Check `reports/tech-shock.md` after the next daily run (TESTING-NOTES line). Codex allowance was spent on 13 December (reset that afternoon); browser checks for 5a and the Streamlit page wait for it. No Anthropic API account until 5d is tested with a stand-in. Open from item 3: the HPQ split note (REVIEW.md round 14) and the Streamlit page check. For Kai: the UCDP token.
+PLAN item 6 (wider data coverage), designed 13 December; build 6a first once Kai OKs the new sources (asked 13 December). Then item 7 (self-check, rule-based trust, Kai 13 December), then the rest of 5b. Check `reports/tech-shock.md` after the next daily run (TESTING-NOTES line); it stays off the public site until Kai has tested it. Codex browser checks for 5a and the Streamlit page wait for the Codex allowance. For Kai: the UCDP token.
 
 ## Known loose ends
 
