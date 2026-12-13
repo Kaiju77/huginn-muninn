@@ -133,11 +133,18 @@ def ceo_lines(today, ceo_news_path, ceo_events_path=None, stock_dir=None):
     return out
 
 
-def _share_text(summary, horizon):
-    if summary.too_few or summary.share is None:
-        return f'{horizon} days: too few comparable events (n={summary.n})'
-    return (f'{horizon} days: {summary.share * 100:.0f}% (n={summary.n}, 95% CI '
-            f'{summary.ci_low * 100:.0f}-{summary.ci_high * 100:.0f}%)')
+def _share_text(result):
+    """Share higher with n, 95% CI and range, next to the asset's normal-period
+    baseline; "too few" and no percentage below n = 8."""
+    s, b, h = result.events, result.baseline, result.horizon
+    if s.too_few or s.share is None:
+        return f'{h} days: too few comparable events (n={s.n})'
+    text = (f'{h} days: {s.share * 100:.0f}% (n={s.n}, 95% CI '
+            f'{s.ci_low * 100:.0f}-{s.ci_high * 100:.0f}%, range '
+            f'{s.low * 100:+.1f}% to {s.high * 100:+.1f}%)')
+    if b.share is not None:
+        text += f', normal periods {b.share * 100:.0f}% (n={b.n})'
+    return text
 
 
 def tech_figure_lines(today, stock_dir=None, events_path=None):
@@ -160,7 +167,7 @@ def tech_figure_lines(today, stock_dir=None, events_path=None):
             continue
         results = {r.horizon: r for r in run_study(events, closes, horizons=(5, 20))}
         out.append(f'- {md(asset.label)}, share higher after '
-                   f'{_share_text(results[5].events, 5)}; {_share_text(results[20].events, 20)}.')
+                   f'{_share_text(results[5])}; {_share_text(results[20])}.')
     return out
 
 
@@ -177,6 +184,7 @@ def tech_lines(today, tech_news_path, stock_dir=None, events_path=None):
         return out + ['Tech and security headlines unavailable today.', '']
     if fetched.astimezone(timezone.utc).date() != today:
         return out + [f'No tech and security headlines fetched on {today.isoformat()}.', '']
+    articles = [a for a in articles if isinstance(a, dict) and a.get('title') and a.get('url')]
     if not articles:
         out += ['No tech or security headline today.', '']
     else:

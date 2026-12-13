@@ -169,11 +169,16 @@ class MainTest(unittest.TestCase):
                'New zero-day in Chrome', 'Cyber attacks rise', 'Data breach at retailer',
                'Security breaches up', 'Ransomware gang leaks files', 'Quantum computer record',
                'Cloud outage hits AWS', 'Crypto exchange funds stolen', 'Bitcoin wallet drained',
-               'Critical vulnerabilities in routers', 'Hacking group arrested', 'Exploited flaw patched')
+               'Critical vulnerabilities in routers', 'Hacking group arrested', 'Exploited flaw patched',
+               'Security flaw lets attackers take over routers', 'Phishing campaign targets banks',
+               'Hackers stole $1.5bn in ether from exchange')
         no = ('Power outage hits Texas', 'Blackout and outage in Kyiv', 'Ceasefire breach in Gaza',
               'CISA Adds One Known Exploited Vulnerability to Catalog',
               'CISA Adds Two Known Exploited Vulnerabilities to Catalog',
-              'Stock exchange hits record high', 'Hackney council budget', 'Election results in France')
+              'Stock exchange hits record high', 'Hackney council budget', 'Election results in France',
+              # review round 18: bare 'exchange' let these through
+              'Stock exchange chief: market theft concerns', 'Exchange rate: pound slips after theft of momentum',
+              'Bug in the garden: pests return')
         for t in yes:
             self.assertTrue(fetch_news.tech_relevant(t), t)
         for t in no:
@@ -200,6 +205,21 @@ class MainTest(unittest.TestCase):
         code, _, _ = self.run_main(OSError('429'), OSError('429'), ([], 0))
         self.assertEqual(code, 1)
         self.assertFalse(self.tech_out.exists())
+
+    def test_tech_json_write_failure_does_not_stop_the_run(self):
+        # Review round 18: an OSError writing tech.json crashed main before latest.json.
+        orig = fetch_news.write
+
+        def write(path, *a, **k):
+            if path.name == 'tech.json':
+                raise PermissionError('denied')
+            return orig(path, *a, **k)
+        with mock.patch.object(fetch_news, 'write', write):
+            code, out, ceo_out = self.run_main([item('Oil up')], [item('Acme CEO steps down')],
+                                               ([item('Ransomware hits hospital')], 1))
+        self.assertEqual(code, 0)
+        self.assertNotEqual(out.read_text(encoding='utf-8'), 'OLD')
+        self.assertTrue(ceo_out.exists())
 
     def test_new_feeds_present(self):
         for host in ('therecord.media', 'www.bleepingcomputer.com', 'www.cisa.gov', 'decrypt.co'):

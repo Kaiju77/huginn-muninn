@@ -194,6 +194,14 @@ class TechLinesTest(unittest.TestCase):
         for bad in ('<script', '](javascript:', '{{', '<b>'):
             self.assertNotIn(bad, text)
 
+    def test_items_without_title_or_url_are_dropped(self):
+        # Review round 18: a null title was printed as "[None]()".
+        bad = [dict(self.art('x', 5), title=None), dict(self.art('Hack y', 5), url=None), 'junk']
+        self.write(bad)
+        text = self.text()
+        self.assertNotIn('None', text)
+        self.assertIn('No tech or security headline today', text)
+
     def test_switch_off_loads_no_prices(self):
         self.write([self.art('Zero-day in router firmware', 5)])
         with mock.patch.object(daily_report, 'TECH_FIGURES_IN_BRIEF', False), \
@@ -223,6 +231,8 @@ class TechLinesTest(unittest.TestCase):
         self.assertIn('5 days: 100% (n=10', btc)
         self.assertIn('95% CI', btc)
         self.assertIn('20 days', btc)
+        self.assertIn('range', btc)   # review round 18: range and baseline, as every probability shows
+        self.assertIn('normal periods', btc)
         self.assertIn('too few comparable events', [l for l in text.splitlines() if 'Nasdaq' in l][0])
         self.assertIn('no price file yet', [l for l in text.splitlines() if 'ybersecurity' in l][0])
 

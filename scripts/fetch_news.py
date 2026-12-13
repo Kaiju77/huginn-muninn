@@ -137,13 +137,16 @@ def ceo_relevant(title):
     return ceo_exit.leaving_ceo(low)
 
 
-TECH_WORDS = ('hack', 'hacks', 'hacked', 'hacker', 'hacking', 'ransomware', 'zero-day',
+TECH_WORDS = ('hack', 'hacks', 'hacked', 'hacker', 'hacking', 'ransomware', 'zero-day', 'phishing',
               'cyberattack', 'cyber-attack', 'cyber attack', 'malware', 'vulnerability',
               'exploit', 'exploited', 'quantum', 'encryption')
 BREACH_WORDS = ('breach', 'breached')
 BREACH_CONTEXT = ('data', 'security', 'cyber', 'customer', 'records', 'systems')
-CRYPTO_WORDS = ('crypto', 'bitcoin', 'ethereum', 'exchange', 'defi', 'wallet', 'token')
-THEFT_WORDS = ('stolen', 'drained', 'heist', 'theft')
+# No bare 'exchange': "stock exchange" and "exchange rate" are not crypto.
+CRYPTO_WORDS = ('crypto', 'bitcoin', 'ethereum', 'defi', 'wallet', 'token', 'stablecoin')
+FLAW_WORDS = ('flaw', 'bug')
+FLAW_CONTEXT = ('security', 'critical', 'software', 'chip', 'chips', 'processor', 'attackers')
+THEFT_WORDS = ('stolen', 'stole', 'drained', 'heist', 'theft')
 NOT_AN_OUTAGE = ('power', 'electricity', 'blackout')
 # CISA's routine catalog notices ("Adds One Known Exploited Vulnerability to Catalog").
 _CISA_ROUTINE = re.compile(r'\badds\b.*known exploited vulnerabilit.*\bto catalog\b')
@@ -160,6 +163,8 @@ def tech_relevant(title):
     if _has_word(low, TECH_WORDS):
         return True
     if _has_word(low, BREACH_WORDS) and _has_word(low, BREACH_CONTEXT):
+        return True
+    if _has_word(low, FLAW_WORDS) and _has_word(low, FLAW_CONTEXT):
         return True
     if _has_word(low, ('outage',)) and not _has_word(low, NOT_AN_OUTAGE):
         return True
@@ -190,9 +195,12 @@ def main(out=OUT, fetch_feeds=feeds.fetch_all, tech_out=None):
         items, n_ok = [], 0
     tech_out = tech_out or TECH_OUT
     if n_ok > 0:   # written even with zero hits; with every feed failed the old file stays
-        tech = [a for a in items if tech_relevant(a['title'])]
-        write(tech_out, 'feeds only (tech_relevant)', tech, {'gdelt': 'none', 'feeds': n_ok})
-        print(f'{len(tech)} tech headlines')
+        tech = [a for a in items if tech_relevant(a.get('title') or '')]
+        try:
+            write(tech_out, 'feeds only (tech_relevant)', tech, {'gdelt': 'none', 'feeds': n_ok})
+            print(f'{len(tech)} tech headlines')
+        except OSError as err:   # tech headlines never stop the conflict and CEO files
+            print(f'tech headlines not written: {type(err).__name__}', file=sys.stderr)
     if gdelt is None and n_ok == 0:
         print('news not written: GDELT and every feed failed', file=sys.stderr)
         fetch_ceo()   # independent query: still try it
