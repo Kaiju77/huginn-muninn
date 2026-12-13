@@ -1,5 +1,12 @@
 # Review log
 
+## 2026-12-13: review round 16 (Sonnet 5.5; market assets, PLAN item 5a; 549 tests ran, all OK; nothing to fix)
+
+- Tried malformed Tiingo crypto bodies (not JSON, wrong shape, wrong ticker, bool/None/non-finite closes, duplicate and future dates, too few weekday rows): each raises `TiingoError`, no crash.
+- Key: only in the header; error texts are fixed strings or the exception type. SPY is fetched once and shared by the CEO study and the S&P 500 asset (no case clash on Windows).
+- Scripts that iterate `ASSETS` are unchanged; `fetch_prices.py` still rejects market ids (exit 2). Funds that start late skip earlier events.
+- Noted, not changed: `starts_by` is not checked for Tiingo series (the study skips events before the first close); one bad row fails the whole Bitcoin fetch (strict on purpose).
+
 ## 2026-12-13: review round 15 (Opus 5.5; news feeds, PLAN item 4; 536 tests ran, all OK)
 
 Checked and held: DOCTYPE/ENTITY refusal in every encoding tried, size cap while reading, https and allowlist only, no redirects, GDELT date format, run outcomes (exit 1 only when GDELT and every feed fail), escaping of feed titles, no test touches the network or `data/news`. Findings, all fixed with tests in `tests/test_feeds.py` (`ReviewRound15Test`):

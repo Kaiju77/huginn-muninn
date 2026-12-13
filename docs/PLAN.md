@@ -76,6 +76,8 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
    - Streamlit: the asset picker lists every asset in `ALL_ASSETS` with a file.
    - Not in 5a: the brief and the public site (5c puts the new assets in the brief's radar), the backtest and prediction log.
 
+   *5a built 13 December:* the daily Tiingo fetch covers the CEO catalog and nine market assets with one SPY file. The Middle East study defaults to its eight mapped assets, `--assets` can select any registered ID, and Streamlit offers assets with local files. The public price fetcher still accepts only the original four IDs. Bitcoin history is requested from 2010 to pick up all available closes. Tiingo's first returned year remains to be confirmed on an authenticated run. The Streamlit browser check is open.
+
    *5b. More event types*, each with a hand list of past cases (n >= 8 before a percentage is shown): tech and security shocks (the quantum-encryption case), mergers and takeovers (acquirer and target), central bank surprises, sanctions and trade restrictions. One per session, Kai picks the order.
 
    *5c. Radar at the top of the daily brief:* each new event from the screen is placed in a category; for each affected asset the historical base rate (share up/down after 5 and 20 days, median move, n, 95% CI, range, against the baseline). Ranked by how large and how consistent the past moves were; below n = 8 it says "too few" and shows no ranking score.
