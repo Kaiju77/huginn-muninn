@@ -38,6 +38,8 @@ Kai, for his own decisions. The public site is a portfolio piece framed as "hist
 
 - **2026-12-13:** wider data coverage (PLAN item 6) comes before the self-check (item 7).
 
+- **2026-12-13:** new free sources approved for item 6: tech, security and crypto news feeds; SEC EDGAR filings (contact email of Kai's choice, kept as the repo secret `EDGAR_CONTACT`); DeFiLlama's public hacks data.
+
 ## Still open
 
 - Event types after tech shocks: M&A, central bank surprises, sanctions.

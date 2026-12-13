@@ -105,7 +105,7 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Decided 13 December:* Claude Opus 5.5 writes the notes (paid API). Build and test 5d against a stand-in; ask Kai to open the API account (with a monthly spend limit) and add the `ANTHROPIC_API_KEY` secret only when it is ready to go live.
 
-6. **Wider data coverage** (Kai, 13 December: before the self-check). Design 13 December; building waits for Kai's OK on the new sources (asked the same day).
+6. **Wider data coverage** (Kai, 13 December: before the self-check). Design 13 December; Kai approved all three sources the same day.
 
    *Why:* the screen only catches Middle East/energy and CEO headlines from general world and business feeds; tech and security news is missed (the 3 December encryption warning would not have been caught); the case lists are small and hand-picked.
 
@@ -117,7 +117,7 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    Not in item 6: intraday prices (paid), central bank and sanctions sources (with their event types in 5b).
 
-   *Needs from Kai:* OK to add the three sources (the extra feeds, SEC EDGAR with a contact email of his choice as a secret, DeFiLlama hacks data).
+   *Needs from Kai:* for 6b, the repo secret `EDGAR_CONTACT` (an email of his choice) before its first real run; 6b skips cleanly without it.
 
 7. **Self-check and learning** (Kai, 13 December; rule-based trust chosen the same day, full design next; after item 6).
 

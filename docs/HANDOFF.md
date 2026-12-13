@@ -13,7 +13,7 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 
 ## Next
 
-PLAN item 6 (wider data coverage), designed 13 December; build 6a first once Kai OKs the new sources (asked 13 December). Then item 7 (self-check, rule-based trust, Kai 13 December), then the rest of 5b. Check `reports/tech-shock.md` after the next daily run (TESTING-NOTES line); it stays off the public site until Kai has tested it. Codex browser checks for 5a and the Streamlit page wait for the Codex allowance. For Kai: the UCDP token.
+PLAN item 6 (wider data coverage), designed 13 December; Kai approved all three sources; build 6a first, one part per session (6a, 6b, 6c). Then item 7 (self-check, rule-based trust, Kai 13 December), then the rest of 5b. Check `reports/tech-shock.md` after the next daily run (TESTING-NOTES line); it stays off the public site until Kai has tested it. Codex browser checks for 5a and the Streamlit page wait for the Codex allowance. For Kai: the UCDP token, and the `EDGAR_CONTACT` secret before 6b goes live.
 
 ## Known loose ends
 
