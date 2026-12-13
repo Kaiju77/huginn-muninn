@@ -140,7 +140,7 @@ def _share_text(summary, horizon):
             f'{summary.ci_low * 100:.0f}-{summary.ci_high * 100:.0f}%)')
 
 
-def tech_figure_lines(today, prices_dir=None, events_path=None):
+def tech_figure_lines(today, stock_dir=None, events_path=None):
     """One line per asset: share higher after 5 and 20 trading days following
     past tech-shock events (the tech-shock study, entry after_news)."""
     catalog = [e for e in first_per_episode(load_catalog(events_path or CATEGORY_EVENTS['tech-shock']))
@@ -149,7 +149,8 @@ def tech_figure_lines(today, prices_dir=None, events_path=None):
     out = []
     for asset_id in TECH_FIGURE_ASSETS:
         asset = BY_ID[asset_id]
-        path = (prices_dir / f'{asset_id}.csv') if prices_dir else asset.csv_path
+        # Tiingo files live in data/prices/stocks/<TICKER>.csv, not with the EIA series.
+        path = (Path(stock_dir) / asset.csv_path.name) if stock_dir else asset.csv_path
         if not path.exists():
             out.append(f'- {asset.label}: no price file yet.')
             continue
@@ -163,7 +164,7 @@ def tech_figure_lines(today, prices_dir=None, events_path=None):
     return out
 
 
-def tech_lines(today, tech_news_path, prices_dir=None, events_path=None):
+def tech_lines(today, tech_news_path, stock_dir=None, events_path=None):
     """Headlines about hacks, breaches, ransomware, outages, quantum and crypto
     thefts from the tech and security feeds. A pointer for a person; it sets no
     probability. The base-rate figures only appear when TECH_FIGURES_IN_BRIEF."""
@@ -187,7 +188,7 @@ def tech_lines(today, tech_news_path, prices_dir=None, events_path=None):
     if not TECH_FIGURES_IN_BRIEF:
         return out + ['Base rates for tech and security shocks are not published yet.', '']
     out += ['After comparable past tech and security shocks (historical, not a forecast):', '']
-    out += tech_figure_lines(today, prices_dir, events_path)
+    out += tech_figure_lines(today, stock_dir, events_path)
     return out + ['']
 
 
@@ -244,7 +245,7 @@ def build(today, prices_dir=None, events_path=EVENTS, news_path=NEWS, recent_day
     lines += ceo_lines(today, ceo_news_path or Path(news_path).parent / 'ceo.json',
                        ceo_events_path, stock_dir)
     lines += tech_lines(today, tech_news_path or Path(news_path).parent / 'tech.json',
-                        prices_dir, tech_events_path)
+                        stock_dir, tech_events_path)
     lines += ['## Headlines (GDELT)', '']
     lines += news_lines(today, news_path)
     lines += ['', 'Headlines from the same day are context. They do not prove why a price moved.', '']

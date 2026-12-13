@@ -10,6 +10,7 @@ from scripts.daily_report import build
 from scripts.fetch_news import parse, url
 from scripts.fetch_prices import write_csv
 from src.huginn_muninn import daily
+from src.huginn_muninn.assets import BY_ID
 from src.huginn_muninn.study import Close
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -197,7 +198,7 @@ class TechLinesTest(unittest.TestCase):
         self.write([self.art('Zero-day in router firmware', 5)])
         with mock.patch.object(daily_report, 'TECH_FIGURES_IN_BRIEF', False), \
                 mock.patch.object(daily_report, 'load_closes', side_effect=AssertionError('prices read')):
-            text = self.text(prices_dir=self.dir)
+            text = self.text(stock_dir=self.dir)
         self.assertIn('Zero-day', text)
         self.assertIn('Base rates for tech and security shocks are not published yet', text)
         self.assertNotIn('95% CI', text)
@@ -212,10 +213,10 @@ class TechLinesTest(unittest.TestCase):
             rows.append(f'e{i},{d.isoformat()},Event {i},tech-shock,vulnerability,ep{i},'
                         'https://example.com/x,yes,test')
         events.write_text('\n'.join(rows) + '\n', encoding='utf-8')
-        write_csv([(d, 100 + i * 0.1) for i, d in enumerate(days)], self.dir / 'btc.csv', 'USD')
-        write_csv([(d, 100 + i * 0.1) for i, d in enumerate(days[:80])], self.dir / 'qqq.csv', 'USD')
+        write_csv([(d, 100 + i * 0.1) for i, d in enumerate(days)], self.dir / BY_ID['btc'].csv_path.name, 'USD')
+        write_csv([(d, 100 + i * 0.1) for i, d in enumerate(days[:80])], self.dir / BY_ID['qqq'].csv_path.name, 'USD')
         with mock.patch.object(daily_report, 'TECH_FIGURES_IN_BRIEF', True):
-            text = self.text(prices_dir=self.dir, events_path=events)
+            text = self.text(stock_dir=self.dir, events_path=events)
         self.assertNotIn('not published yet', text)
         self.assertIn('historical, not a forecast', text)
         btc = [l for l in text.splitlines() if l.startswith('- Bitcoin')][0]
@@ -224,6 +225,15 @@ class TechLinesTest(unittest.TestCase):
         self.assertIn('20 days', btc)
         self.assertIn('too few comparable events', [l for l in text.splitlines() if 'Nasdaq' in l][0])
         self.assertIn('no price file yet', [l for l in text.splitlines() if 'ybersecurity' in l][0])
+
+    def test_default_price_paths_are_the_tiingo_stock_files(self):
+        # Regression: the figures once looked for btc.csv beside the EIA series.
+        seen = []
+        with mock.patch.object(daily_report, 'TECH_FIGURES_IN_BRIEF', True), \
+                mock.patch.object(Path, 'exists', lambda p: seen.append(p) or False):
+            daily_report.tech_figure_lines(self.TODAY)
+        self.assertEqual([p for p in seen], [BY_ID[a].csv_path for a in ('btc', 'cyber', 'qqq')])
+        self.assertTrue(all(p.parent.name == 'stocks' for p in seen))
 
     def test_build_includes_section_after_ceo(self):
         text = build(self.TODAY, self.dir, EVENTS, self.dir / 'latest.json', tech_news_path=self.news)
