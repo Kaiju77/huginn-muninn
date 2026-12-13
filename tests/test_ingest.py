@@ -114,6 +114,7 @@ class ClientContractTest(unittest.TestCase):
                 'data.sec.gov',
                 'www.sec.gov',
                 'api.tiingo.com',
+                'api.llama.fi',
                 'feeds.bbci.co.uk',
                 'www.theguardian.com',
                 'www.aljazeera.com',

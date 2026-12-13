@@ -21,6 +21,7 @@ ALLOWLIST = frozenset((
     'data.sec.gov',
     'www.sec.gov',
     'api.tiingo.com',
+    'api.llama.fi',
     # Public news feeds (ingest/feeds.py)
     'feeds.bbci.co.uk',
     'www.theguardian.com',
@@ -218,7 +219,7 @@ class Client:
         return outcome
 
 
-def live_transport(request):
+def live_transport(request, *, max_bytes=None):
     """Blocking GET. Call this only from an explicit refresh."""
     import socket
     import urllib.error
@@ -236,9 +237,11 @@ def live_transport(request):
     )
     try:
         with opener.open(outgoing, timeout=request.timeout) as response:
-            return TransportResponse(response.status, response.read(), 'live')
+            body = response.read() if max_bytes is None else response.read(max_bytes + 1)
+            return TransportResponse(response.status, body, 'live')
     except urllib.error.HTTPError as exc:
-        payload = exc.read()
+        with exc:
+            payload = exc.read() if max_bytes is None else b''
         return TransportResponse(exc.code, payload, 'live')
     except (TimeoutError, socket.timeout):
         raise TimeoutError('timeout')
