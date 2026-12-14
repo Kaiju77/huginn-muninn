@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-13T22:06:00+00:00",
+ "fetched_at": "2026-12-14T02:15:12+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -11,6 +11,13 @@
    "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&at_campaign=rss",
    "domain": "bbc.co.uk",
    "seendate": "20261212T111455Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Woolworths suffers $180m hit after cyber-attack as supermarket warns of further losses",
+   "url": "https://www.theguardian.com/business/2026/dec/14/woolworths-suffers-180m-hit-after-cyber-attack-as-supermarket-warns-of-further-losses",
+   "domain": "theguardian.com",
+   "seendate": "20261214T000150Z",
    "sourcecountry": ""
   },
   {

@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-13T22:11:04+00:00",
+ "fetched_at": "2026-12-14T02:20:18+00:00",
  "source": "data.sec.gov submissions",
  "companies_checked": 57,
  "companies_failed": [
@@ -7,17 +7,5 @@
   "MS"
  ],
  "mismatches": [],
- "filings": [
-  {
-   "ticker": "BBY",
-   "company": "BEST BUY CO INC",
-   "cik": 764478,
-   "filing_date": "2026-12-11",
-   "accepted": "2026-12-11T21:05:29.000Z",
-   "accession": "0000764478-26-000052",
-   "items": "5.02,7.01,9.01",
-   "url": "https://www.sec.gov/Archives/edgar/data/764478/000076447826000052/bby-20261210.htm",
-   "mentions_ceo": false
-  }
- ]
+ "filings": []
 }

@@ -1,4 +1,4 @@
-# Daily market brief, 2026-12-13
+# Daily market brief, 2026-12-14
 
 _Historical base rates and headlines. Not a forecast or advice. You make the decisions._
 
@@ -65,44 +65,45 @@ Source: https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 8 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 12 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 No new conflict escalation found today.
+
+**Also noted** (not conflict escalations, so no base rates yet):
+
+- Iraq‑Kurdish oil revenue sharing talks stall (talks, iraq, [source](https://www.thenationalnews.com/news/mena/2026/12/13/five-hours-no-deal-iraq-kurdish-talks-stall-as-al-zaidi-sets-conditions-for-sharing-oil-money/))
+- Iran orders nationwide power shutdown amid shortages (other, iran, [source](https://www.breitbart.com/national-security/2026/12/11/iran-orders-another-nationwide-shutdown-to-deal-with-power-shortages/))
 
 ## CEO exits
 
 No headline today about a CEO leaving a large listed company.
 
-**Filed with the SEC (8-K item 5.02: an officer or director leaves or joins; a person reads the filing):**
-
-
-Other officer or director filings: BBY (2026-12-11)
+No 8-K item 5.02 filing from these companies in the last 3 days.
 
 ## Tech and security
 
 **Tech and security headlines (check the headline; a person decides):**
 
+- [Woolworths suffers $180m hit after cyber-attack as supermarket warns of further losses](https://www.theguardian.com/business/2026/dec/14/woolworths-suffers-180m-hit-after-cyber-attack-as-supermarket-warns-of-further-losses) (theguardian.com)
 - [What Are Hash-Based Signatures? Crypto's Back-to-Basics Quantum Fix](https://decrypt.co/resources/what-are-hash-based-signatures-cryptos-back-to-basics-quantum-fix) (decrypt.co)
 - [Woolworths warns of pre-Christmas produce ‘gaps’ as fallout from cyber-attacks continues](https://www.theguardian.com/business/2026/dec/13/woolworths-warns-of-pre-christmas-produce-gaps-as-fallout-from-cyber-attacks-continues) (theguardian.com)
 - [Anthony Albanese tells AI business leaders they must be a solution to cyber-attacks, ‘not an accelerant’](https://www.theguardian.com/world/2026/dec/13/anthony-albanese-tells-ai-business-leaders-they-must-be-a-solution-to-cyber-attacks-not-an-accelerant) (theguardian.com)
 - [EVE Online data breach exposes players' real-world identities](https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/) (bleepingcomputer.com)
 - [AI-powered cyberattacks can be disrupted by Tetris, Breakout](https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/) (bleepingcomputer.com)
-- [Premier Inn, Gumtree and Jet2 among companies hit by latest cyber-attacks](https://www.theguardian.com/technology/2026/dec/12/premier-inn-gumtree-jet2-cyber-attacks) (theguardian.com)
-- [Ryanair and Jet2 hit by data breach on 575,000 passengers](https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
 
 Base rates for tech and security shocks are not published yet.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-13 22:06 UTC, covering the previous 36 hours.
+Fetched 2026-12-14 02:15 UTC, covering the previous 36 hours.
 
+- [Iran war live: Trump says US ‘may go offensive’ and ‘finish it all off’](https://www.aljazeera.com/news/liveblog/2026/12/14/iran-war-live-araghchi-urges-talks-houthis-fire-four-missiles-at-marib?traffic_source=rss) (aljazeera.com)
 - [U.S. disputes Iran's claim that five oil tankers hit mines and caught fire in the Strait of Hormuz](https://www.cnbc.com/2026/12/13/iran-strait-of-hormuz-tankers-mine-strikes.html) (cnbc.com)
-- [Israeli forces kill Palestinian girl as deadly attacks continue in Gaza](https://www.aljazeera.com/news/2026/12/13/israeli-forces-kill-palestinian-girl-as-deadly-attacks-continue-in-gaza?traffic_source=rss) (aljazeera.com)
-- [Iran’s authorities defiant as US eyes squeezed Chinese oil exports](https://www.aljazeera.com/economy/2026/12/13/irans-authorities-defiant-as-us-eyes-squeezed-chinese-oil-exports?traffic_source=rss) (aljazeera.com)
-- [Eisenkot takes over as autopilot strikes hit Gaza’s shrinking ‘kill zone’](https://www.aljazeera.com/news/2026/12/13/eisenkot-takes-over-as-autopilot-strikes-hit-gazas-shrinking-kill?traffic_source=rss) (aljazeera.com)
+- [Eisenkot announces an Israeli inquiry into Oct . 7 security failures , and other Mideast news](https://www.whec.com/ap-top-news/eisenkot-announces-an-israeli-inquiry-into-oct-7-security-failures-and-other-mideast-news/) (whec.com)
+- [Holiday delivery costs rise due to fuel surcharges and steeper free shipping thresholds](https://abc7.com/story/holiday-delivery-costs-rise-due-fuel-surcharges-steeper-free-shipping-thresholds/20157355/) (abc7.com)
+- [Houthis blame Saudi forces for deadly prison strike](http://www.bangladeshsun.com/news/279500153/houthis-blame-saudi-forces-for-deadly-prison-strike) (bangladeshsun.com)
+- [Five hours , no deal : Iraq - Kurdish talks stall as Al Zaidi sets conditions for sharing oil money](https://www.thenationalnews.com/news/mena/2026/12/13/five-hours-no-deal-iraq-kurdish-talks-stall-as-al-zaidi-sets-conditions-for-sharing-oil-money/) (thenationalnews.com)
 - [Aston Martin F1 staff quit over deal with Israeli military drone maker Ondas](https://www.theguardian.com/sport/2026/dec/13/aston-martin-f1-staff-quit-israeli-military-drone-maker-ondas) (theguardian.com)
-- [Gaza baby saved by C-section after Israeli airstrike kills mother](https://www.theguardian.com/world/2026/dec/12/gaza-baby-saved-by-c-section-after-israeli-airstrike-kills-mother) (theguardian.com)
-- [Gaza doctors save baby delivered from mother killed in Israeli air strike](https://www.bbc.co.uk/news/articles/c6y4jkvm2lkvo?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
-- [Israeli strikes kill 10 in Gaza on Gadi Eisenkot’s first day as PM](https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in-gaza-on-eisenkots-first-day-as-pm) (theguardian.com)
+- [Piyush Goyal says India diversified energy sources helped avert fuel crisis](http://www.asiabulletin.com/news/279500646/piyush-goyal-says-india-diversified-energy-sources-helped-avert-fuel-crisis) (asiabulletin.com)
 
 Headlines from the same day are context. They do not prove why a price moved.

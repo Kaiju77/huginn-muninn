@@ -1,11 +1,74 @@
 {
- "fetched_at": "2026-12-13T22:06:00+00:00",
+ "fetched_at": "2026-12-14T02:15:12+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
-  "gdelt": "failed",
+  "gdelt": "ok",
   "feeds": 15
  },
  "articles": [
+  {
+   "title": "Eisenkot announces an Israeli inquiry into Oct . 7 security failures , and other Mideast news",
+   "url": "https://www.whec.com/ap-top-news/eisenkot-announces-an-israeli-inquiry-into-oct-7-security-failures-and-other-mideast-news/",
+   "domain": "whec.com",
+   "seendate": "20261213T164500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Holiday delivery costs rise due to fuel surcharges and steeper free shipping thresholds",
+   "url": "https://abc7.com/story/holiday-delivery-costs-rise-due-fuel-surcharges-steeper-free-shipping-thresholds/20157355/",
+   "domain": "abc7.com",
+   "seendate": "20261213T164500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Houthis blame Saudi forces for deadly prison strike",
+   "url": "http://www.bangladeshsun.com/news/279500153/houthis-blame-saudi-forces-for-deadly-prison-strike",
+   "domain": "bangladeshsun.com",
+   "seendate": "20261213T164500Z",
+   "sourcecountry": "Bangladesh"
+  },
+  {
+   "title": "Five hours , no deal : Iraq - Kurdish talks stall as Al Zaidi sets conditions for sharing oil money",
+   "url": "https://www.thenationalnews.com/news/mena/2026/12/13/five-hours-no-deal-iraq-kurdish-talks-stall-as-al-zaidi-sets-conditions-for-sharing-oil-money/",
+   "domain": "thenationalnews.com",
+   "seendate": "20261213T164500Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Piyush Goyal says India diversified energy sources helped avert fuel crisis",
+   "url": "http://www.asiabulletin.com/news/279500646/piyush-goyal-says-india-diversified-energy-sources-helped-avert-fuel-crisis",
+   "domain": "asiabulletin.com",
+   "seendate": "20261213T030000Z",
+   "sourcecountry": "China"
+  },
+  {
+   "title": "Iran Orders Another Nationwide Shutdown to Deal with Power Shortages",
+   "url": "https://www.breitbart.com/national-security/2026/12/11/iran-orders-another-nationwide-shutdown-to-deal-with-power-shortages/",
+   "domain": "breitbart.com",
+   "seendate": "20261213T030000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Iraq Prime Minister Pushes Militia Disarmament And Federal Control After US Counter - ISIS Withdrawal - OpEd",
+   "url": "https://www.eurasiareview.com/13122026-iraqs-prime-minister-pushes-militia-disarmament-and-federal-control-after-us-counter-isis-withdrawal-oped/",
+   "domain": "eurasiareview.com",
+   "seendate": "20261213T030000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Every Oil Shock Like This One Ended With Demand Breaking - And The Fed Just Hiked Into Another",
+   "url": "https://www.zerohedge.com/markets/every-oil-shock-one-ended-demand-breaking-and-fed-just-hiked-another",
+   "domain": "zerohedge.com",
+   "seendate": "20261213T030000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Daily World Briefing , Dec . 13",
+   "url": "http://www.asiabulletin.com/news/279500638/daily-world-briefing-dec-13",
+   "domain": "asiabulletin.com",
+   "seendate": "20261213T030000Z",
+   "sourcecountry": "China"
+  },
   {
    "title": "Gaza doctors save baby delivered from mother killed in Israeli air strike",
    "url": "https://www.bbc.co.uk/news/articles/c6y4jkvm2lkvo?at_medium=RSS&at_campaign=rss",
@@ -35,24 +98,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "Israeli forces kill Palestinian girl as deadly attacks continue in Gaza",
-   "url": "https://www.aljazeera.com/news/2026/12/13/israeli-forces-kill-palestinian-girl-as-deadly-attacks-continue-in-gaza?traffic_source=rss",
+   "title": "Iran war live: Trump says US ‘may go offensive’ and ‘finish it all off’",
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/14/iran-war-live-araghchi-urges-talks-houthis-fire-four-missiles-at-marib?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261213T160742Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Iran’s authorities defiant as US eyes squeezed Chinese oil exports",
-   "url": "https://www.aljazeera.com/economy/2026/12/13/irans-authorities-defiant-as-us-eyes-squeezed-chinese-oil-exports?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261213T154155Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Eisenkot takes over as autopilot strikes hit Gaza’s shrinking ‘kill zone’",
-   "url": "https://www.aljazeera.com/news/2026/12/13/eisenkot-takes-over-as-autopilot-strikes-hit-gazas-shrinking-kill?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261213T153531Z",
+   "seendate": "20261214T000000Z",
    "sourcecountry": ""
   },
   {
