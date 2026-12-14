@@ -71,6 +71,19 @@ class MatchTest(unittest.TestCase):
         self.assertEqual(countries_of('Gulf of Oman'), {'Iran', 'Oman', 'United Arab Emirates'})
         self.assertIn('Israel', countries_of('Israel/Gaza'))
 
+    def test_round21_shown_pair_shares_a_country(self):
+        # 2011: the hand Libya episode and a UCDP episode with Libya and Syria onsets.
+        hand = episodes([ev('me-2011-libya-uprising', '2011-02-16', 'Libya', '2011-libya'),
+                         ev('me-2011-libya-intervention', '2011-03-19', 'Libya', '2011-libya')])
+        ucdp = episodes([ev('ucdp-libya', '2011-02-23', 'Libya', 'u2011'),
+                         ev('ucdp-syria', '2011-03-25', 'Syria', 'u2011')])
+        (m,), _, _ = match_episodes(hand, ucdp)
+        self.assertEqual((m.hand_event.event_id, m.ucdp_event.event_id, m.days_apart),
+                         ('me-2011-libya-uprising', 'ucdp-libya', 7))
+        hand = episodes([ev('h', '2011-03-19', 'Libya')])
+        ucdp = episodes([ev('ul', '2011-01-01', 'Libya', 'u'), ev('us', '2011-03-20', 'Syria', 'u')])
+        self.assertEqual(match_episodes(hand, ucdp)[0], [])
+
     def test_round12_one_close_pair_cannot_block_two(self):
         hand = episodes([ev('h2', '2020-01-01'), ev('h1', '2020-01-07')])
         ucdp = episodes([ev('u1', '2020-01-04'), ev('u2', '2019-12-26')])

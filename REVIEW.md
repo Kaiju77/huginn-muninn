@@ -1,5 +1,9 @@
 # Review log
 
+## 2026-12-14: review round 21 (main session; first real UCDP run, PLAN item 6c(ii); 601 tests ran, all OK; 602 after the fix)
+
+1. The comparison table showed a 2011 Libya crisis paired with a Syria onset: an episode match only needed the two episodes to share a country, and the shown pair was the nearest dates in any country. Now the shown pair must itself share a country (`compare._closest`); the agreement count stays 5, the chance figure moves from 1.2 to 0.8. Test: `test_round21_shown_pair_shares_a_country`.
+
 ## 2026-12-13: review round 20 (Opus 5.5 reviewer agent; DeFiLlama crypto thefts, PLAN item 6c(i); 595 tests ran, all OK; 601 after fixes)
 
 Checked and held: hostile rows (non-dict, bool, NaN, inf, huge or millisecond timestamps, line separators, markup and CSV-breaking characters in names) are skipped or cleaned and the CSV round-trips through `load_catalog`; slug clashes stay unique; episodes group within 30 days of the first theft; the comparison report is escaped; oversized bodies are refused; the exit code is always 0; the commit loop carries only changed files. Findings, all fixed (tests in `tests/test_crypto_hacks.py`, class `ReviewRound20`):

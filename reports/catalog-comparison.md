@@ -4,7 +4,7 @@ _Historical base rates, not a forecast or advice._
 
 Compared period (what UCDP data covers): 1989-04-08 to 2026-01-01. Crises (one per episode) in that period: hand-picked 19, rule-based 65.
 
-Agreements (same country, within 7 days): **5**. With the UCDP dates moved 2-12 months, the same test still finds 1.2 on average, so that many agreements come from luck alone.
+Agreements (same country, within 7 days): **5**. With the UCDP dates moved 2-12 months, the same test still finds 0.8 on average, so that many agreements come from luck alone.
 
 Hand-picked crises the rule misses are often oil-specific (tanker attacks, few deaths). Rule-only crises are often local wars with little oil relevance. Neither list is "right"; the comparison shows how much the choice of list changes the base rates.
 
@@ -14,7 +14,7 @@ Hand-picked crises the rule misses are often oil-specific (tanker attacks, few d
 |---|---|---|
 | me-1991-desert-storm (1991-01-17) | ucdp-1991-iraq-0113 (1991-01-14) | 3 |
 | me-2006-lebanon-war (2006-07-12) | ucdp-2006-israel-0712 (2006-07-13) | 1 |
-| me-2011-libya-intervention (2011-03-19) | ucdp-2011-syria-0324 (2011-03-25) | 6 |
+| me-2011-libya-uprising (2011-02-16) | ucdp-2011-libya-0222 (2011-02-23) | 7 |
 | me-2023-oct-7 (2023-10-07) | ucdp-2023-israel-1007 (2023-10-08) | 1 |
 | me-2025-twelve-day-war (2025-06-13) | ucdp-2025-iran-0613 (2025-06-14) | 1 |
 

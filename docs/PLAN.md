@@ -160,6 +160,8 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
    3. The daily commit loop carries the new theft file and report across retries only when they changed.
    4. From the review: the old file is kept when a new list has under 80% of its rows; dates before 3 January 2009 are skipped; LuBian is matched by any name starting with "lubian" in 2020.
 
+   *6c(ii) live 14 December:* Kai's `UCDP_TOKEN` is on the repo; the first run (started by hand) fetched GED 26.1 (114,276 events, 1989 to 2025, 7 countries) and built 78 onsets in 65 episodes. The public comparison: 5 agreements with the 19 hand-picked crises (0.8 expected by luck). On the rule-based list Brent rose after 20 days in 51% of 65 cases (95% CI 39-63%), against 53% in normal periods; the backtest shows its base rates did no better than the baseline (Brier differences +0.002 to +0.030). Input for item 7. Review round 21 fixed the shown pair in the comparison table.
+
    Not in item 6: intraday prices (paid), central bank and sanctions sources (with their event types in 5b).
 
    *Needs from Kai:* for 6b, the repo secret `EDGAR_CONTACT` (an email of his choice) before its first real run; 6b skips cleanly without it.

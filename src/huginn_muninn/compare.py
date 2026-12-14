@@ -1,8 +1,8 @@
 """Compare two event catalogs (hand-picked vs rule-based UCDP). Pure functions.
 
 Matching is done per crisis episode, not per event: a hand episode and a UCDP
-episode agree when any event of one is within ``max_days`` of any event of the
-other AND their countries overlap. Each episode is used at most once.
+episode agree when an event of one is within ``max_days`` of an event of the
+other in an overlapping country (the pair itself, not just the episodes). Each episode is used at most once.
 """
 
 from datetime import timedelta
@@ -68,6 +68,9 @@ def _closest(h, u, max_days, shift):
     best = None
     for a in h.events:
         for b in u.events:
+            # The shown pair must share a country (review round 21: Libya matched Syria).
+            if not (countries_of(a.region) & countries_of(b.region)):
+                continue
             d = abs((b.date_public + timedelta(days=shift) - a.date_public).days)
             if d <= max_days and (best is None or d < best[0]):
                 best = (d, a, b)
