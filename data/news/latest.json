@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-14T02:15:12+00:00",
+ "fetched_at": "2026-12-15T02:22:21+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
   "gdelt": "ok",
@@ -7,108 +7,143 @@
  },
  "articles": [
   {
-   "title": "Eisenkot announces an Israeli inquiry into Oct . 7 security failures , and other Mideast news",
-   "url": "https://www.whec.com/ap-top-news/eisenkot-announces-an-israeli-inquiry-into-oct-7-security-failures-and-other-mideast-news/",
-   "domain": "whec.com",
-   "seendate": "20261213T164500Z",
+   "title": "The Latest : World leaders begin first session of G20 summit",
+   "url": "https://www.news4jax.com/news/politics/2026/12/14/the-latest-trump-will-host-g20-leaders-at-his-resorts-with-some-notable-names-left-off-guest-list/",
+   "domain": "news4jax.com",
+   "seendate": "20261214T174500Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "Holiday delivery costs rise due to fuel surcharges and steeper free shipping thresholds",
-   "url": "https://abc7.com/story/holiday-delivery-costs-rise-due-fuel-surcharges-steeper-free-shipping-thresholds/20157355/",
-   "domain": "abc7.com",
-   "seendate": "20261213T164500Z",
+   "title": "Holiday shipping costs rise as free delivery minimums climb",
+   "url": "https://www.ktiv.com/2026/12/14/why-online-shoppers-may-have-spend-more-free-shipping-this-holiday-season/",
+   "domain": "ktiv.com",
+   "seendate": "20261214T174500Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "Houthis blame Saudi forces for deadly prison strike",
-   "url": "http://www.bangladeshsun.com/news/279500153/houthis-blame-saudi-forces-for-deadly-prison-strike",
-   "domain": "bangladeshsun.com",
-   "seendate": "20261213T164500Z",
-   "sourcecountry": "Bangladesh"
+   "title": "Iran claims drone attack on air base in Kuwait used by US forces , and other Mideast news – WTOP News",
+   "url": "https://wtop.com/national/2026/12/iran-claims-drone-attack-on-air-base-in-kuwait-used-by-the-u-s-military-and-other-mideast-news/",
+   "domain": "wtop.com",
+   "seendate": "20261214T174500Z",
+   "sourcecountry": "United States"
   },
   {
-   "title": "Five hours , no deal : Iraq - Kurdish talks stall as Al Zaidi sets conditions for sharing oil money",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/13/five-hours-no-deal-iraq-kurdish-talks-stall-as-al-zaidi-sets-conditions-for-sharing-oil-money/",
+   "title": "UAE $1 . 4 trillion US investment deal has exceeded first - year targets , says Yousef Al Otaiba",
+   "url": "https://www.thenationalnews.com/news/uae/2026/12/14/uaes-14-trillion-us-investment-deal-has-exceeded-first-year-targets-says-yousef-al-otaiba/",
    "domain": "thenationalnews.com",
-   "seendate": "20261213T164500Z",
+   "seendate": "20261214T174500Z",
    "sourcecountry": ""
   },
   {
-   "title": "Piyush Goyal says India diversified energy sources helped avert fuel crisis",
-   "url": "http://www.asiabulletin.com/news/279500646/piyush-goyal-says-india-diversified-energy-sources-helped-avert-fuel-crisis",
-   "domain": "asiabulletin.com",
-   "seendate": "20261213T030000Z",
-   "sourcecountry": "China"
+   "title": "Saudi Crown Prince says peace and prosperity must drive investment",
+   "url": "https://www.trend.az/world/4257598.html",
+   "domain": "trend.az",
+   "seendate": "20261214T174500Z",
+   "sourcecountry": "Azerbaijan"
   },
   {
-   "title": "Iran Orders Another Nationwide Shutdown to Deal with Power Shortages",
-   "url": "https://www.breitbart.com/national-security/2026/12/11/iran-orders-another-nationwide-shutdown-to-deal-with-power-shortages/",
-   "domain": "breitbart.com",
-   "seendate": "20261213T030000Z",
-   "sourcecountry": "United States"
+   "title": "Uzi Dayan opposes replacing security chiefs :  You dont hold a fire sale like this  ",
+   "url": "https://www.israelnationalnews.com/news/438643",
+   "domain": "israelnationalnews.com",
+   "seendate": "20261214T174500Z",
+   "sourcecountry": "Israel"
   },
   {
-   "title": "Iraq Prime Minister Pushes Militia Disarmament And Federal Control After US Counter - ISIS Withdrawal - OpEd",
-   "url": "https://www.eurasiareview.com/13122026-iraqs-prime-minister-pushes-militia-disarmament-and-federal-control-after-us-counter-isis-withdrawal-oped/",
-   "domain": "eurasiareview.com",
-   "seendate": "20261213T030000Z",
-   "sourcecountry": "United States"
+   "title": "G20 Summit 2026 : G20 summit : Xi takes swipe at Trump tariffs , calls for US - China cooperation ; top developments",
+   "url": "https://timesofindia.indiatimes.com/world/us/g20-summit-xi-takes-swipe-at-trumps-tariffs-calls-for-us-china-cooperation-top-developments/articleshow/136736030.cms",
+   "domain": "timesofindia.indiatimes.com",
+   "seendate": "20261214T174500Z",
+   "sourcecountry": "India"
   },
   {
-   "title": "Every Oil Shock Like This One Ended With Demand Breaking - And The Fed Just Hiked Into Another",
-   "url": "https://www.zerohedge.com/markets/every-oil-shock-one-ended-demand-breaking-and-fed-just-hiked-another",
-   "domain": "zerohedge.com",
-   "seendate": "20261213T030000Z",
-   "sourcecountry": "United States"
+   "title": "India needs a new resilient supply chain playbook with Japan",
+   "url": "https://www.business-standard.com/opinion/columns/india-needs-a-new-resilient-supply-chain-playbook-with-japan-126121401442_1.html",
+   "domain": "business-standard.com",
+   "seendate": "20261214T174500Z",
+   "sourcecountry": "India"
   },
   {
-   "title": "Daily World Briefing , Dec . 13",
-   "url": "http://www.asiabulletin.com/news/279500638/daily-world-briefing-dec-13",
-   "domain": "asiabulletin.com",
-   "seendate": "20261213T030000Z",
-   "sourcecountry": "China"
+   "title": "Oil prices rise again",
+   "url": "https://banglamirrornews.com/2026/12/14/215978/",
+   "domain": "banglamirrornews.com",
+   "seendate": "20261214T174500Z",
+   "sourcecountry": "United Kingdom"
   },
   {
-   "title": "Gaza doctors save baby delivered from mother killed in Israeli air strike",
-   "url": "https://www.bbc.co.uk/news/articles/c6y4jkvm2lkvo?at_medium=RSS&at_campaign=rss",
+   "title": "Milei to meet Andy Burnham in G20 summit amid tensions over Malvinas",
+   "url": "https://buenosairesherald.com/politics/milei-to-meet-andy-burnham-in-g20-summit-amid-tensions-over-malvinas",
+   "domain": "buenosairesherald.com",
+   "seendate": "20261214T174500Z",
+   "sourcecountry": "Argentina"
+  },
+  {
+   "title": "Israel's new cabinet approves inquiry into 7 October 2023 attack",
+   "url": "https://www.bbc.co.uk/news/articles/cm930evq1nv1o?at_medium=RSS&at_campaign=rss",
    "domain": "bbc.co.uk",
-   "seendate": "20261212T124439Z",
+   "seendate": "20261214T160302Z",
    "sourcecountry": ""
   },
   {
-   "title": "Gaza baby saved by C-section after Israeli airstrike kills mother",
-   "url": "https://www.theguardian.com/world/2026/dec/12/gaza-baby-saved-by-c-section-after-israeli-airstrike-kills-mother",
+   "title": "Israel’s new government approves inquiry into 7 October 2023 attacks",
+   "url": "https://www.theguardian.com/world/2026/dec/14/israel-new-government-approves-inquiry-into-7-october-2023-attacks",
    "domain": "theguardian.com",
-   "seendate": "20261212T163524Z",
+   "seendate": "20261214T140745Z",
    "sourcecountry": ""
   },
   {
-   "title": "Israeli strikes kill 10 in Gaza on Gadi Eisenkot’s first day as PM",
-   "url": "https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in-gaza-on-eisenkots-first-day-as-pm",
+   "title": "UK-made munition apparently used in deadly Saudi airstrike on Yemen",
+   "url": "https://www.theguardian.com/world/2026/dec/14/uk-made-munition-apparently-used-in-deadly-saudi-airstrike-on-yemen",
    "domain": "theguardian.com",
-   "seendate": "20261212T115021Z",
+   "seendate": "20261214T050025Z",
    "sourcecountry": ""
   },
   {
-   "title": "Aston Martin F1 staff quit over deal with Israeli military drone maker Ondas",
-   "url": "https://www.theguardian.com/sport/2026/dec/13/aston-martin-f1-staff-quit-israeli-military-drone-maker-ondas",
-   "domain": "theguardian.com",
-   "seendate": "20261213T080003Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Iran war live: Trump says US ‘may go offensive’ and ‘finish it all off’",
-   "url": "https://www.aljazeera.com/news/liveblog/2026/12/14/iran-war-live-araghchi-urges-talks-houthis-fire-four-missiles-at-marib?traffic_source=rss",
+   "title": "Houthis claim dozens killed in Saudi-led strike on prison",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/15/houthis-claim-dozens-killed-in-saudi-led-strike-on-prison?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261214T000000Z",
+   "seendate": "20261215T003348Z",
    "sourcecountry": ""
   },
   {
-   "title": "U.S. disputes Iran's claim that five oil tankers hit mines and caught fire in the Strait of Hormuz",
-   "url": "https://www.cnbc.com/2026/12/13/iran-strait-of-hormuz-tankers-mine-strikes.html",
+   "title": "Iran war live: Rezaei threatens to hit ‘any location’ used for US attacks",
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/15/iran-war-live-rezaei-threatens-to-hit-any-location-used-for-us-attacks?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261215T000000Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "How do the Houthis keep attacking Saudi Arabia?",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/14/how-do-the-houthis-keep-attacking-saudi-arabia?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261214T212600Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Former politicians to be investigated over Beirut port explosion",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/14/former-politicians-to-be-investigated-over-beirut-port-explosion?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261214T204657Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Yemen coalition launches dozens of attacks on Houthis along Taiz front",
+   "url": "https://www.aljazeera.com/news/2026/12/14/yemen-coalition-launches-dozens-of-attacks-on-houthis-along-taiz-front?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261214T201731Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "'Finish it all up': Trump says U.S. could go on the 'offensive' against Iran",
+   "url": "https://www.cnbc.com/2026/12/14/trump-iran-war-hormuz-oil-.html",
    "domain": "cnbc.com",
-   "seendate": "20261213T211306Z",
+   "seendate": "20261214T184610Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "EU sanctions Iranian cyber unit over fridge sabotage attacks in France",
+   "url": "https://therecord.media/iran-cyberattacks-france-eu",
+   "domain": "therecord.media",
+   "seendate": "20261214T143000Z",
    "sourcecountry": ""
   }
  ]

@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-14T02:20:18+00:00",
+ "fetched_at": "2026-12-15T02:27:21+00:00",
  "source": "data.sec.gov submissions",
  "companies_checked": 57,
  "companies_failed": [
@@ -7,5 +7,28 @@
   "MS"
  ],
  "mismatches": [],
- "filings": []
+ "filings": [
+  {
+   "ticker": "KO",
+   "company": "COCA COLA CO",
+   "cik": 21344,
+   "filing_date": "2026-12-14",
+   "accepted": "2026-12-14T21:38:59.000Z",
+   "accession": "0001552781-26-000573",
+   "items": "5.02,9.01",
+   "url": "https://www.sec.gov/Archives/edgar/data/21344/000155278126000573/e26465_ko-8k.htm",
+   "mentions_ceo": false
+  },
+  {
+   "ticker": "JNJ",
+   "company": "JOHNSON & JOHNSON",
+   "cik": 200406,
+   "filing_date": "2026-12-14",
+   "accepted": "2026-12-14T14:16:17.000Z",
+   "accession": "0000200406-26-000221",
+   "items": "5.02,9.01",
+   "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000221/jnj-20261214.htm",
+   "mentions_ceo": true
+  }
+ ]
 }

@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-14T02:15:12+00:00",
+ "fetched_at": "2026-12-15T02:22:20+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -7,59 +7,192 @@
  },
  "articles": [
   {
-   "title": "Ryanair and Jet2 hit by data breach on 575,000 passengers",
-   "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&at_campaign=rss",
+   "title": "India's biggest airline cancels more than 200 flights after Microsoft outage",
+   "url": "https://www.bbc.co.uk/news/articles/cmlyd4k9gk25o?at_medium=RSS&at_campaign=rss",
    "domain": "bbc.co.uk",
-   "seendate": "20261212T111455Z",
+   "seendate": "20261214T075407Z",
    "sourcecountry": ""
   },
   {
-   "title": "Woolworths suffers $180m hit after cyber-attack as supermarket warns of further losses",
-   "url": "https://www.theguardian.com/business/2026/dec/14/woolworths-suffers-180m-hit-after-cyber-attack-as-supermarket-warns-of-further-losses",
+   "title": "Investment firm AJ Bell latest to be hit by suspected cyber-attack",
+   "url": "https://www.bbc.co.uk/news/articles/c63rgez27zp9o?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261214T175209Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Meta resolves outage after Instagram, Facebook and WhatsApp go down",
+   "url": "https://www.bbc.co.uk/news/articles/ckedq7xpxql7o?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261214T125307Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Hacking of Woolworths and other businesses in Australia – your cyber-attack questions answered live",
+   "url": "https://www.theguardian.com/community/live/2026/dec/15/cyber-attack-australia-woolworths-hack-aus-post-bank-data-breach-ai-your-questions-answered",
    "domain": "theguardian.com",
-   "seendate": "20261214T000150Z",
+   "seendate": "20261215T020526Z",
    "sourcecountry": ""
   },
   {
-   "title": "Woolworths warns of pre-Christmas produce ‘gaps’ as fallout from cyber-attacks continues",
-   "url": "https://www.theguardian.com/business/2026/dec/13/woolworths-warns-of-pre-christmas-produce-gaps-as-fallout-from-cyber-attacks-continues",
+   "title": "Chicken producer Ingham’s warns cyber-attack supply chain disruptions will cost up to $20m",
+   "url": "https://www.theguardian.com/business/2026/dec/15/inghams-chicken-australia-woolworths-cyber-attack-supply-chain-costs",
    "domain": "theguardian.com",
-   "seendate": "20261213T064325Z",
+   "seendate": "20261215T005830Z",
    "sourcecountry": ""
   },
   {
-   "title": "Premier Inn, Gumtree and Jet2 among companies hit by latest cyber-attacks",
-   "url": "https://www.theguardian.com/technology/2026/dec/12/premier-inn-gumtree-jet2-cyber-attacks",
+   "title": "Did Russia really try to hack the UK’s energy network, and how do we know?",
+   "url": "https://www.theguardian.com/uk-news/2026/dec/14/russia-cyber-attack-uk-energy-network-attribution-explainer",
    "domain": "theguardian.com",
-   "seendate": "20261212T112222Z",
+   "seendate": "20261214T153535Z",
    "sourcecountry": ""
   },
   {
-   "title": "Anthony Albanese tells AI business leaders they must be a solution to cyber-attacks, ‘not an accelerant’",
-   "url": "https://www.theguardian.com/world/2026/dec/13/anthony-albanese-tells-ai-business-leaders-they-must-be-a-solution-to-cyber-attacks-not-an-accelerant",
+   "title": "UK accuses Russia of launching major cyber-attack on energy sector",
+   "url": "https://www.theguardian.com/technology/2026/dec/14/uk-accuses-russia-of-launching-major-cyber-attack-on-energy-sector",
    "domain": "theguardian.com",
-   "seendate": "20261213T034604Z",
+   "seendate": "20261214T080506Z",
    "sourcecountry": ""
   },
   {
-   "title": "Maryland declares state of emergency as cyber-attacks affect government websites across US",
-   "url": "https://www.theguardian.com/us-news/2026/dec/11/maryland-ai-emergency-wes-moore",
+   "title": "Microsoft outages cancel flights in India and disrupt range of services in Europe",
+   "url": "https://www.theguardian.com/technology/2026/dec/14/microsoft-outages-cancel-india-flights-disrupt-europe-services",
    "domain": "theguardian.com",
-   "seendate": "20261212T031327Z",
+   "seendate": "20261214T182654Z",
    "sourcecountry": ""
   },
   {
-   "title": "EVE Online data breach exposes players' real-world identities",
-   "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+   "title": "AJ Bell investment platform says customers’ data accessed in cyber-attack",
+   "url": "https://www.theguardian.com/business/2026/dec/14/aj-bell-investment-platform-cyber-attack-hack-hargreaves-lansdown",
+   "domain": "theguardian.com",
+   "seendate": "20261214T124501Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Instagram, Facebook, WhatsApp restored after a widespread outage hit users",
+   "url": "https://www.aljazeera.com/economy/2026/12/14/instagram-facebook-whatsapp-restored-after-a-widespread-outage-hit-users?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261214T190056Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "India's largest airline cancels hundreds of flights amid global Microsoft outage",
+   "url": "https://www.cnbc.com/2026/12/14/india-indigo-flights-cancelled-microsoft-outage.html",
+   "domain": "cnbc.com",
+   "seendate": "20261214T085727Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Meta outage disrupts Instagram, Facebook and WhatsApp",
+   "url": "https://www.cnbc.com/2026/12/14/facebook-instagram-down-meta-outage.html",
+   "domain": "cnbc.com",
+   "seendate": "20261214T130819Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "UK says Russia ‘almost certainly’ behind energy cyberattack",
+   "url": "https://www.cnbc.com/2026/12/14/uk-cyberattack-russia-energy.html",
+   "domain": "cnbc.com",
+   "seendate": "20261214T150011Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "AI giants urged to deliver cyber-attacks ‘solution’ as world leaders arrive for G20",
+   "url": "https://www.theguardian.com/us-news/2026/dec/13/ai-leaders-g20-meeting-miami-cyberattacks",
+   "domain": "theguardian.com",
+   "seendate": "20261214T120022Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "How ‘FSB Centre 16’ has escalated Russian cyber-attacks against the UK",
+   "url": "https://www.theguardian.com/technology/2026/dec/14/fsb-centre-16-russian-cyber-attacks-uk-hybrid-conflict",
+   "domain": "theguardian.com",
+   "seendate": "20261214T074112Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Kazu ransomware suspect arrested in Morocco after US, New Zealand take down infrastructure",
+   "url": "https://therecord.media/ransomware-kazu-morocco-arrest",
+   "domain": "therecord.media",
+   "seendate": "20261214T200000Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "International law enforcement maneuver takes down Akira ransomware gang",
+   "url": "https://therecord.media/akira-ransomware-takedown",
+   "domain": "therecord.media",
+   "seendate": "20261214T170900Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Moscow film school suspends instructor after hackers expose sexual harassment allegations",
+   "url": "https://therecord.media/moscow-film-school-suspens-instructor-hack-sexual-harassment",
+   "domain": "therecord.media",
+   "seendate": "20261214T144500Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Hackers poison Popup Maker plugin feed to backdoor WordPress websites",
+   "url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
    "domain": "bleepingcomputer.com",
-   "seendate": "20261212T175056Z",
+   "seendate": "20261214T215654Z",
    "sourcecountry": ""
   },
   {
-   "title": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
-   "url": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/",
+   "title": "Official Windows Mailbird installer compromised to push malware",
+   "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
    "domain": "bleepingcomputer.com",
-   "seendate": "20261212T151654Z",
+   "seendate": "20261214T205949Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Critical Python fastcore flaw unpatched 5 months after disclosure",
+   "url": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261214T193222Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Akira ransomware disrupted in global takedown of 300 servers, domains",
+   "url": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261214T163617Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Microsoft 365 flaw let hackers spoof 100+ brands in phishing emails",
+   "url": "https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261214T140456Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Deloitte discloses data breach affecting employee payroll info",
+   "url": "https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261214T104007Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "AI Hackers Exploit Microsoft Flaw to Breach NASA, US Government Agencies",
+   "url": "https://decrypt.co/385072/ai-hackers-exploit-microsoft-flaw-breach-nasa-government",
+   "domain": "decrypt.co",
+   "seendate": "20261214T170654Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Morning Minute: Washington Turns AI on the Hackers",
+   "url": "https://decrypt.co/385046/morning-minute-washington-turns-ai-on-the-hackers",
+   "domain": "decrypt.co",
+   "seendate": "20261214T130328Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Fake GTA 6 PC Ports Are Spreading Crypto-Stealing Malware",
+   "url": "https://decrypt.co/385044/fake-gta-6-pc-ports-are-spreading-crypto-stealing-malware",
+   "domain": "decrypt.co",
+   "seendate": "20261214T122045Z",
    "sourcecountry": ""
   },
   {

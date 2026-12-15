@@ -1,26 +1,19 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 12,
+ "headlines": 14,
  "candidates": [],
  "notes": [
   {
-   "title": "Iraq‑Kurdish oil revenue sharing talks stall",
-   "region": "iraq",
-   "event_type": "talks",
-   "url": "https://www.thenationalnews.com/news/mena/2026/12/13/five-hours-no-deal-iraq-kurdish-talks-stall-as-al-zaidi-sets-conditions-for-sharing-oil-money/",
-   "sites": 1
-  },
-  {
-   "title": "Iran orders nationwide power shutdown amid shortages",
+   "title": "EU imposes sanctions on Iranian cyber unit over France attacks",
    "region": "iran",
-   "event_type": "other",
-   "url": "https://www.breitbart.com/national-security/2026/12/11/iran-orders-another-nationwide-shutdown-to-deal-with-power-shortages/",
+   "event_type": "sanctions",
+   "url": "https://therecord.media/iran-cyberattacks-france-eu",
    "sites": 1
   }
  ],
- "rejected": 3,
+ "rejected": 4,
  "error": "",
  "provider": "groq"
 }

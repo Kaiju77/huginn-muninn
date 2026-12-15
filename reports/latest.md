@@ -1,4 +1,4 @@
-# Daily market brief, 2026-12-14
+# Daily market brief, 2026-12-15
 
 _Historical base rates and headlines. Not a forecast or advice. You make the decisions._
 
@@ -9,7 +9,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 | Brent | 2026-12-08 | 101.36 USD/barrel | +6.5% | +3.1% | **larger than 98% of days** |
 | WTI | 2026-12-08 | 84.21 USD/barrel | +0.8% | -2.9% | normal |
 | Henry Hub gas | 2026-12-08 | 3.09 USD/MMBtu | +21.7% | -1.6% | **larger than 99% of days** |
-| USD/NOK | 2026-12-11 | 9.9131 NOK per USD | +1.1% | -0.4% | larger than 89% of days |
+| USD/NOK | 2026-12-14 | 10.0144 NOK per USD | +1.0% | +1.3% | larger than 88% of days |
 
 EIA publishes a few days late, so the latest close can be several days old.
 
@@ -34,7 +34,7 @@ Source: https://www.ibtimes.com.au/iran-strait-hormuz-prewar-status-shipping-con
 - 20 trading days: in 18 comparable events, Henry Hub gas rose in 5 (28%, 95% CI 12-51%). Median -3.9%, range -40.1% to +49.6%. Baseline: 376 non-overlapping 20-day windows, 187 rose (50%, 95% CI 45-55%), median +0.0%, range -82.4% to +408.6%.
 - 60 trading days: in 18 comparable events, Henry Hub gas rose in 10 (56%, 95% CI 34-75%). Median +0.3%, range -20.7% to +78.9%. Baseline: 125 non-overlapping 60-day windows, 60 rose (48%, 95% CI 39-57%), median -2.4%, range -53.8% to +80.0%.
 
-**USD/NOK**: 21 trading days since the news, +4.0% since then. After comparable past events:
+**USD/NOK**: 22 trading days since the news, +5.1% since then. After comparable past events:
 - 5 trading days: in 21 comparable events, USD/NOK rose in 16 (76%, 95% CI 55-89%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2318 non-overlapping 5-day windows, 1150 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
 - 20 trading days: in 21 comparable events, USD/NOK rose in 10 (48%, 95% CI 28-68%). Median -0.1%, range -4.3% to +4.7%. Baseline: 579 non-overlapping 20-day windows, 298 rose (51%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
 - 60 trading days: in 21 comparable events, USD/NOK rose in 11 (52%, 95% CI 32-72%). Median +1.1%, range -6.4% to +20.4%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
@@ -58,52 +58,65 @@ Source: https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in
 - 20 trading days: in 18 comparable events, Henry Hub gas rose in 5 (28%, 95% CI 12-51%). Median -3.9%, range -40.1% to +49.6%. Baseline: 376 non-overlapping 20-day windows, 187 rose (50%, 95% CI 45-55%), median +0.0%, range -82.4% to +408.6%.
 - 60 trading days: in 18 comparable events, Henry Hub gas rose in 10 (56%, 95% CI 34-75%). Median +0.3%, range -20.7% to +78.9%. Baseline: 125 non-overlapping 60-day windows, 60 rose (48%, 95% CI 39-57%), median -2.4%, range -53.8% to +80.0%.
 
-**USD/NOK**: 0 trading days since the news, +0.0% since then. After comparable past events:
+**USD/NOK**: 1 trading days since the news, +1.0% since then. After comparable past events:
 - 5 trading days: in 22 comparable events, USD/NOK rose in 17 (77%, 95% CI 57-90%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2318 non-overlapping 5-day windows, 1150 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
 - 20 trading days: in 22 comparable events, USD/NOK rose in 11 (50%, 95% CI 31-69%). Median +0.3%, range -4.3% to +4.7%. Baseline: 579 non-overlapping 20-day windows, 298 rose (51%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
 - 60 trading days: in 21 comparable events, USD/NOK rose in 11 (52%, 95% CI 32-72%). Median +1.1%, range -6.4% to +20.4%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 12 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 14 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
-No new conflict escalation found today.
+**Possible new events (need your approval):**
+
+- `c-20261215-iran`: [EU sanctions Iranian cyber unit over fridge sabotage attacks in France](https://therecord.media/iran-cyberattacks-france-eu) (4 sites, may belong to episode 2026-hormuz-gulf-1112)
+
+To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
 
 **Also noted** (not conflict escalations, so no base rates yet):
 
-- Iraq‑Kurdish oil revenue sharing talks stall (talks, iraq, [source](https://www.thenationalnews.com/news/mena/2026/12/13/five-hours-no-deal-iraq-kurdish-talks-stall-as-al-zaidi-sets-conditions-for-sharing-oil-money/))
-- Iran orders nationwide power shutdown amid shortages (other, iran, [source](https://www.breitbart.com/national-security/2026/12/11/iran-orders-another-nationwide-shutdown-to-deal-with-power-shortages/))
+- EU imposes sanctions on Iranian cyber unit over France attacks (sanctions, iran, [source](https://therecord.media/iran-cyberattacks-france-eu))
 
 ## CEO exits
 
 No headline today about a CEO leaving a large listed company.
 
-No 8-K item 5.02 filing from these companies in the last 3 days.
+**Filed with the SEC (8-K item 5.02: an officer or director leaves or joins; a person reads the filing):**
+
+- [JOHNSON &amp; JOHNSON, 8-K filed 2026-12-14](https://www.sec.gov/Archives/edgar/data/200406/000020040626000221/jnj-20261214.htm) (JNJ): names the chief executive
+
+Other officer or director filings: KO (2026-12-14)
+
+After comparable sudden CEO exits: higher than SPY after 20 days: 10 of 21 (48%, 95% CI 28-68%); first day median +0.6%, range -4.2% to +22.9%; back at the pre-news price within 60 days: 7 of 9 (78%, 95% CI 45-94%). Historical, not a forecast.
 
 ## Tech and security
 
 **Tech and security headlines (check the headline; a person decides):**
 
-- [Woolworths suffers $180m hit after cyber-attack as supermarket warns of further losses](https://www.theguardian.com/business/2026/dec/14/woolworths-suffers-180m-hit-after-cyber-attack-as-supermarket-warns-of-further-losses) (theguardian.com)
-- [What Are Hash-Based Signatures? Crypto's Back-to-Basics Quantum Fix](https://decrypt.co/resources/what-are-hash-based-signatures-cryptos-back-to-basics-quantum-fix) (decrypt.co)
-- [Woolworths warns of pre-Christmas produce ‘gaps’ as fallout from cyber-attacks continues](https://www.theguardian.com/business/2026/dec/13/woolworths-warns-of-pre-christmas-produce-gaps-as-fallout-from-cyber-attacks-continues) (theguardian.com)
-- [Anthony Albanese tells AI business leaders they must be a solution to cyber-attacks, ‘not an accelerant’](https://www.theguardian.com/world/2026/dec/13/anthony-albanese-tells-ai-business-leaders-they-must-be-a-solution-to-cyber-attacks-not-an-accelerant) (theguardian.com)
-- [EVE Online data breach exposes players' real-world identities](https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/) (bleepingcomputer.com)
-- [AI-powered cyberattacks can be disrupted by Tetris, Breakout](https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/) (bleepingcomputer.com)
+- [Hacking of Woolworths and other businesses in Australia – your cyber-attack questions answered live](https://www.theguardian.com/community/live/2026/dec/15/cyber-attack-australia-woolworths-hack-aus-post-bank-data-breach-ai-your-questions-answered) (theguardian.com)
+- [Chicken producer Ingham’s warns cyber-attack supply chain disruptions will cost up to $20m](https://www.theguardian.com/business/2026/dec/15/inghams-chicken-australia-woolworths-cyber-attack-supply-chain-costs) (theguardian.com)
+- [Hackers poison Popup Maker plugin feed to backdoor WordPress websites](https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/) (bleepingcomputer.com)
+- [Official Windows Mailbird installer compromised to push malware](https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/) (bleepingcomputer.com)
+- [Kazu ransomware suspect arrested in Morocco after US, New Zealand take down infrastructure](https://therecord.media/ransomware-kazu-morocco-arrest) (therecord.media)
+- [Critical Python fastcore flaw unpatched 5 months after disclosure](https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/) (bleepingcomputer.com)
+- [Instagram, Facebook, WhatsApp restored after a widespread outage hit users](https://www.aljazeera.com/economy/2026/12/14/instagram-facebook-whatsapp-restored-after-a-widespread-outage-hit-users?traffic_source=rss) (aljazeera.com)
+- [Microsoft outages cancel flights in India and disrupt range of services in Europe](https://www.theguardian.com/technology/2026/dec/14/microsoft-outages-cancel-india-flights-disrupt-europe-services) (theguardian.com)
+- [Investment firm AJ Bell latest to be hit by suspected cyber-attack](https://www.bbc.co.uk/news/articles/c63rgez27zp9o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
+- [International law enforcement maneuver takes down Akira ransomware gang](https://therecord.media/akira-ransomware-takedown) (therecord.media)
 
 Base rates for tech and security shocks are not published yet.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-14 02:15 UTC, covering the previous 36 hours.
+Fetched 2026-12-15 02:22 UTC, covering the previous 36 hours.
 
-- [Iran war live: Trump says US ‘may go offensive’ and ‘finish it all off’](https://www.aljazeera.com/news/liveblog/2026/12/14/iran-war-live-araghchi-urges-talks-houthis-fire-four-missiles-at-marib?traffic_source=rss) (aljazeera.com)
-- [U.S. disputes Iran's claim that five oil tankers hit mines and caught fire in the Strait of Hormuz](https://www.cnbc.com/2026/12/13/iran-strait-of-hormuz-tankers-mine-strikes.html) (cnbc.com)
-- [Eisenkot announces an Israeli inquiry into Oct . 7 security failures , and other Mideast news](https://www.whec.com/ap-top-news/eisenkot-announces-an-israeli-inquiry-into-oct-7-security-failures-and-other-mideast-news/) (whec.com)
-- [Holiday delivery costs rise due to fuel surcharges and steeper free shipping thresholds](https://abc7.com/story/holiday-delivery-costs-rise-due-fuel-surcharges-steeper-free-shipping-thresholds/20157355/) (abc7.com)
-- [Houthis blame Saudi forces for deadly prison strike](http://www.bangladeshsun.com/news/279500153/houthis-blame-saudi-forces-for-deadly-prison-strike) (bangladeshsun.com)
-- [Five hours , no deal : Iraq - Kurdish talks stall as Al Zaidi sets conditions for sharing oil money](https://www.thenationalnews.com/news/mena/2026/12/13/five-hours-no-deal-iraq-kurdish-talks-stall-as-al-zaidi-sets-conditions-for-sharing-oil-money/) (thenationalnews.com)
-- [Aston Martin F1 staff quit over deal with Israeli military drone maker Ondas](https://www.theguardian.com/sport/2026/dec/13/aston-martin-f1-staff-quit-israeli-military-drone-maker-ondas) (theguardian.com)
-- [Piyush Goyal says India diversified energy sources helped avert fuel crisis](http://www.asiabulletin.com/news/279500646/piyush-goyal-says-india-diversified-energy-sources-helped-avert-fuel-crisis) (asiabulletin.com)
+- [Houthis claim dozens killed in Saudi-led strike on prison](https://www.aljazeera.com/video/newsfeed/2026/12/15/houthis-claim-dozens-killed-in-saudi-led-strike-on-prison?traffic_source=rss) (aljazeera.com)
+- [Iran war live: Rezaei threatens to hit ‘any location’ used for US attacks](https://www.aljazeera.com/news/liveblog/2026/12/15/iran-war-live-rezaei-threatens-to-hit-any-location-used-for-us-attacks?traffic_source=rss) (aljazeera.com)
+- [How do the Houthis keep attacking Saudi Arabia?](https://www.aljazeera.com/video/newsfeed/2026/12/14/how-do-the-houthis-keep-attacking-saudi-arabia?traffic_source=rss) (aljazeera.com)
+- [Former politicians to be investigated over Beirut port explosion](https://www.aljazeera.com/video/newsfeed/2026/12/14/former-politicians-to-be-investigated-over-beirut-port-explosion?traffic_source=rss) (aljazeera.com)
+- [Yemen coalition launches dozens of attacks on Houthis along Taiz front](https://www.aljazeera.com/news/2026/12/14/yemen-coalition-launches-dozens-of-attacks-on-houthis-along-taiz-front?traffic_source=rss) (aljazeera.com)
+- ['Finish it all up': Trump says U.S. could go on the 'offensive' against Iran](https://www.cnbc.com/2026/12/14/trump-iran-war-hormuz-oil-.html) (cnbc.com)
+- [Iran claims drone attack on air base in Kuwait used by US forces , and other Mideast news – WTOP News](https://wtop.com/national/2026/12/iran-claims-drone-attack-on-air-base-in-kuwait-used-by-the-u-s-military-and-other-mideast-news/) (wtop.com)
+- [UAE $1 . 4 trillion US investment deal has exceeded first - year targets , says Yousef Al Otaiba](https://www.thenationalnews.com/news/uae/2026/12/14/uaes-14-trillion-us-investment-deal-has-exceeded-first-year-targets-says-yousef-al-otaiba/) (thenationalnews.com)
 
 Headlines from the same day are context. They do not prove why a price moved.
