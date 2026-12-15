@@ -17,7 +17,7 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 
 ## Next
 
-PLAN item 7 (self-check, rule-based trust) is designed in PLAN.md (7a-7d); waiting on Kai's decision 7-1 (the "beat the baseline" test), then 7a+7b go to Codex Astra 6.3. Check the 6a, 6b, 6c and 5b-1 TESTING-NOTES lines after the next daily run (`data/news/tech.json`, `data/news/sec_8k.json`, `data/events/tech-shock-defillama.csv`, `reports/crypto-hack-comparison.md`, `reports/tech-shock.md`); the tech-shock report stays off the public site until Kai has tested it. Codex's sandbox still cannot write git: build in a separate clone and import its bundle. Browser checks for 5a and the Streamlit page are still open.
+PLAN item 7 (self-check, rule-based trust) is designed in PLAN.md (7a-7d); Kai chose the strict test (7-1, 15 December). 7a+7b are a heavy build for Codex Astra 6.3, but the Codex allowance is spent until 19 December 10:40: start them then (the brief: the 7a and 7b design, files scorecard.py, scripts/scorecard.py, predictions.py, prediction_log.py, the daily workflow, tests). 7c needs 7a's `data/scorecard.json`, so it waits too. Check the 6a, 6b, 6c and 5b-1 TESTING-NOTES lines after the next daily run (`data/news/tech.json`, `data/news/sec_8k.json`, `data/events/tech-shock-defillama.csv`, `reports/crypto-hack-comparison.md`, `reports/tech-shock.md`); the tech-shock report stays off the public site until Kai has tested it. Codex's sandbox still cannot write git: build in a separate clone and import its bundle. Browser checks for 5a and the Streamlit page are still open.
 
 ## Known loose ends
 
