@@ -37,6 +37,7 @@ Kai, for his own decisions. The public site is a portfolio piece framed as "hist
 - **2026-12-13:** the tool improves by rule-based trust: categories, assets and horizons that have not beaten the baseline out of sample are marked and ranked lower; nothing is fitted to past outcomes. It grows mainly by more data (rule-based case lists). A fitted model may come later, once there is enough data.
 
 - **2026-12-13:** wider data coverage (PLAN item 6) comes before the self-check (item 7).
+- **2026-12-15:** a figure is marked "beat the baseline" only by the strict test: the Brier-difference interval corrected for the number of scorecard cells (Bonferroni) lies wholly below 0. Few or no figures will earn the mark for a long time (PLAN 7-1).
 
 - **2026-12-13:** new free sources approved for item 6: tech, security and crypto news feeds; SEC EDGAR filings (contact email of Kai's choice, kept as the repo secret `EDGAR_CONTACT`); DeFiLlama's public hacks data.
 - **2026-12-13:** the daily brief's "Tech and security" section shows headlines only; the tech-shock base rates (Bitcoin, cybersecurity, Nasdaq) stay out of the public brief until Kai has tested the tech-shock report (switch `TECH_FIGURES_IN_BRIEF`).
