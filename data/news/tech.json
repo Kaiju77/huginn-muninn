@@ -1,18 +1,11 @@
 {
- "fetched_at": "2026-12-15T02:22:20+00:00",
+ "fetched_at": "2026-12-15T08:07:32+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
   "feeds": 15
  },
  "articles": [
-  {
-   "title": "India's biggest airline cancels more than 200 flights after Microsoft outage",
-   "url": "https://www.bbc.co.uk/news/articles/cmlyd4k9gk25o?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261214T075407Z",
-   "sourcecountry": ""
-  },
   {
    "title": "Investment firm AJ Bell latest to be hit by suspected cyber-attack",
    "url": "https://www.bbc.co.uk/news/articles/c63rgez27zp9o?at_medium=RSS&at_campaign=rss",
@@ -28,24 +21,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "Hacking of Woolworths and other businesses in Australia – your cyber-attack questions answered live",
-   "url": "https://www.theguardian.com/community/live/2026/dec/15/cyber-attack-australia-woolworths-hack-aus-post-bank-data-breach-ai-your-questions-answered",
-   "domain": "theguardian.com",
-   "seendate": "20261215T020526Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Chicken producer Ingham’s warns cyber-attack supply chain disruptions will cost up to $20m",
+   "title": "Cyber-attacks affect NSW police website, Tafe and Legal Aid as hacking crisis continues",
    "url": "https://www.theguardian.com/business/2026/dec/15/inghams-chicken-australia-woolworths-cyber-attack-supply-chain-costs",
    "domain": "theguardian.com",
-   "seendate": "20261215T005830Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Did Russia really try to hack the UK’s energy network, and how do we know?",
-   "url": "https://www.theguardian.com/uk-news/2026/dec/14/russia-cyber-attack-uk-energy-network-attribution-explainer",
-   "domain": "theguardian.com",
-   "seendate": "20261214T153535Z",
+   "seendate": "20261215T065002Z",
    "sourcecountry": ""
   },
   {
@@ -70,10 +49,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "Instagram, Facebook, WhatsApp restored after a widespread outage hit users",
-   "url": "https://www.aljazeera.com/economy/2026/12/14/instagram-facebook-whatsapp-restored-after-a-widespread-outage-hit-users?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261214T190056Z",
+   "title": "Did Russia really try to hack the UK’s energy network, and how do we know?",
+   "url": "https://www.theguardian.com/uk-news/2026/dec/14/russia-cyber-attack-uk-energy-network-attribution-explainer",
+   "domain": "theguardian.com",
+   "seendate": "20261214T153535Z",
    "sourcecountry": ""
   },
   {
@@ -88,13 +67,6 @@
    "url": "https://www.cnbc.com/2026/12/14/facebook-instagram-down-meta-outage.html",
    "domain": "cnbc.com",
    "seendate": "20261214T130819Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "UK says Russia ‘almost certainly’ behind energy cyberattack",
-   "url": "https://www.cnbc.com/2026/12/14/uk-cyberattack-russia-energy.html",
-   "domain": "cnbc.com",
-   "seendate": "20261214T150011Z",
    "sourcecountry": ""
   },
   {
@@ -130,6 +102,13 @@
    "url": "https://therecord.media/moscow-film-school-suspens-instructor-hack-sexual-harassment",
    "domain": "therecord.media",
    "seendate": "20261214T144500Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Barnes & Noble discloses data breach exposing customer info",
+   "url": "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261215T072912Z",
    "sourcecountry": ""
   },
   {

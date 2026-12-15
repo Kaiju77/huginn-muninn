@@ -65,17 +65,18 @@ Source: https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 14 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 6 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
 - `c-20261215-iran`: [EU sanctions Iranian cyber unit over fridge sabotage attacks in France](https://therecord.media/iran-cyberattacks-france-eu) (4 sites, may belong to episode 2026-hormuz-gulf-1112)
+- `c-20261215-israel`: [Israel’s new government approves inquiry into 7 October 2023 attacks](https://www.theguardian.com/world/2026/dec/14/israel-new-government-approves-inquiry-into-7-october-2023-attacks) (3 sites, may belong to episode 2026-gaza-1211)
 
 To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
 
 **Also noted** (not conflict escalations, so no base rates yet):
 
-- EU imposes sanctions on Iranian cyber unit over France attacks (sanctions, iran, [source](https://therecord.media/iran-cyberattacks-france-eu))
+- EU imposes sanctions on Iranian cyber unit over sabotage (sanctions, iran, [source](https://therecord.media/iran-cyberattacks-france-eu))
 
 ## CEO exits
 
@@ -93,30 +94,28 @@ After comparable sudden CEO exits: higher than SPY after 20 days: 10 of 21 (48%,
 
 **Tech and security headlines (check the headline; a person decides):**
 
-- [Hacking of Woolworths and other businesses in Australia – your cyber-attack questions answered live](https://www.theguardian.com/community/live/2026/dec/15/cyber-attack-australia-woolworths-hack-aus-post-bank-data-breach-ai-your-questions-answered) (theguardian.com)
-- [Chicken producer Ingham’s warns cyber-attack supply chain disruptions will cost up to $20m](https://www.theguardian.com/business/2026/dec/15/inghams-chicken-australia-woolworths-cyber-attack-supply-chain-costs) (theguardian.com)
+- [Barnes &amp; Noble discloses data breach exposing customer info](https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/) (bleepingcomputer.com)
+- [Cyber-attacks affect NSW police website, Tafe and Legal Aid as hacking crisis continues](https://www.theguardian.com/business/2026/dec/15/inghams-chicken-australia-woolworths-cyber-attack-supply-chain-costs) (theguardian.com)
 - [Hackers poison Popup Maker plugin feed to backdoor WordPress websites](https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/) (bleepingcomputer.com)
 - [Official Windows Mailbird installer compromised to push malware](https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/) (bleepingcomputer.com)
 - [Kazu ransomware suspect arrested in Morocco after US, New Zealand take down infrastructure](https://therecord.media/ransomware-kazu-morocco-arrest) (therecord.media)
 - [Critical Python fastcore flaw unpatched 5 months after disclosure](https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/) (bleepingcomputer.com)
-- [Instagram, Facebook, WhatsApp restored after a widespread outage hit users](https://www.aljazeera.com/economy/2026/12/14/instagram-facebook-whatsapp-restored-after-a-widespread-outage-hit-users?traffic_source=rss) (aljazeera.com)
 - [Microsoft outages cancel flights in India and disrupt range of services in Europe](https://www.theguardian.com/technology/2026/dec/14/microsoft-outages-cancel-india-flights-disrupt-europe-services) (theguardian.com)
 - [Investment firm AJ Bell latest to be hit by suspected cyber-attack](https://www.bbc.co.uk/news/articles/c63rgez27zp9o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
 - [International law enforcement maneuver takes down Akira ransomware gang](https://therecord.media/akira-ransomware-takedown) (therecord.media)
+- [AI Hackers Exploit Microsoft Flaw to Breach NASA, US Government Agencies](https://decrypt.co/385072/ai-hackers-exploit-microsoft-flaw-breach-nasa-government) (decrypt.co)
 
 Base rates for tech and security shocks are not published yet.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-15 02:22 UTC, covering the previous 36 hours.
+Fetched 2026-12-15 08:07 UTC, covering the previous 36 hours.
 
-- [Houthis claim dozens killed in Saudi-led strike on prison](https://www.aljazeera.com/video/newsfeed/2026/12/15/houthis-claim-dozens-killed-in-saudi-led-strike-on-prison?traffic_source=rss) (aljazeera.com)
-- [Iran war live: Rezaei threatens to hit ‘any location’ used for US attacks](https://www.aljazeera.com/news/liveblog/2026/12/15/iran-war-live-rezaei-threatens-to-hit-any-location-used-for-us-attacks?traffic_source=rss) (aljazeera.com)
-- [How do the Houthis keep attacking Saudi Arabia?](https://www.aljazeera.com/video/newsfeed/2026/12/14/how-do-the-houthis-keep-attacking-saudi-arabia?traffic_source=rss) (aljazeera.com)
-- [Former politicians to be investigated over Beirut port explosion](https://www.aljazeera.com/video/newsfeed/2026/12/14/former-politicians-to-be-investigated-over-beirut-port-explosion?traffic_source=rss) (aljazeera.com)
-- [Yemen coalition launches dozens of attacks on Houthis along Taiz front](https://www.aljazeera.com/news/2026/12/14/yemen-coalition-launches-dozens-of-attacks-on-houthis-along-taiz-front?traffic_source=rss) (aljazeera.com)
+- [Israel strikes Lebanon in first attack under new Eisenkot government](https://www.aljazeera.com/news/2026/12/15/israel-strikes-lebanon-in-first-attack-under-new-eisenkot-government?traffic_source=rss) (aljazeera.com)
 - ['Finish it all up': Trump says U.S. could go on the 'offensive' against Iran](https://www.cnbc.com/2026/12/14/trump-iran-war-hormuz-oil-.html) (cnbc.com)
-- [Iran claims drone attack on air base in Kuwait used by US forces , and other Mideast news – WTOP News](https://wtop.com/national/2026/12/iran-claims-drone-attack-on-air-base-in-kuwait-used-by-the-u-s-military-and-other-mideast-news/) (wtop.com)
-- [UAE $1 . 4 trillion US investment deal has exceeded first - year targets , says Yousef Al Otaiba](https://www.thenationalnews.com/news/uae/2026/12/14/uaes-14-trillion-us-investment-deal-has-exceeded-first-year-targets-says-yousef-al-otaiba/) (thenationalnews.com)
+- [Israel's new cabinet approves inquiry into 7 October 2023 attack](https://www.bbc.co.uk/news/articles/cm930evq1nv1o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
+- [EU sanctions Iranian cyber unit over fridge sabotage attacks in France](https://therecord.media/iran-cyberattacks-france-eu) (therecord.media)
+- [Israel’s new government approves inquiry into 7 October 2023 attacks](https://www.theguardian.com/world/2026/dec/14/israel-new-government-approves-inquiry-into-7-october-2023-attacks) (theguardian.com)
+- [UK-made munition apparently used in deadly Saudi airstrike on Yemen](https://www.theguardian.com/world/2026/dec/14/uk-made-munition-apparently-used-in-deadly-saudi-airstrike-on-yemen) (theguardian.com)
 
 Headlines from the same day are context. They do not prove why a price moved.

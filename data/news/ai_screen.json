@@ -2,18 +2,18 @@
  "date": "2026-12-15",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 14,
+ "headlines": 6,
  "candidates": [],
  "notes": [
   {
-   "title": "EU imposes sanctions on Iranian cyber unit over France attacks",
+   "title": "EU imposes sanctions on Iranian cyber unit over sabotage",
    "region": "iran",
    "event_type": "sanctions",
    "url": "https://therecord.media/iran-cyberattacks-france-eu",
    "sites": 1
   }
  ],
- "rejected": 4,
+ "rejected": 2,
  "error": "",
  "provider": "groq"
 }

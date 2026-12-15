@@ -1,81 +1,11 @@
 {
- "fetched_at": "2026-12-15T02:22:21+00:00",
+ "fetched_at": "2026-12-15T08:07:32+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
-  "gdelt": "ok",
+  "gdelt": "failed",
   "feeds": 15
  },
  "articles": [
-  {
-   "title": "The Latest : World leaders begin first session of G20 summit",
-   "url": "https://www.news4jax.com/news/politics/2026/12/14/the-latest-trump-will-host-g20-leaders-at-his-resorts-with-some-notable-names-left-off-guest-list/",
-   "domain": "news4jax.com",
-   "seendate": "20261214T174500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Holiday shipping costs rise as free delivery minimums climb",
-   "url": "https://www.ktiv.com/2026/12/14/why-online-shoppers-may-have-spend-more-free-shipping-this-holiday-season/",
-   "domain": "ktiv.com",
-   "seendate": "20261214T174500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Iran claims drone attack on air base in Kuwait used by US forces , and other Mideast news – WTOP News",
-   "url": "https://wtop.com/national/2026/12/iran-claims-drone-attack-on-air-base-in-kuwait-used-by-the-u-s-military-and-other-mideast-news/",
-   "domain": "wtop.com",
-   "seendate": "20261214T174500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "UAE $1 . 4 trillion US investment deal has exceeded first - year targets , says Yousef Al Otaiba",
-   "url": "https://www.thenationalnews.com/news/uae/2026/12/14/uaes-14-trillion-us-investment-deal-has-exceeded-first-year-targets-says-yousef-al-otaiba/",
-   "domain": "thenationalnews.com",
-   "seendate": "20261214T174500Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Saudi Crown Prince says peace and prosperity must drive investment",
-   "url": "https://www.trend.az/world/4257598.html",
-   "domain": "trend.az",
-   "seendate": "20261214T174500Z",
-   "sourcecountry": "Azerbaijan"
-  },
-  {
-   "title": "Uzi Dayan opposes replacing security chiefs :  You dont hold a fire sale like this  ",
-   "url": "https://www.israelnationalnews.com/news/438643",
-   "domain": "israelnationalnews.com",
-   "seendate": "20261214T174500Z",
-   "sourcecountry": "Israel"
-  },
-  {
-   "title": "G20 Summit 2026 : G20 summit : Xi takes swipe at Trump tariffs , calls for US - China cooperation ; top developments",
-   "url": "https://timesofindia.indiatimes.com/world/us/g20-summit-xi-takes-swipe-at-trumps-tariffs-calls-for-us-china-cooperation-top-developments/articleshow/136736030.cms",
-   "domain": "timesofindia.indiatimes.com",
-   "seendate": "20261214T174500Z",
-   "sourcecountry": "India"
-  },
-  {
-   "title": "India needs a new resilient supply chain playbook with Japan",
-   "url": "https://www.business-standard.com/opinion/columns/india-needs-a-new-resilient-supply-chain-playbook-with-japan-126121401442_1.html",
-   "domain": "business-standard.com",
-   "seendate": "20261214T174500Z",
-   "sourcecountry": "India"
-  },
-  {
-   "title": "Oil prices rise again",
-   "url": "https://banglamirrornews.com/2026/12/14/215978/",
-   "domain": "banglamirrornews.com",
-   "seendate": "20261214T174500Z",
-   "sourcecountry": "United Kingdom"
-  },
-  {
-   "title": "Milei to meet Andy Burnham in G20 summit amid tensions over Malvinas",
-   "url": "https://buenosairesherald.com/politics/milei-to-meet-andy-burnham-in-g20-summit-amid-tensions-over-malvinas",
-   "domain": "buenosairesherald.com",
-   "seendate": "20261214T174500Z",
-   "sourcecountry": "Argentina"
-  },
   {
    "title": "Israel's new cabinet approves inquiry into 7 October 2023 attack",
    "url": "https://www.bbc.co.uk/news/articles/cm930evq1nv1o?at_medium=RSS&at_campaign=rss",
@@ -98,38 +28,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "Houthis claim dozens killed in Saudi-led strike on prison",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/15/houthis-claim-dozens-killed-in-saudi-led-strike-on-prison?traffic_source=rss",
+   "title": "Israel strikes Lebanon in first attack under new Eisenkot government",
+   "url": "https://www.aljazeera.com/news/2026/12/15/israel-strikes-lebanon-in-first-attack-under-new-eisenkot-government?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261215T003348Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Iran war live: Rezaei threatens to hit ‘any location’ used for US attacks",
-   "url": "https://www.aljazeera.com/news/liveblog/2026/12/15/iran-war-live-rezaei-threatens-to-hit-any-location-used-for-us-attacks?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261215T000000Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "How do the Houthis keep attacking Saudi Arabia?",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/14/how-do-the-houthis-keep-attacking-saudi-arabia?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261214T212600Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Former politicians to be investigated over Beirut port explosion",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/14/former-politicians-to-be-investigated-over-beirut-port-explosion?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261214T204657Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Yemen coalition launches dozens of attacks on Houthis along Taiz front",
-   "url": "https://www.aljazeera.com/news/2026/12/14/yemen-coalition-launches-dozens-of-attacks-on-houthis-along-taiz-front?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261214T201731Z",
+   "seendate": "20261215T022215Z",
    "sourcecountry": ""
   },
   {
