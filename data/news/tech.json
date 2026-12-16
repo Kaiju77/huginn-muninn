@@ -1,11 +1,25 @@
 {
- "fetched_at": "2026-12-16T04:57:38+00:00",
+ "fetched_at": "2026-12-16T17:32:48+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
   "feeds": 15
  },
  "articles": [
+  {
+   "title": "The Range, Wilko and Homebase warn customer data accessed in latest cyber breach",
+   "url": "https://www.bbc.co.uk/news/articles/c6gm30dg29rlo?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261216T120159Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Why cyber hacking is helping revive technology many thought obsolete",
+   "url": "https://www.bbc.co.uk/news/articles/c8vg2xz9lwz0o?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261216T123936Z",
+   "sourcecountry": ""
+  },
   {
    "title": "Sainsbury's hit by data breach as spate of cyber incidents continues",
    "url": "https://www.bbc.co.uk/news/articles/c6wy94d84533o?at_medium=RSS&at_campaign=rss",
@@ -21,13 +35,6 @@
    "sourcecountry": ""
   },
   {
-   "title": "Meta resolves outage after Instagram, Facebook and WhatsApp go down",
-   "url": "https://www.bbc.co.uk/news/articles/ckedq7xpxql7o?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261214T125307Z",
-   "sourcecountry": ""
-  },
-  {
    "title": "Food, toilet paper and cash: New Zealanders advised to stockpile essentials amid wave of cyber-attacks",
    "url": "https://www.theguardian.com/world/2026/dec/16/new-zealanders-advised-to-stockpile-essentials-amid-wave-of-cyber-attacks",
    "domain": "theguardian.com",
@@ -35,52 +42,87 @@
    "sourcecountry": ""
   },
   {
-   "title": "Hackers access Sainsbury’s customers’ personal data after cyber-attack",
-   "url": "https://www.theguardian.com/business/2026/dec/15/hackers-access-sainsburys-customers-personal-data-after-cyber-attack",
+   "title": "Australia cyber-attacks: what we know so far about the wave of data breaches",
+   "url": "https://www.theguardian.com/technology/2026/dec/16/cyber-attacks-in-australia-data-breach-woolworths-hack-who-what-has-been-how-many-companies-hacked-list-today-latest-news-update",
    "domain": "theguardian.com",
-   "seendate": "20261215T160857Z",
+   "seendate": "20261216T062227Z",
    "sourcecountry": ""
   },
   {
-   "title": "Did Russia really try to hack the UK’s energy network, and how do we know?",
-   "url": "https://www.theguardian.com/uk-news/2026/dec/14/russia-cyber-attack-uk-energy-network-attribution-explainer",
+   "title": "Have you protected your passwords? What to do if you’re caught in a data hack",
+   "url": "https://www.theguardian.com/technology/2026/dec/16/what-to-do-if-your-data-is-caught-in-a-hack",
    "domain": "theguardian.com",
-   "seendate": "20261214T153535Z",
+   "seendate": "20261216T080033Z",
    "sourcecountry": ""
   },
   {
-   "title": "AJ Bell investment platform says customers’ data accessed in cyber-attack",
-   "url": "https://www.theguardian.com/business/2026/dec/14/aj-bell-investment-platform-cyber-attack-hack-hargreaves-lansdown",
-   "domain": "theguardian.com",
-   "seendate": "20261214T124501Z",
+   "title": "Google launches its most powerful cyber AI model as rival labs weigh hacking risks",
+   "url": "https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html",
+   "domain": "cnbc.com",
+   "seendate": "20261216T163942Z",
    "sourcecountry": ""
   },
   {
-   "title": "Microsoft outages cancel flights in India and disrupt range of services in Europe",
-   "url": "https://www.theguardian.com/technology/2026/dec/14/microsoft-outages-cancel-india-flights-disrupt-europe-services",
-   "domain": "theguardian.com",
-   "seendate": "20261214T182654Z",
+   "title": "Australian retail giant Woolworths says hacked websites will be down until next year",
+   "url": "https://www.bbc.co.uk/news/articles/c804w0xqr0dqo?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261216T074240Z",
    "sourcecountry": ""
   },
   {
-   "title": "How ‘FSB Centre 16’ has escalated Russian cyber-attacks against the UK",
-   "url": "https://www.theguardian.com/technology/2026/dec/14/fsb-centre-16-russian-cyber-attacks-uk-hybrid-conflict",
+   "title": "British PM Andy Burnham warns cyber-attacks could cut off access to bank accounts",
+   "url": "https://www.theguardian.com/technology/2026/dec/16/cyber-attacks-uk-bank-accounts-andy-burnham-warning",
    "domain": "theguardian.com",
-   "seendate": "20261214T074112Z",
+   "seendate": "20261216T060247Z",
    "sourcecountry": ""
   },
   {
-   "title": "MetLife confirms cyberattack that exposed data on employee benefits portals",
-   "url": "https://therecord.media/metlife-confirms-cyberattack-that-exposed-data-on-employee-benefits-portals",
+   "title": "City of Omaha and surrounding county government offices closed after cyberattack",
+   "url": "https://therecord.media/omaha-and-county-offices-closed-cyberattack",
    "domain": "therecord.media",
-   "seendate": "20261215T182600Z",
+   "seendate": "20261216T172400Z",
    "sourcecountry": ""
   },
   {
-   "title": "Kazu ransomware suspect arrested in Morocco after US, New Zealand take down infrastructure",
-   "url": "https://therecord.media/ransomware-kazu-morocco-arrest",
+   "title": "Czech PM blames years of security failures for Interior Ministry cyberattack",
+   "url": "https://therecord.media/czech-republic-cyberattack-babis",
    "domain": "therecord.media",
-   "seendate": "20261214T200000Z",
+   "seendate": "20261216T144500Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Scottish health board warned twice before hackers stole two decades of patient data",
+   "url": "https://therecord.media/nhs-cyberattack-scotland-ransomware",
+   "domain": "therecord.media",
+   "seendate": "20261216T133000Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Japanese cybersecurity giant Trend Micro breached through Microsoft vulnerability",
+   "url": "https://therecord.media/trend-micro-nemesiis-breach",
+   "domain": "therecord.media",
+   "seendate": "20261216T103200Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "CISA warns of critical VMware vCenter Server flaw exploited in attacks",
+   "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261216T152851Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Allstate blames service disruptions on AI-driven cyberattacks",
+   "url": "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261216T093400Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
+   "url": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261216T082914Z",
    "sourcecountry": ""
   },
   {
@@ -92,7 +134,7 @@
   },
   {
    "title": "Phishing kit hijacks 2,800 Microsoft 365 accounts in automated attacks",
-   "url": "https://www.bleepingcomputer.com/news/security/hostile-harbor-phishing-kit-hijacks-microsoft-365-accounts-in-seconds/",
+   "url": "https://www.bleepingcomputer.com/news/security/phishing-kit-hijacks-2-800-microsoft-365-accounts-in-automated-attacks/",
    "domain": "bleepingcomputer.com",
    "seendate": "20261215T161825Z",
    "sourcecountry": ""
@@ -112,48 +154,6 @@
    "sourcecountry": ""
   },
   {
-   "title": "Hackers automate NemesIIS exploitation with self-spreading malware",
-   "url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261215T085530Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Barnes & Noble discloses data breach exposing customer info",
-   "url": "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261215T072912Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Hackers poison Popup Maker plugin feed to backdoor WordPress websites",
-   "url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261214T215654Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Official Windows Mailbird installer compromised to push malware",
-   "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261214T205949Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Critical Python fastcore flaw unpatched 5 months after disclosure",
-   "url": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261214T193222Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Akira ransomware disrupted in global takedown of 300 servers, domains",
-   "url": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261214T163617Z",
-   "sourcecountry": ""
-  },
-  {
    "title": "Zcash Is Preparing to Go Quantum-Resistant: Here's How",
    "url": "https://decrypt.co/385211/zcash-quantum-resistant-upgrade-mainnet",
    "domain": "decrypt.co",
@@ -165,27 +165,6 @@
    "url": "https://decrypt.co/385134/crypto-hack-losses-hit-record-9-6b-in-2026-as-binance-heist-dominates-certik",
    "domain": "decrypt.co",
    "seendate": "20261215T140102Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "AI Hackers Exploit Microsoft Flaw to Breach NASA, US Government Agencies",
-   "url": "https://decrypt.co/385072/ai-hackers-exploit-microsoft-flaw-breach-nasa-government",
-   "domain": "decrypt.co",
-   "seendate": "20261214T170654Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Morning Minute: Washington Turns AI on the Hackers",
-   "url": "https://decrypt.co/385046/morning-minute-washington-turns-ai-on-the-hackers",
-   "domain": "decrypt.co",
-   "seendate": "20261214T130328Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Fake GTA 6 PC Ports Are Spreading Crypto-Stealing Malware",
-   "url": "https://decrypt.co/385044/fake-gta-6-pc-ports-are-spreading-crypto-stealing-malware",
-   "domain": "decrypt.co",
-   "seendate": "20261214T122045Z",
    "sourcecountry": ""
   }
  ]

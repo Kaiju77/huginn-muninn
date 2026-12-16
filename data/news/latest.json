@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-16T04:57:38+00:00",
+ "fetched_at": "2026-12-16T17:32:48+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
   "gdelt": "failed",
@@ -7,17 +7,45 @@
  },
  "articles": [
   {
-   "title": "Israel’s new government approves inquiry into 7 October 2023 attacks",
-   "url": "https://www.theguardian.com/world/2026/dec/14/israel-new-government-approves-inquiry-into-7-october-2023-attacks",
-   "domain": "theguardian.com",
-   "seendate": "20261214T140745Z",
+   "title": "Israel PM condemns 'racist' attacks on Arabs at anti-government protest",
+   "url": "https://www.bbc.co.uk/news/articles/ckj05l606jggo?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261216T160212Z",
    "sourcecountry": ""
   },
   {
-   "title": "Iran war live: Tehran moves to ‘break’ US blockade as orders go out",
-   "url": "https://www.aljazeera.com/news/liveblog/2026/12/16/iran-war-live-tehran-moves-to-break-the-blockade-as-orders-go-out?traffic_source=rss",
+   "title": "Israel ‘inadvertently’ kills two UN peacekeepers in strike in southern Syria",
+   "url": "https://www.theguardian.com/world/2026/dec/16/israel-kills-two-un-peacekeepers-southern-syria",
+   "domain": "theguardian.com",
+   "seendate": "20261216T165854Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Live: Israeli shelling of UN position in Syria kills, wounds peacekeepers",
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/16/live-israeli-shelling-of-un-position-in-syria-kills-wounds-peacekeepers?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261216T000000Z",
+   "seendate": "20261216T162050Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Jerusalem Daily: Israel strikes near Gaza girls’ school",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/16/jerusalem-daily-israel-strikes-near-gaza-girls-school?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261216T161523Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Israeli forces raid school, detain students in occupied West Bank",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/16/israeli-forces-raid-school-detain-students-in-occupied-west-bank?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261216T160743Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Iran says it has begun to break the US naval blockade: What are its options?",
+   "url": "https://www.aljazeera.com/news/2026/12/16/iran-says-it-has-begun-to-break-the-us-naval-blockade-what-are-its-options?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261216T123618Z",
    "sourcecountry": ""
   }
  ]

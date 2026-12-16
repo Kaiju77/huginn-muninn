@@ -9,7 +9,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 | Brent | 2026-12-08 | 101.36 USD/barrel | +6.5% | +3.1% | **larger than 98% of days** |
 | WTI | 2026-12-08 | 84.21 USD/barrel | +0.8% | -2.9% | normal |
 | Henry Hub gas | 2026-12-08 | 3.09 USD/MMBtu | +21.7% | -1.6% | **larger than 99% of days** |
-| USD/NOK | 2026-12-15 | 10.1044 NOK per USD | +0.9% | +2.5% | larger than 83% of days |
+| USD/NOK | 2026-12-16 | 10.1238 NOK per USD | +0.2% | +2.9% | normal |
 
 EIA publishes a few days late, so the latest close can be several days old.
 
@@ -34,7 +34,7 @@ Source: https://www.ibtimes.com.au/iran-strait-hormuz-prewar-status-shipping-con
 - 20 trading days: in 18 comparable events, Henry Hub gas rose in 5 (28%, 95% CI 12-51%). Median -3.9%, range -40.1% to +49.6%. Baseline: 376 non-overlapping 20-day windows, 187 rose (50%, 95% CI 45-55%), median +0.0%, range -82.4% to +408.6%.
 - 60 trading days: in 18 comparable events, Henry Hub gas rose in 10 (56%, 95% CI 34-75%). Median +0.3%, range -20.7% to +78.9%. Baseline: 125 non-overlapping 60-day windows, 60 rose (48%, 95% CI 39-57%), median -2.4%, range -53.8% to +80.0%.
 
-**USD/NOK**: 23 trading days since the news, +6.0% since then. After comparable past events:
+**USD/NOK**: 24 trading days since the news, +6.2% since then. After comparable past events:
 - 5 trading days: in 21 comparable events, USD/NOK rose in 16 (76%, 95% CI 55-89%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2319 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
 - 20 trading days: in 21 comparable events, USD/NOK rose in 10 (48%, 95% CI 28-68%). Median -0.1%, range -4.3% to +4.7%. Baseline: 579 non-overlapping 20-day windows, 298 rose (51%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
 - 60 trading days: in 21 comparable events, USD/NOK rose in 11 (52%, 95% CI 32-72%). Median +1.1%, range -6.4% to +20.4%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
@@ -58,14 +58,14 @@ Source: https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in
 - 20 trading days: in 18 comparable events, Henry Hub gas rose in 5 (28%, 95% CI 12-51%). Median -3.9%, range -40.1% to +49.6%. Baseline: 376 non-overlapping 20-day windows, 187 rose (50%, 95% CI 45-55%), median +0.0%, range -82.4% to +408.6%.
 - 60 trading days: in 18 comparable events, Henry Hub gas rose in 10 (56%, 95% CI 34-75%). Median +0.3%, range -20.7% to +78.9%. Baseline: 125 non-overlapping 60-day windows, 60 rose (48%, 95% CI 39-57%), median -2.4%, range -53.8% to +80.0%.
 
-**USD/NOK**: 2 trading days since the news, +1.9% since then. After comparable past events:
+**USD/NOK**: 3 trading days since the news, +2.1% since then. After comparable past events:
 - 5 trading days: in 22 comparable events, USD/NOK rose in 17 (77%, 95% CI 57-90%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2319 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
 - 20 trading days: in 22 comparable events, USD/NOK rose in 11 (50%, 95% CI 31-69%). Median +0.3%, range -4.3% to +4.7%. Baseline: 579 non-overlapping 20-day windows, 298 rose (51%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
 - 60 trading days: in 21 comparable events, USD/NOK rose in 11 (52%, 95% CI 32-72%). Median +1.1%, range -6.4% to +20.4%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 1 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 6 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
@@ -91,23 +91,28 @@ After comparable sudden CEO exits: higher than SPY after 20 days: 10 of 21 (48%,
 
 **Tech and security headlines (check the headline; a person decides):**
 
-- [Food, toilet paper and cash: New Zealanders advised to stockpile essentials amid wave of cyber-attacks](https://www.theguardian.com/world/2026/dec/16/new-zealanders-advised-to-stockpile-essentials-amid-wave-of-cyber-attacks) (theguardian.com)
-- [Hackers breach Redsys payment gateway, 500,000 credit cards exposed](https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/) (bleepingcomputer.com)
-- [Zcash Is Preparing to Go Quantum-Resistant: Here's How](https://decrypt.co/385211/zcash-quantum-resistant-upgrade-mainnet) (decrypt.co)
-- [MetLife confirms cyberattack that exposed data on employee benefits portals](https://therecord.media/metlife-confirms-cyberattack-that-exposed-data-on-employee-benefits-portals) (therecord.media)
-- [Phishing kit hijacks 2,800 Microsoft 365 accounts in automated attacks](https://www.bleepingcomputer.com/news/security/hostile-harbor-phishing-kit-hijacks-microsoft-365-accounts-in-seconds/) (bleepingcomputer.com)
-- [Hackers access Sainsbury’s customers’ personal data after cyber-attack](https://www.theguardian.com/business/2026/dec/15/hackers-access-sainsburys-customers-personal-data-after-cyber-attack) (theguardian.com)
-- [Trend Micro discloses data breach after NemesIIS attacks](https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/) (bleepingcomputer.com)
-- [Crypto Hack Losses Hit Record $9.6B in 2026 as Binance Heist Dominates: CertiK](https://decrypt.co/385134/crypto-hack-losses-hit-record-9-6b-in-2026-as-binance-heist-dominates-certik) (decrypt.co)
-- [Sainsbury's hit by data breach as spate of cyber incidents continues](https://www.bbc.co.uk/news/articles/c6wy94d84533o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
-- [Woolworths reports $180 million sales loss after cyberattacks](https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/) (bleepingcomputer.com)
+- [City of Omaha and surrounding county government offices closed after cyberattack](https://therecord.media/omaha-and-county-offices-closed-cyberattack) (therecord.media)
+- [Google launches its most powerful cyber AI model as rival labs weigh hacking risks](https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html) (cnbc.com)
+- [CISA warns of critical VMware vCenter Server flaw exploited in attacks](https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/) (bleepingcomputer.com)
+- [Czech PM blames years of security failures for Interior Ministry cyberattack](https://therecord.media/czech-republic-cyberattack-babis) (therecord.media)
+- [Scottish health board warned twice before hackers stole two decades of patient data](https://therecord.media/nhs-cyberattack-scotland-ransomware) (therecord.media)
+- [Why cyber hacking is helping revive technology many thought obsolete](https://www.bbc.co.uk/news/articles/c8vg2xz9lwz0o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
+- [The Range, Wilko and Homebase warn customer data accessed in latest cyber breach](https://www.bbc.co.uk/news/articles/c6gm30dg29rlo?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
+- [Japanese cybersecurity giant Trend Micro breached through Microsoft vulnerability](https://therecord.media/trend-micro-nemesiis-breach) (therecord.media)
+- [Allstate blames service disruptions on AI-driven cyberattacks](https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/) (bleepingcomputer.com)
+- [CISA: Ransomware gangs now exploiting VMware auth bypass flaw](https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/) (bleepingcomputer.com)
 
 Base rates for tech and security shocks are not published yet.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-16 04:57 UTC, covering the previous 36 hours.
+Fetched 2026-12-16 17:32 UTC, covering the previous 36 hours.
 
-- [Iran war live: Tehran moves to ‘break’ US blockade as orders go out](https://www.aljazeera.com/news/liveblog/2026/12/16/iran-war-live-tehran-moves-to-break-the-blockade-as-orders-go-out?traffic_source=rss) (aljazeera.com)
+- [Israel ‘inadvertently’ kills two UN peacekeepers in strike in southern Syria](https://www.theguardian.com/world/2026/dec/16/israel-kills-two-un-peacekeepers-southern-syria) (theguardian.com)
+- [Live: Israeli shelling of UN position in Syria kills, wounds peacekeepers](https://www.aljazeera.com/news/liveblog/2026/12/16/live-israeli-shelling-of-un-position-in-syria-kills-wounds-peacekeepers?traffic_source=rss) (aljazeera.com)
+- [Jerusalem Daily: Israel strikes near Gaza girls’ school](https://www.aljazeera.com/video/newsfeed/2026/12/16/jerusalem-daily-israel-strikes-near-gaza-girls-school?traffic_source=rss) (aljazeera.com)
+- [Israeli forces raid school, detain students in occupied West Bank](https://www.aljazeera.com/video/newsfeed/2026/12/16/israeli-forces-raid-school-detain-students-in-occupied-west-bank?traffic_source=rss) (aljazeera.com)
+- [Israel PM condemns 'racist' attacks on Arabs at anti-government protest](https://www.bbc.co.uk/news/articles/ckj05l606jggo?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
+- [Iran says it has begun to break the US naval blockade: What are its options?](https://www.aljazeera.com/news/2026/12/16/iran-says-it-has-begun-to-break-the-us-naval-blockade-what-are-its-options?traffic_source=rss) (aljazeera.com)
 
 Headlines from the same day are context. They do not prove why a price moved.
