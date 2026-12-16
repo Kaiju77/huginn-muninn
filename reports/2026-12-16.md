@@ -65,7 +65,7 @@ Source: https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 8 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 1 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
@@ -106,15 +106,8 @@ Base rates for tech and security shocks are not published yet.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-16 02:35 UTC, covering the previous 36 hours.
+Fetched 2026-12-16 04:57 UTC, covering the previous 36 hours.
 
 - [Iran war live: Tehran moves to ‘break’ US blockade as orders go out](https://www.aljazeera.com/news/liveblog/2026/12/16/iran-war-live-tehran-moves-to-break-the-blockade-as-orders-go-out?traffic_source=rss) (aljazeera.com)
-- [Israeli forces kill Palestinian man during raid in the occupied West Bank](https://www.aljazeera.com/video/newsfeed/2026/12/15/israeli-forces-kill-palestinian-man-during-raid-in-the-occupied-west-bank?traffic_source=rss) (aljazeera.com)
-- [Saudi Arabia intercepts Houthi missile and drones headed for Riyadh , and other Mideast news](https://www.nvdaily.com/associated_press_national/saudi-arabia-intercepts-houthi-missile-and-drones-headed-for-riyadh-and-other-mideast-news/article_aa3baff8-0608-5294-a4dc-2fcf8e3b4793.html) (nvdaily.com)
-- [Trump will press G20 leaders for more energy production , make AI pitch](https://www.troyrecord.com/2026/12/15/trump-g20-summit-ai/) (troyrecord.com)
-- [Yemen Armed Forces spokesman : Saudi Arabia launches 174 attacks in 24 hours as aggression escalates](https://www.presstv.co.uk/Detail/2026/12/15/783205/yemen-saudi-arabia-launches-174-attacks-in-24-hours-as-aggression-escalates) (presstv.co.uk)
-- [Trump eyes US oil exports to China for first time in two years](https://www.businesstimes.com.sg/international/trump-eyes-us-oil-exports-china-first-time-two-years) (businesstimes.com.sg)
-- [PM differing messages on Ukraine and Iran wars at G20](https://www.juneesoutherncross.com.au/story/9409136/pms-differing-messages-on-ukraine-and-iran-wars-at-g20/) (juneesoutherncross.com.au)
-- [MBS urges normal Hormuz shipping , as Saudi Arabia eyes 2030 G20 presidency](https://www.geo.tv/latest/695115-mbs-urges-normal-hormuz-shipping-as-saudi-arabia-eyes-2030-g20-presidency) (geo.tv)
 
 Headlines from the same day are context. They do not prove why a price moved.
