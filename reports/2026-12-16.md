@@ -6,7 +6,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 | Asset | Latest close | Price | 1 day | 5 days | 1-day move vs history |
 |---|---|---|---|---|---|
-| Brent | 2026-12-08 | 101.36 USD/barrel | +6.5% | +3.1% | **larger than 98% of days** |
+| Brent | 2026-12-15 | 83.33 USD/barrel | -1.1% | -17.8% | normal |
 | WTI | 2026-12-08 | 84.21 USD/barrel | +0.8% | -2.9% | normal |
 | Henry Hub gas | 2026-12-08 | 3.09 USD/MMBtu | +21.7% | -1.6% | **larger than 99% of days** |
 | USD/NOK | 2026-12-16 | 10.1238 NOK per USD | +0.2% | +2.9% | normal |
@@ -19,9 +19,9 @@ EIA publishes a few days late, so the latest close can be several days old.
 
 Source: https://www.ibtimes.com.au/iran-strait-hormuz-prewar-status-shipping-concerns-1878465
 
-**Brent**: 18 trading days since the news, +6.2% since then. After comparable past events:
-- 5 trading days: in 21 comparable events, Brent rose in 11 (52%, 95% CI 32-72%). Median +1.0%, range -6.5% to +22.2%. Baseline: 2007 non-overlapping 5-day windows, 1058 rose (53%, 95% CI 51-55%), median +0.3%, range -41.6% to +68.5%.
-- 20 trading days: in 21 comparable events, Brent rose in 8 (38%, 95% CI 21-59%). Median -4.4%, range -16.4% to +57.8%. Baseline: 501 non-overlapping 20-day windows, 267 rose (53%, 95% CI 49-58%), median +0.9%, range -61.8% to +82.1%.
+**Brent**: 23 trading days since the news, -12.7% since then. After comparable past events:
+- 5 trading days: in 21 comparable events, Brent rose in 11 (52%, 95% CI 32-72%). Median +1.0%, range -6.5% to +22.2%. Baseline: 2008 non-overlapping 5-day windows, 1058 rose (53%, 95% CI 51-55%), median +0.3%, range -41.6% to +68.5%.
+- 20 trading days: in 21 comparable events, Brent rose in 8 (38%, 95% CI 21-59%). Median -4.4%, range -16.4% to +57.8%. Baseline: 502 non-overlapping 20-day windows, 267 rose (53%, 95% CI 49-58%), median +0.9%, range -61.8% to +82.1%.
 - 60 trading days: in 21 comparable events, Brent rose in 8 (38%, 95% CI 21-59%). Median -2.9%, range -67.6% to +47.9%. Baseline: 167 non-overlapping 60-day windows, 93 rose (56%, 95% CI 48-63%), median +1.6%, range -67.1% to +107.3%.
 
 **WTI**: 17 trading days since the news, -8.8% since then. After comparable past events:
@@ -43,9 +43,9 @@ Source: https://www.ibtimes.com.au/iran-strait-hormuz-prewar-status-shipping-con
 
 Source: https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in-gaza-on-eisenkots-first-day-as-pm
 
-**Brent**: 0 trading days since the news, n/a since then. After comparable past events:
-- 5 trading days: in 22 comparable events, Brent rose in 11 (50%, 95% CI 31-69%). Median +0.5%, range -6.5% to +22.2%. Baseline: 2007 non-overlapping 5-day windows, 1058 rose (53%, 95% CI 51-55%), median +0.3%, range -41.6% to +68.5%.
-- 20 trading days: in 21 comparable events, Brent rose in 8 (38%, 95% CI 21-59%). Median -4.4%, range -16.4% to +57.8%. Baseline: 501 non-overlapping 20-day windows, 267 rose (53%, 95% CI 49-58%), median +0.9%, range -61.8% to +82.1%.
+**Brent**: 2 trading days since the news, -1.2% since then. After comparable past events:
+- 5 trading days: in 22 comparable events, Brent rose in 11 (50%, 95% CI 31-69%). Median +0.5%, range -6.5% to +22.2%. Baseline: 2008 non-overlapping 5-day windows, 1058 rose (53%, 95% CI 51-55%), median +0.3%, range -41.6% to +68.5%.
+- 20 trading days: in 22 comparable events, Brent rose in 8 (36%, 95% CI 20-57%). Median -4.6%, range -16.4% to +57.8%. Baseline: 502 non-overlapping 20-day windows, 267 rose (53%, 95% CI 49-58%), median +0.9%, range -61.8% to +82.1%.
 - 60 trading days: in 21 comparable events, Brent rose in 8 (38%, 95% CI 21-59%). Median -2.9%, range -67.6% to +47.9%. Baseline: 167 non-overlapping 60-day windows, 93 rose (56%, 95% CI 48-63%), median +1.6%, range -67.1% to +107.3%.
 
 **WTI**: 0 trading days since the news, n/a since then. After comparable past events:
@@ -65,7 +65,7 @@ Source: https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 6 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 8 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
@@ -91,28 +91,30 @@ After comparable sudden CEO exits: higher than SPY after 20 days: 10 of 21 (48%,
 
 **Tech and security headlines (check the headline; a person decides):**
 
+- [Principal CEO: Signs ‘AI was involved’ in cyberattack](https://www.cnbc.com/2026/12/16/principal-ceo-cyberattack-ai.html) (cnbc.com)
+- [Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks](https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/) (bleepingcomputer.com)
+- [US Justice Department Hit by AI-Powered Hackers Exploiting Microsoft Flaw](https://decrypt.co/385250/justice-department-ai-powered-hack-microsoft-flaw) (decrypt.co)
+- [24-year-old Oracle24Shell database flaw lets remote hackers run commands](https://www.bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands/) (bleepingcomputer.com)
 - [City of Omaha and surrounding county government offices closed after cyberattack](https://therecord.media/omaha-and-county-offices-closed-cyberattack) (therecord.media)
 - [Google launches its most powerful cyber AI model as rival labs weigh hacking risks](https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html) (cnbc.com)
 - [CISA warns of critical VMware vCenter Server flaw exploited in attacks](https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/) (bleepingcomputer.com)
 - [Czech PM blames years of security failures for Interior Ministry cyberattack](https://therecord.media/czech-republic-cyberattack-babis) (therecord.media)
 - [Scottish health board warned twice before hackers stole two decades of patient data](https://therecord.media/nhs-cyberattack-scotland-ransomware) (therecord.media)
 - [Why cyber hacking is helping revive technology many thought obsolete](https://www.bbc.co.uk/news/articles/c8vg2xz9lwz0o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
-- [The Range, Wilko and Homebase warn customer data accessed in latest cyber breach](https://www.bbc.co.uk/news/articles/c6gm30dg29rlo?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
-- [Japanese cybersecurity giant Trend Micro breached through Microsoft vulnerability](https://therecord.media/trend-micro-nemesiis-breach) (therecord.media)
-- [Allstate blames service disruptions on AI-driven cyberattacks](https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/) (bleepingcomputer.com)
-- [CISA: Ransomware gangs now exploiting VMware auth bypass flaw](https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/) (bleepingcomputer.com)
 
 Base rates for tech and security shocks are not published yet.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-16 17:32 UTC, covering the previous 36 hours.
+Fetched 2026-12-16 20:04 UTC, covering the previous 36 hours.
 
 - [Israel ‘inadvertently’ kills two UN peacekeepers in strike in southern Syria](https://www.theguardian.com/world/2026/dec/16/israel-kills-two-un-peacekeepers-southern-syria) (theguardian.com)
-- [Live: Israeli shelling of UN position in Syria kills, wounds peacekeepers](https://www.aljazeera.com/news/liveblog/2026/12/16/live-israeli-shelling-of-un-position-in-syria-kills-wounds-peacekeepers?traffic_source=rss) (aljazeera.com)
+- [Live: Israeli shelling of UN position in Syria kills four peacekeepers](https://www.aljazeera.com/news/liveblog/2026/12/16/live-israeli-shelling-of-un-position-in-syria-kills-wounds-peacekeepers?traffic_source=rss) (aljazeera.com)
 - [Jerusalem Daily: Israel strikes near Gaza girls’ school](https://www.aljazeera.com/video/newsfeed/2026/12/16/jerusalem-daily-israel-strikes-near-gaza-girls-school?traffic_source=rss) (aljazeera.com)
 - [Israeli forces raid school, detain students in occupied West Bank](https://www.aljazeera.com/video/newsfeed/2026/12/16/israeli-forces-raid-school-detain-students-in-occupied-west-bank?traffic_source=rss) (aljazeera.com)
 - [Israel PM condemns 'racist' attacks on Arabs at anti-government protest](https://www.bbc.co.uk/news/articles/ckj05l606jggo?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
-- [Iran says it has begun to break the US naval blockade: What are its options?](https://www.aljazeera.com/news/2026/12/16/iran-says-it-has-begun-to-break-the-us-naval-blockade-what-are-its-options?traffic_source=rss) (aljazeera.com)
+- [President Aliyev uses Miami G20 platform to outline Azerbaijan global energy ambitions](https://www.azernews.az/analysis/269317.html) (azernews.az)
+- [Saudi Arabia to host G20 summit in 2030](https://pajhwok.com/2026/12/16/saudi-arabia-to-host-g20-summit-in-2030/) (pajhwok.com)
+- [Extortion &#124; Inside Trump plan to sell off Cuba oil , land](https://www.spokesman.com/stories/2026/dec/14/extortion-inside-trumps-plan-to-sell-off-cubas-oil/) (spokesman.com)
 
 Headlines from the same day are context. They do not prove why a price moved.

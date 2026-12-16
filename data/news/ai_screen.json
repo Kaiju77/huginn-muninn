@@ -2,12 +2,12 @@
  "date": "2026-12-16",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 6,
+ "headlines": 8,
  "candidates": [
   {
    "candidate_id": "c-20261217-syria",
    "date_public": "2026-12-17",
-   "title": "Israeli strike in southern Syria kills two UN peacekeepers",
+   "title": "Israeli airstrike on UN position in southern Syria kills peacekeepers",
    "region": "syria",
    "episode_hint": "",
    "source_url": "https://www.aljazeera.com/news/liveblog/2026/12/16/live-israeli-shelling-of-un-position-in-syria-kills-wounds-peacekeepers?traffic_source=rss",
@@ -18,7 +18,7 @@
   }
  ],
  "notes": [],
- "rejected": 4,
+ "rejected": 2,
  "error": "",
  "provider": "groq"
 }

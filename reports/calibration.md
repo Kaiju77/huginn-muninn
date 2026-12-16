@@ -5,7 +5,7 @@ Entry rule: `after_news`. Each event is "predicted" from earlier events whose ou
 | Asset | Horizon | Predictions | Side right: event / baseline | Brier: event | Brier: baseline | Difference (95% interval) |
 |---|---|---|---|---|---|---|
 | Brent | 5 days | 14 | 4 / 8 | 0.279 | 0.246 | +0.032 (+0.003 to +0.066) |
-| Brent | 20 days | 13 | 7 / 3 | 0.256 | 0.280 | -0.024 (-0.076 to +0.033) |
+| Brent | 20 days | 14 | 8 / 3 | 0.248 | 0.280 | -0.032 (-0.083 to +0.023) |
 | Brent | 60 days | 13 | 7 / 3 | 0.256 | 0.295 | -0.039 (-0.095 to +0.025) |
 | WTI | 5 days | 14 | 8 / 8 | 0.265 | 0.245 | +0.020 (-0.008 to +0.049) |
 | WTI | 20 days | 13 | 4 / 4 | 0.310 | 0.269 | +0.041 (-0.029 to +0.117) |

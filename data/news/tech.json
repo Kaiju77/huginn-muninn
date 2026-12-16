@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-16T17:32:48+00:00",
+ "fetched_at": "2026-12-16T20:04:33+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -28,13 +28,6 @@
    "sourcecountry": ""
   },
   {
-   "title": "Investment firm AJ Bell latest to be hit by suspected cyber-attack",
-   "url": "https://www.bbc.co.uk/news/articles/c63rgez27zp9o?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261214T175209Z",
-   "sourcecountry": ""
-  },
-  {
    "title": "Food, toilet paper and cash: New Zealanders advised to stockpile essentials amid wave of cyber-attacks",
    "url": "https://www.theguardian.com/world/2026/dec/16/new-zealanders-advised-to-stockpile-essentials-amid-wave-of-cyber-attacks",
    "domain": "theguardian.com",
@@ -60,6 +53,13 @@
    "url": "https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html",
    "domain": "cnbc.com",
    "seendate": "20261216T163942Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Principal CEO: Signs ‘AI was involved’ in cyberattack",
+   "url": "https://www.cnbc.com/2026/12/16/principal-ceo-cyberattack-ai.html",
+   "domain": "cnbc.com",
+   "seendate": "20261216T200123Z",
    "sourcecountry": ""
   },
   {
@@ -98,10 +98,17 @@
    "sourcecountry": ""
   },
   {
-   "title": "Japanese cybersecurity giant Trend Micro breached through Microsoft vulnerability",
-   "url": "https://therecord.media/trend-micro-nemesiis-breach",
-   "domain": "therecord.media",
-   "seendate": "20261216T103200Z",
+   "title": "Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks",
+   "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261216T190436Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "24-year-old Oracle24Shell database flaw lets remote hackers run commands",
+   "url": "https://www.bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261216T181505Z",
    "sourcecountry": ""
   },
   {
@@ -147,10 +154,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "Woolworths reports $180 million sales loss after cyberattacks",
-   "url": "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261215T111419Z",
+   "title": "US Justice Department Hit by AI-Powered Hackers Exploiting Microsoft Flaw",
+   "url": "https://decrypt.co/385250/justice-department-ai-powered-hack-microsoft-flaw",
+   "domain": "decrypt.co",
+   "seendate": "20261216T181929Z",
    "sourcecountry": ""
   },
   {
