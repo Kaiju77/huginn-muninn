@@ -1,17 +1,101 @@
 {
- "fetched_at": "2026-12-15T08:07:32+00:00",
+ "fetched_at": "2026-12-16T02:35:32+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
-  "gdelt": "failed",
+  "gdelt": "ok",
   "feeds": 15
  },
  "articles": [
   {
-   "title": "Israel's new cabinet approves inquiry into 7 October 2023 attack",
-   "url": "https://www.bbc.co.uk/news/articles/cm930evq1nv1o?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261214T160302Z",
+   "title": "Saudi Arabia intercepts Houthi missile and drones headed for Riyadh , and other Mideast news",
+   "url": "https://www.nvdaily.com/associated_press_national/saudi-arabia-intercepts-houthi-missile-and-drones-headed-for-riyadh-and-other-mideast-news/article_aa3baff8-0608-5294-a4dc-2fcf8e3b4793.html",
+   "domain": "nvdaily.com",
+   "seendate": "20261215T153000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Trump will press G20 leaders for more energy production , make AI pitch",
+   "url": "https://www.troyrecord.com/2026/12/15/trump-g20-summit-ai/",
+   "domain": "troyrecord.com",
+   "seendate": "20261215T153000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "  No commitment , it an intention : Piyush Goyal says $500 bn US purchase plan is for India own good",
+   "url": "http://www.kenyastar.com/news/279504719/no-commitment-it-an-intention-piyush-goyal-says-500-bn-us-purchase-plan-is-for-india-own-good",
+   "domain": "kenyastar.com",
+   "seendate": "20261215T114500Z",
+   "sourcecountry": "Kenya"
+  },
+  {
+   "title": "Trade Gap Yawns to Just Shy of $50 billion",
+   "url": "https://economictimes.indiatimes.com/epaper/delhicapital/2026/dec/15/et-front/trade-gap-yawns-to-just-shy-of-50b/articleshow/136740459.cms",
+   "domain": "economictimes.indiatimes.com",
+   "seendate": "20261215T043000Z",
+   "sourcecountry": "India"
+  },
+  {
+   "title": "Telecom news : du , China Mobile , Ericsson , Vodafone Oman , Amazon , Globalstar",
+   "url": "https://telecomlead.com/news/telecom-news-du-china-mobile-ericsson-vodafone-oman-amazon-globalstar-129111",
+   "domain": "telecomlead.com",
+   "seendate": "20261215T043000Z",
+   "sourcecountry": "India"
+  },
+  {
+   "title": "Yemen Armed Forces spokesman : Saudi Arabia launches 174 attacks in 24 hours as aggression escalates",
+   "url": "https://www.presstv.co.uk/Detail/2026/12/15/783205/yemen-saudi-arabia-launches-174-attacks-in-24-hours-as-aggression-escalates",
+   "domain": "presstv.co.uk",
+   "seendate": "20261215T043000Z",
    "sourcecountry": ""
+  },
+  {
+   "title": "Coal terminal  failure threaten electricity generation - Newspaper",
+   "url": "https://www.dawn.com/news/2051346/coal-terminal-failures-threaten-electricity-generation",
+   "domain": "dawn.com",
+   "seendate": "20261215T043000Z",
+   "sourcecountry": "Pakistan"
+  },
+  {
+   "title": "Trump eyes US oil exports to China for first time in two years",
+   "url": "https://www.businesstimes.com.sg/international/trump-eyes-us-oil-exports-china-first-time-two-years",
+   "domain": "businesstimes.com.sg",
+   "seendate": "20261215T043000Z",
+   "sourcecountry": "Singapore"
+  },
+  {
+   "title": "PM differing messages on Ukraine and Iran wars at G20",
+   "url": "https://www.juneesoutherncross.com.au/story/9409136/pms-differing-messages-on-ukraine-and-iran-wars-at-g20/",
+   "domain": "juneesoutherncross.com.au",
+   "seendate": "20261215T033000Z",
+   "sourcecountry": "Australia"
+  },
+  {
+   "title": "International Business : Gulf bourses gain on diplomacy hopes",
+   "url": "https://www.gdnonline.com:443/Details/1415921/Gulf-bourses-gain-on-diplomacy-hopes",
+   "domain": "gdnonline.com",
+   "seendate": "20261215T033000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "World News : Ukraine war dominates G20 summit",
+   "url": "https://www.gdnonline.com:443/Details/1415941/Ukraine-war-dominates-G20-summit",
+   "domain": "gdnonline.com",
+   "seendate": "20261215T033000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Japanese Market Notably Lower",
+   "url": "https://www.rttnews.com/3723196/japanese-market-notably-lower.aspx",
+   "domain": "rttnews.com",
+   "seendate": "20261215T033000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "MBS urges normal Hormuz shipping , as Saudi Arabia eyes 2030 G20 presidency",
+   "url": "https://www.geo.tv/latest/695115-mbs-urges-normal-hormuz-shipping-as-saudi-arabia-eyes-2030-g20-presidency",
+   "domain": "geo.tv",
+   "seendate": "20261215T033000Z",
+   "sourcecountry": "Pakistan"
   },
   {
    "title": "Israel’s new government approves inquiry into 7 October 2023 attacks",
@@ -21,31 +105,17 @@
    "sourcecountry": ""
   },
   {
-   "title": "UK-made munition apparently used in deadly Saudi airstrike on Yemen",
-   "url": "https://www.theguardian.com/world/2026/dec/14/uk-made-munition-apparently-used-in-deadly-saudi-airstrike-on-yemen",
-   "domain": "theguardian.com",
-   "seendate": "20261214T050025Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Israel strikes Lebanon in first attack under new Eisenkot government",
-   "url": "https://www.aljazeera.com/news/2026/12/15/israel-strikes-lebanon-in-first-attack-under-new-eisenkot-government?traffic_source=rss",
+   "title": "Iran war live: Tehran moves to ‘break’ US blockade as orders go out",
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/16/iran-war-live-tehran-moves-to-break-the-blockade-as-orders-go-out?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261215T022215Z",
+   "seendate": "20261216T000000Z",
    "sourcecountry": ""
   },
   {
-   "title": "'Finish it all up': Trump says U.S. could go on the 'offensive' against Iran",
-   "url": "https://www.cnbc.com/2026/12/14/trump-iran-war-hormuz-oil-.html",
-   "domain": "cnbc.com",
-   "seendate": "20261214T184610Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "EU sanctions Iranian cyber unit over fridge sabotage attacks in France",
-   "url": "https://therecord.media/iran-cyberattacks-france-eu",
-   "domain": "therecord.media",
-   "seendate": "20261214T143000Z",
+   "title": "Israeli forces kill Palestinian man during raid in the occupied West Bank",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/15/israeli-forces-kill-palestinian-man-during-raid-in-the-occupied-west-bank?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261215T193346Z",
    "sourcecountry": ""
   }
  ]

@@ -1,4 +1,4 @@
-# Daily market brief, 2026-12-15
+# Daily market brief, 2026-12-16
 
 _Historical base rates and headlines. Not a forecast or advice. You make the decisions._
 
@@ -9,7 +9,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 | Brent | 2026-12-08 | 101.36 USD/barrel | +6.5% | +3.1% | **larger than 98% of days** |
 | WTI | 2026-12-08 | 84.21 USD/barrel | +0.8% | -2.9% | normal |
 | Henry Hub gas | 2026-12-08 | 3.09 USD/MMBtu | +21.7% | -1.6% | **larger than 99% of days** |
-| USD/NOK | 2026-12-14 | 10.0144 NOK per USD | +1.0% | +1.3% | larger than 88% of days |
+| USD/NOK | 2026-12-15 | 10.1044 NOK per USD | +0.9% | +2.5% | larger than 83% of days |
 
 EIA publishes a few days late, so the latest close can be several days old.
 
@@ -34,8 +34,8 @@ Source: https://www.ibtimes.com.au/iran-strait-hormuz-prewar-status-shipping-con
 - 20 trading days: in 18 comparable events, Henry Hub gas rose in 5 (28%, 95% CI 12-51%). Median -3.9%, range -40.1% to +49.6%. Baseline: 376 non-overlapping 20-day windows, 187 rose (50%, 95% CI 45-55%), median +0.0%, range -82.4% to +408.6%.
 - 60 trading days: in 18 comparable events, Henry Hub gas rose in 10 (56%, 95% CI 34-75%). Median +0.3%, range -20.7% to +78.9%. Baseline: 125 non-overlapping 60-day windows, 60 rose (48%, 95% CI 39-57%), median -2.4%, range -53.8% to +80.0%.
 
-**USD/NOK**: 22 trading days since the news, +5.1% since then. After comparable past events:
-- 5 trading days: in 21 comparable events, USD/NOK rose in 16 (76%, 95% CI 55-89%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2318 non-overlapping 5-day windows, 1150 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
+**USD/NOK**: 23 trading days since the news, +6.0% since then. After comparable past events:
+- 5 trading days: in 21 comparable events, USD/NOK rose in 16 (76%, 95% CI 55-89%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2319 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
 - 20 trading days: in 21 comparable events, USD/NOK rose in 10 (48%, 95% CI 28-68%). Median -0.1%, range -4.3% to +4.7%. Baseline: 579 non-overlapping 20-day windows, 298 rose (51%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
 - 60 trading days: in 21 comparable events, USD/NOK rose in 11 (52%, 95% CI 32-72%). Median +1.1%, range -6.4% to +20.4%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
 
@@ -58,14 +58,14 @@ Source: https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in
 - 20 trading days: in 18 comparable events, Henry Hub gas rose in 5 (28%, 95% CI 12-51%). Median -3.9%, range -40.1% to +49.6%. Baseline: 376 non-overlapping 20-day windows, 187 rose (50%, 95% CI 45-55%), median +0.0%, range -82.4% to +408.6%.
 - 60 trading days: in 18 comparable events, Henry Hub gas rose in 10 (56%, 95% CI 34-75%). Median +0.3%, range -20.7% to +78.9%. Baseline: 125 non-overlapping 60-day windows, 60 rose (48%, 95% CI 39-57%), median -2.4%, range -53.8% to +80.0%.
 
-**USD/NOK**: 1 trading days since the news, +1.0% since then. After comparable past events:
-- 5 trading days: in 22 comparable events, USD/NOK rose in 17 (77%, 95% CI 57-90%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2318 non-overlapping 5-day windows, 1150 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
+**USD/NOK**: 2 trading days since the news, +1.9% since then. After comparable past events:
+- 5 trading days: in 22 comparable events, USD/NOK rose in 17 (77%, 95% CI 57-90%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2319 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
 - 20 trading days: in 22 comparable events, USD/NOK rose in 11 (50%, 95% CI 31-69%). Median +0.3%, range -4.3% to +4.7%. Baseline: 579 non-overlapping 20-day windows, 298 rose (51%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
 - 60 trading days: in 21 comparable events, USD/NOK rose in 11 (52%, 95% CI 32-72%). Median +1.1%, range -6.4% to +20.4%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 6 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 8 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
@@ -74,16 +74,13 @@ AI screen (groq openai/gpt-oss-120b) read 6 relevant headlines; every result is 
 
 To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
 
-**Also noted** (not conflict escalations, so no base rates yet):
-
-- EU imposes sanctions on Iranian cyber unit over sabotage (sanctions, iran, [source](https://therecord.media/iran-cyberattacks-france-eu))
-
 ## CEO exits
 
 No headline today about a CEO leaving a large listed company.
 
 **Filed with the SEC (8-K item 5.02: an officer or director leaves or joins; a person reads the filing):**
 
+- [General Motors Co, 8-K filed 2026-12-15](https://www.sec.gov/Archives/edgar/data/1467858/000119312526496757/d172624d8k.htm) (GM): names the chief executive
 - [JOHNSON &amp; JOHNSON, 8-K filed 2026-12-14](https://www.sec.gov/Archives/edgar/data/200406/000020040626000221/jnj-20261214.htm) (JNJ): names the chief executive
 
 Other officer or director filings: KO (2026-12-14)
@@ -94,28 +91,30 @@ After comparable sudden CEO exits: higher than SPY after 20 days: 10 of 21 (48%,
 
 **Tech and security headlines (check the headline; a person decides):**
 
-- [Barnes &amp; Noble discloses data breach exposing customer info](https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/) (bleepingcomputer.com)
-- [Cyber-attacks affect NSW police website, Tafe and Legal Aid as hacking crisis continues](https://www.theguardian.com/business/2026/dec/15/inghams-chicken-australia-woolworths-cyber-attack-supply-chain-costs) (theguardian.com)
-- [Hackers poison Popup Maker plugin feed to backdoor WordPress websites](https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/) (bleepingcomputer.com)
-- [Official Windows Mailbird installer compromised to push malware](https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/) (bleepingcomputer.com)
-- [Kazu ransomware suspect arrested in Morocco after US, New Zealand take down infrastructure](https://therecord.media/ransomware-kazu-morocco-arrest) (therecord.media)
-- [Critical Python fastcore flaw unpatched 5 months after disclosure](https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/) (bleepingcomputer.com)
-- [Microsoft outages cancel flights in India and disrupt range of services in Europe](https://www.theguardian.com/technology/2026/dec/14/microsoft-outages-cancel-india-flights-disrupt-europe-services) (theguardian.com)
-- [Investment firm AJ Bell latest to be hit by suspected cyber-attack](https://www.bbc.co.uk/news/articles/c63rgez27zp9o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
-- [International law enforcement maneuver takes down Akira ransomware gang](https://therecord.media/akira-ransomware-takedown) (therecord.media)
-- [AI Hackers Exploit Microsoft Flaw to Breach NASA, US Government Agencies](https://decrypt.co/385072/ai-hackers-exploit-microsoft-flaw-breach-nasa-government) (decrypt.co)
+- [Food, toilet paper and cash: New Zealanders advised to stockpile essentials amid wave of cyber-attacks](https://www.theguardian.com/world/2026/dec/16/new-zealanders-advised-to-stockpile-essentials-amid-wave-of-cyber-attacks) (theguardian.com)
+- [Hackers breach Redsys payment gateway, 500,000 credit cards exposed](https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/) (bleepingcomputer.com)
+- [Zcash Is Preparing to Go Quantum-Resistant: Here's How](https://decrypt.co/385211/zcash-quantum-resistant-upgrade-mainnet) (decrypt.co)
+- [MetLife confirms cyberattack that exposed data on employee benefits portals](https://therecord.media/metlife-confirms-cyberattack-that-exposed-data-on-employee-benefits-portals) (therecord.media)
+- [Phishing kit hijacks 2,800 Microsoft 365 accounts in automated attacks](https://www.bleepingcomputer.com/news/security/hostile-harbor-phishing-kit-hijacks-microsoft-365-accounts-in-seconds/) (bleepingcomputer.com)
+- [Hackers access Sainsbury’s customers’ personal data after cyber-attack](https://www.theguardian.com/business/2026/dec/15/hackers-access-sainsburys-customers-personal-data-after-cyber-attack) (theguardian.com)
+- [Trend Micro discloses data breach after NemesIIS attacks](https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/) (bleepingcomputer.com)
+- [Crypto Hack Losses Hit Record $9.6B in 2026 as Binance Heist Dominates: CertiK](https://decrypt.co/385134/crypto-hack-losses-hit-record-9-6b-in-2026-as-binance-heist-dominates-certik) (decrypt.co)
+- [Sainsbury's hit by data breach as spate of cyber incidents continues](https://www.bbc.co.uk/news/articles/c6wy94d84533o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
+- [Woolworths reports $180 million sales loss after cyberattacks](https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/) (bleepingcomputer.com)
 
 Base rates for tech and security shocks are not published yet.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-15 08:07 UTC, covering the previous 36 hours.
+Fetched 2026-12-16 02:35 UTC, covering the previous 36 hours.
 
-- [Israel strikes Lebanon in first attack under new Eisenkot government](https://www.aljazeera.com/news/2026/12/15/israel-strikes-lebanon-in-first-attack-under-new-eisenkot-government?traffic_source=rss) (aljazeera.com)
-- ['Finish it all up': Trump says U.S. could go on the 'offensive' against Iran](https://www.cnbc.com/2026/12/14/trump-iran-war-hormuz-oil-.html) (cnbc.com)
-- [Israel's new cabinet approves inquiry into 7 October 2023 attack](https://www.bbc.co.uk/news/articles/cm930evq1nv1o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
-- [EU sanctions Iranian cyber unit over fridge sabotage attacks in France](https://therecord.media/iran-cyberattacks-france-eu) (therecord.media)
-- [Israel’s new government approves inquiry into 7 October 2023 attacks](https://www.theguardian.com/world/2026/dec/14/israel-new-government-approves-inquiry-into-7-october-2023-attacks) (theguardian.com)
-- [UK-made munition apparently used in deadly Saudi airstrike on Yemen](https://www.theguardian.com/world/2026/dec/14/uk-made-munition-apparently-used-in-deadly-saudi-airstrike-on-yemen) (theguardian.com)
+- [Iran war live: Tehran moves to ‘break’ US blockade as orders go out](https://www.aljazeera.com/news/liveblog/2026/12/16/iran-war-live-tehran-moves-to-break-the-blockade-as-orders-go-out?traffic_source=rss) (aljazeera.com)
+- [Israeli forces kill Palestinian man during raid in the occupied West Bank](https://www.aljazeera.com/video/newsfeed/2026/12/15/israeli-forces-kill-palestinian-man-during-raid-in-the-occupied-west-bank?traffic_source=rss) (aljazeera.com)
+- [Saudi Arabia intercepts Houthi missile and drones headed for Riyadh , and other Mideast news](https://www.nvdaily.com/associated_press_national/saudi-arabia-intercepts-houthi-missile-and-drones-headed-for-riyadh-and-other-mideast-news/article_aa3baff8-0608-5294-a4dc-2fcf8e3b4793.html) (nvdaily.com)
+- [Trump will press G20 leaders for more energy production , make AI pitch](https://www.troyrecord.com/2026/12/15/trump-g20-summit-ai/) (troyrecord.com)
+- [Yemen Armed Forces spokesman : Saudi Arabia launches 174 attacks in 24 hours as aggression escalates](https://www.presstv.co.uk/Detail/2026/12/15/783205/yemen-saudi-arabia-launches-174-attacks-in-24-hours-as-aggression-escalates) (presstv.co.uk)
+- [Trump eyes US oil exports to China for first time in two years](https://www.businesstimes.com.sg/international/trump-eyes-us-oil-exports-china-first-time-two-years) (businesstimes.com.sg)
+- [PM differing messages on Ukraine and Iran wars at G20](https://www.juneesoutherncross.com.au/story/9409136/pms-differing-messages-on-ukraine-and-iran-wars-at-g20/) (juneesoutherncross.com.au)
+- [MBS urges normal Hormuz shipping , as Saudi Arabia eyes 2030 G20 presidency](https://www.geo.tv/latest/695115-mbs-urges-normal-hormuz-shipping-as-saudi-arabia-eyes-2030-g20-presidency) (geo.tv)
 
 Headlines from the same day are context. They do not prove why a price moved.

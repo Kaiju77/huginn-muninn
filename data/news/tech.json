@@ -1,11 +1,18 @@
 {
- "fetched_at": "2026-12-15T08:07:32+00:00",
+ "fetched_at": "2026-12-16T02:35:32+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
   "feeds": 15
  },
  "articles": [
+  {
+   "title": "Sainsbury's hit by data breach as spate of cyber incidents continues",
+   "url": "https://www.bbc.co.uk/news/articles/c6wy94d84533o?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261215T130723Z",
+   "sourcecountry": ""
+  },
   {
    "title": "Investment firm AJ Bell latest to be hit by suspected cyber-attack",
    "url": "https://www.bbc.co.uk/news/articles/c63rgez27zp9o?at_medium=RSS&at_campaign=rss",
@@ -21,31 +28,17 @@
    "sourcecountry": ""
   },
   {
-   "title": "Cyber-attacks affect NSW police website, Tafe and Legal Aid as hacking crisis continues",
-   "url": "https://www.theguardian.com/business/2026/dec/15/inghams-chicken-australia-woolworths-cyber-attack-supply-chain-costs",
+   "title": "Food, toilet paper and cash: New Zealanders advised to stockpile essentials amid wave of cyber-attacks",
+   "url": "https://www.theguardian.com/world/2026/dec/16/new-zealanders-advised-to-stockpile-essentials-amid-wave-of-cyber-attacks",
    "domain": "theguardian.com",
-   "seendate": "20261215T065002Z",
+   "seendate": "20261216T015029Z",
    "sourcecountry": ""
   },
   {
-   "title": "UK accuses Russia of launching major cyber-attack on energy sector",
-   "url": "https://www.theguardian.com/technology/2026/dec/14/uk-accuses-russia-of-launching-major-cyber-attack-on-energy-sector",
+   "title": "Hackers access Sainsbury’s customers’ personal data after cyber-attack",
+   "url": "https://www.theguardian.com/business/2026/dec/15/hackers-access-sainsburys-customers-personal-data-after-cyber-attack",
    "domain": "theguardian.com",
-   "seendate": "20261214T080506Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Microsoft outages cancel flights in India and disrupt range of services in Europe",
-   "url": "https://www.theguardian.com/technology/2026/dec/14/microsoft-outages-cancel-india-flights-disrupt-europe-services",
-   "domain": "theguardian.com",
-   "seendate": "20261214T182654Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "AJ Bell investment platform says customers’ data accessed in cyber-attack",
-   "url": "https://www.theguardian.com/business/2026/dec/14/aj-bell-investment-platform-cyber-attack-hack-hargreaves-lansdown",
-   "domain": "theguardian.com",
-   "seendate": "20261214T124501Z",
+   "seendate": "20261215T160857Z",
    "sourcecountry": ""
   },
   {
@@ -56,24 +49,17 @@
    "sourcecountry": ""
   },
   {
-   "title": "India's largest airline cancels hundreds of flights amid global Microsoft outage",
-   "url": "https://www.cnbc.com/2026/12/14/india-indigo-flights-cancelled-microsoft-outage.html",
-   "domain": "cnbc.com",
-   "seendate": "20261214T085727Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Meta outage disrupts Instagram, Facebook and WhatsApp",
-   "url": "https://www.cnbc.com/2026/12/14/facebook-instagram-down-meta-outage.html",
-   "domain": "cnbc.com",
-   "seendate": "20261214T130819Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "AI giants urged to deliver cyber-attacks ‘solution’ as world leaders arrive for G20",
-   "url": "https://www.theguardian.com/us-news/2026/dec/13/ai-leaders-g20-meeting-miami-cyberattacks",
+   "title": "AJ Bell investment platform says customers’ data accessed in cyber-attack",
+   "url": "https://www.theguardian.com/business/2026/dec/14/aj-bell-investment-platform-cyber-attack-hack-hargreaves-lansdown",
    "domain": "theguardian.com",
-   "seendate": "20261214T120022Z",
+   "seendate": "20261214T124501Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Microsoft outages cancel flights in India and disrupt range of services in Europe",
+   "url": "https://www.theguardian.com/technology/2026/dec/14/microsoft-outages-cancel-india-flights-disrupt-europe-services",
+   "domain": "theguardian.com",
+   "seendate": "20261214T182654Z",
    "sourcecountry": ""
   },
   {
@@ -84,6 +70,13 @@
    "sourcecountry": ""
   },
   {
+   "title": "MetLife confirms cyberattack that exposed data on employee benefits portals",
+   "url": "https://therecord.media/metlife-confirms-cyberattack-that-exposed-data-on-employee-benefits-portals",
+   "domain": "therecord.media",
+   "seendate": "20261215T182600Z",
+   "sourcecountry": ""
+  },
+  {
    "title": "Kazu ransomware suspect arrested in Morocco after US, New Zealand take down infrastructure",
    "url": "https://therecord.media/ransomware-kazu-morocco-arrest",
    "domain": "therecord.media",
@@ -91,17 +84,38 @@
    "sourcecountry": ""
   },
   {
-   "title": "International law enforcement maneuver takes down Akira ransomware gang",
-   "url": "https://therecord.media/akira-ransomware-takedown",
-   "domain": "therecord.media",
-   "seendate": "20261214T170900Z",
+   "title": "Hackers breach Redsys payment gateway, 500,000 credit cards exposed",
+   "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261215T205352Z",
    "sourcecountry": ""
   },
   {
-   "title": "Moscow film school suspends instructor after hackers expose sexual harassment allegations",
-   "url": "https://therecord.media/moscow-film-school-suspens-instructor-hack-sexual-harassment",
-   "domain": "therecord.media",
-   "seendate": "20261214T144500Z",
+   "title": "Phishing kit hijacks 2,800 Microsoft 365 accounts in automated attacks",
+   "url": "https://www.bleepingcomputer.com/news/security/hostile-harbor-phishing-kit-hijacks-microsoft-365-accounts-in-seconds/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261215T161825Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Trend Micro discloses data breach after NemesIIS attacks",
+   "url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261215T160030Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Woolworths reports $180 million sales loss after cyberattacks",
+   "url": "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261215T111419Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Hackers automate NemesIIS exploitation with self-spreading malware",
+   "url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261215T085530Z",
    "sourcecountry": ""
   },
   {
@@ -140,17 +154,17 @@
    "sourcecountry": ""
   },
   {
-   "title": "Microsoft 365 flaw let hackers spoof 100+ brands in phishing emails",
-   "url": "https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261214T140456Z",
+   "title": "Zcash Is Preparing to Go Quantum-Resistant: Here's How",
+   "url": "https://decrypt.co/385211/zcash-quantum-resistant-upgrade-mainnet",
+   "domain": "decrypt.co",
+   "seendate": "20261215T204603Z",
    "sourcecountry": ""
   },
   {
-   "title": "Deloitte discloses data breach affecting employee payroll info",
-   "url": "https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261214T104007Z",
+   "title": "Crypto Hack Losses Hit Record $9.6B in 2026 as Binance Heist Dominates: CertiK",
+   "url": "https://decrypt.co/385134/crypto-hack-losses-hit-record-9-6b-in-2026-as-binance-heist-dominates-certik",
+   "domain": "decrypt.co",
+   "seendate": "20261215T140102Z",
    "sourcecountry": ""
   },
   {
@@ -172,13 +186,6 @@
    "url": "https://decrypt.co/385044/fake-gta-6-pc-ports-are-spreading-crypto-stealing-malware",
    "domain": "decrypt.co",
    "seendate": "20261214T122045Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "What Are Hash-Based Signatures? Crypto's Back-to-Basics Quantum Fix",
-   "url": "https://decrypt.co/resources/what-are-hash-based-signatures-cryptos-back-to-basics-quantum-fix",
-   "domain": "decrypt.co",
-   "seendate": "20261213T150103Z",
    "sourcecountry": ""
   }
  ]
