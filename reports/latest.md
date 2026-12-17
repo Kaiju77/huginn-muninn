@@ -9,7 +9,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 | Brent | 2026-12-15 | 83.33 USD/barrel | -1.1% | -17.8% | normal |
 | WTI | 2026-12-15 | 77.73 USD/barrel | -1.8% | -7.7% | normal |
 | Henry Hub gas | 2026-12-15 | 3.29 USD/MMBtu | +4.1% | +6.5% | normal |
-| USD/NOK | 2026-12-16 | 10.1238 NOK per USD | +0.2% | +2.9% | normal |
+| USD/NOK | 2026-12-17 | 10.0457 NOK per USD | -0.8% | +2.4% | normal |
 
 EIA publishes a few days late, so the latest close can be several days old.
 
@@ -34,7 +34,7 @@ Source: https://www.ibtimes.com.au/iran-strait-hormuz-prewar-status-shipping-con
 - 20 trading days: in 18 comparable events, Henry Hub gas rose in 5 (28%, 95% CI 12-51%). Median -3.9%, range -40.1% to +49.6%. Baseline: 376 non-overlapping 20-day windows, 187 rose (50%, 95% CI 45-55%), median +0.0%, range -82.4% to +408.6%.
 - 60 trading days: in 18 comparable events, Henry Hub gas rose in 10 (56%, 95% CI 34-75%). Median +0.3%, range -20.7% to +78.9%. Baseline: 125 non-overlapping 60-day windows, 60 rose (48%, 95% CI 39-57%), median -2.4%, range -53.8% to +80.0%.
 
-**USD/NOK**: 24 trading days since the news, +6.2% since then. After comparable past events:
+**USD/NOK**: 25 trading days since the news, +5.4% since then. After comparable past events:
 - 5 trading days: in 21 comparable events, USD/NOK rose in 16 (76%, 95% CI 55-89%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2319 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
 - 20 trading days: in 21 comparable events, USD/NOK rose in 10 (48%, 95% CI 28-68%). Median -0.1%, range -4.3% to +4.7%. Baseline: 579 non-overlapping 20-day windows, 298 rose (51%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
 - 60 trading days: in 21 comparable events, USD/NOK rose in 11 (52%, 95% CI 32-72%). Median +1.1%, range -6.4% to +20.4%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
@@ -58,14 +58,14 @@ Source: https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in
 - 20 trading days: in 19 comparable events, Henry Hub gas rose in 5 (26%, 95% CI 12-49%). Median -4.0%, range -40.1% to +49.6%. Baseline: 376 non-overlapping 20-day windows, 187 rose (50%, 95% CI 45-55%), median +0.0%, range -82.4% to +408.6%.
 - 60 trading days: in 18 comparable events, Henry Hub gas rose in 10 (56%, 95% CI 34-75%). Median +0.3%, range -20.7% to +78.9%. Baseline: 125 non-overlapping 60-day windows, 60 rose (48%, 95% CI 39-57%), median -2.4%, range -53.8% to +80.0%.
 
-**USD/NOK**: 3 trading days since the news, +2.1% since then. After comparable past events:
+**USD/NOK**: 4 trading days since the news, +1.3% since then. After comparable past events:
 - 5 trading days: in 22 comparable events, USD/NOK rose in 17 (77%, 95% CI 57-90%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2319 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
 - 20 trading days: in 22 comparable events, USD/NOK rose in 11 (50%, 95% CI 31-69%). Median +0.3%, range -4.3% to +4.7%. Baseline: 579 non-overlapping 20-day windows, 298 rose (51%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
 - 60 trading days: in 21 comparable events, USD/NOK rose in 11 (52%, 95% CI 32-72%). Median +1.1%, range -6.4% to +20.4%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 15 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 5 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
@@ -90,30 +90,27 @@ After comparable sudden CEO exits: higher than SPY after 20 days: 10 of 21 (48%,
 
 **Tech and security headlines (check the headline; a person decides):**
 
+- [PHP fixes two critical RCE flaws in Apache mod_php](https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/) (bleepingcomputer.com)
+- [Charles Schwab says Thinkorswim outage caused by suspicious activity found during cybersecurity review](https://www.cnbc.com/2026/12/17/schwab-says-thinkorswim-outage-is-due-to-suspicious-activity-found-during-cybersecurity-review.html) (cnbc.com)
+- [NemesIIS exploitation: From reconnaissance to ransomware](https://www.bleepingcomputer.com/news/security/nemesiis-exploitation-from-reconnaissance-to-ransomware/) (bleepingcomputer.com)
+- [Suspected Chinese hackers use Telegram to target organization in Belarus](https://therecord.media/belarus-silver-fox-china-malware) (therecord.media)
+- [Hackers now exploit max-severity SAP NetWeaver flaw in attacks](https://www.bleepingcomputer.com/news/security/hackers-now-exploit-max-severity-sap-netweaver-flaw-in-attacks/) (bleepingcomputer.com)
+- [Italian luxury fashion houses investigating suspected ransomware attacks](https://therecord.media/italy-fashion-ransomware-cyberattacks) (therecord.media)
 - [Germany commandeers Android malware to alert victims to device infections](https://therecord.media/germany-android-malware-infection) (therecord.media)
 - [Microsoft: Windows IIS2Bleed flaw now exploited in attacks](https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/) (bleepingcomputer.com)
 - [A company has been hacked and my data has been stolen - what should I do?](https://www.bbc.co.uk/news/articles/cmwy599l73edo?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
-- [Scammers deploy new Android and iOS malware to target victims’ crypto savings](https://therecord.media/scam-malware-android-ios-ghostbroker-darkswordbroker) (therecord.media)
 - [New GhostBroker Android malware uses 133 exploits to root devices](https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/) (bleepingcomputer.com)
-- [Australia cyber-attacks: what we know so far about the wave of data breaches](https://www.theguardian.com/technology/2026/dec/16/cyber-attacks-in-australia-data-breach-woolworths-hack-who-what-has-been-how-many-companies-hacked-list-today-latest-news-update) (theguardian.com)
-- [Australians should ‘only buy what they require’ to avoid shortages after cyber-attacks, Tony Burke says](https://www.theguardian.com/business/2026/dec/17/woolworths-cyber-attacks-7bn-loss-market-value-ceo-amanda-bardwell-easter-online-services) (theguardian.com)
-- [Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-attacks](https://www.bbc.co.uk/news/articles/cq98xxl48wy6o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
-- [US Justice Department confirms cyberattack amid AI hacking wave](https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/) (bleepingcomputer.com)
-- [Switzerland warns of surge in cyberattacks on its critical infrastructure](https://therecord.media/swiss-ncsc-warns-of-ai-driving-attacks-on-critical-infrastructure) (therecord.media)
 
 Base rates for tech and security shocks are not published yet.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-17 13:35 UTC, covering the previous 36 hours.
+Fetched 2026-12-17 17:02 UTC, covering the previous 36 hours.
 
-- [Gaza girl, 8, finally got a bionic hand. Israel seized its battery](https://www.aljazeera.com/news/2026/12/17/gaza-girl-8-finally-got-a-bionic-hand-israel-seized-its-battery?traffic_source=rss) (aljazeera.com)
-- [Yemeni forces, Houthis clash in Taiz; missiles downed over Saudi Arabia](https://www.aljazeera.com/news/2026/12/17/yemeni-forces-houthis-clash-in-taiz-missiles-downed-over-saudi-arabia?traffic_source=rss) (aljazeera.com)
-- [Strike on UN peacekeepers: Why are Israeli troops in Syria?](https://www.aljazeera.com/news/2026/12/17/strike-on-un-peacekeepers-why-are-israeli-troops-in-syria?traffic_source=rss) (aljazeera.com)
+- [Oil prices surge 3&#37; as Iran escalates attacks on Middle East tankers](https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html) (cnbc.com)
 - [Blair and Bush ‘caught short’ by their forces’ strikes on Iraq in 2001, files reveal](https://www.theguardian.com/politics/2026/dec/17/blair-bushstrikes-iraq-2001-national-archives) (theguardian.com)
-- [Oil nears US$88 as Gulf tanker attacks spread – Ghanamma . com](https://www.ghanamma.com/2026/12/17/oil-nears-us88-as-gulf-tanker-attacks-spread-2/) (ghanamma.com)
-- [Energy , geopolitics , and the transatlantic divergence](https://wattsupwiththat.com/2026/12/16/energy-geopolitics-and-the-transatlantic-divergence/) (wattsupwiththat.com)
-- [A Saudi - linked oil tanker sank off Djibouti and 7 people are missing](https://abcnews.com/International/wireStory/saudi-linked-oil-tanker-sank-off-djibouti-7-138997939) (abcnews.com)
-- [Vivo Energy Assigned as Bulk Fuel Supplier for Feb - April 2027](https://www.thevillager.com.na/national/2026/vivo-energy-assigned-as-bulk-fuel-supplier-for-feb-april-2027/) (thevillager.com.na)
+- [Israeli strike kills at least four Nepalese peacekeepers at UN facility in Syria](https://www.cnbc.com/2026/12/17/israel-strike-un-syria-nepal.html) (cnbc.com)
+- [Canada spy chief says Iran probably behind attacks on synagogues and US consulate](https://www.theguardian.com/world/2026/dec/16/canada-spy-chief-iran-russia-china) (theguardian.com)
+- [Israel ‘inadvertently’ kills four UN peacekeepers in strike in southern Syria](https://www.theguardian.com/world/2026/dec/16/israel-kills-two-un-peacekeepers-southern-syria) (theguardian.com)
 
 Headlines from the same day are context. They do not prove why a price moved.

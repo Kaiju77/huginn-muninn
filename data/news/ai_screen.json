@@ -2,12 +2,12 @@
  "date": "2026-12-17",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 15,
+ "headlines": 5,
  "candidates": [
   {
    "candidate_id": "c-20261217-syria",
    "date_public": "2026-12-17",
-   "title": "Israeli airstrike kills four UN peacekeepers in Syria",
+   "title": "Israeli airstrike kills four UN peacekeepers in southern Syria",
    "region": "syria",
    "episode_hint": "",
    "source_url": "https://www.theguardian.com/world/2026/dec/16/israel-kills-two-un-peacekeepers-southern-syria",
@@ -18,7 +18,7 @@
   }
  ],
  "notes": [],
- "rejected": 4,
+ "rejected": 2,
  "error": "",
  "provider": "groq"
 }

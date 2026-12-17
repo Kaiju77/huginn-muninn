@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-17T13:35:24+00:00",
+ "fetched_at": "2026-12-17T17:02:53+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -42,20 +42,6 @@
    "sourcecountry": ""
   },
   {
-   "title": "Australia cyber-attacks: what we know so far about the wave of data breaches",
-   "url": "https://www.theguardian.com/technology/2026/dec/16/cyber-attacks-in-australia-data-breach-woolworths-hack-who-what-has-been-how-many-companies-hacked-list-today-latest-news-update",
-   "domain": "theguardian.com",
-   "seendate": "20261217T054329Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Australians should ‘only buy what they require’ to avoid shortages after cyber-attacks, Tony Burke says",
-   "url": "https://www.theguardian.com/business/2026/dec/17/woolworths-cyber-attacks-7bn-loss-market-value-ceo-amanda-bardwell-easter-online-services",
-   "domain": "theguardian.com",
-   "seendate": "20261217T053249Z",
-   "sourcecountry": ""
-  },
-  {
    "title": "Have you protected your passwords? What to do if you’re caught in a data hack",
    "url": "https://www.theguardian.com/technology/2026/dec/16/what-to-do-if-your-data-is-caught-in-a-hack",
    "domain": "theguardian.com",
@@ -63,17 +49,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "Google launches its most powerful cyber AI model as rival labs weigh hacking risks",
-   "url": "https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html",
+   "title": "Charles Schwab says Thinkorswim outage caused by suspicious activity found during cybersecurity review",
+   "url": "https://www.cnbc.com/2026/12/17/schwab-says-thinkorswim-outage-is-due-to-suspicious-activity-found-during-cybersecurity-review.html",
    "domain": "cnbc.com",
-   "seendate": "20261216T163942Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Justice Department breached as part of AI-powered hacking wave",
-   "url": "https://www.cnbc.com/2026/12/16/justice-department-breached-as-part-of-ai-powered-hacking-wave.html",
-   "domain": "cnbc.com",
-   "seendate": "20261216T220135Z",
+   "seendate": "20261217T161721Z",
    "sourcecountry": ""
   },
   {
@@ -91,6 +70,20 @@
    "sourcecountry": ""
   },
   {
+   "title": "Suspected Chinese hackers use Telegram to target organization in Belarus",
+   "url": "https://therecord.media/belarus-silver-fox-china-malware",
+   "domain": "therecord.media",
+   "seendate": "20261217T142800Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Italian luxury fashion houses investigating suspected ransomware attacks",
+   "url": "https://therecord.media/italy-fashion-ransomware-cyberattacks",
+   "domain": "therecord.media",
+   "seendate": "20261217T141500Z",
+   "sourcecountry": ""
+  },
+  {
    "title": "Germany commandeers Android malware to alert victims to device infections",
    "url": "https://therecord.media/germany-android-malware-infection",
    "domain": "therecord.media",
@@ -98,24 +91,24 @@
    "sourcecountry": ""
   },
   {
-   "title": "Scammers deploy new Android and iOS malware to target victims’ crypto savings",
-   "url": "https://therecord.media/scam-malware-android-ios-ghostbroker-darkswordbroker",
-   "domain": "therecord.media",
-   "seendate": "20261217T100000Z",
+   "title": "PHP fixes two critical RCE flaws in Apache mod_php",
+   "url": "https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261217T163825Z",
    "sourcecountry": ""
   },
   {
-   "title": "Switzerland warns of surge in cyberattacks on its critical infrastructure",
-   "url": "https://therecord.media/swiss-ncsc-warns-of-ai-driving-attacks-on-critical-infrastructure",
-   "domain": "therecord.media",
-   "seendate": "20261217T000000Z",
+   "title": "NemesIIS exploitation: From reconnaissance to ransomware",
+   "url": "https://www.bleepingcomputer.com/news/security/nemesiis-exploitation-from-reconnaissance-to-ransomware/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261217T150111Z",
    "sourcecountry": ""
   },
   {
-   "title": "CISA, cyber researchers warn of ransomware gangs using ‘NemesIIS’ bug",
-   "url": "https://therecord.media/cisa-researchers-warn-of-ransomware-gangs-exploiting-nemesIIS",
-   "domain": "therecord.media",
-   "seendate": "20261216T205200Z",
+   "title": "Hackers now exploit max-severity SAP NetWeaver flaw in attacks",
+   "url": "https://www.bleepingcomputer.com/news/security/hackers-now-exploit-max-severity-sap-netweaver-flaw-in-attacks/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261217T142754Z",
    "sourcecountry": ""
   },
   {
@@ -175,13 +168,6 @@
    "sourcecountry": ""
   },
   {
-   "title": "CISA warns of critical VMware vCenter Server flaw exploited in attacks",
-   "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261216T152851Z",
-   "sourcecountry": ""
-  },
-  {
    "title": "US Justice Department Hit by AI-Powered Hackers Exploiting Microsoft Flaw",
    "url": "https://decrypt.co/385250/justice-department-ai-powered-hack-microsoft-flaw",
    "domain": "decrypt.co",
@@ -193,13 +179,6 @@
    "url": "https://decrypt.co/385211/zcash-quantum-resistant-upgrade-mainnet",
    "domain": "decrypt.co",
    "seendate": "20261215T204603Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Crypto Hack Losses Hit Record $9.6B in 2026 as Binance Heist Dominates: CertiK",
-   "url": "https://decrypt.co/385134/crypto-hack-losses-hit-record-9-6b-in-2026-as-binance-heist-dominates-certik",
-   "domain": "decrypt.co",
-   "seendate": "20261215T140102Z",
    "sourcecountry": ""
   }
  ]

@@ -1,88 +1,11 @@
 {
- "fetched_at": "2026-12-17T13:35:24+00:00",
+ "fetched_at": "2026-12-17T17:02:53+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
-  "gdelt": "ok",
+  "gdelt": "failed",
   "feeds": 15
  },
  "articles": [
-  {
-   "title": "Oil nears US$88 as Gulf tanker attacks spread – Ghanamma . com",
-   "url": "https://www.ghanamma.com/2026/12/17/oil-nears-us88-as-gulf-tanker-attacks-spread-2/",
-   "domain": "ghanamma.com",
-   "seendate": "20261217T100000Z",
-   "sourcecountry": "Ghana"
-  },
-  {
-   "title": "Energy , geopolitics , and the transatlantic divergence",
-   "url": "https://wattsupwiththat.com/2026/12/16/energy-geopolitics-and-the-transatlantic-divergence/",
-   "domain": "wattsupwiththat.com",
-   "seendate": "20261217T100000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "The Highly Questionable Case for New Low - Yield Options",
-   "url": "https://www.armscontrolwonk.com/archive/1206289/the-highly-questionable-case-for-new-low-yield-options/",
-   "domain": "armscontrolwonk.com",
-   "seendate": "20261217T100000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "A Saudi - linked oil tanker sank off Djibouti and 7 people are missing",
-   "url": "https://abcnews.com/International/wireStory/saudi-linked-oil-tanker-sank-off-djibouti-7-138997939",
-   "domain": "abcnews.com",
-   "seendate": "20261217T100000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Vivo Energy Assigned as Bulk Fuel Supplier for Feb - April 2027",
-   "url": "https://www.thevillager.com.na/national/2026/vivo-energy-assigned-as-bulk-fuel-supplier-for-feb-april-2027/",
-   "domain": "thevillager.com.na",
-   "seendate": "20261217T100000Z",
-   "sourcecountry": "Namibia"
-  },
-  {
-   "title": "Interest rates LIVE : Bank of England to announce major decision at 12pm | Personal Finance | Finance",
-   "url": "https://www.express.co.uk/finance/personalfinance/2274806/interest-rates-live-bank-england",
-   "domain": "express.co.uk",
-   "seendate": "20261217T100000Z",
-   "sourcecountry": "United Kingdom"
-  },
-  {
-   "title": "Dow Jones Top Energy Headlines at 4 AM ET : Oil Rises ; Recent Selling Appears Overdone | Santos , ... ",
-   "url": "https://www.morningstar.com/news/dow-jones/202612171632/dow-jones-top-energy-headlines-at-4-am-et-oil-rises-recent-selling-appears-overdone-santos",
-   "domain": "morningstar.com",
-   "seendate": "20261217T100000Z",
-   "sourcecountry": "China"
-  },
-  {
-   "title": "Oil prices extend gains as Middle East tanker attacks fan supply concerns",
-   "url": "https://tribune.com.pk/story/2646010/oil-prices-extend-gains-as-middle-east-tanker-attacks-fan-supply-concerns",
-   "domain": "tribune.com.pk",
-   "seendate": "20261217T100000Z",
-   "sourcecountry": "Pakistan"
-  },
-  {
-   "title": "Gaza : Israeli Forces Kill , Wound Children",
-   "url": "http://www.philippinetimes.com/news/279508886/gaza-israeli-forces-kill-wound-children",
-   "domain": "philippinetimes.com",
-   "seendate": "20261217T100000Z",
-   "sourcecountry": "Philippines"
-  },
-  {
-   "title": "IRGC reports explosions on four oil tankers near Strait of Hormuz",
-   "url": "https://en.apa.az/asia/irgc-reports-explosions-on-four-oil-tankers-near-strait-of-hormuz-542746",
-   "domain": "en.apa.az",
-   "seendate": "20261216T211500Z",
-   "sourcecountry": "Azerbaijan"
-  },
-  {
-   "title": "Lower gasoline prices curb US retail sales in November , but other spending strong",
-   "url": "https://www.oann.com/business/lower-gasoline-prices-curb-us-retail-sales-in-november-but-other-spending-strong/",
-   "domain": "oann.com",
-   "seendate": "20261216T211500Z",
-   "sourcecountry": "United States"
-  },
   {
    "title": "Canada spy chief says Iran probably behind attacks on synagogues and US consulate",
    "url": "https://www.theguardian.com/world/2026/dec/16/canada-spy-chief-iran-russia-china",
@@ -105,24 +28,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "Gaza girl, 8, finally got a bionic hand. Israel seized its battery",
-   "url": "https://www.aljazeera.com/news/2026/12/17/gaza-girl-8-finally-got-a-bionic-hand-israel-seized-its-battery?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261217T102254Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Yemeni forces, Houthis clash in Taiz; missiles downed over Saudi Arabia",
-   "url": "https://www.aljazeera.com/news/2026/12/17/yemeni-forces-houthis-clash-in-taiz-missiles-downed-over-saudi-arabia?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261217T102038Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Strike on UN peacekeepers: Why are Israeli troops in Syria?",
-   "url": "https://www.aljazeera.com/news/2026/12/17/strike-on-un-peacekeepers-why-are-israeli-troops-in-syria?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261217T100729Z",
+   "title": "Oil prices surge 3% as Iran escalates attacks on Middle East tankers",
+   "url": "https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html",
+   "domain": "cnbc.com",
+   "seendate": "20261217T160438Z",
    "sourcecountry": ""
   },
   {
