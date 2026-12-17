@@ -1,24 +1,24 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 8,
+ "headlines": 15,
  "candidates": [
   {
    "candidate_id": "c-20261217-syria",
    "date_public": "2026-12-17",
-   "title": "Israeli airstrike on UN position in southern Syria kills peacekeepers",
+   "title": "Israeli airstrike kills four UN peacekeepers in Syria",
    "region": "syria",
    "episode_hint": "",
-   "source_url": "https://www.aljazeera.com/news/liveblog/2026/12/16/live-israeli-shelling-of-un-position-in-syria-kills-wounds-peacekeepers?traffic_source=rss",
+   "source_url": "https://www.theguardian.com/world/2026/dec/16/israel-kills-two-un-peacekeepers-southern-syria",
    "n_sites": 2,
    "status": "pending",
-   "urls": "https://www.aljazeera.com/news/liveblog/2026/12/16/live-israeli-shelling-of-un-position-in-syria-kills-wounds-peacekeepers?traffic_source=rss|https://www.theguardian.com/world/2026/dec/16/israel-kills-two-un-peacekeepers-southern-syria",
+   "urls": "https://www.cnbc.com/2026/12/17/israel-strike-un-syria-nepal.html|https://www.theguardian.com/world/2026/dec/16/israel-kills-two-un-peacekeepers-southern-syria",
    "event_type": "airstrike"
   }
  ],
  "notes": [],
- "rejected": 2,
+ "rejected": 4,
  "error": "",
  "provider": "groq"
 }

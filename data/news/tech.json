@@ -1,11 +1,25 @@
 {
- "fetched_at": "2026-12-16T20:04:33+00:00",
+ "fetched_at": "2026-12-17T13:35:24+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
   "feeds": 15
  },
  "articles": [
+  {
+   "title": "A company has been hacked and my data has been stolen - what should I do?",
+   "url": "https://www.bbc.co.uk/news/articles/cmwy599l73edo?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261217T100716Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Microsoft and Amazon join Trump's AI pact as tech boss warns of mounting cyber-attacks",
+   "url": "https://www.bbc.co.uk/news/articles/cq98xxl48wy6o?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261217T032801Z",
+   "sourcecountry": ""
+  },
   {
    "title": "The Range, Wilko and Homebase warn customer data accessed in latest cyber breach",
    "url": "https://www.bbc.co.uk/news/articles/c6gm30dg29rlo?at_medium=RSS&at_campaign=rss",
@@ -21,13 +35,6 @@
    "sourcecountry": ""
   },
   {
-   "title": "Sainsbury's hit by data breach as spate of cyber incidents continues",
-   "url": "https://www.bbc.co.uk/news/articles/c6wy94d84533o?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261215T130723Z",
-   "sourcecountry": ""
-  },
-  {
    "title": "Food, toilet paper and cash: New Zealanders advised to stockpile essentials amid wave of cyber-attacks",
    "url": "https://www.theguardian.com/world/2026/dec/16/new-zealanders-advised-to-stockpile-essentials-amid-wave-of-cyber-attacks",
    "domain": "theguardian.com",
@@ -38,7 +45,14 @@
    "title": "Australia cyber-attacks: what we know so far about the wave of data breaches",
    "url": "https://www.theguardian.com/technology/2026/dec/16/cyber-attacks-in-australia-data-breach-woolworths-hack-who-what-has-been-how-many-companies-hacked-list-today-latest-news-update",
    "domain": "theguardian.com",
-   "seendate": "20261216T062227Z",
+   "seendate": "20261217T054329Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Australians should ‘only buy what they require’ to avoid shortages after cyber-attacks, Tony Burke says",
+   "url": "https://www.theguardian.com/business/2026/dec/17/woolworths-cyber-attacks-7bn-loss-market-value-ceo-amanda-bardwell-easter-online-services",
+   "domain": "theguardian.com",
+   "seendate": "20261217T053249Z",
    "sourcecountry": ""
   },
   {
@@ -56,10 +70,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "Principal CEO: Signs ‘AI was involved’ in cyberattack",
-   "url": "https://www.cnbc.com/2026/12/16/principal-ceo-cyberattack-ai.html",
+   "title": "Justice Department breached as part of AI-powered hacking wave",
+   "url": "https://www.cnbc.com/2026/12/16/justice-department-breached-as-part-of-ai-powered-hacking-wave.html",
    "domain": "cnbc.com",
-   "seendate": "20261216T200123Z",
+   "seendate": "20261216T220135Z",
    "sourcecountry": ""
   },
   {
@@ -77,24 +91,73 @@
    "sourcecountry": ""
   },
   {
-   "title": "City of Omaha and surrounding county government offices closed after cyberattack",
-   "url": "https://therecord.media/omaha-and-county-offices-closed-cyberattack",
+   "title": "Germany commandeers Android malware to alert victims to device infections",
+   "url": "https://therecord.media/germany-android-malware-infection",
    "domain": "therecord.media",
-   "seendate": "20261216T172400Z",
+   "seendate": "20261217T130000Z",
    "sourcecountry": ""
   },
   {
-   "title": "Czech PM blames years of security failures for Interior Ministry cyberattack",
-   "url": "https://therecord.media/czech-republic-cyberattack-babis",
+   "title": "Scammers deploy new Android and iOS malware to target victims’ crypto savings",
+   "url": "https://therecord.media/scam-malware-android-ios-ghostbroker-darkswordbroker",
    "domain": "therecord.media",
-   "seendate": "20261216T144500Z",
+   "seendate": "20261217T100000Z",
    "sourcecountry": ""
   },
   {
-   "title": "Scottish health board warned twice before hackers stole two decades of patient data",
-   "url": "https://therecord.media/nhs-cyberattack-scotland-ransomware",
+   "title": "Switzerland warns of surge in cyberattacks on its critical infrastructure",
+   "url": "https://therecord.media/swiss-ncsc-warns-of-ai-driving-attacks-on-critical-infrastructure",
    "domain": "therecord.media",
-   "seendate": "20261216T133000Z",
+   "seendate": "20261217T000000Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "CISA, cyber researchers warn of ransomware gangs using ‘NemesIIS’ bug",
+   "url": "https://therecord.media/cisa-researchers-warn-of-ransomware-gangs-exploiting-nemesIIS",
+   "domain": "therecord.media",
+   "seendate": "20261216T205200Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Microsoft: Windows IIS2Bleed flaw now exploited in attacks",
+   "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261217T111946Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "New GhostBroker Android malware uses 133 exploits to root devices",
+   "url": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261217T100000Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "US Justice Department confirms cyberattack amid AI hacking wave",
+   "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261217T013434Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Luxury watchmaker OMEGA discloses data breach impacting customers",
+   "url": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261216T223221Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Hostelworld data breach exposes guest bookings, contact details",
+   "url": "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261216T213740Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
+   "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261216T204234Z",
    "sourcecountry": ""
   },
   {
@@ -116,41 +179,6 @@
    "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/",
    "domain": "bleepingcomputer.com",
    "seendate": "20261216T152851Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Allstate blames service disruptions on AI-driven cyberattacks",
-   "url": "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261216T093400Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "CISA: Ransomware gangs now exploiting VMware auth bypass flaw",
-   "url": "https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261216T082914Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Hackers breach Redsys payment gateway, 500,000 credit cards exposed",
-   "url": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261215T205352Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Phishing kit hijacks 2,800 Microsoft 365 accounts in automated attacks",
-   "url": "https://www.bleepingcomputer.com/news/security/phishing-kit-hijacks-2-800-microsoft-365-accounts-in-automated-attacks/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261215T161825Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Trend Micro discloses data breach after NemesIIS attacks",
-   "url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261215T160030Z",
    "sourcecountry": ""
   },
   {

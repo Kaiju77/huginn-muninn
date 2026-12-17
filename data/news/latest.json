@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-16T20:04:33+00:00",
+ "fetched_at": "2026-12-17T13:35:24+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
   "gdelt": "ok",
@@ -7,122 +7,129 @@
  },
  "articles": [
   {
-   "title": "President Aliyev uses Miami G20 platform to outline Azerbaijan global energy ambitions",
-   "url": "https://www.azernews.az/analysis/269317.html",
-   "domain": "azernews.az",
-   "seendate": "20261216T073000Z",
-   "sourcecountry": "Azerbaijan"
-  },
-  {
-   "title": "美國 「 政 、 經 」 備忘錄 – 開欄文 - 時事論壇",
-   "url": "https://city.udn.com/2976/7295372?raid=7301531",
-   "domain": "city.udn.com",
-   "seendate": "20261216T073000Z",
-   "sourcecountry": "Taiwan"
-  },
-  {
-   "title": "How much longer can we afford these foolish socialist policies ? ",
-   "url": "https://www.heraldscotland.com/opinion/26821250.much-longer-can-afford-foolish-socialist-policies/",
-   "domain": "heraldscotland.com",
-   "seendate": "20261216T073000Z",
-   "sourcecountry": "United Kingdom"
-  },
-  {
-   "title": "Alaska Gov . Kreiss - Tomkins unveils proposed state budget with boost for education",
-   "url": "https://www.kpvi.com/news/regional_news/alaska-gov-kreiss-tomkins-unveils-proposed-state-budget-with-boost-for-education/article_68e216c7-df23-5b3b-a276-0696fa30284f.html",
-   "domain": "kpvi.com",
-   "seendate": "20261216T073000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Cedi depreciation to push up petrol , LPG prices despite lower global product costs – Ghanamma . com",
-   "url": "https://www.ghanamma.com/2026/12/16/cedi-depreciation-to-push-up-petrol-lpg-prices-despite-lower-global-product-costs-7/",
+   "title": "Oil nears US$88 as Gulf tanker attacks spread – Ghanamma . com",
+   "url": "https://www.ghanamma.com/2026/12/17/oil-nears-us88-as-gulf-tanker-attacks-spread-2/",
    "domain": "ghanamma.com",
-   "seendate": "20261216T073000Z",
+   "seendate": "20261217T100000Z",
    "sourcecountry": "Ghana"
   },
   {
-   "title": "Further geopolitical shocks could test global credit resilience in 2027 despite easing tensions : Fitch",
-   "url": "http://www.asiabulletin.com/news/279506734/further-geopolitical-shocks-could-test-global-credit-resilience-in-2027-despite-easing-tensions-fitch",
-   "domain": "asiabulletin.com",
-   "seendate": "20261216T073000Z",
-   "sourcecountry": "China"
-  },
-  {
-   "title": "Inflation remained at 3 . 6 % last month – what does that mean for you and your money ? ",
-   "url": "https://www.mirror.co.uk/money/inflation-latest-figures-ons-november-37980786",
-   "domain": "mirror.co.uk",
-   "seendate": "20261216T073000Z",
-   "sourcecountry": "United Kingdom"
-  },
-  {
-   "title": "Vanuatu cannot afford to ignore climate science : Regenvanu",
-   "url": "https://www.postcourier.com.pg/vanuatu-cannot-afford-to-ignore-climate-science-regenvanu/",
-   "domain": "postcourier.com.pg",
-   "seendate": "20261216T053000Z",
-   "sourcecountry": "Papua New Guinea"
-  },
-  {
-   "title": "Asian stocks are mixed after losses in major technology stocks deepen on Wall St",
-   "url": "https://www.2news.com/news/national/asian-stocks-are-mixed-after-losses-in-major-technology-stocks-deepen-on-wall-st/article_f9f856ff-5c06-5353-a145-0f9e85cbc802.html",
-   "domain": "2news.com",
-   "seendate": "20261216T053000Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Saudi Arabia to host G20 summit in 2030",
-   "url": "https://pajhwok.com/2026/12/16/saudi-arabia-to-host-g20-summit-in-2030/",
-   "domain": "pajhwok.com",
-   "seendate": "20261216T053000Z",
-   "sourcecountry": "Afghanistan"
-  },
-  {
-   "title": "Trump claims Greenland is",
-   "url": "http://www.middleeaststar.com/news/279506311/trump-claims-greenland-is-now-ours-defends-venezuela-operation-and-oil-output-figures",
-   "domain": "middleeaststar.com",
-   "seendate": "20261216T053000Z",
-   "sourcecountry": "Syria"
-  },
-  {
-   "title": "  Extortion  | Inside Trump plan to sell off Cuba oil , land",
-   "url": "https://www.spokesman.com/stories/2026/dec/14/extortion-inside-trumps-plan-to-sell-off-cubas-oil/",
-   "domain": "spokesman.com",
-   "seendate": "20261216T053000Z",
+   "title": "Energy , geopolitics , and the transatlantic divergence",
+   "url": "https://wattsupwiththat.com/2026/12/16/energy-geopolitics-and-the-transatlantic-divergence/",
+   "domain": "wattsupwiththat.com",
+   "seendate": "20261217T100000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "Israel PM condemns 'racist' attacks on Arabs at anti-government protest",
-   "url": "https://www.bbc.co.uk/news/articles/ckj05l606jggo?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261216T160212Z",
+   "title": "The Highly Questionable Case for New Low - Yield Options",
+   "url": "https://www.armscontrolwonk.com/archive/1206289/the-highly-questionable-case-for-new-low-yield-options/",
+   "domain": "armscontrolwonk.com",
+   "seendate": "20261217T100000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "A Saudi - linked oil tanker sank off Djibouti and 7 people are missing",
+   "url": "https://abcnews.com/International/wireStory/saudi-linked-oil-tanker-sank-off-djibouti-7-138997939",
+   "domain": "abcnews.com",
+   "seendate": "20261217T100000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Vivo Energy Assigned as Bulk Fuel Supplier for Feb - April 2027",
+   "url": "https://www.thevillager.com.na/national/2026/vivo-energy-assigned-as-bulk-fuel-supplier-for-feb-april-2027/",
+   "domain": "thevillager.com.na",
+   "seendate": "20261217T100000Z",
+   "sourcecountry": "Namibia"
+  },
+  {
+   "title": "Interest rates LIVE : Bank of England to announce major decision at 12pm | Personal Finance | Finance",
+   "url": "https://www.express.co.uk/finance/personalfinance/2274806/interest-rates-live-bank-england",
+   "domain": "express.co.uk",
+   "seendate": "20261217T100000Z",
+   "sourcecountry": "United Kingdom"
+  },
+  {
+   "title": "Dow Jones Top Energy Headlines at 4 AM ET : Oil Rises ; Recent Selling Appears Overdone | Santos , ... ",
+   "url": "https://www.morningstar.com/news/dow-jones/202612171632/dow-jones-top-energy-headlines-at-4-am-et-oil-rises-recent-selling-appears-overdone-santos",
+   "domain": "morningstar.com",
+   "seendate": "20261217T100000Z",
+   "sourcecountry": "China"
+  },
+  {
+   "title": "Oil prices extend gains as Middle East tanker attacks fan supply concerns",
+   "url": "https://tribune.com.pk/story/2646010/oil-prices-extend-gains-as-middle-east-tanker-attacks-fan-supply-concerns",
+   "domain": "tribune.com.pk",
+   "seendate": "20261217T100000Z",
+   "sourcecountry": "Pakistan"
+  },
+  {
+   "title": "Gaza : Israeli Forces Kill , Wound Children",
+   "url": "http://www.philippinetimes.com/news/279508886/gaza-israeli-forces-kill-wound-children",
+   "domain": "philippinetimes.com",
+   "seendate": "20261217T100000Z",
+   "sourcecountry": "Philippines"
+  },
+  {
+   "title": "IRGC reports explosions on four oil tankers near Strait of Hormuz",
+   "url": "https://en.apa.az/asia/irgc-reports-explosions-on-four-oil-tankers-near-strait-of-hormuz-542746",
+   "domain": "en.apa.az",
+   "seendate": "20261216T211500Z",
+   "sourcecountry": "Azerbaijan"
+  },
+  {
+   "title": "Lower gasoline prices curb US retail sales in November , but other spending strong",
+   "url": "https://www.oann.com/business/lower-gasoline-prices-curb-us-retail-sales-in-november-but-other-spending-strong/",
+   "domain": "oann.com",
+   "seendate": "20261216T211500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Canada spy chief says Iran probably behind attacks on synagogues and US consulate",
+   "url": "https://www.theguardian.com/world/2026/dec/16/canada-spy-chief-iran-russia-china",
+   "domain": "theguardian.com",
+   "seendate": "20261216T204809Z",
    "sourcecountry": ""
   },
   {
-   "title": "Israel ‘inadvertently’ kills two UN peacekeepers in strike in southern Syria",
+   "title": "Blair and Bush ‘caught short’ by their forces’ strikes on Iraq in 2001, files reveal",
+   "url": "https://www.theguardian.com/politics/2026/dec/17/blair-bushstrikes-iraq-2001-national-archives",
+   "domain": "theguardian.com",
+   "seendate": "20261217T100010Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Israel ‘inadvertently’ kills four UN peacekeepers in strike in southern Syria",
    "url": "https://www.theguardian.com/world/2026/dec/16/israel-kills-two-un-peacekeepers-southern-syria",
    "domain": "theguardian.com",
-   "seendate": "20261216T165854Z",
+   "seendate": "20261216T201939Z",
    "sourcecountry": ""
   },
   {
-   "title": "Live: Israeli shelling of UN position in Syria kills four peacekeepers",
-   "url": "https://www.aljazeera.com/news/liveblog/2026/12/16/live-israeli-shelling-of-un-position-in-syria-kills-wounds-peacekeepers?traffic_source=rss",
+   "title": "Gaza girl, 8, finally got a bionic hand. Israel seized its battery",
+   "url": "https://www.aljazeera.com/news/2026/12/17/gaza-girl-8-finally-got-a-bionic-hand-israel-seized-its-battery?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261216T162050Z",
+   "seendate": "20261217T102254Z",
    "sourcecountry": ""
   },
   {
-   "title": "Jerusalem Daily: Israel strikes near Gaza girls’ school",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/16/jerusalem-daily-israel-strikes-near-gaza-girls-school?traffic_source=rss",
+   "title": "Yemeni forces, Houthis clash in Taiz; missiles downed over Saudi Arabia",
+   "url": "https://www.aljazeera.com/news/2026/12/17/yemeni-forces-houthis-clash-in-taiz-missiles-downed-over-saudi-arabia?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261216T161523Z",
+   "seendate": "20261217T102038Z",
    "sourcecountry": ""
   },
   {
-   "title": "Israeli forces raid school, detain students in occupied West Bank",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/16/israeli-forces-raid-school-detain-students-in-occupied-west-bank?traffic_source=rss",
+   "title": "Strike on UN peacekeepers: Why are Israeli troops in Syria?",
+   "url": "https://www.aljazeera.com/news/2026/12/17/strike-on-un-peacekeepers-why-are-israeli-troops-in-syria?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261216T160743Z",
+   "seendate": "20261217T100729Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Israeli strike kills at least four Nepalese peacekeepers at UN facility in Syria",
+   "url": "https://www.cnbc.com/2026/12/17/israel-strike-un-syria-nepal.html",
+   "domain": "cnbc.com",
+   "seendate": "20261217T040845Z",
    "sourcecountry": ""
   }
  ]
