@@ -18,7 +18,7 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 
 ## Next
 
-19 December: tested 5b-1, 6a, 6b, 6c and UCDP against the 18 December run (review round 24, 628 tests). UCDP passes. Two fixes wait on the next daily run: Bitcoin prices stopped at 2023-09-08 (the crypto fetch is now paged) and JPM and MS failed the SEC check (size limit raised). After that run, `python scripts/check_outputs.py` should print "0 failed"; then tick 5b-1, 6b and 6c, and check the 7a-7d lines (`reports/scorecard.md`, `reports/latest.md`). 6a waits on Kai accepting the odd off-topic headline. Plan: nothing scheduled after item 7; the next item is chosen with Kai once the first scorecard shows which categories beat the baseline. Codex Astra 6.3 resets around 24 December; its sandbox cannot write git (build in a separate clone and apply its patch). Browser checks for 5a and the Streamlit page are still open.
+19 December: tested 5b-1, 6a, 6b, 6c and UCDP against the 18 December run (review round 24, 628 tests). UCDP passes. Two fixes wait on the next daily run: Bitcoin prices stopped at 2023-09-08 (the crypto fetch is now paged) and JPM and MS failed the SEC check (size limit raised). After that run, `python scripts/check_outputs.py` should print "0 failed"; then tick 5b-1, 6b and 6c, and check the 7a-7d lines (`reports/scorecard.md`, `reports/latest.md`). 6a is ticked (Kai accepts the odd off-topic headline). Plan: nothing scheduled after item 7; the next item is chosen with Kai once the first scorecard shows which categories beat the baseline. Codex Astra 6.3 resets around 24 December; its sandbox cannot write git (build in a separate clone and apply its patch). Browser checks for 5a and the Streamlit page are still open.
 
 ## Known loose ends
 
