@@ -6,7 +6,7 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 
 - v1.0 is public and the daily runs on GitHub keep committing data and the brief to `main` (latest seen: "Daily data and brief 2026-12-05").
 - 6 December: this folder is a fresh clone of GitHub `main`. The old local copies (`hm-review`, `hm-event`, the October ledger repo, `hm-01`) are in `projects/archive/huginn-muninn-old/`, with their git branches intact. Nothing in them is missing from GitHub except the parked ledger branches, which stay there.
-- Tests: 610 run, 608 passed and 2 Streamlit checks skipped.
+- Tests: 619 run, 617 passed and 2 Streamlit checks skipped.
 - PLAN 5a is built and merged (review round 16, nothing to fix). The Tiingo fetch covers the CEO catalog and nine market assets; the Middle East study covers eight assets. Open: the first real Bitcoin fetch on the daily run (and the first year Tiingo serves), and the Streamlit page check.
 - PLAN item 5b-1 (tech and security shocks) is built and reviewed (round 17): 23 cases, measured on Bitcoin, cybersecurity, tech, Nasdaq and S&P 500. The first real figures come from the next daily run with Tiingo prices (`reports/tech-shock.md`). Asked Kai whether it goes on the public site.
 - PLAN 6a (tech, security and crypto headlines) is built and reviewed (round 18): six more feeds, `data/news/tech.json`, a "Tech and security" section in the brief. Its base-rate figures are switched off (`TECH_FIGURES_IN_BRIEF` in `scripts/daily_report.py`) until Kai has tested the tech-shock report (Kai, 13 December).
@@ -18,7 +18,7 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 
 ## Next
 
-PLAN 7c (track record in the brief) is next: a routine build for Codex Sol; it can start now (its tests use their own scorecard data, and the brief falls back when `data/scorecard.json` is missing). Real output shows after the next daily run writes `data/scorecard.json`. Then 7d (CEO exits) for Astra 6.3; the Codex allowance reset on 18 December and next resets around 24 December. Check the 6a, 6b, 6c and 5b-1 TESTING-NOTES lines after the next daily run (`data/news/tech.json`, `data/news/sec_8k.json`, `data/events/tech-shock-defillama.csv`, `reports/crypto-hack-comparison.md`, `reports/tech-shock.md`); the tech-shock report stays off the public site until Kai has tested it. Codex's sandbox still cannot write git: build in a separate clone and import its bundle. Browser checks for 5a and the Streamlit page are still open.
+PLAN 7c (track record in the brief) is built and reviewed (round 22), 18 December; 619 tests. Its real lines show after the next daily run writes `data/scorecard.json` and a recent event is in the brief. Next: 7d (CEO exits) for Astra 6.3; the Codex allowance reset on 18 December and next resets around 24 December. Check the 6a, 6b, 6c and 5b-1 TESTING-NOTES lines after the next daily run (`data/news/tech.json`, `data/news/sec_8k.json`, `data/events/tech-shock-defillama.csv`, `reports/crypto-hack-comparison.md`, `reports/tech-shock.md`); the tech-shock report stays off the public site until Kai has tested it. Codex's sandbox still cannot write git: build in a separate clone and import its bundle. Browser checks for 5a and the Streamlit page are still open.
 
 ## Known loose ends
 

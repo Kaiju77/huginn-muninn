@@ -28,6 +28,11 @@ from scripts.suggest_events import AI, CANDIDATES, ai_status, read_candidates  #
 EVENTS = ROOT / 'data' / 'events' / 'mideast-conflict.csv'
 NEWS = ROOT / 'data' / 'news' / 'latest.json'
 REPORTS = ROOT / 'reports'
+SCORECARD = ROOT / 'data' / 'scorecard.json'
+TRACK_LIST = 'mideast-conflict'  # the hand list the event section draws comparables from
+STATUS_RANK = {'beat the baseline': 0, 'no better than the baseline': 1, 'too few': 2,
+               'worse than the baseline': 3}
+NO_TRACK_RECORD = 'Track record not available today.'
 # Off until Kai has tested the tech-shock report: the brief is public, so the
 # base-rate figures stay out of it. When off, no price file is read for this section.
 TECH_FIGURES_IN_BRIEF = False
@@ -237,9 +242,52 @@ def tech_lines(today, tech_news_path, stock_dir=None, events_path=None):
     return out + ['']
 
 
+def load_track_record(path=SCORECARD, event_list=TRACK_LIST):
+    """{(asset_id, horizon): (status, n, live)} from the scorecard, or None if the
+    file is missing or broken. The live verdict replaces the backtest once at least
+    eight live rows carry both probabilities."""
+    try:
+        cells = json.loads(Path(path).read_text(encoding='utf-8'))
+        out = {}
+        for c in cells:
+            if c['event_list'] != event_list:
+                continue
+            # A live "too few" (no interval despite 8 rows) does not replace the backtest.
+            live = c['live_paired_n'] >= 8 and c['live_status'] != 'too few'
+            status, n = (c['live_status'], c['live_paired_n']) if live else (c['status'], c['n'])
+            horizon = c['horizon']
+            if (status not in STATUS_RANK or not isinstance(n, int) or isinstance(n, bool)
+                    or not isinstance(horizon, int) or isinstance(horizon, bool)):
+                return None
+            out[str(c['asset_id']), horizon] = (status, n, live)
+        return out
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return None
+
+
+def track_part(record):
+    status, n, live = record
+    if status == 'too few':
+        return f'too few cases to judge ({n})'
+    where = 'live' if live else 'in the backtest'
+    return f'{status} {where} ({n} cases)'
+
+
+def track_line(asset_id, horizons, track):
+    parts = [f'{h} days: ' + (track_part(track[asset_id, h]) if (asset_id, h) in track
+                              else 'not scored yet') for h in horizons]
+    return 'Track record: ' + '; '.join(parts) + '.'
+
+
+def track_rank(asset_id, horizons, track):
+    """Sort key: horizon statuses ranked beat, no better, too few, worse, best first."""
+    return sorted(STATUS_RANK[track[asset_id, h][0]] if (asset_id, h) in track
+                  else STATUS_RANK['too few'] for h in horizons)
+
+
 def build(today, prices_dir=None, events_path=EVENTS, news_path=NEWS, recent_days=90,
           candidates_path=None, ai_path=None, ceo_news_path=None, ceo_events_path=None,
-          stock_dir=None, tech_news_path=None, tech_events_path=None):
+          stock_dir=None, tech_news_path=None, tech_events_path=None, scorecard_path=SCORECARD):
     candidates_path = candidates_path or CANDIDATES
     ai_path = ai_path or AI
     lines = [f'# Daily market brief, {today.isoformat()}', '', DISCLAIMER, '']
@@ -271,20 +319,30 @@ def build(today, prices_dir=None, events_path=EVENTS, news_path=NEWS, recent_day
         latest = (f' Latest: {md(max(earlier, key=lambda e: e.date_public).title)} '
                   f'({max(e.date_public for e in earlier).isoformat()}).') if earlier else ''
         lines += [f'No catalog events in the last {recent_days} days.{latest}', '']
+    track = load_track_record(scorecard_path) if recent else None
+    if recent and track is None:
+        lines += [NO_TRACK_RECORD, '']
     for event in recent:
         comparable = [e for e in first_per_episode(catalog)
                       if e.episode != event.episode and e.date_public < event.date_public]
         lines += [f'### {md(event.title)} ({event.date_public.isoformat()})', '',
                   f'Source: {url(event.source_url)}', '']
+        blocks = []
         for asset_id in ('brent', 'wti', 'henry_hub', 'usd_nok'):
             if asset_id not in loaded:
                 continue
             asset = BY_ID[asset_id]
             ctx = daily.event_context(event, comparable, loaded[asset_id])
-            lines.append(f'**{asset.label}**: {ctx.days_since} trading days since the news, '
-                         f'{pct(ctx.change_since)} since then. After comparable past events:')
-            lines += [f'- {format_result(r, asset.label)}' for r in ctx.results]
-            lines.append('')
+            block = [f'**{asset.label}**: {ctx.days_since} trading days since the news, '
+                     f'{pct(ctx.change_since)} since then. After comparable past events:']
+            block += [f'- {format_result(r, asset.label)}' for r in ctx.results]
+            horizons = [r.horizon for r in ctx.results]
+            if track is not None:
+                block += ['', track_line(asset_id, horizons, track)]
+            blocks.append(((track_rank(asset_id, horizons, track) if track is not None else []),
+                           block + ['']))
+        for _, block in sorted(blocks, key=lambda b: b[0]):  # stable: ties keep today's order
+            lines += block
 
     lines += candidate_lines(today, candidates_path, ai_path)
     lines += ceo_lines(today, ceo_news_path or Path(news_path).parent / 'ceo.json',

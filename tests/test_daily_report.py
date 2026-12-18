@@ -251,5 +251,126 @@ class TechLinesTest(unittest.TestCase):
         self.assertLess(text.index('## Tech and security'), text.index('## Headlines (GDELT)'))
 
 
+
+class TrackRecordTest(unittest.TestCase):
+    """PLAN 7c: one track-record line per asset block, ordered by status."""
+    TODAY = date(2026, 3, 20)
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+        days = weekdays(date(1987, 5, 20), 10200)
+        for asset_id in ('brent', 'wti', 'henry_hub', 'usd_nok'):
+            write_csv([(d, 50 + i * 0.001) for i, d in enumerate(days)],
+                      self.dir / f'{asset_id}.csv', BY_ID[asset_id].unit)
+        self.news = self.dir / 'news.json'
+        self.card = self.dir / 'scorecard.json'
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    @staticmethod
+    def cell(asset, horizon, status, n=13, live_status='too few', live_paired_n=0,
+             event_list='mideast-conflict'):
+        return dict(category='mideast-conflict', event_list=event_list, asset_id=asset,
+                    horizon=horizon, n=n, status=status, live_n=live_paired_n,
+                    live_paired_n=live_paired_n, live_status=live_status)
+
+    def write(self, statuses, **extra):
+        cells = [self.cell(a, h, s, **extra.get(a, {})) for a, s in statuses.items()
+                 for h in (5, 20, 60)]
+        self.card.write_text(json.dumps(cells))
+
+    def brief(self):
+        return build(self.TODAY, self.dir, EVENTS, self.news, scorecard_path=self.card)
+
+    def order(self, text):
+        section = text.split('2026 Iran war begins', 1)[1].split('\n## ', 1)[0]
+        labels = [BY_ID[a].label for a in ('brent', 'wti', 'henry_hub', 'usd_nok')]
+        return sorted(labels, key=lambda label: section.index(f'**{label}**'))
+
+    def test_the_four_lines(self):
+        self.write({'brent': 'beat the baseline', 'wti': 'no better than the baseline',
+                    'henry_hub': 'worse than the baseline', 'usd_nok': 'too few'},
+                   henry_hub={'n': 14}, usd_nok={'n': 5})
+        text = self.brief()
+        self.assertIn('Track record: 5 days: beat the baseline in the backtest (13 cases); '
+                      '20 days: beat the baseline in the backtest (13 cases); '
+                      '60 days: beat the baseline in the backtest (13 cases).', text)
+        self.assertIn('5 days: no better than the baseline in the backtest (13 cases)', text)
+        self.assertIn('5 days: worse than the baseline in the backtest (14 cases)', text)
+        self.assertIn('5 days: too few cases to judge (5)', text)
+        self.assertNotIn('Track record not available today.', text)
+        self.assertIn('\n\nTrack record:', text)  # its own paragraph, not part of a bullet
+
+    def test_ordering_beat_no_better_too_few_worse(self):
+        self.write({'brent': 'worse than the baseline', 'wti': 'too few',
+                    'henry_hub': 'no better than the baseline', 'usd_nok': 'beat the baseline'})
+        self.assertEqual(self.order(self.brief()),
+                         [BY_ID[a].label for a in ('usd_nok', 'henry_hub', 'wti', 'brent')])
+
+    def test_ties_keep_todays_order(self):
+        self.write({a: 'no better than the baseline'
+                    for a in ('brent', 'wti', 'henry_hub', 'usd_nok')})
+        self.assertEqual(self.order(self.brief()),
+                         [BY_ID[a].label for a in ('brent', 'wti', 'henry_hub', 'usd_nok')])
+
+    def test_live_overrides_backtest_at_eight(self):
+        self.write({'brent': 'no better than the baseline', 'wti': 'no better than the baseline',
+                    'henry_hub': 'no better than the baseline', 'usd_nok': 'no better than the baseline'},
+                   brent={'live_status': 'beat the baseline', 'live_paired_n': 8},
+                   wti={'live_status': 'too few', 'live_paired_n': 7})
+        text = self.brief()
+        self.assertIn('5 days: beat the baseline live (8 cases)', text)
+        wti = text.split('**WTI**', 1)[1].split('\n**', 1)[0]
+        self.assertIn('no better than the baseline in the backtest (13 cases)', wti)
+        self.assertNotIn('live (', wti)
+        self.assertEqual(self.order(text)[0], 'Brent')
+
+    def test_missing_or_broken_file(self):
+        before = None
+        for content in (None, '{not json', '{"a": 1}', '[{"event_list": "mideast-conflict"}]',
+                        json.dumps([self.cell('brent', 5, 'great')])):
+            if content is not None:
+                self.card.write_text(content)
+            text = self.brief()
+            self.assertIn('Track record not available today.', text, content)
+            self.assertNotIn('Track record:', text)
+            self.assertIn('95% CI', text)
+            body = text.replace('Track record not available today.\n\n', '')
+            if before is None:
+                before = body
+            self.assertEqual(body, before)  # figures and order unchanged
+
+    def test_figures_do_not_change(self):
+        no_card = build(self.TODAY, self.dir, EVENTS, self.news,
+                        scorecard_path=self.dir / 'missing.json')
+        self.write({'brent': 'worse than the baseline', 'wti': 'beat the baseline',
+                    'henry_hub': 'too few', 'usd_nok': 'no better than the baseline'})
+        with_card = self.brief()
+        figures = lambda t: sorted(l for l in t.splitlines() if l.startswith('- '))
+        self.assertEqual(figures(no_card), figures(with_card))
+
+    def test_other_lists_and_missing_cells(self):
+        cells = [self.cell('brent', 5, 'beat the baseline', event_list='mideast-conflict-ucdp')]
+        self.card.write_text(json.dumps(cells))
+        text = self.brief()
+        self.assertIn('Track record: 5 days: not scored yet; 20 days: not scored yet; '
+                      '60 days: not scored yet.', text)
+
+    def test_round22_live_too_few_keeps_backtest(self):
+        self.write({a: 'beat the baseline' for a in ('brent', 'wti', 'henry_hub', 'usd_nok')},
+                   brent={'live_status': 'too few', 'live_paired_n': 8})
+        brent = self.brief().split('**Brent**', 1)[1].split('\n**', 1)[0]
+        self.assertIn('5 days: beat the baseline in the backtest (13 cases)', brent)
+
+    def test_round22_non_integer_horizon_is_broken(self):
+        for horizon in (5.7, '5', True):
+            cell = self.cell('brent', 5, 'beat the baseline')
+            cell['horizon'] = horizon
+            self.card.write_text(json.dumps([cell]))
+            self.assertIn('Track record not available today.', self.brief(), horizon)
+
+
 if __name__ == '__main__':
     unittest.main()

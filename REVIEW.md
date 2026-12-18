@@ -4,7 +4,15 @@
 
 1. The comparison table showed a 2011 Libya crisis paired with a Syria onset: an episode match only needed the two episodes to share a country, and the shown pair was the nearest dates in any country. Now the shown pair must itself share a country (`compare._closest`); the agreement count stays 5, the chance figure moves from 1.2 to 0.8. Test: `test_round21_shown_pair_shares_a_country`.
 
-## 2026-12-18: review round 21 (Sonnet reviewer agent; scorecard and live log for rule-based lists, PLAN items 7a and 7b; 609 tests ran, all OK; 610 after fixes)
+## 2026-12-18: review round 22 (Sonnet reviewer agent; track record in the brief, PLAN item 7c; 617 tests ran, all OK; 619 after fixes)
+
+Checked and held: nothing from the scorecard is printed except whitelisted statuses and integer counts, so it cannot inject markup; ordering is stable and changes no figure; malformed files (non-list, nulls, strings, bool or NaN counts) give "Track record not available today."; existing tests pass with or without the real file. Findings, fixed (tests in `TrackRecordTest`):
+1. A live "too few" at 8 or more rows (no interval) replaced a backtest verdict. Now the backtest verdict stays. Test: `test_round22_live_too_few_keeps_backtest`.
+2. A float or string horizon was truncated or accepted. Now the file counts as broken. Test: `test_round22_non_integer_horizon_is_broken`.
+3. The new test class sat after the `__main__` guard. Moved the guard to the end.
+Noted, no change: duplicate cells take the last one.
+
+; scorecard and live log for rule-based lists, PLAN items 7a and 7b; 609 tests ran, all OK; 610 after fixes)
 
 Checked and held: category keys match between the log rows and the scorecard's live lookup (UCDP rows carry `mideast-conflict-ucdp`); the Bonferroni bootstrap tail never indexes out of range and the default 95% interval is unchanged; the real `log.csv` reads without the column and rewrites with only `category` added; no tech rows reach the public log report; the workflow step mirrors the prediction-log failure pattern; the scorecard takes about 12 s for 24 cells (about 30 s expected for all). Findings, fixed:
 1. Log rows sorted without the category, so file order could depend on input order. `sort_key` now includes it.
