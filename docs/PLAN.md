@@ -186,6 +186,8 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Build:* 7a and 7b together to Codex Astra 6.3 (several modules, scoring logic); 7c to Sol; 7d to Astra 6.3 after. Review round after each.
 
+   *7a and 7b built 18 December:* `src/huginn_muninn/scorecard.py`, `scripts/scorecard.py` (daily, after `backtest.py`), writing `reports/scorecard.md` and `data/scorecard.json` (not public); `predictions.py` and `scripts/prediction_log.py` gained the `category` column (it holds the list name: `mideast-conflict`, `mideast-conflict-ucdp`, `tech-shock`) and log new UCDP and DeFiLlama episodes live for every asset of the category; `calibration.bootstrap_diff` took a `confidence` argument. Built by Codex (Astra 6.3; committed from a clone because its sandbox cannot write git). Decisions inside: (1) the Bonferroni correction runs separately for the backtest and the live cells; (2) a live verdict needs 8 rows with both probabilities; (3) the 21-day limit stays in calendar days, as today, and backfills keep the old Middle East scope (4 assets); (4) the scorecard scores today's newly due rows in memory, so it can run before the prediction log. Tech-shock hand cases feed base rates but only DeFiLlama thefts go live. Review round 21 fixes are in; 610 tests. Left: 7c (track record in the brief) can now start; 7d after.
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).

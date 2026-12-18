@@ -4,6 +4,15 @@
 
 1. The comparison table showed a 2011 Libya crisis paired with a Syria onset: an episode match only needed the two episodes to share a country, and the shown pair was the nearest dates in any country. Now the shown pair must itself share a country (`compare._closest`); the agreement count stays 5, the chance figure moves from 1.2 to 0.8. Test: `test_round21_shown_pair_shares_a_country`.
 
+## 2026-12-18: review round 21 (Sonnet reviewer agent; scorecard and live log for rule-based lists, PLAN items 7a and 7b; 609 tests ran, all OK; 610 after fixes)
+
+Checked and held: category keys match between the log rows and the scorecard's live lookup (UCDP rows carry `mideast-conflict-ucdp`); the Bonferroni bootstrap tail never indexes out of range and the default 95% interval is unchanged; the real `log.csv` reads without the column and rewrites with only `category` added; no tech rows reach the public log report; the workflow step mirrors the prediction-log failure pattern; the scorecard takes about 12 s for 24 cells (about 30 s expected for all). Findings, fixed:
+1. Log rows sorted without the category, so file order could depend on input order. `sort_key` now includes it.
+2. The scorecard's "by luck alone" line was confusing. It now says the chance of any false "beat" is at most 0.025, and how many cells the plain 95% test would pass by luck.
+3. The "theft older than 21 days" rule was only tested with a theft outside the 90-day window. Added a 25-day-old theft (`tests/test_list_predictions.py`).
+4. No test that a backfill refuses the live log or live report. Added.
+Noted, no change: the first live run logs all eight Middle East assets (the brief used four), so row counts jump once; the scorecard runs before the prediction log, so live columns lag one day; a hand-picked tech case that opens an episode means a later rule theft in that episode is not logged live.
+
 ## 2026-12-13: review round 20 (Opus 5.5 reviewer agent; DeFiLlama crypto thefts, PLAN item 6c(i); 595 tests ran, all OK; 601 after fixes)
 
 Checked and held: hostile rows (non-dict, bool, NaN, inf, huge or millisecond timestamps, line separators, markup and CSV-breaking characters in names) are skipped or cleaned and the CSV round-trips through `load_catalog`; slug clashes stay unique; episodes group within 30 days of the first theft; the comparison report is escaped; oversized bodies are refused; the exit code is always 0; the commit loop carries only changed files. Findings, all fixed (tests in `tests/test_crypto_hacks.py`, class `ReviewRound20`):
