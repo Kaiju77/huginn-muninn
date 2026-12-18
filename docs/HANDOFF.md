@@ -18,7 +18,7 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 
 ## Next
 
-PLAN 7c (track record in the brief) is next: a routine build for Codex Sol, once the next daily run has written `data/scorecard.json` (check its TESTING-NOTES line first). Then 7d (CEO exits) for Astra 6.3; the Codex allowance reset on 18 December and next resets around 24 December. Check the 6a, 6b, 6c and 5b-1 TESTING-NOTES lines after the next daily run (`data/news/tech.json`, `data/news/sec_8k.json`, `data/events/tech-shock-defillama.csv`, `reports/crypto-hack-comparison.md`, `reports/tech-shock.md`); the tech-shock report stays off the public site until Kai has tested it. Codex's sandbox still cannot write git: build in a separate clone and import its bundle. Browser checks for 5a and the Streamlit page are still open.
+PLAN 7c (track record in the brief) is next: a routine build for Codex Sol; it can start now (its tests use their own scorecard data, and the brief falls back when `data/scorecard.json` is missing). Real output shows after the next daily run writes `data/scorecard.json`. Then 7d (CEO exits) for Astra 6.3; the Codex allowance reset on 18 December and next resets around 24 December. Check the 6a, 6b, 6c and 5b-1 TESTING-NOTES lines after the next daily run (`data/news/tech.json`, `data/news/sec_8k.json`, `data/events/tech-shock-defillama.csv`, `reports/crypto-hack-comparison.md`, `reports/tech-shock.md`); the tech-shock report stays off the public site until Kai has tested it. Codex's sandbox still cannot write git: build in a separate clone and import its bundle. Browser checks for 5a and the Streamlit page are still open.
 
 ## Known loose ends
 
