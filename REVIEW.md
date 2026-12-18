@@ -1,5 +1,12 @@
 # Review log
 
+## 2026-12-19: review round 23 (Sonnet reviewer agent; CEO exits in the scorecard and the brief, PLAN item 7d; 625 tests ran, all OK; 626 after fixes)
+
+Checked and held: no look-ahead (only exits whose 20-day exit date is before the news; baseline windows end before the news); outcome is the stock's change minus SPY's over the same dates; the CEO cell joins the backtest Bonferroni family only with 8 or more paired cases and never the live one; missing catalog, SPY or stock prices give no cell and no crash; the brief line sits right after the CEO base rate; other cells unchanged. Findings:
+1. A stock with one or two pre-news windows got a baseline of exactly 0 or 1. Now a baseline needs at least 8 windows, else the case is left unpaired. Test: `test_baseline_counts_whole_pre_news_windows_and_needs_eight`.
+2. Exits close in time share market days, so cases are not fully independent. Added to the scorecard note for `ceo-exit`.
+Noted, no change: a malformed CEO catalog stops the scorecard run, as for the other catalogs.
+
 ## 2026-12-14: review round 21 (main session; first real UCDP run, PLAN item 6c(ii); 601 tests ran, all OK; 602 after the fix)
 
 1. The comparison table showed a 2011 Libya crisis paired with a Syria onset: an episode match only needed the two episodes to share a country, and the shown pair was the nearest dates in any country. Now the shown pair must itself share a country (`compare._closest`); the agreement count stays 5, the chance figure moves from 1.2 to 0.8. Test: `test_round21_shown_pair_shares_a_country`.
