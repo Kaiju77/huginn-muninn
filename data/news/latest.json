@@ -1,18 +1,11 @@
 {
- "fetched_at": "2026-12-17T17:02:53+00:00",
+ "fetched_at": "2026-12-18T13:12:33+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
   "gdelt": "failed",
   "feeds": 15
  },
  "articles": [
-  {
-   "title": "Canada spy chief says Iran probably behind attacks on synagogues and US consulate",
-   "url": "https://www.theguardian.com/world/2026/dec/16/canada-spy-chief-iran-russia-china",
-   "domain": "theguardian.com",
-   "seendate": "20261216T204809Z",
-   "sourcecountry": ""
-  },
   {
    "title": "Blair and Bush ‘caught short’ by their forces’ strikes on Iraq in 2001, files reveal",
    "url": "https://www.theguardian.com/politics/2026/dec/17/blair-bushstrikes-iraq-2001-national-archives",
@@ -28,17 +21,24 @@
    "sourcecountry": ""
   },
   {
-   "title": "Oil prices surge 3% as Iran escalates attacks on Middle East tankers",
-   "url": "https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html",
-   "domain": "cnbc.com",
-   "seendate": "20261217T160438Z",
+   "title": "Month-old baby girl dies from cold in Gaza amid Israel’s ongoing blockade",
+   "url": "https://www.aljazeera.com/news/2026/12/18/month-old-baby-girl-dies-from-cold-in-gaza-amid-israels-ongoing-blockade?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261218T121757Z",
    "sourcecountry": ""
   },
   {
-   "title": "Israeli strike kills at least four Nepalese peacekeepers at UN facility in Syria",
-   "url": "https://www.cnbc.com/2026/12/17/israel-strike-un-syria-nepal.html",
+   "title": "How long can US hold out in Hormuz as Iran pushes back against blockade?",
+   "url": "https://www.aljazeera.com/news/2026/12/18/how-long-can-us-hold-out-in-hormuz-as-iran-pushes-back-against-blockade?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261218T103535Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Brent oil holds near $90 as Iranian tanker attacks spread beyond Strait of Hormuz",
+   "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html",
    "domain": "cnbc.com",
-   "seendate": "20261217T040845Z",
+   "seendate": "20261218T125643Z",
    "sourcecountry": ""
   }
  ]

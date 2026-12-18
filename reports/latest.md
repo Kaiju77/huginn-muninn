@@ -1,4 +1,4 @@
-# Daily market brief, 2026-12-17
+# Daily market brief, 2026-12-18
 
 _Historical base rates and headlines. Not a forecast or advice. You make the decisions._
 
@@ -65,7 +65,7 @@ Source: https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 5 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 4 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
@@ -80,37 +80,32 @@ To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and
 
 No headline today about a CEO leaving a large listed company.
 
-**Filed with the SEC (8-K item 5.02: an officer or director leaves or joins; a person reads the filing):**
-
-- [General Motors Co, 8-K filed 2026-12-15](https://www.sec.gov/Archives/edgar/data/1467858/000119312526496757/d172624d8k.htm) (GM): names the chief executive
-
-After comparable sudden CEO exits: higher than SPY after 20 days: 10 of 21 (48%, 95% CI 28-68%); first day median +0.6%, range -4.2% to +22.9%; back at the pre-news price within 60 days: 7 of 9 (78%, 95% CI 45-94%). Historical, not a forecast.
+No 8-K item 5.02 filing from these companies in the last 3 days.
 
 ## Tech and security
 
 **Tech and security headlines (check the headline; a person decides):**
 
-- [PHP fixes two critical RCE flaws in Apache mod_php](https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/) (bleepingcomputer.com)
-- [Charles Schwab says Thinkorswim outage caused by suspicious activity found during cybersecurity review](https://www.cnbc.com/2026/12/17/schwab-says-thinkorswim-outage-is-due-to-suspicious-activity-found-during-cybersecurity-review.html) (cnbc.com)
-- [NemesIIS exploitation: From reconnaissance to ransomware](https://www.bleepingcomputer.com/news/security/nemesiis-exploitation-from-reconnaissance-to-ransomware/) (bleepingcomputer.com)
-- [Suspected Chinese hackers use Telegram to target organization in Belarus](https://therecord.media/belarus-silver-fox-china-malware) (therecord.media)
-- [Hackers now exploit max-severity SAP NetWeaver flaw in attacks](https://www.bleepingcomputer.com/news/security/hackers-now-exploit-max-severity-sap-netweaver-flaw-in-attacks/) (bleepingcomputer.com)
-- [Italian luxury fashion houses investigating suspected ransomware attacks](https://therecord.media/italy-fashion-ransomware-cyberattacks) (therecord.media)
-- [Germany commandeers Android malware to alert victims to device infections](https://therecord.media/germany-android-malware-infection) (therecord.media)
-- [Microsoft: Windows IIS2Bleed flaw now exploited in attacks](https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/) (bleepingcomputer.com)
-- [A company has been hacked and my data has been stolen - what should I do?](https://www.bbc.co.uk/news/articles/cmwy599l73edo?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
-- [New GhostBroker Android malware uses 133 exploits to root devices](https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/) (bleepingcomputer.com)
+- [We have never seen this many cyber-attacks. This is why they're happening](https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
+- [Bitcoin Developers Drop 'Tripwire' in Revised Quantum-Era Upgrade Plan Dubbed 'Waystone'](https://decrypt.co/385362/bitcoin-developers-drop-tripwire-in-revised-quantum-era-upgrade-plan-dubbed-waystone) (decrypt.co)
+- [New Barracuda ESG vulnerability exploited in zero-day attacks](https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/) (bleepingcomputer.com)
+- [RFK Jr said a tragedy in Samoa created a ‘natural experiment’, then tried to exploit it](https://www.theguardian.com/us-news/2026/dec/18/rfk-jr-samoa-measles) (theguardian.com)
+- [Deloitte data breach exposed info of nearly 390,000 employees](https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/) (bleepingcomputer.com)
+- [SonicWall warns of critical SMA1000 flaw targeted in attacks](https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/) (bleepingcomputer.com)
+- [Britain hit by more than 100 cyber-attacks a week, watchdog says](https://www.theguardian.com/technology/2026/dec/18/britain-100-cyber-attacks-a-week) (theguardian.com)
+- [1Password links November security breach to fake job interview](https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/) (bleepingcomputer.com)
+- [Crypto thefts soar past $9bn to new high, researchers say](https://www.bbc.co.uk/news/articles/cr15ee24ll50o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
+- [More than 20 brands hit in 10 days as Britain’s Christmas cyber breach wave spreads](https://therecord.media/british-brands-report-wave-of-christmas-breaches) (therecord.media)
 
 Base rates for tech and security shocks are not published yet.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-17 17:02 UTC, covering the previous 36 hours.
+Fetched 2026-12-18 13:12 UTC, covering the previous 36 hours.
 
-- [Oil prices surge 3&#37; as Iran escalates attacks on Middle East tankers](https://www.cnbc.com/2026/12/17/oil-price-iran-war-strait-hormuz-tanker-attack.html) (cnbc.com)
+- [Brent oil holds near $90 as Iranian tanker attacks spread beyond Strait of Hormuz](https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html) (cnbc.com)
+- [Month-old baby girl dies from cold in Gaza amid Israel’s ongoing blockade](https://www.aljazeera.com/news/2026/12/18/month-old-baby-girl-dies-from-cold-in-gaza-amid-israels-ongoing-blockade?traffic_source=rss) (aljazeera.com)
+- [How long can US hold out in Hormuz as Iran pushes back against blockade?](https://www.aljazeera.com/news/2026/12/18/how-long-can-us-hold-out-in-hormuz-as-iran-pushes-back-against-blockade?traffic_source=rss) (aljazeera.com)
 - [Blair and Bush ‘caught short’ by their forces’ strikes on Iraq in 2001, files reveal](https://www.theguardian.com/politics/2026/dec/17/blair-bushstrikes-iraq-2001-national-archives) (theguardian.com)
-- [Israeli strike kills at least four Nepalese peacekeepers at UN facility in Syria](https://www.cnbc.com/2026/12/17/israel-strike-un-syria-nepal.html) (cnbc.com)
-- [Canada spy chief says Iran probably behind attacks on synagogues and US consulate](https://www.theguardian.com/world/2026/dec/16/canada-spy-chief-iran-russia-china) (theguardian.com)
-- [Israel ‘inadvertently’ kills four UN peacekeepers in strike in southern Syria](https://www.theguardian.com/world/2026/dec/16/israel-kills-two-un-peacekeepers-southern-syria) (theguardian.com)
 
 Headlines from the same day are context. They do not prove why a price moved.

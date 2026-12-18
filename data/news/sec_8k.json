@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-17T17:08:03+00:00",
+ "fetched_at": "2026-12-18T13:17:35+00:00",
  "source": "data.sec.gov submissions",
  "companies_checked": 57,
  "companies_failed": [
@@ -7,17 +7,5 @@
   "MS"
  ],
  "mismatches": [],
- "filings": [
-  {
-   "ticker": "GM",
-   "company": "General Motors Co",
-   "cik": 1467858,
-   "filing_date": "2026-12-15",
-   "accepted": "2026-12-15T13:34:09.000Z",
-   "accession": "0001193125-26-496757",
-   "items": "5.02,7.01,9.01",
-   "url": "https://www.sec.gov/Archives/edgar/data/1467858/000119312526496757/d172624d8k.htm",
-   "mentions_ceo": true
-  }
- ]
+ "filings": []
 }

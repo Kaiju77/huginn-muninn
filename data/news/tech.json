@@ -1,11 +1,25 @@
 {
- "fetched_at": "2026-12-17T17:02:53+00:00",
+ "fetched_at": "2026-12-18T13:12:33+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
   "feeds": 15
  },
  "articles": [
+  {
+   "title": "We have never seen this many cyber-attacks. This is why they're happening",
+   "url": "https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261218T115613Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Crypto thefts soar past $9bn to new high, researchers say",
+   "url": "https://www.bbc.co.uk/news/articles/cr15ee24ll50o?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261218T021328Z",
+   "sourcecountry": ""
+  },
   {
    "title": "A company has been hacked and my data has been stolen - what should I do?",
    "url": "https://www.bbc.co.uk/news/articles/cmwy599l73edo?at_medium=RSS&at_campaign=rss",
@@ -21,73 +35,101 @@
    "sourcecountry": ""
   },
   {
-   "title": "The Range, Wilko and Homebase warn customer data accessed in latest cyber breach",
-   "url": "https://www.bbc.co.uk/news/articles/c6gm30dg29rlo?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261216T120159Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Why cyber hacking is helping revive technology many thought obsolete",
-   "url": "https://www.bbc.co.uk/news/articles/c8vg2xz9lwz0o?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261216T123936Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Food, toilet paper and cash: New Zealanders advised to stockpile essentials amid wave of cyber-attacks",
-   "url": "https://www.theguardian.com/world/2026/dec/16/new-zealanders-advised-to-stockpile-essentials-amid-wave-of-cyber-attacks",
+   "title": "RFK Jr said a tragedy in Samoa created a ‘natural experiment’, then tried to exploit it",
+   "url": "https://www.theguardian.com/us-news/2026/dec/18/rfk-jr-samoa-measles",
    "domain": "theguardian.com",
-   "seendate": "20261216T015029Z",
+   "seendate": "20261218T110006Z",
    "sourcecountry": ""
   },
   {
-   "title": "Have you protected your passwords? What to do if you’re caught in a data hack",
-   "url": "https://www.theguardian.com/technology/2026/dec/16/what-to-do-if-your-data-is-caught-in-a-hack",
+   "title": "Britain hit by more than 100 cyber-attacks a week, watchdog says",
+   "url": "https://www.theguardian.com/technology/2026/dec/18/britain-100-cyber-attacks-a-week",
    "domain": "theguardian.com",
-   "seendate": "20261216T080033Z",
+   "seendate": "20261218T082211Z",
    "sourcecountry": ""
   },
   {
-   "title": "Charles Schwab says Thinkorswim outage caused by suspicious activity found during cybersecurity review",
-   "url": "https://www.cnbc.com/2026/12/17/schwab-says-thinkorswim-outage-is-due-to-suspicious-activity-found-during-cybersecurity-review.html",
-   "domain": "cnbc.com",
-   "seendate": "20261217T161721Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Australian retail giant Woolworths says hacked websites will be down until next year",
-   "url": "https://www.bbc.co.uk/news/articles/c804w0xqr0dqo?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261216T074240Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "British PM Andy Burnham warns cyber-attacks could cut off access to bank accounts",
-   "url": "https://www.theguardian.com/technology/2026/dec/16/cyber-attacks-uk-bank-accounts-andy-burnham-warning",
-   "domain": "theguardian.com",
-   "seendate": "20261216T060247Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Suspected Chinese hackers use Telegram to target organization in Belarus",
-   "url": "https://therecord.media/belarus-silver-fox-china-malware",
+   "title": "More than 20 brands hit in 10 days as Britain’s Christmas cyber breach wave spreads",
+   "url": "https://therecord.media/british-brands-report-wave-of-christmas-breaches",
    "domain": "therecord.media",
-   "seendate": "20261217T142800Z",
+   "seendate": "20261218T000000Z",
    "sourcecountry": ""
   },
   {
-   "title": "Italian luxury fashion houses investigating suspected ransomware attacks",
-   "url": "https://therecord.media/italy-fashion-ransomware-cyberattacks",
+   "title": "Crypto thefts top record $10 billion in 2026, with North Korea behind most losses",
+   "url": "https://therecord.media/crypto-thefts-hit-record-ten-billion",
    "domain": "therecord.media",
-   "seendate": "20261217T141500Z",
+   "seendate": "20261218T000000Z",
    "sourcecountry": ""
   },
   {
-   "title": "Germany commandeers Android malware to alert victims to device infections",
-   "url": "https://therecord.media/germany-android-malware-infection",
+   "title": "Russian hacker jailed for attacks on U.S. and European energy facilities",
+   "url": "https://therecord.media/russian-hacker-artem-revenskii-sentenced",
    "domain": "therecord.media",
-   "seendate": "20261217T130000Z",
+   "seendate": "20261218T000000Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Spyware maker Candiru developed zero-click exploit targeting WeChat users, researchers say",
+   "url": "https://therecord.media/spyware-maker-candiru-developed-zero-click-exploit-targeting-wechat",
+   "domain": "therecord.media",
+   "seendate": "20261217T193300Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Canada’s Alberta province says citizen data stolen during cyberattack",
+   "url": "https://therecord.media/canada-alberta-cyberattack-data",
+   "domain": "therecord.media",
+   "seendate": "20261217T174500Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
+   "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261218T112448Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Deloitte data breach exposed info of nearly 390,000 employees",
+   "url": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261218T102040Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "SonicWall warns of critical SMA1000 flaw targeted in attacks",
+   "url": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261218T091632Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "1Password links November security breach to fake job interview",
+   "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261218T081351Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Booking.com warns of third-party breach exposing ID verification data",
+   "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261217T201923Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Redis suffers security breach exposing customer database backups",
+   "url": "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261217T192400Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Germany sends Android device alerts to Keenadu malware victims",
+   "url": "https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261217T173237Z",
    "sourcecountry": ""
   },
   {
@@ -126,45 +168,17 @@
    "sourcecountry": ""
   },
   {
-   "title": "US Justice Department confirms cyberattack amid AI hacking wave",
-   "url": "https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261217T013434Z",
+   "title": "Bitcoin Developers Drop 'Tripwire' in Revised Quantum-Era Upgrade Plan Dubbed 'Waystone'",
+   "url": "https://decrypt.co/385362/bitcoin-developers-drop-tripwire-in-revised-quantum-era-upgrade-plan-dubbed-waystone",
+   "domain": "decrypt.co",
+   "seendate": "20261218T114030Z",
    "sourcecountry": ""
   },
   {
-   "title": "Luxury watchmaker OMEGA discloses data breach impacting customers",
-   "url": "https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261216T223221Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Hostelworld data breach exposes guest bookings, contact details",
-   "url": "https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261216T213740Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
-   "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261216T204234Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks",
-   "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261216T190436Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "24-year-old Oracle24Shell database flaw lets remote hackers run commands",
-   "url": "https://www.bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261216T181505Z",
+   "title": "Brazil’s Mercado Bitcoin Reopens Crypto Withdrawals Six Weeks After Hack",
+   "url": "https://decrypt.co/385319/brazil-mercado-bitcoin-reopens-crypto-withdrawals-six-weeks-after-hack",
+   "domain": "decrypt.co",
+   "seendate": "20261217T200541Z",
    "sourcecountry": ""
   },
   {
@@ -172,13 +186,6 @@
    "url": "https://decrypt.co/385250/justice-department-ai-powered-hack-microsoft-flaw",
    "domain": "decrypt.co",
    "seendate": "20261216T181929Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Zcash Is Preparing to Go Quantum-Resistant: Here's How",
-   "url": "https://decrypt.co/385211/zcash-quantum-resistant-upgrade-mainnet",
-   "domain": "decrypt.co",
-   "seendate": "20261215T204603Z",
    "sourcecountry": ""
   }
  ]
