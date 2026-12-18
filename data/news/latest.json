@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-18T13:12:33+00:00",
+ "fetched_at": "2026-12-18T16:35:31+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
   "gdelt": "failed",
@@ -21,6 +21,13 @@
    "sourcecountry": ""
   },
   {
+   "title": "Israel strike on peacekeepers in Syria: What the investigation shows so far",
+   "url": "https://www.aljazeera.com/news/2026/12/18/israel-strike-on-peacekeepers-in-syria-what-the-investigation-shows-so-far?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261218T134557Z",
+   "sourcecountry": ""
+  },
+  {
    "title": "Month-old baby girl dies from cold in Gaza amid Israel’s ongoing blockade",
    "url": "https://www.aljazeera.com/news/2026/12/18/month-old-baby-girl-dies-from-cold-in-gaza-amid-israels-ongoing-blockade?traffic_source=rss",
    "domain": "aljazeera.com",
@@ -38,7 +45,7 @@
    "title": "Brent oil holds near $90 as Iranian tanker attacks spread beyond Strait of Hormuz",
    "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html",
    "domain": "cnbc.com",
-   "seendate": "20261218T125643Z",
+   "seendate": "20261218T140545Z",
    "sourcecountry": ""
   }
  ]

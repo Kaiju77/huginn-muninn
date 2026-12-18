@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-18T13:12:33+00:00",
+ "fetched_at": "2026-12-18T16:35:31+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -10,7 +10,7 @@
    "title": "We have never seen this many cyber-attacks. This is why they're happening",
    "url": "https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_medium=RSS&at_campaign=rss",
    "domain": "bbc.co.uk",
-   "seendate": "20261218T115613Z",
+   "seendate": "20261218T162548Z",
    "sourcecountry": ""
   },
   {
@@ -49,38 +49,31 @@
    "sourcecountry": ""
   },
   {
+   "title": "British tax agency was hacked and never told 8.5 million people their data was stolen",
+   "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
+   "domain": "therecord.media",
+   "seendate": "20261218T152200Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Polish energy giants report cyberattacks, warn of service disruptions, possible data theft",
+   "url": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions",
+   "domain": "therecord.media",
+   "seendate": "20261218T152100Z",
+   "sourcecountry": ""
+  },
+  {
    "title": "More than 20 brands hit in 10 days as Britain’s Christmas cyber breach wave spreads",
    "url": "https://therecord.media/british-brands-report-wave-of-christmas-breaches",
    "domain": "therecord.media",
-   "seendate": "20261218T000000Z",
+   "seendate": "20261218T112600Z",
    "sourcecountry": ""
   },
   {
    "title": "Crypto thefts top record $10 billion in 2026, with North Korea behind most losses",
    "url": "https://therecord.media/crypto-thefts-hit-record-ten-billion",
    "domain": "therecord.media",
-   "seendate": "20261218T000000Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Russian hacker jailed for attacks on U.S. and European energy facilities",
-   "url": "https://therecord.media/russian-hacker-artem-revenskii-sentenced",
-   "domain": "therecord.media",
-   "seendate": "20261218T000000Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Spyware maker Candiru developed zero-click exploit targeting WeChat users, researchers say",
-   "url": "https://therecord.media/spyware-maker-candiru-developed-zero-click-exploit-targeting-wechat",
-   "domain": "therecord.media",
-   "seendate": "20261217T193300Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Canada’s Alberta province says citizen data stolen during cyberattack",
-   "url": "https://therecord.media/canada-alberta-cyberattack-data",
-   "domain": "therecord.media",
-   "seendate": "20261217T174500Z",
+   "seendate": "20261218T091700Z",
    "sourcecountry": ""
   },
   {
@@ -161,10 +154,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "New GhostBroker Android malware uses 133 exploits to root devices",
-   "url": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261217T100000Z",
+   "title": "North Korean Hackers Posed as Crypto Firm 'CITA Lab' to Target DevOps Staff: FBI",
+   "url": "https://decrypt.co/385371/north-korean-hackers-posed-as-crypto-firm-cita-lab-to-target-devops-staff-fbi",
+   "domain": "decrypt.co",
+   "seendate": "20261218T131836Z",
    "sourcecountry": ""
   },
   {
