@@ -57,10 +57,11 @@ class Row(NamedTuple):
     change: Optional[float] = None
     rose: Optional[bool] = None
     scored_on: Optional[date] = None
+    category: str = 'mideast-conflict'
 
     @property
     def key(self):
-        return (self.event_id, self.asset_id, self.horizon, self.entry_rule)
+        return (self.category, self.event_id, self.asset_id, self.horizon, self.entry_rule)
 
 
 COLUMNS = Row._fields
@@ -140,6 +141,7 @@ def record(existing_rows, today, recent_events, comparable_fn, closes_by_asset,
     for event in recent_events:
         if event.date_public > today:
             continue
+        category = event.category
         comparable = comparable_fn(event)
         for asset_id in assets:
             if asset_id not in closes_by_asset:
@@ -154,7 +156,7 @@ def record(existing_rows, today, recent_events, comparable_fn, closes_by_asset,
                 continue             # too late: much of the outcome is already known
             ctx = daily.event_context(event, comparable, closes, horizons)
             for res in ctx.results:
-                key = (event.event_id, asset_id, res.horizon, AFTER_NEWS)
+                key = (category, event.event_id, asset_id, res.horizon, AFTER_NEWS)
                 if key in have:
                     continue
                 if i >= 0 and i + res.horizon < len(closes):
@@ -165,7 +167,7 @@ def record(existing_rows, today, recent_events, comparable_fn, closes_by_asset,
                         today, event.event_id, asset_id, res.horizon, AFTER_NEWS,
                         s.n, s.rises, s.share, s.ci_low, s.ci_high, s.median, s.low, s.high,
                         b.share, b.n, b.rises, closes[i].on, closes[i].value, VOID,
-                        scored_on=today))
+                        scored_on=today, category=category))
                     have.add(key)
                     continue
                 s, b = res.events, res.baseline
@@ -176,13 +178,13 @@ def record(existing_rows, today, recent_events, comparable_fn, closes_by_asset,
                     b.share, b.n, b.rises,
                     entry.on if entry else None, entry.value if entry else None,
                     OPEN if entry else VOID,
-                    scored_on=None if entry else today))
+                    scored_on=None if entry else today, category=category))
                 have.add(key)
     return sorted(rows, key=sort_key)
 
 
 def sort_key(row):
-    return (row.made_on, row.event_id, row.asset_id, row.horizon, row.entry_rule)
+    return (row.made_on, row.category, row.event_id, row.asset_id, row.horizon, row.entry_rule)
 
 
 def score(rows, closes_by_asset, today):
@@ -277,12 +279,12 @@ _FLOATS = ('p_rose', 'ci_low', 'ci_high', 'median', 'low', 'high', 'baseline_p',
 
 def from_csv(text):
     reader = csv.DictReader(io.StringIO(text), strict=True)
-    if tuple(reader.fieldnames or ()) != COLUMNS:
+    if tuple(reader.fieldnames or ()) not in (COLUMNS, COLUMNS[:-1]):
         raise ValueError(f'prediction log columns must be {",".join(COLUMNS)}')
     rows = []
     for raw in reader:
         if None in raw or any(v is None for v in raw.values()):
-            raise ValueError(f'prediction log line {reader.line_num}: expected {len(COLUMNS)} fields')
+            raise ValueError(f'prediction log line {reader.line_num}: expected {len(reader.fieldnames)} fields')
         try:
             values = {}
             for k, v in raw.items():
@@ -304,6 +306,8 @@ def from_csv(text):
             raise ValueError(f'prediction log line {reader.line_num}: bad value') from None
         if values['status'] not in (OPEN, SCORED, VOID):
             raise ValueError(f'prediction log line {reader.line_num}: bad status')
+        if not values.get('category'):
+            values['category'] = 'mideast-conflict'
         rows.append(Row(**values))
     keys = [r.key for r in rows]
     if len(keys) != len(set(keys)):
