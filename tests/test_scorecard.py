@@ -27,6 +27,23 @@ def series(outcomes):
 
 
 class Scorecard(unittest.TestCase):
+    def test_ceo_joins_only_the_backtest_family(self):
+        events, closes = series([True] * 16)
+        args = ({HAND: events}, {'spy': closes})
+        original, = scorecard.build(*args, horizons=[5])
+        self.assertEqual(original['confidence'], .95)
+        preds = [calibration.Prediction(str(i), 20, 8 + i, 1., .5, True, .1) for i in range(8)]
+        preds.append(preds[-1]._replace(event_id='unpaired', p_baseline=None))
+        cells = scorecard.build(*args, horizons=[5], ceo=preds)
+        regular, ceo = cells
+        self.assertEqual((regular['confidence'], ceo['confidence']), (.975, .975))
+        self.assertEqual((ceo['category'], ceo['event_list'], ceo['asset_id'], ceo['horizon']),
+                         ('ceo-exit', 'ceo-exit', 'vs-spy', 20))
+        self.assertEqual((ceo['n'], ceo['status']), (8, 'beat the baseline'))
+        self.assertEqual((ceo['live_n'], ceo['live_paired_n'], ceo['live_status']), (0, 0, 'too few'))
+        self.assertEqual(json.loads(json.dumps(cells, allow_nan=False)), cells)
+        self.assertIn('## ceo-exit', scorecard.markdown(cells))
+
     def test_strict_interval_and_episode_count(self):
         events, closes = series([True] * 16)
         events.append(events[-1]._replace(event_id='followup'))
@@ -77,9 +94,17 @@ class Scorecard(unittest.TestCase):
                 (folder / f'{name}.csv').write_text(','.join(COLUMNS) + '\n')
             stocks = root / 'data' / 'prices' / 'stocks'
             stocks.mkdir(parents=True)
+            (folder / 'ceo-exit.csv').write_text(
+                ','.join(COLUMNS) + ',ticker,reason\n'
+                'ce-a,2019-01-01,Exit,ceo-exit,Tech,ep-a,https://example.com,yes,,AAA,fired\n')
+            self.assertIsNone(cli.ceo_predictions(root / 'data', DAY))
             (stocks / 'SPY.csv').write_text('date,value\n2019-01-01,1\n2019-01-02,2\n')
             cells = cli.run(DAY, root)
             self.assertEqual(cells, json.loads((root / 'data/scorecard.json').read_text()))
             self.assertEqual(len(cells), 9)
             self.assertEqual(len({(c['event_list'], c['horizon']) for c in cells}), 9)
             self.assertEqual((root / 'reports/scorecard.md').read_text(encoding='utf-8').count('## '), 2)
+            (stocks / 'AAA.csv').write_text('date,value\n2019-01-01,1\n2019-01-02,2\n')
+            cells = cli.run(DAY, root)
+            self.assertEqual(cells, json.loads((root / 'data/scorecard.json').read_text()))
+            self.assertEqual((cells[-1]['asset_id'], cells[-1]['status']), ('vs-spy', 'too few'))

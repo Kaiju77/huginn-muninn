@@ -114,7 +114,7 @@ def candidate_lines(today, path, ai_path=AI):
     return out
 
 
-def ceo_lines(today, ceo_news_path, ceo_events_path=None, stock_dir=None):
+def ceo_lines(today, ceo_news_path, ceo_events_path=None, stock_dir=None, scorecard_path=SCORECARD):
     """Independent headline and filing checks, with one shared base rate."""
     out = ['## CEO exits', '']
     found = []
@@ -141,7 +141,10 @@ def ceo_lines(today, ceo_news_path, ceo_events_path=None, stock_dir=None):
     out += lines
     if found or ceo_hit:
         study = ceo_exit.load_study(ceo_events_path or ceo_exit.EVENTS, stock_dir or ceo_exit.STOCK_PRICES)
-        out += [ceo_exit.base_rate_line(study), '']
+        track = load_track_record(scorecard_path, event_list=ceo_exit.CATEGORY)
+        line = NO_TRACK_RECORD if track is None else track_line(
+            ceo_exit.RELATIVE_ASSET, [ceo_exit.TRACK_HORIZON], track)
+        out += [ceo_exit.base_rate_line(study), '', line, '']
     return out
 
 
@@ -346,7 +349,7 @@ def build(today, prices_dir=None, events_path=EVENTS, news_path=NEWS, recent_day
 
     lines += candidate_lines(today, candidates_path, ai_path)
     lines += ceo_lines(today, ceo_news_path or Path(news_path).parent / 'ceo.json',
-                       ceo_events_path, stock_dir)
+                       ceo_events_path, stock_dir, scorecard_path)
     lines += tech_lines(today, tech_news_path or Path(news_path).parent / 'tech.json',
                         stock_dir, tech_events_path)
     lines += ['## Headlines (GDELT)', '']

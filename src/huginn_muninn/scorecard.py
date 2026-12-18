@@ -2,7 +2,7 @@
 
 from collections import defaultdict
 
-from src.huginn_muninn import calibration, predictions
+from src.huginn_muninn import calibration, ceo_exit, predictions
 from src.huginn_muninn.assets import CATEGORY_ASSETS
 from src.huginn_muninn.catalog import first_per_episode
 from src.huginn_muninn.study import DEFAULT_HORIZONS, DEFAULT_MIN_N
@@ -11,6 +11,7 @@ from src.huginn_muninn.ucdp_events import CATEGORY as UCDP
 RESAMPLES = 20_000
 ALPHA = 0.05
 NOTES = {
+    'ceo-exit': 'Hand-picked CEO exits were selected with hindsight; each stock is compared with SPY. Exits close in time share market days, so cases are not fully independent.',
     'mideast-conflict': 'Hand-picked Middle East cases were selected with hindsight.',
     UCDP: 'UCDP onsets follow a fixed rule. Historical records may arrive late or be revised.',
     'tech-shock': 'DeFiLlama thefts use a fixed rule. Disclosure can lag theft, and hand cases were selected with hindsight.',
@@ -41,7 +42,21 @@ def confidence_for(samples):
     return 1 - ALPHA / max(1, count)
 
 
-def build(lists, prices, rows=(), horizons=DEFAULT_HORIZONS):
+def _cell(category, name, asset, horizon, preds, scored=()):
+    paired = [p for p in preds if p.p_baseline is not None]
+    actual = [calibration.Prediction(r.event_id, horizon, r.n, r.p_rose,
+                                     r.baseline_p, r.rose, r.change)
+              for r in scored if r.p_rose is not None and r.baseline_p is not None
+              and r.rose is not None]
+    score = calibration.score(paired, horizon)
+    cell = dict(category=category, event_list=name, asset_id=asset, horizon=horizon,
+                hits=score.hits, baseline_hits=calibration.baseline_side_hits(paired),
+                brier_event=score.brier_event, brier_baseline=score.brier_baseline,
+                live_n=len(scored))
+    return cell, paired, actual
+
+
+def build(lists, prices, rows=(), horizons=DEFAULT_HORIZONS, ceo=None):
     """One record per list, available asset and horizon. Correct each test
     family (historical and live) across all its eligible cells together."""
     live = defaultdict(list)
@@ -58,18 +73,10 @@ def build(lists, prices, rows=(), horizons=DEFAULT_HORIZONS):
                 continue
             for horizon in horizons:
                 preds = calibration.walk_forward(events, prices[asset], horizon)
-                paired = [p for p in preds if p.p_baseline is not None]
-                scored = live[name, asset, horizon]
-                actual = [calibration.Prediction(r.event_id, horizon, r.n, r.p_rose,
-                                                 r.baseline_p, r.rose, r.change)
-                          for r in scored if r.p_rose is not None and r.baseline_p is not None
-                          and r.rose is not None]
-                score = calibration.score(paired, horizon)
-                cell = dict(category=category, event_list=name, asset_id=asset, horizon=horizon,
-                            hits=score.hits, baseline_hits=calibration.baseline_side_hits(paired),
-                            brier_event=score.brier_event, brier_baseline=score.brier_baseline,
-                            live_n=len(scored))
-                cells.append((cell, paired, actual))
+                cells.append(_cell(category, name, asset, horizon, preds, live[name, asset, horizon]))
+    if ceo is not None:
+        cells.append(_cell(ceo_exit.CATEGORY, ceo_exit.CATEGORY, ceo_exit.RELATIVE_ASSET,
+                           ceo_exit.TRACK_HORIZON, ceo))
 
     confidence = confidence_for(sample for _, sample, _ in cells)
     live_confidence = confidence_for(actual for _, _, actual in cells)

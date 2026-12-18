@@ -26,7 +26,8 @@ from bisect import bisect_left
 from pathlib import Path
 from typing import NamedTuple, Optional
 
-from src.huginn_muninn.catalog import load_catalog
+from src.huginn_muninn.calibration import Prediction
+from src.huginn_muninn.catalog import first_per_episode, load_catalog
 from src.huginn_muninn.prices import load_closes
 from src.huginn_muninn.study import (
     AFTER_NEWS, DEFAULT_MAX_GAP_DAYS, DEFAULT_MIN_N, Summary, event_return,
@@ -35,6 +36,8 @@ from src.huginn_muninn.study import (
 
 CATEGORY = 'ceo-exit'
 BENCHMARK = 'SPY'
+RELATIVE_ASSET = 'vs-spy'
+TRACK_HORIZON = 20
 REASONS = ('scandal', 'fired', 'health')
 HORIZONS = (5, 20, 60, 250)
 LOW_DAYS = 60
@@ -108,6 +111,48 @@ def _change(closes_by_date, start, end):
     if a is None or b is None or a <= 0 or b <= 0:
         return None
     return b / a - 1
+
+
+def _baseline_vs_spy(stock, spy, news, horizon, min_n=DEFAULT_MIN_N):
+    """Share of complete, non-overlapping pre-news windows beating SPY; None with
+    fewer than ``min_n`` windows (a 0 or 1 from one or two windows is no baseline)."""
+    wins = []
+    for i in range(horizon, len(stock), horizon):
+        start, end = stock[i - horizon], stock[i]
+        if end.on >= news:
+            break
+        benchmark = _change(spy, start.on, end.on)
+        if benchmark is not None and start.value > 0 and end.value > 0:
+            wins.append(end.value / start.value - 1 > benchmark)
+    return sum(wins) / len(wins) if len(wins) >= min_n else None
+
+
+def walk_forward_vs_spy(events, prices, horizon=TRACK_HORIZON, min_n=DEFAULT_MIN_N):
+    """Pool completed exit outcomes across stocks, with a stock-specific baseline."""
+    spy = {c.on: c.value for c in sorted_closes(prices.get(BENCHMARK, []))}
+    if not spy:
+        return []
+    stocks = {ticker: sorted_closes(series) for ticker, series in prices.items()
+              if ticker != BENCHMARK}
+    outcomes, preds = [], []
+    for event in first_per_episode(events):
+        stock = stocks.get(event.ticker)
+        if not stock:
+            continue
+        r, _ = event_return(stock, event.to_event(), horizon, AFTER_NEWS)
+        if r is None:
+            continue
+        benchmark = _change(spy, r.entry_date, r.exit_date)
+        if benchmark is None:
+            continue
+        change = r.change - benchmark
+        known = [won for end, won in outcomes if end < event.date_public]
+        if len(known) >= min_n:
+            base = _baseline_vs_spy(stock, spy, event.date_public, horizon, min_n)
+            preds.append(Prediction(event.event_id, horizon, len(known),
+                                    sum(known) / len(known), base, change > 0, change))
+        outcomes.append((r.exit_date, change > 0))
+    return preds
 
 
 def _dip_figures(closes, pre_index, entry_index):

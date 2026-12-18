@@ -38,6 +38,61 @@ def event(day, ticker='AAA', n=1, reason='fired', title='Test exit'):
                         'https://example.com/x', True, '', ticker, reason)
 
 
+class WalkForwardTest(unittest.TestCase):
+    def setUp(self):
+        self.spy = closes([100] * 102)
+        self.prices = {'SPY': self.spy}
+        self.events = []
+        for ticker in 'ABCDEFGH':
+            self.events.append(event(self.spy[0].on, ticker))
+            self.prices[ticker] = closes([100] * 20 + [110])
+        # Two completed windows (+10%, then down). The next ends on the news.
+        self.prices['AAA'] = closes([100] * 20 + [110] * 20 + [100] * 20
+                                    + [120] * 20 + [132, 130] + [140] * 20)
+        self.events += [event(self.spy[60].on), event(self.spy[81].on, n=2)]
+
+    def test_cross_stock_history_and_pre_news_baseline(self):
+        self.events.append(self.events[0]._replace(event_id='followup'))
+        first, second = ceo_exit.walk_forward_vs_spy(reversed(self.events), self.prices)
+        self.assertEqual((first.n, second.n), (8, 9))
+        self.assertEqual((first.p_event, second.p_event), (1, 1))
+        # Two pre-news windows are too few for a baseline (review round 23).
+        self.assertIsNone(first.p_baseline)
+        self.assertTrue(first.rose and second.rose)
+        self.assertAlmostEqual(first.change, .1)
+
+    def test_eight_outcomes_must_close_strictly_before_news(self):
+        early = self.events[:8]
+        target = self.events[8]
+        self.assertEqual(ceo_exit.walk_forward_vs_spy(early[:7] + [target], self.prices), [])
+        same_day = target._replace(date_public=self.spy[20].on)
+        self.assertEqual(ceo_exit.walk_forward_vs_spy(early + [same_day], self.prices), [])
+
+    def test_future_spy_move_changes_only_the_outcome(self):
+        before = ceo_exit.walk_forward_vs_spy(self.events, self.prices)
+        self.spy[101] = self.spy[101]._replace(value=150)
+        after = ceo_exit.walk_forward_vs_spy(self.events, self.prices)
+        self.assertEqual(before[0], after[0])
+        self.assertEqual(before[1][:5], after[1][:5])
+        self.assertFalse(after[1].rose)
+
+    def test_baseline_counts_whole_pre_news_windows_and_needs_eight(self):
+        spy = {c.on: c.value for c in self.spy}
+        aaa = self.prices['AAA']
+        news = self.spy[60].on
+        self.assertEqual(ceo_exit._baseline_vs_spy(aaa, spy, news, 20, min_n=2), .5)
+        self.assertIsNone(ceo_exit._baseline_vs_spy(aaa, spy, news, 20))
+        long = closes([100 + (i // 20) % 2 * 10 for i in range(200)])
+        long_spy = {c.on: 100 for c in long}
+        self.assertEqual(ceo_exit._baseline_vs_spy(long, long_spy, long[-1].on, 20), 5 / 9)
+
+    def test_invalid_baseline_windows_leave_prediction_unpaired(self):
+        self.prices['AAA'][0] = self.prices['AAA'][0]._replace(value=0)
+        self.spy.pop(40)
+        first, _ = ceo_exit.walk_forward_vs_spy(self.events, self.prices)
+        self.assertIsNone(first.p_baseline)
+
+
 class CatalogTest(unittest.TestCase):
     def test_real_catalog_is_valid(self):
         events = ceo_exit.load_ceo_catalog(CATALOG)

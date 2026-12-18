@@ -289,6 +289,29 @@ class TrackRecordTest(unittest.TestCase):
         labels = [BY_ID[a].label for a in ('brent', 'wti', 'henry_hub', 'usd_nok')]
         return sorted(labels, key=lambda label: section.index(f'**{label}**'))
 
+    def test_ceo_track_record_follows_base_rate(self):
+        (self.dir / 'ceo.json').write_text(json.dumps({
+            'fetched_at': '2026-03-20T06:00:00+00:00',
+            'articles': [dict(title='Tesla CEO resigns', url='https://a.example/t',
+                              domain='a.example', seendate='20260320T060000Z')]}))
+        for ticker in ('SPY', 'MCD'):
+            (self.dir / f'{ticker}.csv').write_text('date,value\n2004-04-19,100\n2004-04-20,101\n')
+        cell = self.cell('vs-spy', 20, 'beat the baseline', event_list='ceo-exit')
+        for content, expected in [
+                (None, 'Track record not available today.'),
+                ('{', 'Track record not available today.'),
+                ('[]', 'Track record: 20 days: not scored yet.'),
+                (json.dumps([cell]), 'Track record: 20 days: beat the baseline in the backtest (13 cases).')]:
+            with self.subTest(content=content):
+                if content is not None:
+                    self.card.write_text(content)
+                text = build(self.TODAY, self.dir, EVENTS, self.news, stock_dir=self.dir,
+                             scorecard_path=self.card)
+                section = text.split('## CEO exits', 1)[1].split('## ', 1)[0]
+                paragraphs = section.strip().split('\n\n')
+                self.assertTrue(paragraphs[-2].startswith('After comparable sudden CEO exits:'))
+                self.assertEqual(paragraphs[-1], expected)
+
     def test_the_four_lines(self):
         self.write({'brent': 'beat the baseline', 'wti': 'no better than the baseline',
                     'henry_hub': 'worse than the baseline', 'usd_nok': 'too few'},
