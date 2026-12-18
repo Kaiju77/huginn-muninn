@@ -407,12 +407,13 @@ class TiingoTest(unittest.TestCase):
             tiingo.fetch_ticker('SPY', KEY, date(2026, 12, 6), get=lambda r: self.body(10))
 
     def test_fetch_crypto_uses_the_daily_endpoint_and_keeps_weekday_closes(self):
+        urls = []
+
         def get(request):
-            self.assertEqual(request.url, 'https://api.tiingo.com/tiingo/crypto/prices?'
-                             'tickers=btcusd&startDate=2010-01-01&resampleFreq=1day')
+            urls.append(request.url)
             self.assertNotIn(KEY, request.url)
             self.assertIn(('Authorization', f'Token {KEY}'), request.headers)
-            return self.crypto_body()
+            return self.crypto_body() if len(urls) == 1 else b'[]'
 
         rows = tiingo.fetch_crypto('btcusd', KEY, date(2020, 12, 6),
                                    start='2010-01-01', get=get)
@@ -420,6 +421,41 @@ class TiingoTest(unittest.TestCase):
         self.assertEqual(rows[:4], [(date(2020, 1, day), price)
                                     for day, price in [(1, 104), (2, 105), (3, 106), (6, 109)]])
         self.assertTrue(all(day.weekday() < 5 for day, _ in rows))
+        base = 'https://api.tiingo.com/tiingo/crypto/prices?tickers=btcusd&startDate='
+        self.assertEqual(urls, [base + '2010-01-01&resampleFreq=1day',
+                                base + '2020-10-25&resampleFreq=1day'])
+
+    def test_crypto_fetches_later_pages_when_tiingo_caps_the_history(self):
+        # 18 December 2026: one request stopped at 2023-09-08 (review round 24).
+        today = date(2021, 6, 1)
+        starts = []
+
+        def get(request):
+            start = request.url.split('startDate=')[1].split('&')[0]
+            starts.append(start)
+            first = date(2020, 1, 1) if start == '2010-01-01' else date.fromisoformat(start)
+            days = [first + timedelta(days=i) for i in range(300)]
+            return json.dumps([{'ticker': 'btcusd', 'priceData': [
+                {'date': day.isoformat(), 'close': 100} for day in days if day <= today]}]).encode()
+
+        rows = tiingo.fetch_crypto('btcusd', KEY, today, start='2010-01-01', get=get)
+        self.assertEqual(starts, ['2010-01-01', '2020-10-27'])
+        self.assertEqual(rows[0][0], date(2020, 1, 1))
+        self.assertEqual(rows[-1][0], today)
+        self.assertEqual(len({day for day, _ in rows}), len(rows))
+
+    def test_crypto_stops_after_a_fixed_number_of_pages(self):
+        calls = []
+
+        def get(request):
+            calls.append(request.url)
+            first = date(2000, 1, 1) + timedelta(days=100 * (len(calls) - 1))
+            return json.dumps([{'ticker': 'btcusd', 'priceData': [
+                {'date': (first + timedelta(days=i)).isoformat(), 'close': 1}
+                for i in range(100)]}]).encode()
+
+        tiingo.fetch_crypto('btcusd', KEY, date(2026, 12, 1), get=get)
+        self.assertEqual(len(calls), tiingo.CRYPTO_PAGES)
 
     def test_crypto_rejects_malformed_responses_without_echoing_them(self):
         row = {'date': '2020-01-01', 'close': 1}
@@ -477,7 +513,8 @@ class FetchScriptTest(unittest.TestCase):
         def get(request):
             asked.append(request.url)
             if '/crypto/prices?' in request.url:
-                return TiingoTest().crypto_body()
+                first = not any('/crypto/' in url for url in asked[:-1])
+                return TiingoTest().crypto_body() if first else b'[]'
             return TiingoTest().body()
 
         with tempfile.TemporaryDirectory() as tmp:
@@ -485,8 +522,9 @@ class FetchScriptTest(unittest.TestCase):
             self.assertEqual(code, 0)
             expected = {'AAA.csv', 'BBB.csv'} | {f'{asset.series}.csv' for asset in MARKET_ASSETS}
             self.assertEqual({p.name for p in Path(tmp).iterdir()}, expected)
-            self.assertEqual(len(asked), len(expected))
-            self.assertEqual(len(set(asked)), len(expected))
+            # One extra request: the crypto history is paged (the second page is empty).
+            self.assertEqual(len(asked), len(expected) + 1)
+            self.assertEqual(len(set(asked)), len(expected) + 1)
             for text in (out, err, *asked):
                 self.assertNotIn(KEY, text)
             self.assertEqual(ceo_exit.load_prices(events, tmp)[1], [])

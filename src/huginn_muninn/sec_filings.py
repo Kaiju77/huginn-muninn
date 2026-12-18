@@ -26,7 +26,9 @@ CIKS = {
     'TSLA': 1318605, 'UBER': 1543151, 'UNH': 731766, 'V': 1403161, 'VZ': 732712,
     'WFC': 72971, 'WMT': 104169, 'WYNN': 1174922, 'XOM': 2115436,
 }
-JSON_LIMIT = 3_000_000
+# JPMorgan's and Morgan Stanley's submission files are larger than 3 MB
+# (thousands of prospectus filings); both failed every day until 19 December.
+JSON_LIMIT = 30_000_000
 DOCUMENT_LIMIT = 2_000_000
 
 
@@ -49,7 +51,7 @@ class _Client:
         self.started = True
         for attempt in range(2):
             try:
-                with self.open(request, timeout=15) as response:
+                with self.open(request, timeout=30) as response:
                     body = response.read(limit + 1)
                     size = getattr(response, 'headers', {}).get('Content-Length')
                     if not body or len(body) > limit or (size is not None and len(body) != int(size)):

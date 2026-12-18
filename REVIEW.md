@@ -1,5 +1,12 @@
 # Review log
 
+## 2026-12-19: review round 24 (main session; testing the 5b-1, 6a, 6b, 6c and UCDP lines against the 18 December run; 626 tests ran, all OK; 628 after fixes)
+
+1. Bitcoin prices stopped at 2023-09-08: one Tiingo crypto request returns about 4,400 days at most, so every theft since then was missing from the Bitcoin figures. The fetch now asks again from the day after the last close, up to 6 pages. Tests: `test_crypto_fetches_later_pages_when_tiingo_caps_the_history`, `test_crypto_stops_after_a_fixed_number_of_pages`.
+2. JPMorgan and Morgan Stanley failed in the SEC check every day (57 of 59 checked). Their submission files are most likely larger than the 3 MB limit; it is now 30 MB with a 30-second timeout. Not confirmed until the next run (the check needs the EDGAR contact). Test: the oversized case now follows `JSON_LIMIT`.
+Noted, no change: the tech feed filter let in one off-topic headline ("RFK Jr ... tried to exploit it") on the word "exploit".
+New check script: `scripts/check_outputs.py` (the automatic parts of those five lines).
+
 ## 2026-12-19: review round 23 (Sonnet reviewer agent; CEO exits in the scorecard and the brief, PLAN item 7d; 625 tests ran, all OK; 626 after fixes)
 
 Checked and held: no look-ahead (only exits whose 20-day exit date is before the news; baseline windows end before the news); outcome is the stock's change minus SPY's over the same dates; the CEO cell joins the backtest Bonferroni family only with 8 or more paired cases and never the live one; missing catalog, SPY or stock prices give no cell and no crash; the brief line sits right after the CEO base rate; other cells unchanged. Findings:

@@ -85,7 +85,7 @@ class FilingsTest(unittest.TestCase):
         calls = opener.call_args_list
         self.assertEqual(calls[0].args[0].full_url, 'https://data.sec.gov/submissions/CIK0000320193.json')
         for call in calls:
-            self.assertEqual(call.kwargs, {'timeout': 15})
+            self.assertEqual(call.kwargs, {'timeout': 30})
             self.assertEqual(call.args[0].get_header('User-agent'), 'HuginnMuninn/1.0 ' + CONTACT)
         payload = json.loads(self.path.read_text())
         self.assertEqual(payload['fetched_at'], NOW.isoformat())
@@ -117,7 +117,7 @@ class FilingsTest(unittest.TestCase):
         opener, _, message = self.run_script([], contact='')
         opener.assert_not_called()
         self.assertEqual(message, 'skipped: EDGAR_CONTACT not set')
-        oversized = submissions().getvalue().ljust(3_000_001)
+        oversized = submissions().getvalue().ljust(sec.JSON_LIMIT + 1)
         for failure in (error(302), error(403), TimeoutError(CONTACT), io.BytesIO(b'{}'),
                         io.BytesIO(b'{} invalid'), io.BytesIO(oversized)):
             opener, waits, _ = self.run_script([failure])

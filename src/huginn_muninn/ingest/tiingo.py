@@ -11,7 +11,7 @@ import http.client
 import json
 import math
 import time
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from urllib.parse import quote, urlencode, urlsplit
 
 from src.huginn_muninn.ingest.client import ALLOWLIST, FetchRequest, TransportError, live_transport
@@ -19,6 +19,9 @@ from src.huginn_muninn.ingest.client import ALLOWLIST, FetchRequest, TransportEr
 HOST = 'api.tiingo.com'
 START = '2000-01-01'
 MIN_ROWS = 200
+# Tiingo returns at most about 4,400 days of crypto per request (the 18 December
+# run stopped at 2023-09-08), so the history is fetched in pages.
+CRYPTO_PAGES = 6
 RETRY_STATUSES = (429, 500, 502, 503, 504)
 
 
@@ -137,8 +140,22 @@ def fetch_ticker(ticker, key, today, start=START, get=live_get):
 
 def fetch_crypto(ticker, key, today, start=START, get=live_get):
     """Validated weekday closes for one crypto ticker."""
-    request = FetchRequest(crypto_prices_url(ticker, start), 30, auth_headers(key))
-    rows = parse_crypto_prices(get(request), ticker)
+    headers = auth_headers(key)
+    closes, page_start = {}, start
+    for _ in range(CRYPTO_PAGES):
+        body = get(FetchRequest(crypto_prices_url(ticker, page_start), 30, headers))
+        if closes and _price_list(body) == []:
+            break  # nothing after the last page
+        page = parse_crypto_prices(body, ticker)
+        new = [row for row in page if not closes or row[0] > max(closes)]
+        if not new:
+            break
+        closes.update(new)
+        last = max(closes)
+        if last >= today - timedelta(days=7):
+            break
+        page_start = (last + timedelta(days=1)).isoformat()
+    rows = sorted(closes.items())
     if rows and rows[-1][0] > today:
         raise TiingoError('future crypto price date')
     return _validate_history([row for row in rows if row[0].weekday() < 5], today)
