@@ -86,8 +86,8 @@ def score(preds, horizon):
                  rose, wilson_interval(rose, len(preds)))
 
 
-def bootstrap_diff(preds, resamples=2000, seed=0):
-    """Brier(event base rate) - Brier(baseline), with a 95% bootstrap interval.
+def bootstrap_diff(preds, resamples=2000, seed=0, confidence=0.95):
+    """Brier(event base rate) - Brier(baseline), with a bootstrap interval (95% by default).
     Negative means the event base rate did better. Returns (diff, low, high) or
     None when there are no predictions with a baseline."""
     pairs = [p for p in preds if p.p_baseline is not None]
@@ -100,7 +100,12 @@ def bootstrap_diff(preds, resamples=2000, seed=0):
 
     rng = random.Random(seed)
     draws = sorted(diff([rng.choice(pairs) for _ in pairs]) for _ in range(resamples))
-    return diff(pairs), draws[int(0.025 * resamples)], draws[int(0.975 * resamples) - 1]
+    if confidence == 0.95:
+        return diff(pairs), draws[int(0.025 * resamples)], draws[int(0.975 * resamples) - 1]
+    if not 0 < confidence < 1:
+        raise ValueError('confidence must be between zero and one')
+    tail = int((1 - confidence) * resamples / 2)
+    return diff(pairs), draws[tail], draws[-1 - tail]
 
 
 def baseline_side_hits(preds):

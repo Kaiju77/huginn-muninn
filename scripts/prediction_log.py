@@ -20,8 +20,10 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.huginn_muninn import daily, predictions as pr  # noqa: E402
-from src.huginn_muninn.assets import ASSETS, BY_ID  # noqa: E402
+from src.huginn_muninn.assets import ALL_ASSETS, BY_ID, CATEGORY_ASSETS, PRICES  # noqa: E402
 from src.huginn_muninn.catalog import load_catalog  # noqa: E402
+from src.huginn_muninn.crypto_hacks import HAND, RULE, tech_shock_catalog
+from src.huginn_muninn.ucdp_events import CATEGORY as UCDP
 from src.huginn_muninn.prices import load_closes  # noqa: E402
 from src.huginn_muninn.study import wilson_interval  # noqa: E402
 
@@ -62,11 +64,30 @@ def read_log(path):
 
 def load_prices(today, prices_dir=None):
     out = {}
-    for asset in ASSETS:
-        path = (Path(prices_dir) / f'{asset.asset_id}.csv') if prices_dir else asset.csv_path
+    for asset in ALL_ASSETS:
+        path = asset.csv_path
+        if prices_dir:
+            path = Path(prices_dir) / path.relative_to(PRICES)
+            if not path.exists():
+                path = Path(prices_dir) / f'{asset.asset_id}.csv'
         if path.exists():
             out[asset.asset_id] = pr.known_closes(load_closes(path), today)
     return out
+
+
+def load_lists(events_path=EVENTS):
+    # Resolve companion lists beside the supplied catalog, including in backfills.
+    folder = Path(events_path).parent
+    lists = {'mideast-conflict': load_catalog(events_path)}
+    ucdp = folder / f'{UCDP}.csv'
+    if ucdp.exists():
+        lists[UCDP] = load_catalog(ucdp, category=UCDP)
+    hand, rule = folder / HAND.name, folder / RULE.name
+    if hand.exists():
+        lists['tech-shock'] = tech_shock_catalog(hand, rule)
+    elif rule.exists():
+        lists['tech-shock'] = load_catalog(rule, category='tech-shock')
+    return lists
 
 
 def pct(x, signed=True):
@@ -105,12 +126,13 @@ def fmt(x):
 
 
 def report(rows, today):
+    rows = [r for r in rows if r.category != 'tech-shock']
     open_rows = [r for r in rows if r.status == pr.OPEN]
     scored = [r for r in rows if r.status == pr.SCORED]
     void = [r for r in rows if r.status == pr.VOID]
     lines = [f'# Prediction log, {today.isoformat()}', '', CAVEAT, '',
-             'For each new crisis (the event that opens its episode; follow-ups in the same crisis '
-             'are shown in the brief but not logged, so a crisis counts once), the brief\'s base '
+             'Hand-picked and UCDP events are included. For each new crisis (the event that opens its episode; follow-ups in the same crisis '
+             'are shown in the brief but not logged, so a crisis counts once), the list\'s base '
              'rates are recorded once, with only the prices known that day, and scored when the '
              'horizon has passed. EIA publishes late, so a few closes after the entry may already '
              'be known when a row is recorded. '
@@ -174,10 +196,22 @@ def run(today, log_path=LOG, report_path=REPORT, prices_dir=None, events_path=EV
                            or Path(report_path).resolve() == REPORT.resolve()):
         raise BackfillRefused('a backfill must not write the live log or the live report')
     closes = load_prices(today, prices_dir)
-    catalog = [e for e in load_catalog(events_path) if e.date_public <= today]
-    recent = pr.first_of_episodes(daily.recent_events(catalog, today, RECENT_DAYS), catalog,
-                                  {r.event_id for r in rows})
-    rows = pr.record(rows, today, recent, lambda e: pr.comparables(catalog, e), closes)
+    # Historical backfills retain the original brief's catalog and asset scope.
+    lists = ({'mideast-conflict': load_catalog(events_path)} if allow_backfill
+             else load_lists(events_path))
+    for name, events in lists.items():
+        catalog = [e for e in events if e.date_public <= today]
+        candidates = daily.recent_events(catalog, today, RECENT_DAYS)
+        if name == 'tech-shock':
+            # Hand cases inform the base rate but only rule-selected thefts go live.
+            rule = Path(events_path).parent / RULE.name
+            thefts = {e.event_id for e in load_catalog(rule, category=name)} if rule.exists() else set()
+            candidates = [e for e in candidates if e.event_id in thefts]
+        recent = pr.first_of_episodes(candidates, catalog,
+                                      {r.event_id for r in rows if r.category == name})
+        category = 'mideast-conflict' if name == UCDP else name
+        rows = pr.record(rows, today, recent, lambda e: pr.comparables(catalog, e),
+                         closes, assets=pr.BRIEF_ASSETS if allow_backfill else CATEGORY_ASSETS[category])
     rows = pr.score(rows, closes, today)
     write_atomic(log_path, pr.to_csv(rows))
     text = report(rows, today)
