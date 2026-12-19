@@ -363,7 +363,7 @@ def radar_categories(today, catalog, candidates_path, ceo_news_path, tech_news_p
         hits = radar.conflict_hits(today, catalog, [])
     if hits:
         assets = _radar_assets(today, 'mideast-conflict', catalog, prices_dir, stock_dir, scorecard_path)
-        categories.append(radar.Category('Middle East conflict', hits, assets))
+        categories.append(radar.Category('Middle East conflict', hits, assets, 'mideast-conflict'))
 
     found, _ = _ceo_headlines(today, ceo_news_path, ceo_events_path, radar_only=True)
     hits = [radar.Hit(title, link, ticker) for title, link, ticker in found]
@@ -382,7 +382,7 @@ def radar_categories(today, catalog, candidates_path, ceo_news_path, tech_news_p
                               f'{filing["ticker"]}: names the chief executive'))
     if hits:
         assets = _radar_ceo_assets(today, ceo_events_path, stock_dir, scorecard_path)
-        categories.append(radar.Category('CEO exits', hits, assets))
+        categories.append(radar.Category('CEO exits', hits, assets, ceo_exit.CATEGORY))
 
     articles, tech_status = _tech_headlines(today, tech_news_path)
     hits = radar.unique_hits([radar.Hit(a['title'], a['url']) for a in articles
@@ -391,7 +391,7 @@ def radar_categories(today, catalog, candidates_path, ceo_news_path, tech_news_p
         tech_catalog = (load_catalog(tech_events_path) if tech_events_path
                         else crypto_hacks.tech_shock_catalog())
         assets = _radar_assets(today, 'tech-shock', tech_catalog, prices_dir, stock_dir, scorecard_path)
-        categories.append(radar.Category('Tech and security', hits, assets))
+        categories.append(radar.Category('Tech and security', hits, assets, 'tech-shock'))
     return categories, (None if tech_status else len(hits))
 
 

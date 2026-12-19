@@ -104,7 +104,62 @@ class ReviewRound26Test(unittest.TestCase):
         self.assertEqual(day.isoformat(), '2026-12-19')
         cat = data['categories'][0]
         self.assertEqual(cat['events'], [{'title': 'T', 'note': ''}])
-        self.assertEqual(cat['assets'], [{'asset_id': 'gold', 'colour': 'green', 'line': ''}])
+        self.assertEqual(cat['assets'], [{'asset_id': 'gold', 'colour': 'green', 'line': '', 'label': '',
+                                         'relative': False, 'figures20': None}])
         for bad in ([], {'categories': []}, {'date': None}):
             with self.assertRaises((ValueError, KeyError, TypeError)):
                 h.clean_radar(bad)
+
+
+class PlainCardTest(unittest.TestCase):
+    def data(self, assets, category_id='mideast-conflict', label='Middle East conflict'):
+        from src.huginn_muninn import holdings as h
+        return h.clean_radar({'date': '2026-12-19', 'categories': [
+            {'label': label, 'category_id': category_id,
+             'events': [{'title': 'T'}], 'assets': assets}]})[1]
+
+    def asset(self, kind, colour, n=19, **events):
+        ev = {'n': n, 'rises': 5, 'share': 0.26, 'ci_low': 0.12, 'ci_high': 0.49} if n >= 8 else {'n': n, 'rises': 3}
+        ev.update(events)
+        return {'asset_id': kind, 'colour': colour, 'line': 'L',
+                'horizons': {'20': {'events': ev, 'baseline': {'n': 300, 'share': 0.5}}}}
+
+    def test_plain_reason_states_n_ci_and_usual(self):
+        from src.huginn_muninn import holdings as h
+        data = self.data([self.asset('henry_hub', 'red')])
+        cat = data['categories'][0]
+        self.assertEqual(h.plain_reason(cat, cat['assets'][0]),
+                         'After similar past events (Middle East conflict), it was higher 20 days later in 5 of 19 '
+                         'cases (26%, 95% CI 12%-49%), against 50% in ordinary 20-day periods. '
+                         'That is less often than usual.')
+
+    def test_too_few_shows_no_percentage(self):
+        from src.huginn_muninn import holdings as h
+        cat = self.data([self.asset('gold', 'grey', n=7)])['categories'][0]
+        text = h.plain_reason(cat, cat['assets'][0])
+        self.assertEqual(text, 'Too few similar past events (Middle East conflict) to compare (7 so far).')
+        self.assertNotIn('%', text)
+
+    def test_broken_figures_fall_back_to_too_few(self):
+        from src.huginn_muninn import holdings as h
+        bad = self.asset('gold', 'green', share=float('nan'))
+        cat = self.data([bad])['categories'][0]
+        self.assertTrue(h.plain_reason(cat, cat['assets'][0]).startswith('Too few'))
+
+    def test_missing_prices_named_but_not_for_ceo_exits(self):
+        from src.huginn_muninn import holdings as h
+        data = self.data([self.asset('brent', 'yellow')])
+        self.assertEqual(h.missing_prices(h.Holding('S', 'spy', 1), data), ['Middle East conflict'])
+        self.assertEqual(h.missing_prices(h.Holding('B', 'brent', 1), data), [])
+        self.assertEqual(h.missing_prices(h.Holding('T', 'tech', 1), data), [])
+        ceo = self.data([self.asset('vs-spy', 'yellow')], 'ceo-exit', 'CEO exits')
+        self.assertEqual(h.missing_prices(h.Holding('S', 'spy', 1), ceo), [])
+
+    def test_edited_file_with_small_n_shows_no_percentage(self):
+        # Review round 27: a hand-edited radar.json with n=3 and a share printed a percentage.
+        from src.huginn_muninn import holdings as h
+        cat = self.data([self.asset('gold', 'green', n=19, rises=2)])['categories'][0]
+        cat['assets'][0]['figures20'][0]['n'] = 3
+        text = h.plain_reason(cat, cat['assets'][0])
+        self.assertTrue(text.startswith('Too few'))
+        self.assertNotIn('%', text)

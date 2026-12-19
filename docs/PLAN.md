@@ -217,6 +217,8 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *8 built (19 December 2026):* 8a by the main session (`radar.to_data`, `write_radar_data`, the workflows commit `data/radar.json`); 8b and 8c by Codex Sol, checked in the main session. 651 tests; `e2e/holdings_check.py` passes. Decisions inside: (1) a holding with both a red and a green signal counts as red in the summary; (2) an invalid row blocks saving until it is fixed (nothing is dropped silently); (3) an old radar stays visible under the "Radar from <date>" warning; (4) individual stocks are not a holding kind yet (the CEO figures are "stocks vs SPY", not one company). Left: the eye check, and the first real `data/radar.json` from the daily run.
 
+   *8 simplified (19 December 2026, Kai: "yes, simplify" after seeing it):* today's headlines once at the top (folded), each holding one plain sentence ("After similar past events (Middle East conflict), it was higher 20 days later in 5 of 19 cases (26%, 95% CI 12%-49%), against 50% in ordinary 20-day periods. That is less often than usual."), full figures under Details, and a note when today's category measures that kind but its prices were missing. `radar.json` categories carry a `category_id`. Review round 27; 656 tests.
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).

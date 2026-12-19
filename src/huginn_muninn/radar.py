@@ -33,6 +33,7 @@ class Category:
     label: str
     hits: list
     assets: list
+    category_id: str = ''  # e.g. 'mideast-conflict'; lets the holdings page see missing assets
 
 
 def conflict_hits(today, catalog, candidates):
@@ -204,6 +205,7 @@ def to_data(today, categories, asset_ids=None):
             })
         data['categories'].append({
             'label': category.label,
+            'category_id': category.category_id,
             'events': [{'title': str(h.title), 'link': url(h.link), 'note': str(h.note)}
                        for h in unique_hits(category.hits)],
             'assets': assets,

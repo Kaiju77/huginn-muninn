@@ -18,6 +18,7 @@ if str(ROOT) not in sys.path:
 
 from src.huginn_muninn import ceo_exit, holdings, report  # noqa: E402
 from src.huginn_muninn.assets import ALL_ASSETS  # noqa: E402
+from src.huginn_muninn.mdsafe import md  # noqa: E402
 from src.huginn_muninn.catalog import first_per_episode, load_catalog  # noqa: E402
 from src.huginn_muninn.prices import load_closes  # noqa: E402
 from src.huginn_muninn.study import AFTER_NEWS, BEFORE_NEWS, DEFAULT_HORIZONS  # noqa: E402
@@ -31,6 +32,14 @@ KIND_LABELS.update(brent='Oil (Brent)', wti='Oil (WTI)', energy='Energy shares',
                    cyber='Cybersecurity shares', banks='Bank shares', other='Other')
 LABEL_KINDS = {label: kind for kind, label in KIND_LABELS.items()}
 MARKS = {'red': '🔴', 'green': '🟢', 'yellow': '🟡', 'grey': '⚪'}
+
+
+def safe(text):
+    """Untrusted text (holding names, headlines) as literal Streamlit Markdown."""
+    out = md(text)
+    for c in '$*_~':
+        out = out.replace(c, '\\' + c)
+    return out
 
 
 def nok(amount):
@@ -94,6 +103,16 @@ def show_holdings():
         st.write(f'{nok(red)} ({percent:.0%}) in holdings with a 🔴 today, '
                  f'{nok(green)} with 🟢, the rest no signal.')
 
+    if radar_available:
+        active = [c for c in radar_data['categories'] if c['events']]
+        if active:
+            with st.expander("Today's events", expanded=False):
+                for category in active:
+                    st.markdown(f"**{safe(category['label'])}**")
+                    for event in category['events']:
+                        note = f" ({event['note']})" if event.get('note') else ''
+                        st.markdown('- ' + safe(event['title'] + note))
+
     def rank(match):
         row, signals = match
         if signals:
@@ -103,20 +122,22 @@ def show_holdings():
     for row, signals in sorted(matched, key=rank):
         with st.container(border=True):
             mark = MARKS[signals[0][1]['colour']] + ' ' if signals else ''
-            st.text(f'{mark}{row.name} — {nok(row.amount_nok)}')
+            st.markdown(f'**{mark}{safe(row.name)}** · {nok(row.amount_nok)}')
+            missing = holdings.missing_prices(row, radar_data) if radar_available else []
             if row.kind == 'other':
-                st.caption('Not covered — the tool has no history for this kind of asset.')
+                st.caption('Not covered: the tool has no history for this kind of asset.')
             elif not radar_available:
                 st.caption('Radar data unavailable.')
+            elif missing:
+                st.caption(f"Today's news ({safe(', '.join(missing))}) concerns this kind of "
+                           'asset, but its prices were missing when the radar was made, so there '
+                           'are no figures today.')
             elif not signals:
                 st.caption("Nothing in today's news has history for this.")
             for category, asset in signals:
-                st.text(f"{MARKS[asset['colour']]} {category['label']}")
-                for event in category['events']:
-                    # Render untrusted titles and notes as literal text.
-                    note = f" ({event['note']})" if event.get('note') else ''
-                    st.text(event['title'] + note)
-                st.markdown(asset['line'])
+                st.markdown(safe(holdings.plain_reason(category, asset)))
+                with st.expander('Details'):
+                    st.markdown(asset['line'])
 
 
 st.set_page_config(page_title='Huginn & Muninn: event base rates', layout='wide')
