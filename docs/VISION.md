@@ -45,6 +45,8 @@ Kai, for his own decisions. The public site is a portfolio piece framed as "hist
 - **2026-12-19:** a local-only "My holdings" view: Kai enters what he owns and how much; the tool shows which holdings today's events touch, how much money is in each, and the radar's colour and reasoning. It runs only on Kai's PC; holdings never enter the repo or the public site. It gives no buy, sell or "add money here" calls: the figures are short-term history after events, not investment quality, and none has yet beaten the baseline. This is a new small module, not a revival of the parked ledger.
 - **2026-12-19:** the radar colours (Kai's idea): 🟢 rose more often than usual after such events, 🟡 no clear difference, 🔴 fell more often than usual, ⚪ too few cases; no in-between shades while samples are small.
 
+- **2026-12-19:** no automatic dip-buying. Kai sets up his own weekly or monthly buys; the tool keeps its focus on catching the historical event patterns. A later analysis of how Kai sets up his DCA is an idea, not scheduled (`ideas.md`).
+
 ## Still open
 
 - Event types after tech shocks: M&A, central bank surprises, sanctions.
