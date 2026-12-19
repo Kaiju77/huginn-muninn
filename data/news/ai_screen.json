@@ -1,20 +1,20 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 5,
+ "headlines": 7,
  "candidates": [
   {
-   "candidate_id": "c-20261218-hormuz-gulf",
-   "date_public": "2026-12-18",
-   "title": "Iranian tanker attacks and blockade pushback in Hormuz",
-   "region": "hormuz-gulf",
-   "episode_hint": "2026-hormuz-gulf-1112",
-   "source_url": "https://www.aljazeera.com/news/2026/12/18/how-long-can-us-hold-out-in-hormuz-as-iran-pushes-back-against-blockade?traffic_source=rss",
+   "candidate_id": "c-20261219-iraq",
+   "date_public": "2026-12-19",
+   "title": "Iraq seizes weapons, group rejects confiscations",
+   "region": "iraq",
+   "episode_hint": "",
+   "source_url": "https://www.gdnonline.com:443/Details/1416275",
    "n_sites": 2,
    "status": "pending",
-   "urls": "https://www.aljazeera.com/news/2026/12/18/how-long-can-us-hold-out-in-hormuz-as-iran-pushes-back-against-blockade?traffic_source=rss|https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html",
-   "event_type": "attack"
+   "urls": "https://www.aljazeera.com/news-analysis/2026/12/19/iraq-seizes-kataib-hezbollah-weapons-inside-the-push-to-disarm-groups?traffic_source=rss|https://www.gdnonline.com:443/Details/1416275",
+   "event_type": "seizure"
   }
  ],
  "notes": [],

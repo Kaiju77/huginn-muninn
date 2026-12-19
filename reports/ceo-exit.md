@@ -2,7 +2,7 @@
 
 _Historical base rates, not a forecast or advice. You make the decisions._
 
-Generated 2026-12-18; prices to 2026-12-17.
+Generated 2026-12-19; prices to 2026-12-18.
 
 21 cases with prices.
 Entry is the first close on or after the public date. "Higher" means the stock beat SPY over the same days (adjusted closes). Below n = 8 there is no percentage. The baseline is the same stocks on ordinary days (non-overlapping windows that avoid the event windows). The case list was picked by hand and may overstate effects; see `data/events/README.md`.
@@ -11,18 +11,18 @@ Entry is the first close on or after the public date. "Higher" means the stock b
 
 | Figure | n | Share (95% CI) | Median and range | Baseline n | Baseline share (95% CI) |
 |---|---|---|---|---|---|
-| Stock higher than SPY after 5 trading days | 21 | 38% (21-59%) | median -0.6%, range -13.2% to +11.7% | 22850 | 51% (50-51%) |
-| Stock higher than SPY after 20 trading days | 21 | 48% (28-68%) | median -0.4%, range -16.3% to +14.5% | 5698 | 52% (50-53%) |
+| Stock higher than SPY after 5 trading days | 21 | 38% (21-59%) | median -0.6%, range -13.2% to +11.7% | 22852 | 51% (50-51%) |
+| Stock higher than SPY after 20 trading days | 21 | 48% (28-68%) | median -0.4%, range -16.3% to +14.5% | 5699 | 52% (50-53%) |
 | Stock higher than SPY after 60 trading days (1 left out: too few days since the news, or no SPY close on those dates) | 20 | 55% (34-74%) | median +3.3%, range -43.4% to +29.0% | 1886 | 53% (50-55%) |
 | Stock higher than SPY after 250 trading days (1 left out: too few days since the news, or no SPY close on those dates) | 20 | 65% (43-82%) | median +7.2%, range -51.6% to +83.4% | 435 | 55% (50-60%) |
-| First day: stock higher than SPY | 21 | 52% (32-72%) | median +0.6%, range -4.2% to +22.9% | 114347 | 50% (49-50%) |
+| First day: stock higher than SPY | 21 | 52% (32-72%) | median +0.6%, range -4.2% to +22.9% | 114364 | 50% (49-50%) |
 | Back at the pre-news price within 20 days (of cases below it on day 1) | 10 | 60% (31-83%) |  | 895 | 79% (76-82%) |
-| Back at the pre-news price within 60 days (of cases below it on day 1) | 9 | 78% (45-94%) |  | 886 | 89% (87-91%) |
+| Back at the pre-news price within 60 days (of cases below it on day 1) | 9 | 78% (45-94%) |  | 895 | 89% (87-91%) |
 
 ## Drop and timing
 
-- Drop to the low within 60 trading days, from the close before the news: n=20, median -3.1%, range -70.9% to +0.0%. Baseline: n=1871, median -6.6%, range -78.6% to +0.0%.
-- Trading days from the entry to that low (cases that fell below the pre-news close): n=17, median 16, range 0 to 60. Baseline: n=1688, median 24.
+- Drop to the low within 60 trading days, from the close before the news: n=20, median -3.1%, range -70.9% to +0.0%. Baseline: n=1886, median -6.6%, range -78.6% to +0.0%.
+- Trading days from the entry to that low (cases that fell below the pre-news close): n=17, median 16, range 0 to 60. Baseline: n=1702, median 24.
 - First-day move relative to SPY: median +0.6%, range -4.2% to +22.9%.
 
 ## Cases
