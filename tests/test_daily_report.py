@@ -103,6 +103,26 @@ class BuildTest(unittest.TestCase):
         self.assertIn(daily_report.DISCLAIMER + '\n\n## Radar\n', text)
         self.assertLess(text.index('## Radar'), text.index('## Moves'))
 
+    def test_radar_survives_bad_candidates_and_price_file(self):
+        # Review round 25: a malformed candidates.csv or price file crashed the brief.
+        bad = self.dir / 'bad_candidates.csv'
+        bad.write_text('a,b\n1,2\n', encoding='utf-8')
+        text = build(date(2026, 11, 11), self.dir, EVENTS, self.news, candidates_path=bad)
+        self.assertIn('## Radar', text)
+        self.assertIn('## Moves', text)
+        prices = self.dir / 'broken'
+        prices.mkdir()
+        (prices / BY_ID['wti'].csv_path.name).write_text('date,value\n2020-01-01,abc\n')
+        catalog = daily_report.load_catalog(EVENTS)
+        recent = max(e.date_public for e in catalog)
+        lines = daily_report.radar_lines(recent, catalog, bad, self.dir / 'ceo.json', self.news,
+                                         prices_dir=prices, stock_dir=prices)
+        self.assertIn('## Radar', lines)
+        self.assertNotIn('WTI', '\n'.join(lines))
+        with mock.patch.object(daily_report, 'radar_lines', side_effect=KeyError('status')):
+            text = build(date(2026, 11, 11), self.dir, EVENTS, self.news)
+        self.assertIn(daily_report.RADAR_UNAVAILABLE, text)
+
     def write_news(self, fetched_at, titles=('Tanker hit [update]',)):
         self.news.write_text(json.dumps({
             'fetched_at': fetched_at.isoformat(),

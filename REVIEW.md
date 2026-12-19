@@ -1,5 +1,12 @@
 # Review log
 
+## 2026-12-19: review round 25 (Sonnet reviewer agent; the radar, PLAN 5c and 8a; 640 tests ran, all OK; 643 after fixes)
+
+Checked and held: no look-ahead (future candidates, headlines, filings and closes stay out); the colour edges; markup in titles and links is neutralised in the Markdown; malformed news, filing and scorecard files do not crash; `data/radar.json` holds no raw prices; ordering as designed. Findings:
+1. `data/radar.json` carried event links unchecked (a `javascript:` link from a candidate row). Links now go through `url()`; titles stay raw text for the page to escape. Test: `test_data_links_are_cleaned`.
+2. A malformed `candidates.csv` or price file crashed the whole brief, and the radar file was written before the brief. The radar now drops a broken price file's asset, survives a bad candidates file, falls back to "Radar unavailable today", and `radar.json` is written after the brief; the event screen also survives a bad candidates file. Test: `test_radar_survives_bad_candidates_and_price_file`.
+3. A grey mark could sit on a line with a percentage (enough cases but too few baseline windows), while the legend said "too few cases". The legend now says "too few cases to compare". Test: `test_legend_says_grey_means_cannot_compare`.
+
 ## 2026-12-19: review round 24 (main session; testing the 5b-1, 6a, 6b, 6c and UCDP lines against the 18 December run; 626 tests ran, all OK; 628 after fixes)
 
 1. Bitcoin prices stopped at 2023-09-08: one Tiingo crypto request returns about 4,400 days at most, so every theft since then was missing from the Bitcoin figures. The fetch now asks again from the day after the last close, up to 6 pages. Tests: `test_crypto_fetches_later_pages_when_tiingo_caps_the_history`, `test_crypto_stops_after_a_fixed_number_of_pages`.

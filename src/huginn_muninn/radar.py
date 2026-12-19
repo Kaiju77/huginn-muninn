@@ -8,7 +8,7 @@ from src.huginn_muninn.mdsafe import md, url
 from src.huginn_muninn.study import AFTER_NEWS, Summary, run_study
 
 LEGEND = ('🟢 rose more often than usual after such events · 🔴 fell more often than usual · '
-          '🟡 no clear difference · ⚪ too few cases. History, not advice; you decide.')
+          '🟡 no clear difference · ⚪ too few cases to compare. History, not advice; you decide.')
 MAX_EVENTS = 5
 
 
@@ -204,7 +204,7 @@ def to_data(today, categories, asset_ids=None):
             })
         data['categories'].append({
             'label': category.label,
-            'events': [{'title': h.title, 'link': h.link, 'note': h.note}
+            'events': [{'title': str(h.title), 'link': url(h.link), 'note': str(h.note)}
                        for h in unique_hits(category.hits)],
             'assets': assets,
         })

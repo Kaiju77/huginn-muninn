@@ -83,8 +83,11 @@ def candidate_lines(today, path, ai_path=AI):
     # Pending candidates first reported today or yesterday (a candidate is dated
     # by its earliest report, which can be the day before the fetch).
     days = {today.isoformat(), (today - timedelta(days=1)).isoformat()}
-    rows = [r for r in read_candidates(path)
-            if r['status'] == 'pending' and r['date_public'] in days]
+    try:
+        rows = [r for r in read_candidates(path)
+                if r['status'] == 'pending' and r['date_public'] in days]
+    except (OSError, ValueError, KeyError, TypeError):
+        return ['## Event screen', '', 'Event candidates unavailable today (the file could not be read).', '']
     ai = ai_status(today, ai_path)
     out = ['## Event screen', '']
     if ai is not None:
@@ -317,7 +320,10 @@ def _radar_assets(today, category, catalog, prices_dir, stock_dir, scorecard_pat
         else:
             path = Path(prices_dir) / asset.csv_path.name if prices_dir else asset.csv_path
         if path.exists():
-            figures = radar.study_figures(today, catalog, load_closes(path))
+            try:
+                figures = radar.study_figures(today, catalog, load_closes(path))
+            except (OSError, ValueError, KeyError, TypeError, IndexError):
+                continue  # a broken price file drops that asset, not the brief
             out.append(radar.AssetHistory(asset.label, figures, track.get((asset_id, 20)),
                                           asset_id=asset_id))
     return out
@@ -351,7 +357,10 @@ def radar_categories(today, catalog, candidates_path, ceo_news_path, tech_news_p
                      scorecard_path=SCORECARD):
     """(categories, tech headline count or None) for today's radar."""
     categories = []
-    hits = radar.conflict_hits(today, catalog, read_candidates(candidates_path))
+    try:
+        hits = radar.conflict_hits(today, catalog, read_candidates(candidates_path))
+    except (OSError, ValueError, KeyError, TypeError):
+        hits = radar.conflict_hits(today, catalog, [])
     if hits:
         assets = _radar_assets(today, 'mideast-conflict', catalog, prices_dir, stock_dir, scorecard_path)
         categories.append(radar.Category('Middle East conflict', hits, assets))
@@ -395,8 +404,12 @@ def build(today, prices_dir=None, events_path=EVENTS, news_path=NEWS, recent_day
     tech_news_path = tech_news_path or Path(news_path).parent / 'tech.json'
     catalog = load_catalog(events_path)
     lines = [f'# Daily market brief, {today.isoformat()}', '', DISCLAIMER, '']
-    lines += radar_lines(today, catalog, candidates_path, ceo_news_path, tech_news_path,
-                         prices_dir, stock_dir, ceo_events_path, tech_events_path, scorecard_path)
+    try:
+        lines += radar_lines(today, catalog, candidates_path, ceo_news_path, tech_news_path,
+                             prices_dir, stock_dir, ceo_events_path, tech_events_path,
+                             scorecard_path)
+    except RADAR_ERRORS:
+        lines += ['## Radar', '', RADAR_UNAVAILABLE, '']
     loaded = {}
     lines += ['## Moves', '',
               '| Asset | Latest close | Price | 1 day | 5 days | 1-day move vs history |',
@@ -461,6 +474,8 @@ def build(today, prices_dir=None, events_path=EVENTS, news_path=NEWS, recent_day
 
 
 RADAR_DATA = ROOT / 'data' / 'radar.json'
+RADAR_ERRORS = (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError)
+RADAR_UNAVAILABLE = 'Radar unavailable today (an input file could not be read).'
 
 
 def write_radar_data(today, path=RADAR_DATA, **paths):
@@ -485,9 +500,12 @@ def main(argv=None):
     a = p.parse_args(argv)
     text = build(a.today)
     REPORTS.mkdir(exist_ok=True)
-    write_radar_data(a.today)
     (REPORTS / 'latest.md').write_text(text, encoding='utf-8')
     (REPORTS / f'{a.today.isoformat()}.md').write_text(text, encoding='utf-8')
+    try:
+        write_radar_data(a.today)
+    except RADAR_ERRORS as e:
+        print(f'radar.json not written: {type(e).__name__}', file=sys.stderr)
     if hasattr(sys.stdout, 'reconfigure'):
         sys.stdout.reconfigure(encoding='utf-8')  # the radar's colour marks on a Windows console
     print(text)

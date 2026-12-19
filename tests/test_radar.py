@@ -142,3 +142,14 @@ class RadarDataTest(unittest.TestCase):
         self.assertNotIn('median', cat['assets'][1]['horizons']['20']['events'])
         text = json.dumps(data, allow_nan=False)
         self.assertNotIn('close', text)
+
+    def test_data_links_are_cleaned(self):
+        # Review round 25: radar.json carried a javascript: link from a candidate row.
+        green = radar.AssetHistory('Brent', asset('B', 0.75, 0.9).figures, None, asset_id='brent')
+        cats = [radar.Category('C', [radar.Hit('<b>x</b>', 'javascript:alert(1)')], [green])]
+        event = radar.to_data(date(2026, 12, 19), cats)['categories'][0]['events'][0]
+        self.assertEqual(event['link'], '')
+        self.assertEqual(event['title'], '<b>x</b>')  # raw text; the page must escape it
+
+    def test_legend_says_grey_means_cannot_compare(self):
+        self.assertIn('⚪ too few cases to compare', radar.LEGEND)
