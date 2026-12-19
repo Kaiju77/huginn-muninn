@@ -42,6 +42,9 @@ Kai, for his own decisions. The public site is a portfolio piece framed as "hist
 - **2026-12-13:** new free sources approved for item 6: tech, security and crypto news feeds; SEC EDGAR filings (contact email of Kai's choice, kept as the repo secret `EDGAR_CONTACT`); DeFiLlama's public hacks data.
 - **2026-12-13:** the daily brief's "Tech and security" section shows headlines only; the tech-shock base rates (Bitcoin, cybersecurity, Nasdaq) stay out of the public brief until Kai has tested the tech-shock report (switch `TECH_FIGURES_IN_BRIEF`).
 
+- **2026-12-19:** a local-only "My holdings" view: Kai enters what he owns and how much; the tool shows which holdings today's events touch, how much money is in each, and the radar's colour and reasoning. It runs only on Kai's PC; holdings never enter the repo or the public site. It gives no buy, sell or "add money here" calls: the figures are short-term history after events, not investment quality, and none has yet beaten the baseline. This is a new small module, not a revival of the parked ledger.
+- **2026-12-19:** the radar colours (Kai's idea): 🟢 rose more often than usual after such events, 🟡 no clear difference, 🔴 fell more often than usual, ⚪ too few cases; no in-between shades while samples are small.
+
 ## Still open
 
 - Event types after tech shocks: M&A, central bank surprises, sanctions.
