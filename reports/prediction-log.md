@@ -1,10 +1,10 @@
-# Prediction log, 2026-12-18
+# Prediction log, 2026-12-19
 
 _Live log of historical base rates. Very few predictions so far, and rows for the same event (other assets, other horizons) are not independent. Not a forecast or advice. You make the decisions._
 
-For each new crisis (the event that opens its episode; follow-ups in the same crisis are shown in the brief but not logged, so a crisis counts once), the brief's base rates are recorded once, with only the prices known that day, and scored when the horizon has passed. EIA publishes late, so a few closes after the entry may already be known when a row is recorded. This is the live test of the walk-forward backtest (`reports/calibration.md`).
+Hand-picked and UCDP events are included. For each new crisis (the event that opens its episode; follow-ups in the same crisis are shown in the brief but not logged, so a crisis counts once), the list's base rates are recorded once, with only the prices known that day, and scored when the horizon has passed. EIA publishes late, so a few closes after the entry may already be known when a row is recorded. This is the live test of the walk-forward backtest (`reports/calibration.md`).
 
-12 predictions: 11 open, 1 scored, 0 void.
+24 predictions: 19 open, 1 scored, 4 void.
 
 ## Open predictions
 
@@ -21,6 +21,14 @@ For each new crisis (the event that opens its episode; follow-ups in the same cr
 | 2026-12-17 | `me-2026-gaza-1211` | WTI | 5 days | 2026-12-11 at 79 | 55% (n=22, 12 rose, 95% CI 35%-73%) | median +0.8%, range -8.3% to +33.1% | 53% (n=2060 windows, 95% CI 51%-55%) |
 | 2026-12-17 | `me-2026-gaza-1211` | WTI | 20 days | 2026-12-11 at 79 | 45% (n=22, 10 rose, 95% CI 27%-65%) | median -3.1%, range -20.5% to +47.2% | 55% (n=515 windows, 95% CI 50%-59%) |
 | 2026-12-17 | `me-2026-gaza-1211` | WTI | 60 days | 2026-12-11 at 79 | 38% (n=21, 8 rose, 95% CI 21%-59%) | median -6.1%, range -67.4% to +44.9% | 56% (n=171 windows, 95% CI 49%-63%) |
+| 2026-12-19 | `me-2026-gaza-1211` | Defence (ITA) | 20 days | 2026-12-11 at 73.2363 | 50% (n=16, 8 rose, 95% CI 28%-72%) | median -0.2%, range -15.8% to +7.8% | 63% (n=259 windows, 95% CI 57%-69%) |
+| 2026-12-19 | `me-2026-gaza-1211` | Defence (ITA) | 60 days | 2026-12-11 at 73.2363 | 60% (n=15, 9 rose, 95% CI 36%-80%) | median +1.5%, range -37.1% to +14.2% | 67% (n=86 windows, 95% CI 57%-76%) |
+| 2026-12-19 | `me-2026-gaza-1211` | Energy (XLE) | 20 days | 2026-12-11 at 58.82 | 39% (n=18, 7 rose, 95% CI 20%-61%) | median -1.6%, range -12.7% to +9.3% | 56% (n=339 windows, 95% CI 51%-61%) |
+| 2026-12-19 | `me-2026-gaza-1211` | Energy (XLE) | 60 days | 2026-12-11 at 58.82 | 41% (n=17, 7 rose, 95% CI 22%-64%) | median -3.6%, range -50.7% to +10.1% | 60% (n=113 windows, 95% CI 51%-69%) |
+| 2026-12-19 | `me-2026-gaza-1211` | Gold, GLD fund | 20 days | 2026-12-11 at 340.79 | 38% (n=16, 6 rose, 95% CI 18%-61%) | median -0.5%, range -15.4% to +6.1% | 53% (n=277 windows, 95% CI 48%-59%) |
+| 2026-12-19 | `me-2026-gaza-1211` | Gold, GLD fund | 60 days | 2026-12-11 at 340.79 | 47% (n=15, 7 rose, 95% CI 25%-70%) | median -1.0%, range -16.6% to +15.0% | 58% (n=92 windows, 95% CI 47%-67%) |
+| 2026-12-19 | `me-2026-gaza-1211` | S&P 500 | 20 days | 2026-12-11 at 703.032 | 78% (n=18, 14 rose, 95% CI 55%-91%) | median +1.9%, range -7.7% to +5.2% | 65% (n=339 windows, 95% CI 60%-70%) |
+| 2026-12-19 | `me-2026-gaza-1211` | S&P 500 | 60 days | 2026-12-11 at 703.032 | 88% (n=17, 15 rose, 95% CI 66%-97%) | median +4.9%, range -19.6% to +15.8% | 64% (n=113 windows, 95% CI 55%-72%) |
 
 ## Scored so far
 

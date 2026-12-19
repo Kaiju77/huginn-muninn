@@ -1,0 +1,454 @@
+{
+ "date": "2026-12-19",
+ "categories": [
+  {
+   "label": "Middle East conflict",
+   "events": [
+    {
+     "title": "Iranian tanker attacks and blockade pushback in Hormuz",
+     "link": "https://www.aljazeera.com/news/2026/12/18/how-long-can-us-hold-out-in-hormuz-as-iran-pushes-back-against-blockade?traffic_source=rss",
+     "note": "unconfirmed, needs your approval"
+    },
+    {
+     "title": "Iraq seizes weapons, group rejects confiscations",
+     "link": "https://www.gdnonline.com:443/Details/1416275",
+     "note": "unconfirmed, needs your approval"
+    }
+   ],
+   "assets": [
+    {
+     "asset_id": "henry_hub",
+     "label": "Henry Hub gas",
+     "colour": "red",
+     "relative": false,
+     "line": "🔴 Henry Hub gas: after 20 days rose in 5 of 19 (26%, 95% CI 12%-49%), usually 50% (n=376, 95% CI 45%-55%, range -82.4% to +408.6%); median -4.0%, range -40.1% to +49.6%. 5 days: 37%, 95% CI 19%-59% (n=19), usually 49% (n=1505, 95% CI 46%-51%, range -82.2% to +380.0%); median -2.5%, range -12.0% to +32.1%. Track record not available today.",
+     "horizons": {
+      "5": {
+       "events": {
+        "n": 19,
+        "rises": 7,
+        "share": 0.3684210526315789,
+        "ci_low": 0.19149512745135072,
+        "ci_high": 0.5896046683519693,
+        "median": -0.025445292620865145,
+        "low": -0.11976047904191611,
+        "high": 0.3207547169811322
+       },
+       "baseline": {
+        "n": 1505,
+        "rises": 737,
+        "share": 0.48970099667774086,
+        "ci_low": 0.4645037741338287,
+        "ci_high": 0.514950661043059,
+        "median": 0.0,
+        "low": -0.821969696969697,
+        "high": 3.8
+       }
+      },
+      "20": {
+       "events": {
+        "n": 19,
+        "rises": 5,
+        "share": 0.2631578947368421,
+        "ci_low": 0.11806412346782508,
+        "ci_high": 0.487915508978151,
+        "median": -0.04024767801857587,
+        "low": -0.4011976047904191,
+        "high": 0.4964539007092199
+       },
+       "baseline": {
+        "n": 376,
+        "rises": 187,
+        "share": 0.4973404255319149,
+        "ci_low": 0.4470855209621372,
+        "ci_high": 0.5476491243653911,
+        "median": 0.0,
+        "low": -0.8243164630599186,
+        "high": 4.085798816568047
+       }
+      }
+     },
+     "track": null
+    },
+    {
+     "asset_id": "brent",
+     "label": "Brent",
+     "colour": "yellow",
+     "relative": false,
+     "line": "🟡 Brent: after 20 days rose in 8 of 22 (36%, 95% CI 20%-57%), usually 53% (n=502, 95% CI 49%-58%, range -61.8% to +82.1%); median -4.6%, range -16.4% to +57.8%. 5 days: 50%, 95% CI 31%-69% (n=22), usually 53% (n=2008, 95% CI 51%-55%, range -41.6% to +68.5%); median +0.5%, range -6.5% to +22.2%. No clear difference. Track record not available today.",
+     "horizons": {
+      "5": {
+       "events": {
+        "n": 22,
+        "rises": 11,
+        "share": 0.5,
+        "ci_low": 0.3072210627372502,
+        "ci_high": 0.6927789372627497,
+        "median": 0.004566026738985651,
+        "low": -0.06457399103139028,
+        "high": 0.2215173485240809
+       },
+       "baseline": {
+        "n": 2008,
+        "rises": 1058,
+        "share": 0.5268924302788844,
+        "ci_low": 0.5050241659415631,
+        "ci_high": 0.5486579965004554,
+        "median": 0.0030080446608289346,
+        "low": -0.41569086651053866,
+        "high": 0.684702738810955
+       }
+      },
+      "20": {
+       "events": {
+        "n": 22,
+        "rises": 8,
+        "share": 0.36363636363636365,
+        "ci_low": 0.19733204670366125,
+        "ci_high": 0.5704829190986899,
+        "median": -0.046268919512467144,
+        "low": -0.16372321945570345,
+        "high": 0.5779388917659245
+       },
+       "baseline": {
+        "n": 502,
+        "rises": 267,
+        "share": 0.5318725099601593,
+        "ci_low": 0.4881460667910893,
+        "ci_high": 0.575114860999614,
+        "median": 0.009199190015533931,
+        "low": -0.6183858004018754,
+        "high": 0.82109479305741
+       }
+      }
+     },
+     "track": null
+    },
+    {
+     "asset_id": "wti",
+     "label": "WTI",
+     "colour": "yellow",
+     "relative": false,
+     "line": "🟡 WTI: after 20 days rose in 10 of 22 (45%, 95% CI 27%-65%), usually 55% (n=515, 95% CI 50%-59%, range -32.4% to +80.2%); median -3.1%, range -20.5% to +47.2%. 5 days: 55%, 95% CI 35%-73% (n=22), usually 53% (n=2060, 95% CI 51%-55%, range -38.6% to +83.2%); median +0.8%, range -8.3% to +33.1%. No clear difference. Track record not available today.",
+     "horizons": {
+      "5": {
+       "events": {
+        "n": 22,
+        "rises": 12,
+        "share": 0.5454545454545454,
+        "ci_low": 0.3465979532073494,
+        "ci_high": 0.7307970581918668,
+        "median": 0.008023147444071288,
+        "low": -0.08319467554076543,
+        "high": 0.3306621678616619
+       },
+       "baseline": {
+        "n": 2060,
+        "rises": 1092,
+        "share": 0.5300970873786408,
+        "ci_low": 0.5085086308729945,
+        "ci_high": 0.5515735035710221,
+        "median": 0.003478175785662785,
+        "low": -0.3858764186633039,
+        "high": 0.8320413436692506
+       }
+      },
+      "20": {
+       "events": {
+        "n": 22,
+        "rises": 10,
+        "share": 0.45454545454545453,
+        "ci_low": 0.2692029418081331,
+        "ci_high": 0.6534020467926505,
+        "median": -0.03075718921502585,
+        "low": -0.20539682539682536,
+        "high": 0.47181217489104466
+       },
+       "baseline": {
+        "n": 515,
+        "rises": 282,
+        "share": 0.5475728155339806,
+        "ci_low": 0.5043913149138801,
+        "ci_high": 0.5900498658494595,
+        "median": 0.007261410788381717,
+        "low": -0.32431052093973434,
+        "high": 0.8016609672691746
+       }
+      }
+     },
+     "track": null
+    },
+    {
+     "asset_id": "spy",
+     "label": "S&P 500",
+     "colour": "yellow",
+     "relative": false,
+     "line": "🟡 S&amp;P 500: after 20 days rose in 14 of 18 (78%, 95% CI 55%-91%), usually 65% (n=339, 95% CI 60%-70%, range -20.1% to +13.0%); median +1.9%, range -7.7% to +5.2%. 5 days: 42%, 95% CI 23%-64% (n=19), usually 59% (n=1356, 95% CI 56%-62%, range -18.9% to +19.4%); median -0.3%, range -5.4% to +4.6%. No clear difference. Track record not available today.",
+     "horizons": {
+      "5": {
+       "events": {
+        "n": 19,
+        "rises": 8,
+        "share": 0.42105263157894735,
+        "ci_low": 0.23141891282454238,
+        "ci_high": 0.6372409646574496,
+        "median": -0.002676362916790298,
+        "low": -0.05448286462363661,
+        "high": 0.04647840093893363
+       },
+       "baseline": {
+        "n": 1356,
+        "rises": 799,
+        "share": 0.5892330383480826,
+        "ci_low": 0.5628313382972673,
+        "ci_high": 0.6151305839770188,
+        "median": 0.0038698137859422,
+        "low": -0.18909226606959606,
+        "high": 0.19403502495855585
+       }
+      },
+      "20": {
+       "events": {
+        "n": 18,
+        "rises": 14,
+        "share": 0.7777777777777778,
+        "ci_low": 0.5478541568378739,
+        "ci_high": 0.9099907189139831,
+        "median": 0.01948634496491286,
+        "low": -0.07672115886011255,
+        "high": 0.05187726799123338
+       },
+       "baseline": {
+        "n": 339,
+        "rises": 221,
+        "share": 0.6519174041297935,
+        "ci_low": 0.5997622995302785,
+        "ci_high": 0.7006681103574268,
+        "median": 0.011448472723724068,
+        "low": -0.20097146525521437,
+        "high": 0.13019241209868126
+       }
+      }
+     },
+     "track": null
+    },
+    {
+     "asset_id": "energy",
+     "label": "Energy (XLE)",
+     "colour": "yellow",
+     "relative": false,
+     "line": "🟡 Energy (XLE): after 20 days rose in 7 of 18 (39%, 95% CI 20%-61%), usually 56% (n=339, 95% CI 51%-61%, range -41.3% to +36.2%); median -1.6%, range -12.7% to +9.3%. 5 days: 53%, 95% CI 32%-73% (n=19), usually 55% (n=1356, 95% CI 52%-57%, range -24.3% to +25.8%); median +0.4%, range -5.5% to +3.1%. No clear difference. Track record not available today.",
+     "horizons": {
+      "5": {
+       "events": {
+        "n": 19,
+        "rises": 10,
+        "share": 0.5263157894736842,
+        "ci_low": 0.3170780924511316,
+        "ci_high": 0.7267019483882042,
+        "median": 0.003780259651907869,
+        "low": -0.05508562453832189,
+        "high": 0.030879265732558725
+       },
+       "baseline": {
+        "n": 1356,
+        "rises": 742,
+        "share": 0.5471976401179941,
+        "ci_low": 0.5206075952183984,
+        "ci_high": 0.5735210248275049,
+        "median": 0.0041513033856600545,
+        "low": -0.24258820179158447,
+        "high": 0.25825160065977326
+       }
+      },
+      "20": {
+       "events": {
+        "n": 18,
+        "rises": 7,
+        "share": 0.3888888888888889,
+        "ci_low": 0.2030524657216362,
+        "ci_high": 0.613809583977621,
+        "median": -0.015937694588794515,
+        "low": -0.126821363697744,
+        "high": 0.0932728082141574
+       },
+       "baseline": {
+        "n": 339,
+        "rises": 190,
+        "share": 0.56047197640118,
+        "ci_low": 0.5072522597750487,
+        "ci_high": 0.612336544160834,
+        "median": 0.009501207154236635,
+        "low": -0.4133388956019718,
+        "high": 0.36239289364043703
+       }
+      }
+     },
+     "track": null
+    },
+    {
+     "asset_id": "gold",
+     "label": "Gold, GLD fund",
+     "colour": "yellow",
+     "relative": false,
+     "line": "🟡 Gold, GLD fund: after 20 days rose in 6 of 16 (38%, 95% CI 18%-61%), usually 53% (n=277, 95% CI 48%-59%, range -15.8% to +18.1%); median -0.5%, range -15.4% to +6.1%. 5 days: 41%, 95% CI 22%-64% (n=17), usually 53% (n=1111, 95% CI 50%-56%, range -11.9% to +13.8%); median -1.3%, range -5.6% to +3.5%. No clear difference. Track record not available today.",
+     "horizons": {
+      "5": {
+       "events": {
+        "n": 17,
+        "rises": 7,
+        "share": 0.4117647058823529,
+        "ci_low": 0.2161105679021481,
+        "ci_high": 0.6399455735700021,
+        "median": -0.013191645291315557,
+        "low": -0.055538335822367446,
+        "high": 0.03513288407662607
+       },
+       "baseline": {
+        "n": 1111,
+        "rises": 593,
+        "share": 0.5337533753375338,
+        "ci_low": 0.5043535600074623,
+        "ci_high": 0.5629205796530207,
+        "median": 0.00285965684117917,
+        "low": -0.11860696517412928,
+        "high": 0.13805426869622783
+       }
+      },
+      "20": {
+       "events": {
+        "n": 16,
+        "rises": 6,
+        "share": 0.375,
+        "ci_low": 0.18481232558863633,
+        "ci_high": 0.6135895945449727,
+        "median": -0.00481630900554042,
+        "low": -0.15391836734693876,
+        "high": 0.060930447864830484
+       },
+       "baseline": {
+        "n": 277,
+        "rises": 148,
+        "share": 0.5342960288808665,
+        "ci_low": 0.4754854313919357,
+        "ci_high": 0.5921683974970915,
+        "median": 0.00644147682639451,
+        "low": -0.15782211844618987,
+        "high": 0.18124664799475587
+       }
+      }
+     },
+     "track": null
+    },
+    {
+     "asset_id": "usd_nok",
+     "label": "USD/NOK",
+     "colour": "yellow",
+     "relative": false,
+     "line": "🟡 USD/NOK: after 20 days rose in 11 of 22 (50%, 95% CI 31%-69%), usually 51% (n=579, 95% CI 47%-56%, range -7.6% to +17.8%); median +0.3%, range -4.3% to +4.7%. 5 days: 78%, 95% CI 58%-90% (n=23), usually 50% (n=2319, 95% CI 48%-52%, range -6.7% to +10.1%); median +0.6%, range -2.7% to +2.7%. No clear difference. Track record not available today.",
+     "horizons": {
+      "5": {
+       "events": {
+        "n": 23,
+        "rises": 18,
+        "share": 0.782608695652174,
+        "ci_low": 0.5809651698373599,
+        "ci_high": 0.9033602197341379,
+        "median": 0.006041899257897221,
+        "low": -0.027218281295845692,
+        "high": 0.026843925030939353
+       },
+       "baseline": {
+        "n": 2319,
+        "rises": 1151,
+        "share": 0.4963346269943941,
+        "ci_low": 0.4760079134358118,
+        "ci_high": 0.5166734639627856,
+        "median": -0.00013499831252106187,
+        "low": -0.06692344727973043,
+        "high": 0.10056722689075626
+       }
+      },
+      "20": {
+       "events": {
+        "n": 22,
+        "rises": 11,
+        "share": 0.5,
+        "ci_low": 0.3072210627372502,
+        "ci_high": 0.6927789372627497,
+        "median": 0.0034661598294585816,
+        "low": -0.043384644189747634,
+        "high": 0.047159230084958814
+       },
+       "baseline": {
+        "n": 579,
+        "rises": 298,
+        "share": 0.5146804835924007,
+        "ci_low": 0.4740088839032218,
+        "ci_high": 0.5551585676270748,
+        "median": 0.0009017584289363612,
+        "low": -0.07649413648565917,
+        "high": 0.17826240037555885
+       }
+      }
+     },
+     "track": null
+    },
+    {
+     "asset_id": "defence",
+     "label": "Defence (ITA)",
+     "colour": "yellow",
+     "relative": false,
+     "line": "🟡 Defence (ITA): after 20 days rose in 8 of 16 (50%, 95% CI 28%-72%), usually 63% (n=259, 95% CI 57%-69%, range -35.0% to +17.9%); median -0.2%, range -15.8% to +7.8%. 5 days: 53%, 95% CI 31%-74% (n=17), usually 58% (n=1037, 95% CI 55%-61%, range -26.0% to +17.8%); median +0.0%, range -4.9% to +1.9%. No clear difference. Track record not available today.",
+     "horizons": {
+      "5": {
+       "events": {
+        "n": 17,
+        "rises": 9,
+        "share": 0.5294117647058824,
+        "ci_low": 0.30963235060004424,
+        "ci_high": 0.7383489355759056,
+        "median": 0.00018706570375615073,
+        "low": -0.04921218619378298,
+        "high": 0.01906485054039453
+       },
+       "baseline": {
+        "n": 1037,
+        "rises": 602,
+        "share": 0.5805207328833173,
+        "ci_low": 0.5502428885714684,
+        "ci_high": 0.610204217550934,
+        "median": 0.004470755545175731,
+        "low": -0.2595985471229211,
+        "high": 0.17783962985148616
+       }
+      },
+      "20": {
+       "events": {
+        "n": 16,
+        "rises": 8,
+        "share": 0.5,
+        "ci_low": 0.27999563610326017,
+        "ci_high": 0.7200043638967398,
+        "median": -0.0016843681018409717,
+        "low": -0.15824475117668846,
+        "high": 0.0780378080130415
+       },
+       "baseline": {
+        "n": 259,
+        "rises": 164,
+        "share": 0.6332046332046332,
+        "ci_low": 0.5729633512770468,
+        "ci_high": 0.6895523123841817,
+        "median": 0.013484363974374691,
+        "low": -0.3502555993457622,
+        "high": 0.17915974999721462
+       }
+      }
+     },
+     "track": null
+    }
+   ]
+  }
+ ]
+}
