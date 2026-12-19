@@ -80,8 +80,7 @@ def show_holdings():
     radar_available = True
     try:
         with holdings.radar_path().open(encoding='utf-8') as file:
-            radar_data = json.load(file)
-        radar_date = date.fromisoformat(radar_data['date'])
+            radar_date, radar_data = holdings.clean_radar(json.load(file))
         matched = [(row, holdings.matching_signals(row, radar_data)) for row in rows]
     except (OSError, ValueError, KeyError, TypeError):
         st.warning('Radar data unavailable. Run `git pull` after today\'s daily run.')

@@ -13,6 +13,7 @@ from src.huginn_muninn.assets import BY_ID, ROOT
 FIELDS = ('name', 'kind', 'amount_nok', 'note')
 KINDS = (*BY_ID, 'other')
 COLOUR_ORDER = {'red': 0, 'yellow': 1, 'grey': 2, 'green': 3}
+MAX_AMOUNT = 1e12  # NOK; keeps totals finite
 
 
 @dataclass(frozen=True)
@@ -40,10 +41,10 @@ def _validate_row(row):
         errors.append('unknown kind')
     try:
         amount = float(row.amount_nok)
-        if isinstance(row.amount_nok, bool) or not math.isfinite(amount) or amount < 0:
+        if isinstance(row.amount_nok, bool) or not math.isfinite(amount) or amount < 0 or amount > MAX_AMOUNT:
             raise ValueError
     except (ValueError, TypeError, OverflowError):
-        errors.append('amount must be a finite non-negative number')
+        errors.append('amount must be a number from 0 to 1,000,000,000,000')
     if not isinstance(row.note, str):
         errors.append('note must be text')
     if errors:
@@ -127,3 +128,25 @@ def signal_totals(matched):
         elif 'green' in colours:
             green += holding.amount_nok
     return red, green
+
+
+def clean_radar(data):
+    """Keep only well-formed parts of radar.json so the page never crashes on a
+    hand-edited or half-written file. Raises ValueError if the date is unusable."""
+    from datetime import date
+    if not isinstance(data, dict):
+        raise ValueError('radar data is not an object')
+    day = date.fromisoformat(data['date'])
+    categories = []
+    for category in data.get('categories') or []:
+        if not isinstance(category, dict):
+            continue
+        events = [{'title': str(e.get('title', '')), 'note': str(e.get('note') or '')}
+                  for e in (category.get('events') or []) if isinstance(e, dict) and e.get('title')]
+        assets = [{'asset_id': str(a.get('asset_id', '')), 'colour': a['colour'],
+                   'line': str(a.get('line') or '')}
+                  for a in (category.get('assets') or [])
+                  if isinstance(a, dict) and a.get('colour') in COLOUR_ORDER]
+        categories.append({'label': str(category.get('label', '')), 'events': events,
+                           'assets': assets})
+    return day, {'date': day.isoformat(), 'categories': categories}

@@ -1,4 +1,4 @@
-# Handoff (updated 19 December 2026)
+# Handoff (updated 19 December 2026, evening)
 
 For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`. The way of working is in `~/.claude/CLAUDE.md`.
 
@@ -14,11 +14,12 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 - PLAN 6c(i) (crypto thefts from DeFiLlama as a rule-based case list) is built and reviewed (round 20); 601 tests. The daily run refreshes `data/events/tech-shock-defillama.csv` and writes `reports/crypto-hack-comparison.md` (not public); the tech-shock study now uses 32 DeFiLlama theft episodes instead of 5 hand-picked ones. 6c(ii) waits on the UCDP token; 6c(iii) stays later.
 - 14 December: `UCDP_TOKEN` is on the repo and the first UCDP run worked: 65 rule-based conflict episodes, 5 agreements with the hand list, and its base rates did no better than the baseline in the backtest (input for item 7). The weekly run (Mondays) keeps it current.
 - PLAN 7a and 7b (scorecard, live log for UCDP and DeFiLlama lists) are built and reviewed (round 21), 18 December. The next daily run writes `reports/scorecard.md` and `data/scorecard.json` (not public) and adds the `category` column to the prediction log; its first run logs all eight Middle East assets, so the row count jumps once.
+- PLAN 5c (radar at the top of the brief, colour-coded) and item 8 (local-only My holdings page reading `data/radar.json`) are built and reviewed (rounds 25-26), 19 December; 651 tests, `e2e/holdings_check.py` passes. Streamlit and Playwright's headless browser are now installed on this PC.
 - The last manual daily run restored oil and stock prices. GDELT often returns HTTP 429. PLAN item 4 adds nine public news feeds as a second source.
 
 ## Next
 
-19 December: tested 5b-1, 6a, 6b, 6c and UCDP against the 18 December run (review round 24, 628 tests). UCDP passes. Two fixes wait on the next daily run: Bitcoin prices stopped at 2023-09-08 (the crypto fetch is now paged) and JPM and MS failed the SEC check (size limit raised). After that run, `python scripts/check_outputs.py` should print "0 failed"; then tick 5b-1, 6b and 6c, and check the 7a-7d lines (`reports/scorecard.md`, `reports/latest.md`). 6a is ticked (Kai accepts the odd off-topic headline). Plan: nothing scheduled after item 7; the next item is chosen with Kai once the first scorecard shows which categories beat the baseline. Codex Astra 6.3 resets around 24 December; its sandbox cannot write git (build in a separate clone and apply its patch). Browser checks for 5a and the Streamlit page are still open.
+19 December: tested 5b-1, 6a, 6b, 6c and UCDP against the 18 December run (review round 24, 628 tests). UCDP passes. Two fixes wait on the next daily run: Bitcoin prices stopped at 2023-09-08 (the crypto fetch is now paged) and JPM and MS failed the SEC check (size limit raised). After that run, `python scripts/check_outputs.py` should print "0 failed"; then tick 5b-1, 6b and 6c, and check the 7a-7d lines (`reports/scorecard.md`, `reports/latest.md`). 6a is ticked (Kai accepts the odd off-topic headline). Also check the new 5c and 8 lines once the run writes `data/radar.json`. Next in the plan: 5d (analyst note per radar event, paid API, Kai opens the account only when it is ready); otherwise the next item is chosen with Kai once the first scorecard shows which categories beat the baseline. Codex Astra 6.3 resets around 24 December; its sandbox cannot write git (build in a separate clone and apply its patch). Browser checks for 5a and the Streamlit page are still open.
 
 ## Known loose ends
 

@@ -1,5 +1,12 @@
 # Review log
 
+## 2026-12-19: review round 26 (Sonnet reviewer agent; the My holdings page, PLAN 8b and 8c; 649 tests ran, all OK, browser check passed; 651 after fixes)
+
+Checked and held: `data/private/` is ignored by git and nothing in the site builder or workflows reads holdings; titles, notes and labels render as literal text; red beats green in the summary; zero total gives 0%; negative, NaN and infinite amounts are refused; no buy, sell or move wording. Findings:
+1. A hand-edited or half-written `data/radar.json` (event without a title, asset without a line, an event that is a string) crashed the page. `holdings.clean_radar` now keeps only well-formed parts. Test: `test_malformed_radar_parts_are_dropped_not_crashing`.
+2. Two amounts of 1e308 each passed validation and the total showed "NOK inf (nan%)". Amounts are now capped at NOK 1,000,000,000,000. Test: `test_huge_amounts_are_refused`.
+Noted, no change: `nok()` trims zeros in a roundabout way, but its output is right.
+
 ## 2026-12-19: review round 25 (Sonnet reviewer agent; the radar, PLAN 5c and 8a; 640 tests ran, all OK; 643 after fixes)
 
 Checked and held: no look-ahead (future candidates, headlines, filings and closes stay out); the colour edges; markup in titles and links is neutralised in the Markdown; malformed news, filing and scorecard files do not crash; `data/radar.json` holds no raw prices; ordering as designed. Findings:

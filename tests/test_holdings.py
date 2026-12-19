@@ -87,3 +87,24 @@ class HoldingsTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ReviewRound26Test(unittest.TestCase):
+    def test_huge_amounts_are_refused(self):
+        from src.huginn_muninn import holdings as h
+        with self.assertRaises(ValueError):
+            h.validate([h.Holding('A', 'gold', 1e308)])
+        self.assertEqual(h.validate([h.Holding('A', 'gold', 1e12)])[0].amount_nok, 1e12)
+
+    def test_malformed_radar_parts_are_dropped_not_crashing(self):
+        from src.huginn_muninn import holdings as h
+        day, data = h.clean_radar({'date': '2026-12-19', 'categories': [
+            'junk', {'label': 'C', 'events': ['str', {'note': 'no title'}, {'title': 'T'}],
+                     'assets': [{'asset_id': 'gold', 'colour': 'green'}, {'colour': 'purple'}, 5]}]})
+        self.assertEqual(day.isoformat(), '2026-12-19')
+        cat = data['categories'][0]
+        self.assertEqual(cat['events'], [{'title': 'T', 'note': ''}])
+        self.assertEqual(cat['assets'], [{'asset_id': 'gold', 'colour': 'green', 'line': ''}])
+        for bad in ([], {'categories': []}, {'date': None}):
+            with self.assertRaises((ValueError, KeyError, TypeError)):
+                h.clean_radar(bad)

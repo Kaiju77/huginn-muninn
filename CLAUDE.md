@@ -9,6 +9,7 @@ git pull                                     the daily workflow commits to main 
 python -m unittest discover -s tests         all tests pass before and after every change
 python scripts/event_study.py --category mideast-conflict --asset brent
 streamlit run app/streamlit_app.py           the results page (requirements-app.txt)
+python e2e/holdings_check.py                 browser check for the My holdings page (Playwright)
 ```
 
 Python, standard library only for the core (Streamlit only for the page).
@@ -41,6 +42,8 @@ Python, standard library only for the core (Streamlit only for the page).
 - Tests that start `python3` fail on Windows (exit 9009); use `sys.executable`.
 - A headline injected markup into the public page (review round 13); escape everything published (`mdsafe.py`).
 - GitHub starts scheduled runs hours late.
+- Holdings live only in `data/private/` (gitignored). Tests and check scripts use `HM_HOLDINGS_PATH` and `HM_RADAR_PATH`, never the real file.
+- The brief prints emoji (the radar's colours); a Windows console needs UTF-8 output, which `main` sets.
 
 ## Ask Kai before
 
