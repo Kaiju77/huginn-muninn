@@ -4,6 +4,7 @@
     streamlit run app/streamlit_app.py
 """
 
+import json
 import sys
 from datetime import date
 from pathlib import Path
@@ -15,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.huginn_muninn import ceo_exit, report  # noqa: E402
+from src.huginn_muninn import ceo_exit, holdings, report  # noqa: E402
 from src.huginn_muninn.assets import ALL_ASSETS  # noqa: E402
 from src.huginn_muninn.catalog import first_per_episode, load_catalog  # noqa: E402
 from src.huginn_muninn.prices import load_closes  # noqa: E402
@@ -23,8 +24,108 @@ from src.huginn_muninn.study import AFTER_NEWS, BEFORE_NEWS, DEFAULT_HORIZONS  #
 
 EVENTS = ROOT / 'data' / 'events' / 'mideast-conflict.csv'
 
+
+KIND_LABELS = {asset.asset_id: asset.label for asset in ALL_ASSETS}
+KIND_LABELS.update(brent='Oil (Brent)', wti='Oil (WTI)', energy='Energy shares',
+                   defence='Defence shares', tech='Technology shares',
+                   cyber='Cybersecurity shares', banks='Bank shares', other='Other')
+LABEL_KINDS = {label: kind for kind, label in KIND_LABELS.items()}
+MARKS = {'red': '🔴', 'green': '🟢', 'yellow': '🟡', 'grey': '⚪'}
+
+
+def nok(amount):
+    return 'NOK ' + f'{amount:,.2f}'.rstrip('0').rstrip('.')
+
+
+def show_holdings():
+    st.title('My holdings')
+    st.caption('History after similar events, not advice. You decide.')
+    try:
+        rows = holdings.load()
+    except (OSError, ValueError) as error:
+        st.error(f'Holdings file could not be loaded. Correct the file and reload.\n\n{error}')
+        return
+
+    frame = pd.DataFrame([(row.name, KIND_LABELS[row.kind], row.amount_nok, row.note)
+                          for row in rows], columns=holdings.FIELDS)
+    frame = frame.astype({'amount_nok': 'float64'})
+    if st.session_state.pop('holdings_saved', False):
+        st.success('Holdings saved.')
+    with st.form('holdings_form'):
+        edited = st.data_editor(
+            frame, hide_index=True, num_rows='dynamic', width='stretch',
+            column_config={
+                'name': st.column_config.TextColumn('Name', required=True),
+                'kind': st.column_config.SelectboxColumn('Kind', options=list(LABEL_KINDS), required=True),
+                'amount_nok': st.column_config.NumberColumn('Amount (NOK)', min_value=0, required=True),
+                'note': st.column_config.TextColumn('Note'),
+            },
+        )
+        submitted = st.form_submit_button('Save holdings')
+    if submitted:
+        updated = [holdings.Holding(row.name, LABEL_KINDS.get(row.kind), row.amount_nok,
+                                    '' if pd.isna(row.note) else row.note)
+                   for row in edited.itertuples(index=False)]
+        try:
+            holdings.save(updated)
+        except (OSError, ValueError) as error:
+            st.error(f'Holdings could not be saved.\n\n{error}')
+        else:
+            st.session_state['holdings_saved'] = True
+            st.rerun()
+
+    st.subheader("Today's news and your holdings")
+    total = sum(row.amount_nok for row in rows)
+    st.metric('Total holdings', nok(total))
+    radar_available = True
+    try:
+        with holdings.radar_path().open(encoding='utf-8') as file:
+            radar_data = json.load(file)
+        radar_date = date.fromisoformat(radar_data['date'])
+        matched = [(row, holdings.matching_signals(row, radar_data)) for row in rows]
+    except (OSError, ValueError, KeyError, TypeError):
+        st.warning('Radar data unavailable. Run `git pull` after today\'s daily run.')
+        radar_available = False
+        matched = [(row, []) for row in rows]
+    if radar_available:
+        if radar_date < date.today():
+            st.warning(f"Radar from {radar_date}; run `git pull` after today's daily run.")
+        red, green = holdings.signal_totals(matched)
+        percent = red / total if total else 0
+        st.write(f'{nok(red)} ({percent:.0%}) in holdings with a 🔴 today, '
+                 f'{nok(green)} with 🟢, the rest no signal.')
+
+    def rank(match):
+        row, signals = match
+        if signals:
+            return holdings.COLOUR_ORDER[signals[0][1]['colour']]
+        return 5 if row.kind == 'other' else 4
+
+    for row, signals in sorted(matched, key=rank):
+        with st.container(border=True):
+            mark = MARKS[signals[0][1]['colour']] + ' ' if signals else ''
+            st.text(f'{mark}{row.name} — {nok(row.amount_nok)}')
+            if row.kind == 'other':
+                st.caption('Not covered — the tool has no history for this kind of asset.')
+            elif not radar_available:
+                st.caption('Radar data unavailable.')
+            elif not signals:
+                st.caption("Nothing in today's news has history for this.")
+            for category, asset in signals:
+                st.text(f"{MARKS[asset['colour']]} {category['label']}")
+                for event in category['events']:
+                    # Render untrusted titles and notes as literal text.
+                    note = f" ({event['note']})" if event.get('note') else ''
+                    st.text(event['title'] + note)
+                st.markdown(asset['line'])
+
+
 st.set_page_config(page_title='Huginn & Muninn: event base rates', layout='wide')
-category = st.sidebar.radio('Category', ['Middle East conflicts', 'Sudden CEO exits (stocks)'])
+category = st.sidebar.radio('Category', ['Middle East conflicts', 'Sudden CEO exits (stocks)', 'My holdings'])
+
+if category == 'My holdings':
+    show_holdings()
+    st.stop()
 
 if category.startswith('Sudden'):
     st.title('What happened to a stock after its CEO suddenly left?')
