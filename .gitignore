@@ -9,3 +9,6 @@ site/
 
 # Stock prices from Tiingo (free plan: personal use, never published)
 data/prices/stocks/
+
+# Personal holdings (local only)
+data/private/
