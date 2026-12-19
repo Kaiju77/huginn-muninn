@@ -130,6 +130,7 @@ class RadarDataTest(unittest.TestCase):
                 radar.Category('Empty', [], [green])]
         data = radar.to_data(date(2026, 12, 19), cats)
         self.assertEqual(data['date'], '2026-12-19')
+        self.assertEqual(data['categories'][0]['category_id'], '')
         self.assertEqual([c['label'] for c in data['categories']], ['Middle East conflict'])
         cat = data['categories'][0]
         self.assertEqual(len(cat['events']), 1)

@@ -1,5 +1,12 @@
 # Review log
 
+## 2026-12-19: review round 27 (Sonnet reviewer agent; simpler holdings cards: headlines once, one plain sentence per holding, figures under Details, a note when prices are missing; 655 tests ran, all OK, browser check passed; 656 after fixes)
+
+Checked and held: odd radar.json values (booleans, NaN, strings, missing horizons, null ids) give "Too few ..." without a crash; the missing-prices note only appears when today's category measures that kind and has no figures for it, never for CEO exits; colour words match the colour; holding names and headlines stay literal text; no buy, sell or move wording. Findings:
+1. A hand-edited radar.json with n = 3 and a share printed a percentage. `plain_reason` now checks n < 8 itself. Test: `test_edited_file_with_small_n_shows_no_percentage`.
+2. "rose within 20 days" was wrong: the study counts the change at day 20. Now "was higher 20 days later" (and "had done better than the S&P 500"). Tests updated.
+Noted, no change: a headline starting with `#` renders as a small heading inside its bullet (cosmetic).
+
 ## 2026-12-19: review round 26 (Sonnet reviewer agent; the My holdings page, PLAN 8b and 8c; 649 tests ran, all OK, browser check passed; 651 after fixes)
 
 Checked and held: `data/private/` is ignored by git and nothing in the site builder or workflows reads holdings; titles, notes and labels render as literal text; red beats green in the summary; zero total gives 0%; negative, NaN and infinite amounts are refused; no buy, sell or move wording. Findings:

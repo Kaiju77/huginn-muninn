@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from src.huginn_muninn.assets import BY_ID, ROOT
+from src.huginn_muninn.assets import BY_ID, CATEGORY_ASSETS, ROOT
 
 
 FIELDS = ('name', 'kind', 'amount_nok', 'note')
@@ -144,9 +144,66 @@ def clean_radar(data):
         events = [{'title': str(e.get('title', '')), 'note': str(e.get('note') or '')}
                   for e in (category.get('events') or []) if isinstance(e, dict) and e.get('title')]
         assets = [{'asset_id': str(a.get('asset_id', '')), 'colour': a['colour'],
-                   'line': str(a.get('line') or '')}
+                   'line': str(a.get('line') or ''), 'label': str(a.get('label') or ''),
+                   'relative': a.get('relative') is True,
+                   'figures20': _figures(a, '20')}
                   for a in (category.get('assets') or [])
                   if isinstance(a, dict) and a.get('colour') in COLOUR_ORDER]
-        categories.append({'label': str(category.get('label', '')), 'events': events,
-                           'assets': assets})
+        categories.append({'label': str(category.get('label', '')),
+                           'category_id': str(category.get('category_id') or ''),
+                           'events': events, 'assets': assets})
     return day, {'date': day.isoformat(), 'categories': categories}
+
+
+def _number(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        return None
+    return value
+
+
+def _figures(asset, horizon):
+    """(events dict, baseline dict) for one horizon with only finite numbers, or None."""
+    try:
+        h = asset['horizons'][horizon]
+        return tuple({k: _number(v) for k, v in h[side].items() if _number(v) is not None}
+                     for side in ('events', 'baseline'))
+    except (KeyError, TypeError, AttributeError):
+        return None
+
+
+def plain_reason(category, asset):
+    """One plain sentence for a holding card. The full figures stay under Details."""
+    what = category['label'] or 'such events'
+    figures = asset.get('figures20')
+    events, baseline = figures if figures else ({}, {})
+    n, rises = events.get('n'), events.get('rises')
+    share, low, high = events.get('share'), events.get('ci_low'), events.get('ci_high')
+    verb = 'had done better than the S&P 500' if asset.get('relative') else 'was higher'
+    if n is None or n < 8 or share is None or low is None or high is None or rises is None:
+        cases = f' ({int(n)} so far)' if n is not None else ''
+        return f'Too few similar past events ({what}) to compare{cases}.'
+    text = (f'After similar past events ({what}), it {verb} 20 days later in {int(rises)} of {int(n)} '
+            f'cases ({share:.0%}, 95% CI {low:.0%}-{high:.0%})')
+    usual = baseline.get('share')
+    text += f', against {usual:.0%} in ordinary 20-day periods.' if usual is not None else '.'
+    if asset['colour'] == 'green':
+        text += ' That is more often than usual.'
+    elif asset['colour'] == 'red':
+        text += ' That is less often than usual.'
+    elif asset['colour'] == 'yellow':
+        text += ' No clear difference from usual.'
+    return text
+
+
+def missing_prices(holding, radar_data):
+    """Labels of today's categories that measure this kind of asset but had no
+    figures for it (its price file was missing where the radar was made)."""
+    out = []
+    for category in radar_data['categories']:
+        if category.get('category_id') == 'ceo-exit':
+            continue  # its figure is single stocks against SPY, not SPY itself
+        kinds = CATEGORY_ASSETS.get(category.get('category_id', ''), ())
+        if (category['events'] and holding.kind in kinds
+                and not any(a['asset_id'] == holding.kind for a in category['assets'])):
+            out.append(category['label'])
+    return out
