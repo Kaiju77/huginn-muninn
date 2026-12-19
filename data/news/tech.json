@@ -1,9 +1,9 @@
 {
- "fetched_at": "2026-12-19T12:39:13+00:00",
+ "fetched_at": "2026-12-19T15:38:03+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
-  "feeds": 15
+  "feeds": 14
  },
  "articles": [
   {
@@ -67,6 +67,13 @@
    "url": "https://therecord.media/british-brands-report-wave-of-christmas-breaches",
    "domain": "therecord.media",
    "seendate": "20261218T112600Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "GitHub 'fixes' in OpenAI Codex, Claude Code bug reports push malware",
+   "url": "https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261219T152632Z",
    "sourcecountry": ""
   },
   {
@@ -137,48 +144,6 @@
    "url": "https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/",
    "domain": "bleepingcomputer.com",
    "seendate": "20261217T163825Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "NemesIIS exploitation: From reconnaissance to ransomware",
-   "url": "https://www.bleepingcomputer.com/news/security/nemesiis-exploitation-from-reconnaissance-to-ransomware/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261217T150111Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Crypto Thefts Topped a Record $10 Billion in 2026—With North Korea Behind Most of It",
-   "url": "https://decrypt.co/385400/crypto-thefts-record-10-billion-2026-north-korea",
-   "domain": "decrypt.co",
-   "seendate": "20261218T213602Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Coinbase Drops Identity Verification Provider After Customer Data Breach",
-   "url": "https://decrypt.co/385389/coinbase-drops-identity-verification-provider-customer-data-breach",
-   "domain": "decrypt.co",
-   "seendate": "20261218T175203Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "North Korean Hackers Posed as Crypto Firm 'CITA Lab' to Target DevOps Staff: FBI",
-   "url": "https://decrypt.co/385371/north-korean-hackers-posed-as-crypto-firm-cita-lab-to-target-devops-staff-fbi",
-   "domain": "decrypt.co",
-   "seendate": "20261218T131836Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Bitcoin Developers Drop 'Tripwire' in Revised Quantum-Era Upgrade Plan Dubbed 'Waystone'",
-   "url": "https://decrypt.co/385362/bitcoin-developers-drop-tripwire-in-revised-quantum-era-upgrade-plan-dubbed-waystone",
-   "domain": "decrypt.co",
-   "seendate": "20261218T114030Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Brazil’s Mercado Bitcoin Reopens Crypto Withdrawals Six Weeks After Hack",
-   "url": "https://decrypt.co/385319/brazil-mercado-bitcoin-reopens-crypto-withdrawals-six-weeks-after-hack",
-   "domain": "decrypt.co",
-   "seendate": "20261217T200541Z",
    "sourcecountry": ""
   }
  ]
