@@ -98,6 +98,11 @@ class BuildTest(unittest.TestCase):
         self.assertIn('News unavailable.', text)
         self.assertIn('Not a forecast or advice', text)
 
+    def test_radar_immediately_after_disclaimer(self):
+        text = build(date(2026, 11, 11), self.dir, EVENTS, self.news)
+        self.assertIn(daily_report.DISCLAIMER + '\n\n## Radar\n', text)
+        self.assertLess(text.index('## Radar'), text.index('## Moves'))
+
     def write_news(self, fetched_at, titles=('Tanker hit [update]',)):
         self.news.write_text(json.dumps({
             'fetched_at': fetched_at.isoformat(),
@@ -249,6 +254,52 @@ class TechLinesTest(unittest.TestCase):
         text = build(self.TODAY, self.dir, EVENTS, self.dir / 'latest.json', tech_news_path=self.news)
         self.assertLess(text.index('## CEO exits'), text.index('## Tech and security'))
         self.assertLess(text.index('## Tech and security'), text.index('## Headlines (GDELT)'))
+
+    def test_radar_tech_switch_and_future_headline(self):
+        future = dict(self.art('Future ransomware', 1), seendate='20261214T000000Z')
+        self.write([self.art('Zero-day <b> {{x}}', 22), future],
+                   fetched='2026-12-13T23:30:00+00:00')
+        events = self.dir / 'events.csv'
+        events.write_text(
+            'event_id,date_public,title,category,region,episode,source_url,source_checked,notes\n'
+            'e1,2020-01-01,Event,tech-shock,vulnerability,ep1,https://example.com/x,yes,test\n',
+            encoding='utf-8')
+        (self.dir / BY_ID['tech'].csv_path.name).write_text('date,value\n2020-01-01,100\n')
+        args = (self.TODAY, [], self.dir / 'candidates.csv', self.dir / 'ceo.json', self.news)
+        with mock.patch.object(daily_report, 'TECH_FIGURES_IN_BRIEF', False), \
+                mock.patch.object(daily_report, 'load_closes', side_effect=AssertionError('prices read')):
+            hidden = '\n'.join(daily_report.radar_lines(*args, stock_dir=self.dir, tech_events_path=events))
+        self.assertIn('1 tech and security headlines; figures stay off', hidden)
+        self.assertNotIn('Zero-day', hidden)
+        with mock.patch.object(daily_report, 'TECH_FIGURES_IN_BRIEF', True):
+            visible = '\n'.join(daily_report.radar_lines(*args, stock_dir=self.dir, tech_events_path=events))
+        self.assertIn('Zero-day &lt;b&gt;', visible)
+        self.assertIn('Technology (XLK)', visible)
+        self.assertNotIn('Future ransomware', visible)
+        self.assertNotIn('figures stay off', visible)
+
+    def test_radar_ceo_headlines_and_filings(self):
+        ceo_news = self.dir / 'ceo.json'
+        ceo_news.write_text(json.dumps({
+            'fetched_at': '2026-12-13T23:30:00Z',
+            'articles': [self.art('Tesla CEO resigns', 23),
+                         dict(self.art('Apple CEO resigns', 23), seendate='20261214T000000Z')]}))
+        filings = [dict(company=company, ticker=ticker, filing_date=day,
+                        url=f'https://www.sec.gov/Archives/edgar/data/{ticker}', mentions_ceo=hit)
+                   for company, ticker, day, hit in [
+                       ('Boeing', 'BA', '2026-12-12', True),
+                       ('Future filing', 'F', '2026-12-14', True),
+                       ('Other officer', 'MS', '2026-12-13', False)]]
+        (self.dir / 'sec_8k.json').write_text(json.dumps({
+            'fetched_at': '2026-12-13T23:30:00Z', 'filings': filings}))
+        text = '\n'.join(daily_report.radar_lines(
+            self.TODAY, [], self.dir / 'candidates.csv', ceo_news, self.news, stock_dir=self.dir))
+        self.assertIn('**CEO exits**', text)
+        self.assertIn('Tesla CEO resigns', text)
+        self.assertIn('Boeing, 8-K filed 2026-12-12', text)
+        self.assertNotIn('Apple CEO resigns', text)
+        self.assertNotIn('Future filing', text)
+        self.assertNotIn('Other officer', text)
 
 
 

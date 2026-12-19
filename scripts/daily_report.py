@@ -17,9 +17,9 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.huginn_muninn import ceo_exit, crypto_hacks, daily  # noqa: E402
+from src.huginn_muninn import ceo_exit, crypto_hacks, daily, radar  # noqa: E402
 from src.huginn_muninn.mdsafe import md, url  # noqa: E402
-from src.huginn_muninn.assets import ASSETS, BY_ID  # noqa: E402
+from src.huginn_muninn.assets import ASSETS, BY_ID, CATEGORY_ASSETS  # noqa: E402
 from src.huginn_muninn.catalog import first_per_episode, load_catalog  # noqa: E402
 from src.huginn_muninn.prices import load_closes  # noqa: E402
 from src.huginn_muninn.study import format_result, run_study  # noqa: E402
@@ -114,24 +114,28 @@ def candidate_lines(today, path, ai_path=AI):
     return out
 
 
-def ceo_lines(today, ceo_news_path, ceo_events_path=None, stock_dir=None, scorecard_path=SCORECARD):
-    """Independent headline and filing checks, with one shared base rate."""
-    out = ['## CEO exits', '']
-    found = []
+def _ceo_headlines(today, ceo_news_path, ceo_events_path, *, radar_only=False):
     try:
         events = ceo_exit.load_ceo_catalog(ceo_events_path or ceo_exit.EVENTS)
         news = json.loads(Path(ceo_news_path).read_text(encoding='utf-8'))
         fetched = daily.parse_fetched(news['fetched_at'])
         articles = daily.in_window(news['articles'], fetched)
     except (OSError, ValueError, KeyError, TypeError, RecursionError):
-        out += ['CEO-exit headlines unavailable today.', '']
-    else:
-        if fetched.astimezone(timezone.utc).date() != today:
-            out += [f'No CEO-exit headlines fetched on {today.isoformat()}.', '']
-        else:
-            found = ceo_exit.ceo_candidates(articles, events)
-            if not found:
-                out += ['No headline today about a CEO leaving a large listed company.', '']
+        return [], ['CEO-exit headlines unavailable today.', '']
+    if fetched.astimezone(timezone.utc).date() != today:
+        return [], [f'No CEO-exit headlines fetched on {today.isoformat()}.', '']
+    if radar_only:
+        articles = [a for a in articles if daily.seen_at(a).date() <= today]
+    found = ceo_exit.ceo_candidates(articles, events)
+    if not found:
+        return [], ['No headline today about a CEO leaving a large listed company.', '']
+    return found, []
+
+
+def ceo_lines(today, ceo_news_path, ceo_events_path=None, stock_dir=None, scorecard_path=SCORECARD):
+    """Independent headline and filing checks, with one shared base rate."""
+    found, status = _ceo_headlines(today, ceo_news_path, ceo_events_path)
+    out = ['## CEO exits', ''] + status
     if found:
         out += ['**Possible CEO exits (check the headline; a person decides):**', '']
         for title, link, ticker in found:
@@ -151,29 +155,37 @@ def ceo_lines(today, ceo_news_path, ceo_events_path=None, stock_dir=None, scorec
 SEC_FILING_PREFIX = 'https://www.sec.gov/Archives/edgar/data/'
 
 
-def _filing_lines(today, path):
+def _read_filings(today, path):
     unavailable = [f'SEC filings not fetched on {today.isoformat()}.', '']
     try:
         data = json.loads(path.read_text(encoding='utf-8'))
         if daily.parse_fetched(data['fetched_at']).date() != today:
-            return unavailable, False
+            return [], unavailable
         filings = data['filings']
         if not isinstance(filings, list):
-            return unavailable, False
+            return [], unavailable
     except FileNotFoundError:
-        return ['SEC filings not checked (no EDGAR contact set yet).', ''], False
+        return [], ['SEC filings not checked (no EDGAR contact set yet).', '']
     except (OSError, ValueError, KeyError, TypeError, OverflowError, RecursionError):
-        return unavailable, False
+        return [], unavailable
     if not filings:
-        return ['No 8-K item 5.02 filing from these companies in the last 3 days.', ''], False
+        return [], ['No 8-K item 5.02 filing from these companies in the last 3 days.', '']
+    if any(not isinstance(filing, dict) or not all(
+            key in filing for key in ('ticker', 'filing_date', 'company', 'url', 'mentions_ceo'))
+            for filing in filings):
+        return [], unavailable
+    return filings, []
+
+
+def _filing_lines(today, path):
+    filings, status = _read_filings(today, path)
+    if not filings:
+        return status, False
     out = ['**Filed with the SEC (8-K item 5.02: an officer or director leaves or joins; '
            'a person reads the filing):**', '']
     others = []
     ceo_hit = False
     for filing in filings:
-        if not isinstance(filing, dict) or not all(
-                key in filing for key in ('ticker', 'filing_date', 'company', 'url', 'mentions_ceo')):
-            return unavailable, False
         ticker, filed = md(filing['ticker']), md(filing['filing_date'])
         if filing['mentions_ceo'] is False:
             others.append(f'{ticker} ({filed})')
@@ -216,24 +228,31 @@ def tech_figure_lines(today, stock_dir=None, events_path=None):
     return out
 
 
-def tech_lines(today, tech_news_path, stock_dir=None, events_path=None):
-    """Headlines about hacks, breaches, ransomware, outages, quantum and crypto
-    thefts from the tech and security feeds. A pointer for a person; it sets no
-    probability. The base-rate figures only appear when TECH_FIGURES_IN_BRIEF."""
-    out = ['## Tech and security', '']
+def _tech_headlines(today, tech_news_path):
     try:
         news = json.loads(Path(tech_news_path).read_text(encoding='utf-8'))
         fetched = daily.parse_fetched(news['fetched_at'])
         articles = daily.in_window(news['articles'], fetched)
     except (OSError, ValueError, KeyError, TypeError):
-        return out + ['Tech and security headlines unavailable today.', '']
+        return [], ['Tech and security headlines unavailable today.', '']
     if fetched.astimezone(timezone.utc).date() != today:
-        return out + [f'No tech and security headlines fetched on {today.isoformat()}.', '']
+        return [], [f'No tech and security headlines fetched on {today.isoformat()}.', '']
     articles = [a for a in articles if isinstance(a, dict) and a.get('title') and a.get('url')]
+    articles.sort(key=daily.seen_at, reverse=True)
+    return articles, []
+
+
+def tech_lines(today, tech_news_path, stock_dir=None, events_path=None):
+    """Headlines about hacks, breaches, ransomware, outages, quantum and crypto
+    thefts from the tech and security feeds. A pointer for a person; it sets no
+    probability. The base-rate figures only appear when TECH_FIGURES_IN_BRIEF."""
+    out = ['## Tech and security', '']
+    articles, status = _tech_headlines(today, tech_news_path)
+    if status:
+        return out + status
     if not articles:
         out += ['No tech or security headline today.', '']
     else:
-        articles.sort(key=daily.seen_at, reverse=True)
         out += ['**Tech and security headlines (check the headline; a person decides):**', '']
         for a in articles[:TECH_MAX_HITS]:
             out.append(f'- [{md(a.get("title", ""))}]({url(a.get("url", ""))}) ({md(a.get("domain", ""))})')
@@ -288,12 +307,96 @@ def track_rank(asset_id, horizons, track):
                   else STATUS_RANK['too few'] for h in horizons)
 
 
+def _radar_assets(today, category, catalog, prices_dir, stock_dir, scorecard_path):
+    track = load_track_record(scorecard_path, event_list=category) or {}
+    out = []
+    for asset_id in CATEGORY_ASSETS[category]:
+        asset = BY_ID[asset_id]
+        if asset.source in ('tiingo', 'tiingo-crypto'):
+            path = Path(stock_dir) / asset.csv_path.name if stock_dir else asset.csv_path
+        else:
+            path = Path(prices_dir) / asset.csv_path.name if prices_dir else asset.csv_path
+        if path.exists():
+            figures = radar.study_figures(today, catalog, load_closes(path))
+            out.append(radar.AssetHistory(asset.label, figures, track.get((asset_id, 20)),
+                                          asset_id=asset_id))
+    return out
+
+
+def _radar_ceo_assets(today, ceo_events_path, stock_dir, scorecard_path):
+    events = radar.past_events(today, ceo_exit.load_ceo_catalog(ceo_events_path or ceo_exit.EVENTS))
+    prices, _ = ceo_exit.load_prices(events, stock_dir or ceo_exit.STOCK_PRICES)
+    prices = {ticker: [c for c in closes if c.on <= today] for ticker, closes in prices.items()}
+    if not prices.get(ceo_exit.BENCHMARK) or not any(prices.get(e.ticker) for e in events):
+        return []
+    study = ceo_exit.run_ceo_study(events, prices)
+    figures = {h: study.aggregates.horizons[h][:2] for h in (5, 20)}
+    track = load_track_record(scorecard_path, event_list=ceo_exit.CATEGORY) or {}
+    return [radar.AssetHistory('Stocks vs SPY', figures,
+                               track.get((ceo_exit.RELATIVE_ASSET, 20)), relative=True,
+                               asset_id=ceo_exit.RELATIVE_ASSET)]
+
+
+def radar_lines(today, catalog, candidates_path, ceo_news_path, tech_news_path,
+                prices_dir=None, stock_dir=None, ceo_events_path=None, tech_events_path=None,
+                scorecard_path=SCORECARD):
+    categories, tech_count = radar_categories(
+        today, catalog, candidates_path, ceo_news_path, tech_news_path, prices_dir, stock_dir,
+        ceo_events_path, tech_events_path, scorecard_path)
+    return radar.render(categories, tech_count=tech_count, tech_enabled=TECH_FIGURES_IN_BRIEF)
+
+
+def radar_categories(today, catalog, candidates_path, ceo_news_path, tech_news_path,
+                     prices_dir=None, stock_dir=None, ceo_events_path=None, tech_events_path=None,
+                     scorecard_path=SCORECARD):
+    """(categories, tech headline count or None) for today's radar."""
+    categories = []
+    hits = radar.conflict_hits(today, catalog, read_candidates(candidates_path))
+    if hits:
+        assets = _radar_assets(today, 'mideast-conflict', catalog, prices_dir, stock_dir, scorecard_path)
+        categories.append(radar.Category('Middle East conflict', hits, assets))
+
+    found, _ = _ceo_headlines(today, ceo_news_path, ceo_events_path, radar_only=True)
+    hits = [radar.Hit(title, link, ticker) for title, link, ticker in found]
+    filings, _ = _read_filings(today, Path(ceo_news_path).with_name('sec_8k.json'))
+    for filing in filings:
+        try:
+            filed = date.fromisoformat(filing['filing_date'])
+        except (TypeError, ValueError):
+            continue
+        if not 0 <= (today - filed).days <= 2 or filing['mentions_ceo'] is not True:
+            continue
+        link = filing['url']
+        if not isinstance(link, str) or not link.startswith(SEC_FILING_PREFIX):
+            link = ''
+        hits.append(radar.Hit(f'{filing["company"]}, 8-K filed {filed}', link,
+                              f'{filing["ticker"]}: names the chief executive'))
+    if hits:
+        assets = _radar_ceo_assets(today, ceo_events_path, stock_dir, scorecard_path)
+        categories.append(radar.Category('CEO exits', hits, assets))
+
+    articles, tech_status = _tech_headlines(today, tech_news_path)
+    hits = radar.unique_hits([radar.Hit(a['title'], a['url']) for a in articles
+                              if daily.seen_at(a).date() <= today])
+    if hits and TECH_FIGURES_IN_BRIEF:
+        tech_catalog = (load_catalog(tech_events_path) if tech_events_path
+                        else crypto_hacks.tech_shock_catalog())
+        assets = _radar_assets(today, 'tech-shock', tech_catalog, prices_dir, stock_dir, scorecard_path)
+        categories.append(radar.Category('Tech and security', hits, assets))
+    return categories, (None if tech_status else len(hits))
+
+
 def build(today, prices_dir=None, events_path=EVENTS, news_path=NEWS, recent_days=90,
           candidates_path=None, ai_path=None, ceo_news_path=None, ceo_events_path=None,
           stock_dir=None, tech_news_path=None, tech_events_path=None, scorecard_path=SCORECARD):
     candidates_path = candidates_path or CANDIDATES
     ai_path = ai_path or AI
+    ceo_news_path = ceo_news_path or Path(news_path).parent / 'ceo.json'
+    tech_news_path = tech_news_path or Path(news_path).parent / 'tech.json'
+    catalog = load_catalog(events_path)
     lines = [f'# Daily market brief, {today.isoformat()}', '', DISCLAIMER, '']
+    lines += radar_lines(today, catalog, candidates_path, ceo_news_path, tech_news_path,
+                         prices_dir, stock_dir, ceo_events_path, tech_events_path, scorecard_path)
     loaded = {}
     lines += ['## Moves', '',
               '| Asset | Latest close | Price | 1 day | 5 days | 1-day move vs history |',
@@ -315,7 +418,6 @@ def build(today, prices_dir=None, events_path=EVENTS, news_path=NEWS, recent_day
     lines += ['', 'EIA publishes a few days late, so the latest close can be several days old.', '']
 
     lines += [f'## Recent events (last {recent_days} days)', '']
-    catalog = load_catalog(events_path)
     recent = daily.recent_events(catalog, today, recent_days)
     if not recent:
         earlier = [e for e in catalog if e.date_public <= today]  # no future events
@@ -348,14 +450,33 @@ def build(today, prices_dir=None, events_path=EVENTS, news_path=NEWS, recent_day
             lines += block
 
     lines += candidate_lines(today, candidates_path, ai_path)
-    lines += ceo_lines(today, ceo_news_path or Path(news_path).parent / 'ceo.json',
+    lines += ceo_lines(today, ceo_news_path,
                        ceo_events_path, stock_dir, scorecard_path)
-    lines += tech_lines(today, tech_news_path or Path(news_path).parent / 'tech.json',
+    lines += tech_lines(today, tech_news_path,
                         stock_dir, tech_events_path)
     lines += ['## Headlines (GDELT)', '']
     lines += news_lines(today, news_path)
     lines += ['', 'Headlines from the same day are context. They do not prove why a price moved.', '']
     return '\n'.join(lines)
+
+
+RADAR_DATA = ROOT / 'data' / 'radar.json'
+
+
+def write_radar_data(today, path=RADAR_DATA, **paths):
+    """data/radar.json for the local holdings page: computed figures only."""
+    news_path = paths.get('news_path', NEWS)
+    categories, _ = radar_categories(
+        today, load_catalog(paths.get('events_path', EVENTS)),
+        paths.get('candidates_path') or CANDIDATES,
+        paths.get('ceo_news_path') or Path(news_path).parent / 'ceo.json',
+        paths.get('tech_news_path') or Path(news_path).parent / 'tech.json',
+        paths.get('prices_dir'), paths.get('stock_dir'), paths.get('ceo_events_path'),
+        paths.get('tech_events_path'), paths.get('scorecard_path', SCORECARD))
+    data = radar.to_data(today, categories)
+    Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=1, allow_nan=False) + '\n',
+                          encoding='utf-8')
+    return data
 
 
 def main(argv=None):
@@ -364,8 +485,11 @@ def main(argv=None):
     a = p.parse_args(argv)
     text = build(a.today)
     REPORTS.mkdir(exist_ok=True)
+    write_radar_data(a.today)
     (REPORTS / 'latest.md').write_text(text, encoding='utf-8')
     (REPORTS / f'{a.today.isoformat()}.md').write_text(text, encoding='utf-8')
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')  # the radar's colour marks on a Windows console
     print(text)
     return 0
 

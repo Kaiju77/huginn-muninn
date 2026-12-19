@@ -53,6 +53,7 @@ jobs:
             python -m unittest discover -s tests
             python scripts/daily_report.py > /dev/null
             git add -A data/events reports
+            if [[ -f data/radar.json ]]; then git add data/radar.json; fi
             git commit -q -m "Approve event ${CANDIDATE_ID}"
             if git push -q origin HEAD:main; then exit 0; fi
             echo "main moved during the approval; retrying ($attempt)"

@@ -127,6 +127,7 @@ jobs:
             python scripts/prediction_log.py > /dev/null || { echo '::error::prediction log failed'; touch /tmp/predlog_failed; }
             git add -A data/prices data/news data/events/candidates.csv data/predictions reports
             if [[ -f data/scorecard.json ]]; then git add data/scorecard.json; fi
+            if [[ -f data/radar.json ]]; then git add data/radar.json; fi
             if [[ -f "$thefts" ]]; then git add "$thefts"; fi
             if git diff --cached --quiet; then echo 'Nothing new.'; exit 0; fi
             git commit -q -m "Daily data and brief $(date -u +%F)"
