@@ -1,9 +1,9 @@
 {
- "fetched_at": "2026-12-19T12:39:13+00:00",
+ "fetched_at": "2026-12-19T15:38:03+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
   "gdelt": "ok",
-  "feeds": 15
+  "feeds": 14
  },
  "articles": [
   {
@@ -67,6 +67,13 @@
    "url": "https://www.theguardian.com/world/2026/dec/18/gadi-eisenkot-israel-far-right-racist-violence-attacks-palestinians",
    "domain": "theguardian.com",
    "seendate": "20261218T170044Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Nepal, Syria want ‘accountability’ after Israeli strike killed peacekeepers",
+   "url": "https://www.aljazeera.com/news/2026/12/19/nepal-syria-want-accountability-after-israeli-strike-killed-peacekeepers?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261219T122730Z",
    "sourcecountry": ""
   },
   {

@@ -2,23 +2,10 @@
  "date": "2026-12-19",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 7,
- "candidates": [
-  {
-   "candidate_id": "c-20261219-iraq",
-   "date_public": "2026-12-19",
-   "title": "Iraq seizes weapons, group rejects confiscations",
-   "region": "iraq",
-   "episode_hint": "",
-   "source_url": "https://www.gdnonline.com:443/Details/1416275",
-   "n_sites": 2,
-   "status": "pending",
-   "urls": "https://www.aljazeera.com/news-analysis/2026/12/19/iraq-seizes-kataib-hezbollah-weapons-inside-the-push-to-disarm-groups?traffic_source=rss|https://www.gdnonline.com:443/Details/1416275",
-   "event_type": "seizure"
-  }
- ],
+ "headlines": 8,
+ "candidates": [],
  "notes": [],
- "rejected": 2,
+ "rejected": 4,
  "error": "",
  "provider": "groq"
 }
