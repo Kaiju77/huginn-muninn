@@ -1,5 +1,15 @@
 # Review log
 
+## 2026-12-20: review round 28 (Sonnet reviewer agent; the private hosted app's starter and hosted mode, PLAN item 9; 665 tests ran, all OK; 666 after fixes, both browser checks pass)
+
+Checked and held: zips with `..`, absolute or drive paths, several top folders or symlink entries are refused or unpacked harmlessly; a three-version refresh picks up new code each time; `private/` is ignored at any depth; hosted mode never shows "git pull" or the Save form and is set only by the starter.
+1. A failed update made every click wait up to 60 s on a dead network. Now a failure is remembered and retried after 5 minutes, with the note still shown. Test: `test_failed_download_keeps_the_last_copy_and_says_so`.
+2. No limit on unpacked size. Now refused above 1 GB. Test: `test_zip_that_unpacks_too_large_is_refused`.
+3. A missing holdings file showed an empty table silently. Hosted mode now says "No holdings file found yet." with the edit instructions.
+4. A failed first download showed a traceback; now a plain "reload in a minute" message.
+5. The temp folder was not resolved (Windows short names); now resolved.
+Noted, no change: sessions refreshing at the same moment each download once (harmless for one person); the "Radar from" date uses the server's UTC date.
+
 ## 2026-12-19: review round 27 (Sonnet reviewer agent; simpler holdings cards: headlines once, one plain sentence per holding, figures under Details, a note when prices are missing; 655 tests ran, all OK, browser check passed; 656 after fixes)
 
 Checked and held: odd radar.json values (booleans, NaN, strings, missing horizons, null ids) give "Too few ..." without a crash; the missing-prices note only appears when today's category measures that kind and has no figures for it, never for CEO exits; colour words match the colour; holding names and headlines stay literal text; no buy, sell or move wording. Findings:

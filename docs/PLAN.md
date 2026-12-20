@@ -219,6 +219,20 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *8 simplified (19 December 2026, Kai: "yes, simplify" after seeing it):* today's headlines once at the top (folded), each holding one plain sentence ("After similar past events (Middle East conflict), it was higher 20 days later in 5 of 19 cases (26%, 95% CI 12%-49%), against 50% in ordinary 20-day periods. That is less often than usual."), full figures under Details, and a note when today's category measures that kind but its prices were missing. `radar.json` categories carry a `category_id`. Review round 27; 656 tests.
 
+9. **Private hosted app** (Kai, 20 December: "private Streamlit app"). Design 20 December.
+
+   *Why:* running `git pull` and `streamlit run` every day is clunky. Kai wants one page that is always current, on his phone too, with his holdings kept private.
+
+   *Shape:* a new private repo `Kaiju77/huginn-muninn-private` with three files: `streamlit_app.py` (the starter), `requirements.txt`, `private/holdings.csv`. Streamlit Community Cloud (one private app is free; an app from a private repo is private by default; Kai signs in with Google or an email link) runs the starter. The starter downloads the public repo as a zip from GitHub (no git, no sync job, no Actions minutes), keeps it in a temporary folder, fetches it again when it is over an hour old, and runs the public `app/streamlit_app.py` with `HM_HOLDINGS_PATH` pointing at `private/holdings.csv` and `HM_HOSTED=1`. So code and data follow the public repo by themselves; editing `private/holdings.csv` on GitHub (phone app or web) restarts the app with the new holdings. The starter's source lives in the public repo under `hosted/`, with tests; the private repo holds a copy.
+
+   *Hosted mode (`HM_HOSTED=1`) in the public app:* "My holdings" is the first sidebar choice; the holdings table is shown read-only with the line "To change holdings, edit `private/holdings.csv` in your private GitHub repo; the app restarts with them within a minute or two." (saving inside the hosted app would be lost on restart); the stale-radar notice says "Radar from <date>; today's daily run has not reached this app yet." instead of "run `git pull`". Without `HM_HOSTED` nothing changes. `private/` joins `.gitignore` in the public repo so a stray copy cannot be committed. `requirements-app.txt` stays.
+
+   *Checks:* unit tests for the starter (zip unpacked from a local file, refreshed only when older than an hour, a failed download keeps the last copy and shows an error, a zip with paths outside its folder is refused); `e2e/hosted_check.py` (Playwright: with `HM_HOSTED=1`, My holdings opens first, no Save button, the edit-on-GitHub line, the new stale notice; the old `holdings_check.py` still passes without it). eye: Kai opens the app URL in a private browser window and must be asked to sign in (a forum report from October 2026 says a private app stayed public once); eye: the page on his phone.
+
+   *Kai's steps (only he can do them: accounts, terms, OAuth):* sign in at share.streamlit.io with GitHub, allow it to read the private repo, "Create app" with repo `Kaiju77/huginn-muninn-private`, branch `main`, file `streamlit_app.py`; then the private-window check.
+
+   *9 built (20 December 2026, main session):* `hosted/streamlit_app.py` (starter, standard library), `hosted/requirements.txt`, `hosted/README.md`; hosted mode in `app/streamlit_app.py`; `private/` in `.gitignore`; `tests/test_hosted.py`, `e2e/hosted_check.py` (runs the real starter on a zip of the checkout). Decisions: holdings are read-only in the hosted app (a Save there would vanish on restart; saving through GitHub would need a token, left for later if Kai wants it); a failed update keeps the last copy and retries after 5 minutes. Review round 28; 666 tests. Left: Kai's Streamlit sign-up and deploy, and the private-window check.
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).

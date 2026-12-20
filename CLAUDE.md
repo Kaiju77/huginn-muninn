@@ -9,6 +9,7 @@ git pull                                     the daily workflow commits to main 
 python -m unittest discover -s tests         all tests pass before and after every change
 python scripts/event_study.py --category mideast-conflict --asset brent
 streamlit run app/streamlit_app.py           the results page (requirements-app.txt)
+python e2e/hosted_check.py                   browser check for the private hosted app (runs hosted/streamlit_app.py)
 python e2e/holdings_check.py                 browser check for the My holdings page (Playwright)
 ```
 
