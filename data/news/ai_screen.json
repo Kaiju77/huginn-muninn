@@ -6,14 +6,14 @@
  "candidates": [],
  "notes": [
   {
-   "title": "US administration plans $7bn weapons shipment to Israel",
+   "title": "U.S. moves to provide Israel with $7 bn offensive weapons",
    "region": "israel",
    "event_type": "other",
    "url": "https://www.theguardian.com/us-news/2026/dec/19/trump-israel-weapons",
    "sites": 1
   }
  ],
- "rejected": 1,
+ "rejected": 2,
  "error": "",
  "provider": "groq"
 }
