@@ -1,11 +1,18 @@
 {
- "fetched_at": "2026-12-19T15:38:03+00:00",
+ "fetched_at": "2026-12-20T12:47:19+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
-  "feeds": 14
+  "feeds": 15
  },
  "articles": [
+  {
+   "title": "Australia's Home Affairs department hit in latest wave of cyber-attacks",
+   "url": "https://www.bbc.co.uk/news/articles/cqp8686d0k52o?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261220T052643Z",
+   "sourcecountry": ""
+  },
   {
    "title": "We have never seen this many cyber-attacks. This is why they're happening",
    "url": "https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_medium=RSS&at_campaign=rss",
@@ -14,17 +21,24 @@
    "sourcecountry": ""
   },
   {
-   "title": "Crypto thefts soar past $9bn to new high, researchers say",
-   "url": "https://www.bbc.co.uk/news/articles/cr15ee24ll50o?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261218T021328Z",
+   "title": "Home affairs, Aldi, Kmart among latest affected by cyber-attacks as Australia braces for more",
+   "url": "https://www.theguardian.com/australia-news/2026/dec/20/home-affairs-aldi-kmart-among-latest-affected-by-cyber-attacks-as-australia-braces-for-more",
+   "domain": "theguardian.com",
+   "seendate": "20261220T051436Z",
    "sourcecountry": ""
   },
   {
-   "title": "RFK Jr said a tragedy in Samoa created a ‘natural experiment’, then tried to exploit it",
-   "url": "https://www.theguardian.com/us-news/2026/dec/18/rfk-jr-samoa-measles",
+   "title": "Australia’s summer of cyber-attacks: why there may be no end in sight for the hackpocalypse | Josh Taylor",
+   "url": "https://www.theguardian.com/technology/2026/dec/20/australias-summer-of-cyber-attacks-why-there-may-be-no-end-in-sight-for-the-hackpocalypse",
    "domain": "theguardian.com",
-   "seendate": "20261218T110006Z",
+   "seendate": "20261220T022723Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "‘Everyone is a target now’: AI-enabled hacks leave cybersecurity firms ‘maxed out’",
+   "url": "https://www.theguardian.com/technology/2026/dec/19/ai-enabled-hacks-cybersecurity-firms-maxed-out",
+   "domain": "theguardian.com",
+   "seendate": "20261219T170041Z",
    "sourcecountry": ""
   },
   {
@@ -35,10 +49,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "Britain hit by more than 100 cyber-attacks a week, watchdog says",
-   "url": "https://www.theguardian.com/technology/2026/dec/18/britain-100-cyber-attacks-a-week",
-   "domain": "theguardian.com",
-   "seendate": "20261218T082211Z",
+   "title": "Cyberattack hits Australia’s Home Affairs Department",
+   "url": "https://www.aljazeera.com/news/2026/12/20/cyberattack-hits-australias-home-affairs-department?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261220T090455Z",
    "sourcecountry": ""
   },
   {
@@ -63,15 +77,8 @@
    "sourcecountry": ""
   },
   {
-   "title": "More than 20 brands hit in 10 days as Britain’s Christmas cyber breach wave spreads",
-   "url": "https://therecord.media/british-brands-report-wave-of-christmas-breaches",
-   "domain": "therecord.media",
-   "seendate": "20261218T112600Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "GitHub 'fixes' in OpenAI Codex, Claude Code bug reports push malware",
-   "url": "https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/",
+   "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
+   "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
    "domain": "bleepingcomputer.com",
    "seendate": "20261219T152632Z",
    "sourcecountry": ""
@@ -91,59 +98,31 @@
    "sourcecountry": ""
   },
   {
-   "title": "New Barracuda ESG vulnerability exploited in zero-day attacks",
-   "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261218T112448Z",
+   "title": "Base and Arbitrum Race to Quantum-Proof Your Crypto Wallet by 2027",
+   "url": "https://decrypt.co/385513/base-arbitrum-quantum-proof-crypto-wallets-2027",
+   "domain": "decrypt.co",
+   "seendate": "20261219T150103Z",
    "sourcecountry": ""
   },
   {
-   "title": "Deloitte data breach exposed info of nearly 390,000 employees",
-   "url": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261218T102040Z",
+   "title": "Crypto Thefts Topped a Record $10 Billion in 2026—With North Korea Behind Most of It",
+   "url": "https://decrypt.co/385400/crypto-thefts-record-10-billion-2026-north-korea",
+   "domain": "decrypt.co",
+   "seendate": "20261218T213602Z",
    "sourcecountry": ""
   },
   {
-   "title": "SonicWall warns of critical SMA1000 flaw targeted in attacks",
-   "url": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261218T091632Z",
+   "title": "Coinbase Drops Identity Verification Provider After Customer Data Breach",
+   "url": "https://decrypt.co/385389/coinbase-drops-identity-verification-provider-customer-data-breach",
+   "domain": "decrypt.co",
+   "seendate": "20261218T175203Z",
    "sourcecountry": ""
   },
   {
-   "title": "1Password links November security breach to fake job interview",
-   "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261218T081351Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Booking.com warns of third-party breach exposing ID verification data",
-   "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261217T201923Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Redis suffers security breach exposing customer database backups",
-   "url": "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261217T192400Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Germany sends Android device alerts to Keenadu malware victims",
-   "url": "https://www.bleepingcomputer.com/news/security/germany-sends-android-device-alerts-to-keenadu-malware-victims/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261217T173237Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "PHP fixes two critical RCE flaws in Apache mod_php",
-   "url": "https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261217T163825Z",
+   "title": "North Korean Hackers Posed as Crypto Firm 'CITA Lab' to Target DevOps Staff: FBI",
+   "url": "https://decrypt.co/385371/north-korean-hackers-posed-as-crypto-firm-cita-lab-to-target-devops-staff-fbi",
+   "domain": "decrypt.co",
+   "seendate": "20261218T131836Z",
    "sourcecountry": ""
   }
  ]

@@ -2,7 +2,7 @@
 
 _Historical base rates, not a forecast or advice. You make the decisions._
 
-Generated 2026-12-19; prices to 2026-12-18.
+Generated 2026-12-20; prices to 2026-12-18.
 
 50 cases in the study.
 Entry is the first close on or after the public date. "Higher" means the asset closed above its entry close after that many trading days. Below n = 8 there is no percentage. The baseline is the same asset on ordinary days (non-overlapping windows). A case before the asset's first close, or without enough days after it, is skipped for that asset and counted.
