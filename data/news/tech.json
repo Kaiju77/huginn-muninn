@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-20T12:47:19+00:00",
+ "fetched_at": "2026-12-20T15:57:27+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -35,13 +35,6 @@
    "sourcecountry": ""
   },
   {
-   "title": "‘Everyone is a target now’: AI-enabled hacks leave cybersecurity firms ‘maxed out’",
-   "url": "https://www.theguardian.com/technology/2026/dec/19/ai-enabled-hacks-cybersecurity-firms-maxed-out",
-   "domain": "theguardian.com",
-   "seendate": "20261219T170041Z",
-   "sourcecountry": ""
-  },
-  {
    "title": "From cyber-attacks to natural disasters, how to be prepared for any emergency",
    "url": "https://www.theguardian.com/society/2026/dec/19/how-to-be-prepared-for-any-emergency-cyber-attacks-natural-disasters",
    "domain": "theguardian.com",
@@ -49,31 +42,24 @@
    "sourcecountry": ""
   },
   {
-   "title": "Cyberattack hits Australia’s Home Affairs Department",
-   "url": "https://www.aljazeera.com/news/2026/12/20/cyberattack-hits-australias-home-affairs-department?traffic_source=rss",
+   "title": "India cricket board says funds recovered after bank cyberattack",
+   "url": "https://www.aljazeera.com/sports/2026/12/20/india-cricket-board-says-funds-recovered-after-bank-cyberattack?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261220T090455Z",
+   "seendate": "20261220T130120Z",
    "sourcecountry": ""
   },
   {
-   "title": "Microsoft accelerates post-quantum cryptography readiness to 2027 after NSA warning",
-   "url": "https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html",
-   "domain": "cnbc.com",
-   "seendate": "20261218T195858Z",
+   "title": "‘Everyone is a target now’: AI-enabled hacks leave cybersecurity firms ‘maxed out’",
+   "url": "https://www.theguardian.com/technology/2026/dec/19/ai-enabled-hacks-cybersecurity-firms-maxed-out",
+   "domain": "theguardian.com",
+   "seendate": "20261219T170041Z",
    "sourcecountry": ""
   },
   {
-   "title": "British tax agency was hacked and never told 8.5 million people their data was stolen",
-   "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
-   "domain": "therecord.media",
-   "seendate": "20261218T152200Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Polish energy giants report cyberattacks, warn of service disruptions, possible data theft",
-   "url": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions",
-   "domain": "therecord.media",
-   "seendate": "20261218T152100Z",
+   "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
+   "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261220T152644Z",
    "sourcecountry": ""
   },
   {
@@ -116,13 +102,6 @@
    "url": "https://decrypt.co/385389/coinbase-drops-identity-verification-provider-customer-data-breach",
    "domain": "decrypt.co",
    "seendate": "20261218T175203Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "North Korean Hackers Posed as Crypto Firm 'CITA Lab' to Target DevOps Staff: FBI",
-   "url": "https://decrypt.co/385371/north-korean-hackers-posed-as-crypto-firm-cita-lab-to-target-devops-staff-fbi",
-   "domain": "decrypt.co",
-   "seendate": "20261218T131836Z",
    "sourcecountry": ""
   }
  ]

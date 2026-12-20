@@ -26,7 +26,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 🟡 Defence (ITA): after 20 days rose in 8 of 16 (50%, 95% CI 28%-72%), usually 63% (n=259, 95% CI 57%-69%, range -35.0% to +17.9%); median -0.2%, range -15.8% to +7.8%. 5 days: 53%, 95% CI 31%-74% (n=17), usually 58% (n=1037, 95% CI 55%-61%, range -26.0% to +17.8%); median +0.0%, range -4.9% to +1.9%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
 
-8 tech and security headlines; figures stay off until you have tested the tech-shock report.
+9 tech and security headlines; figures stay off until you have tested the tech-shock report.
 
 ## Moves
 
@@ -117,7 +117,7 @@ To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and
 
 **Also noted** (not conflict escalations, so no base rates yet):
 
-- US administration plans $7bn weapons shipment to Israel (other, israel, [source](https://www.theguardian.com/us-news/2026/dec/19/trump-israel-weapons))
+- U.S. moves to provide Israel with $7 bn offensive weapons (other, israel, [source](https://www.theguardian.com/us-news/2026/dec/19/trump-israel-weapons))
 
 ## CEO exits
 
@@ -129,7 +129,8 @@ No 8-K item 5.02 filing from these companies in the last 3 days.
 
 **Tech and security headlines (check the headline; a person decides):**
 
-- [Cyberattack hits Australia’s Home Affairs Department](https://www.aljazeera.com/news/2026/12/20/cyberattack-hits-australias-home-affairs-department?traffic_source=rss) (aljazeera.com)
+- [Hacker sentenced for Russian-backed attacks on U.S. energy sector](https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/) (bleepingcomputer.com)
+- [India cricket board says funds recovered after bank cyberattack](https://www.aljazeera.com/sports/2026/12/20/india-cricket-board-says-funds-recovered-after-bank-cyberattack?traffic_source=rss) (aljazeera.com)
 - [Australia's Home Affairs department hit in latest wave of cyber-attacks](https://www.bbc.co.uk/news/articles/cqp8686d0k52o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
 - [Home affairs, Aldi, Kmart among latest affected by cyber-attacks as Australia braces for more](https://www.theguardian.com/australia-news/2026/dec/20/home-affairs-aldi-kmart-among-latest-affected-by-cyber-attacks-as-australia-braces-for-more) (theguardian.com)
 - [Australia’s summer of cyber-attacks: why there may be no end in sight for the hackpocalypse &#124; Josh Taylor](https://www.theguardian.com/technology/2026/dec/20/australias-summer-of-cyber-attacks-why-there-may-be-no-end-in-sight-for-the-hackpocalypse) (theguardian.com)
@@ -142,10 +143,10 @@ Base rates for tech and security shocks are not published yet.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-20 12:47 UTC, covering the previous 36 hours.
+Fetched 2026-12-20 15:57 UTC, covering the previous 36 hours.
 
-- [Saudi-led coalition says Houthi drone hits Jeddah gas facility](https://www.aljazeera.com/news/2026/12/20/saudi-led-coalition-says-houthi-drone-hits-jeddah-gas-facility?traffic_source=rss) (aljazeera.com)
-- [Rhetoric vs reality: Israel’s new PR offensive](https://www.aljazeera.com/video/the-listening-post/2026/12/20/rhetoric-vs-reality-israels-new-pr-offensive?traffic_source=rss) (aljazeera.com)
+- [Explosion near Tehran kills two in suspected assassination](https://www.aljazeera.com/news/2026/12/20/explosion-near-tehran-kills-two-in-suspected-assassination?traffic_source=rss) (aljazeera.com)
+- [Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says](https://www.cnbc.com/2026/12/20/houthis-strike-saudi-gas-company.html) (cnbc.com)
 - [Trump administration reportedly moves to send Israel $7bn in offensive weapons](https://www.theguardian.com/us-news/2026/dec/19/trump-israel-weapons) (theguardian.com)
 
 Headlines from the same day are context. They do not prove why a price moved.
