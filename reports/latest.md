@@ -1,4 +1,4 @@
-# Daily market brief, 2026-12-19
+# Daily market brief, 2026-12-20
 
 _Historical base rates and headlines. Not a forecast or advice. You make the decisions._
 
@@ -8,7 +8,6 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 **Middle East conflict**
 
-- [Iranian tanker attacks and blockade pushback in Hormuz](https://www.aljazeera.com/news/2026/12/18/how-long-can-us-hold-out-in-hormuz-as-iran-pushes-back-against-blockade?traffic_source=rss) (unconfirmed, needs your approval)
 - [Iraq seizes weapons, group rejects confiscations](https://www.gdnonline.com:443/Details/1416275) (unconfirmed, needs your approval)
 
 🔴 Henry Hub gas: after 20 days rose in 5 of 19 (26%, 95% CI 12%-49%), usually 50% (n=376, 95% CI 45%-55%, range -82.4% to +408.6%); median -4.0%, range -40.1% to +49.6%. 5 days: 37%, 95% CI 19%-59% (n=19), usually 49% (n=1505, 95% CI 46%-51%, range -82.2% to +380.0%); median -2.5%, range -12.0% to +32.1%. Track record: no better than the baseline in the backtest (11 cases).
@@ -27,7 +26,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 🟡 Defence (ITA): after 20 days rose in 8 of 16 (50%, 95% CI 28%-72%), usually 63% (n=259, 95% CI 57%-69%, range -35.0% to +17.9%); median -0.2%, range -15.8% to +7.8%. 5 days: 53%, 95% CI 31%-74% (n=17), usually 58% (n=1037, 95% CI 55%-61%, range -26.0% to +17.8%); median +0.0%, range -4.9% to +1.9%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
 
-15 tech and security headlines; figures stay off until you have tested the tech-shock report.
+8 tech and security headlines; figures stay off until you have tested the tech-shock report.
 
 ## Moves
 
@@ -108,14 +107,17 @@ Track record: 5 days: no better than the baseline in the backtest (11 cases); 20
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 8 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 3 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
-- `c-20261218-hormuz-gulf`: [Iranian tanker attacks and blockade pushback in Hormuz](https://www.aljazeera.com/news/2026/12/18/how-long-can-us-hold-out-in-hormuz-as-iran-pushes-back-against-blockade?traffic_source=rss) (attack,2 sites, may belong to episode 2026-hormuz-gulf-1112)
 - `c-20261219-iraq`: [Iraq seizes weapons, group rejects confiscations](https://www.gdnonline.com:443/Details/1416275) (seizure,2 sites)
 
 To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
+
+**Also noted** (not conflict escalations, so no base rates yet):
+
+- US administration plans $7bn weapons shipment to Israel (other, israel, [source](https://www.theguardian.com/us-news/2026/dec/19/trump-israel-weapons))
 
 ## CEO exits
 
@@ -127,30 +129,23 @@ No 8-K item 5.02 filing from these companies in the last 3 days.
 
 **Tech and security headlines (check the headline; a person decides):**
 
-- [GitHub 'fixes' in OpenAI Codex, Claude Code bug reports push malware](https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/) (bleepingcomputer.com)
+- [Cyberattack hits Australia’s Home Affairs Department](https://www.aljazeera.com/news/2026/12/20/cyberattack-hits-australias-home-affairs-department?traffic_source=rss) (aljazeera.com)
+- [Australia's Home Affairs department hit in latest wave of cyber-attacks](https://www.bbc.co.uk/news/articles/cqp8686d0k52o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
+- [Home affairs, Aldi, Kmart among latest affected by cyber-attacks as Australia braces for more](https://www.theguardian.com/australia-news/2026/dec/20/home-affairs-aldi-kmart-among-latest-affected-by-cyber-attacks-as-australia-braces-for-more) (theguardian.com)
+- [Australia’s summer of cyber-attacks: why there may be no end in sight for the hackpocalypse &#124; Josh Taylor](https://www.theguardian.com/technology/2026/dec/20/australias-summer-of-cyber-attacks-why-there-may-be-no-end-in-sight-for-the-hackpocalypse) (theguardian.com)
+- [‘Everyone is a target now’: AI-enabled hacks leave cybersecurity firms ‘maxed out’](https://www.theguardian.com/technology/2026/dec/19/ai-enabled-hacks-cybersecurity-firms-maxed-out) (theguardian.com)
+- [Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware](https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/) (bleepingcomputer.com)
+- [Base and Arbitrum Race to Quantum-Proof Your Crypto Wallet by 2027](https://decrypt.co/385513/base-arbitrum-quantum-proof-crypto-wallets-2027) (decrypt.co)
 - [From cyber-attacks to natural disasters, how to be prepared for any emergency](https://www.theguardian.com/society/2026/dec/19/how-to-be-prepared-for-any-emergency-cyber-attacks-natural-disasters) (theguardian.com)
-- [Quest Diagnostics breach exposes health data of 2.45 million patients](https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/) (bleepingcomputer.com)
-- [Polish energy giants hit by cyberattacks disrupting gas station sales](https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/) (bleepingcomputer.com)
-- [Microsoft accelerates post-quantum cryptography readiness to 2027 after NSA warning](https://www.cnbc.com/2026/12/18/microsoft-post-quantum-cryptography.html) (cnbc.com)
-- [We have never seen this many cyber-attacks. This is why they're happening](https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
-- [British tax agency was hacked and never told 8.5 million people their data was stolen](https://therecord.media/british-tax-agency-hacked-and-never-told-victims) (therecord.media)
-- [Polish energy giants report cyberattacks, warn of service disruptions, possible data theft](https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions) (therecord.media)
-- [More than 20 brands hit in 10 days as Britain’s Christmas cyber breach wave spreads](https://therecord.media/british-brands-report-wave-of-christmas-breaches) (therecord.media)
-- [New Barracuda ESG vulnerability exploited in zero-day attacks](https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/) (bleepingcomputer.com)
 
 Base rates for tech and security shocks are not published yet.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-19 15:38 UTC, covering the previous 36 hours.
+Fetched 2026-12-20 12:47 UTC, covering the previous 36 hours.
 
-- [Nepal, Syria want ‘accountability’ after Israeli strike killed peacekeepers](https://www.aljazeera.com/news/2026/12/19/nepal-syria-want-accountability-after-israeli-strike-killed-peacekeepers?traffic_source=rss) (aljazeera.com)
-- [Iraq seizes Kataib Hezbollah weapons: Inside the push to disarm groups](https://www.aljazeera.com/news-analysis/2026/12/19/iraq-seizes-kataib-hezbollah-weapons-inside-the-push-to-disarm-groups?traffic_source=rss) (aljazeera.com)
-- [Israeli air attack on central Gaza kills mother and her teenage daughter](https://www.aljazeera.com/news/2026/12/19/israeli-air-attack-on-central-gaza-kills-mother-and-her-teenage-daughter?traffic_source=rss) (aljazeera.com)
-- [Stock rules to tighten after year of fuel fears](https://www.centralwesterndaily.com.au/story/9412233/stock-rules-to-tighten-after-year-of-fuel-fears/) (centralwesterndaily.com.au)
-- [Gold Carried Ghana Through the Oil Shock . The Harder Test Starts Now – Ghanamma . com](https://www.ghanamma.com/2026/12/19/gold-carried-ghana-through-the-oil-shock-the-harder-test-starts-now-2/) (ghanamma.com)
-- [World News : Iraq group rejects weapons confiscations](https://www.gdnonline.com:443/Details/1416275) (gdnonline.com)
-- [Oil gains more than 5&#37; this week as Iranian tanker attacks spread beyond Strait of Hormuz](https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html) (cnbc.com)
-- [Gadi Eisenkot accuses Israeli far right of inciting racist violence after attacks on Palestinians](https://www.theguardian.com/world/2026/dec/18/gadi-eisenkot-israel-far-right-racist-violence-attacks-palestinians) (theguardian.com)
+- [Saudi-led coalition says Houthi drone hits Jeddah gas facility](https://www.aljazeera.com/news/2026/12/20/saudi-led-coalition-says-houthi-drone-hits-jeddah-gas-facility?traffic_source=rss) (aljazeera.com)
+- [Rhetoric vs reality: Israel’s new PR offensive](https://www.aljazeera.com/video/the-listening-post/2026/12/20/rhetoric-vs-reality-israels-new-pr-offensive?traffic_source=rss) (aljazeera.com)
+- [Trump administration reportedly moves to send Israel $7bn in offensive weapons](https://www.theguardian.com/us-news/2026/dec/19/trump-israel-weapons) (theguardian.com)
 
 Headlines from the same day are context. They do not prove why a price moved.

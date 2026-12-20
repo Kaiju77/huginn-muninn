@@ -1,11 +1,19 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 8,
+ "headlines": 3,
  "candidates": [],
- "notes": [],
- "rejected": 4,
+ "notes": [
+  {
+   "title": "US administration plans $7bn weapons shipment to Israel",
+   "region": "israel",
+   "event_type": "other",
+   "url": "https://www.theguardian.com/us-news/2026/dec/19/trump-israel-weapons",
+   "sites": 1
+  }
+ ],
+ "rejected": 1,
  "error": "",
  "provider": "groq"
 }

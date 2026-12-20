@@ -1,100 +1,30 @@
 {
- "fetched_at": "2026-12-19T15:38:03+00:00",
+ "fetched_at": "2026-12-20T12:47:19+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
-  "gdelt": "ok",
-  "feeds": 14
+  "gdelt": "failed",
+  "feeds": 15
  },
  "articles": [
   {
-   "title": "Stock rules to tighten after year of fuel fears",
-   "url": "https://www.centralwesterndaily.com.au/story/9412233/stock-rules-to-tighten-after-year-of-fuel-fears/",
-   "domain": "centralwesterndaily.com.au",
-   "seendate": "20261219T083000Z",
-   "sourcecountry": "Australia"
-  },
-  {
-   "title": "Gold Carried Ghana Through the Oil Shock . The Harder Test Starts Now – Ghanamma . com",
-   "url": "https://www.ghanamma.com/2026/12/19/gold-carried-ghana-through-the-oil-shock-the-harder-test-starts-now-2/",
-   "domain": "ghanamma.com",
-   "seendate": "20261219T010000Z",
-   "sourcecountry": "Ghana"
-  },
-  {
-   "title": "Senate Passes Massive Farm Bill in Year - End Rush",
-   "url": "https://www.thefiscaltimes.com:443/newsletter/20261218-Senate-Passes-Massive-Farm-Bill-Year-End-Rush",
-   "domain": "thefiscaltimes.com",
-   "seendate": "20261219T010000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Trump says hell meet next year with Kim Jong Un while threatening to pull troops from South Korea",
-   "url": "https://www.ksat.com/news/politics/2026/12/18/trump-says-a-meeting-will-be-scheduled-sometime-next-year-with-north-koreas-kim-jong-un/",
-   "domain": "ksat.com",
-   "seendate": "20261219T010000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Analysis : Stuck at the top : Indonesia inflexible airfares - Academia",
-   "url": "http://www.thejakartapost.com/opinion/2026/12/19/analysis-stuck-at-the-top-indonesias-inflexible-airfares",
-   "domain": "thejakartapost.com",
-   "seendate": "20261219T010000Z",
-   "sourcecountry": "Indonesia"
-  },
-  {
-   "title": "NextSource Materials Inc .: NextSource Materials Announces Results of 2026 Annual General and Special Meeting of Shareholders",
-   "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70429897-nextsource-materials-inc-nextsource-materials-announces-results-of-2026-annual-general-and-special-meeting-of-shareholders-200.htm",
-   "domain": "finanznachrichten.de",
-   "seendate": "20261219T010000Z",
-   "sourcecountry": "Germany"
-  },
-  {
-   "title": "Can religious devotion distract from inequality ? - Academia",
-   "url": "http://www.thejakartapost.com/opinion/2026/12/19/can-religious-devotion-distract-from-inequality",
-   "domain": "thejakartapost.com",
-   "seendate": "20261219T010000Z",
-   "sourcecountry": "Indonesia"
-  },
-  {
-   "title": "World News : Iraq group rejects weapons confiscations",
-   "url": "https://www.gdnonline.com:443/Details/1416275",
-   "domain": "gdnonline.com",
-   "seendate": "20261219T010000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Gadi Eisenkot accuses Israeli far right of inciting racist violence after attacks on Palestinians",
-   "url": "https://www.theguardian.com/world/2026/dec/18/gadi-eisenkot-israel-far-right-racist-violence-attacks-palestinians",
+   "title": "Trump administration reportedly moves to send Israel $7bn in offensive weapons",
+   "url": "https://www.theguardian.com/us-news/2026/dec/19/trump-israel-weapons",
    "domain": "theguardian.com",
-   "seendate": "20261218T170044Z",
+   "seendate": "20261219T155516Z",
    "sourcecountry": ""
   },
   {
-   "title": "Nepal, Syria want ‘accountability’ after Israeli strike killed peacekeepers",
-   "url": "https://www.aljazeera.com/news/2026/12/19/nepal-syria-want-accountability-after-israeli-strike-killed-peacekeepers?traffic_source=rss",
+   "title": "Saudi-led coalition says Houthi drone hits Jeddah gas facility",
+   "url": "https://www.aljazeera.com/news/2026/12/20/saudi-led-coalition-says-houthi-drone-hits-jeddah-gas-facility?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261219T122730Z",
+   "seendate": "20261220T092433Z",
    "sourcecountry": ""
   },
   {
-   "title": "Iraq seizes Kataib Hezbollah weapons: Inside the push to disarm groups",
-   "url": "https://www.aljazeera.com/news-analysis/2026/12/19/iraq-seizes-kataib-hezbollah-weapons-inside-the-push-to-disarm-groups?traffic_source=rss",
+   "title": "Rhetoric vs reality: Israel’s new PR offensive",
+   "url": "https://www.aljazeera.com/video/the-listening-post/2026/12/20/rhetoric-vs-reality-israels-new-pr-offensive?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261219T111713Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Israeli air attack on central Gaza kills mother and her teenage daughter",
-   "url": "https://www.aljazeera.com/news/2026/12/19/israeli-air-attack-on-central-gaza-kills-mother-and-her-teenage-daughter?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261219T103514Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Oil gains more than 5% this week as Iranian tanker attacks spread beyond Strait of Hormuz",
-   "url": "https://www.cnbc.com/2026/12/18/oil-prices-brent-wti-crude-iran-war.html",
-   "domain": "cnbc.com",
-   "seendate": "20261218T200655Z",
+   "seendate": "20261220T090859Z",
    "sourcecountry": ""
   }
  ]

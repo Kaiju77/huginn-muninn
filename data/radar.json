@@ -1,14 +1,10 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "categories": [
   {
    "label": "Middle East conflict",
+   "category_id": "mideast-conflict",
    "events": [
-    {
-     "title": "Iranian tanker attacks and blockade pushback in Hormuz",
-     "link": "https://www.aljazeera.com/news/2026/12/18/how-long-can-us-hold-out-in-hormuz-as-iran-pushes-back-against-blockade?traffic_source=rss",
-     "note": "unconfirmed, needs your approval"
-    },
     {
      "title": "Iraq seizes weapons, group rejects confiscations",
      "link": "https://www.gdnonline.com:443/Details/1416275",
