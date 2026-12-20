@@ -1,4 +1,4 @@
-# Handoff (updated 19 December 2026, evening)
+# Handoff (updated 20 December 2026)
 
 For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`. The way of working is in `~/.claude/CLAUDE.md`.
 
@@ -15,6 +15,7 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 - 14 December: `UCDP_TOKEN` is on the repo and the first UCDP run worked: 65 rule-based conflict episodes, 5 agreements with the hand list, and its base rates did no better than the baseline in the backtest (input for item 7). The weekly run (Mondays) keeps it current.
 - PLAN 7a and 7b (scorecard, live log for UCDP and DeFiLlama lists) are built and reviewed (round 21), 18 December. The next daily run writes `reports/scorecard.md` and `data/scorecard.json` (not public) and adds the `category` column to the prediction log; its first run logs all eight Middle East assets, so the row count jumps once.
 - PLAN 5c (radar at the top of the brief, colour-coded) and item 8 (local-only My holdings page reading `data/radar.json`) are built and reviewed (rounds 25-27), 19 December; 656 tests; cards simplified after Kai saw them, `e2e/holdings_check.py` passes. Streamlit and Playwright's headless browser are now installed on this PC.
+- PLAN item 9 (private hosted app) is built and reviewed (round 28), 20 December; 666 tests. The private repo `Kaiju77/huginn-muninn-private` holds the starter and Kai's holdings file; Kai deploys it on Streamlit Community Cloud himself (sign-up, OAuth), then checks in a private window that it asks for sign-in.
 - The last manual daily run restored oil and stock prices. GDELT often returns HTTP 429. PLAN item 4 adds nine public news feeds as a second source.
 
 ## Next

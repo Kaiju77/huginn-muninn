@@ -5,6 +5,7 @@
 """
 
 import json
+import os
 import sys
 from datetime import date
 from pathlib import Path
@@ -24,6 +25,9 @@ from src.huginn_muninn.prices import load_closes  # noqa: E402
 from src.huginn_muninn.study import AFTER_NEWS, BEFORE_NEWS, DEFAULT_HORIZONS  # noqa: E402
 
 EVENTS = ROOT / 'data' / 'events' / 'mideast-conflict.csv'
+HOSTED = os.environ.get('HM_HOSTED') == '1'  # the private hosted app (PLAN item 9)
+HOSTED_EDIT = ('To change holdings, edit `private/holdings.csv` in your private GitHub repo; '
+               'the app restarts with them within a minute or two.')
 
 
 KIND_LABELS = {asset.asset_id: asset.label for asset in ALL_ASSETS}
@@ -46,18 +50,14 @@ def nok(amount):
     return 'NOK ' + f'{amount:,.2f}'.rstrip('0').rstrip('.')
 
 
-def show_holdings():
-    st.title('My holdings')
-    st.caption('History after similar events, not advice. You decide.')
-    try:
-        rows = holdings.load()
-    except (OSError, ValueError) as error:
-        st.error(f'Holdings file could not be loaded. Correct the file and reload.\n\n{error}')
-        return
+def stale_text(start):
+    if HOSTED:
+        return f"{start} today's daily run has not reached this app yet."
+    return f"{start} run `git pull` after today's daily run."
 
-    frame = pd.DataFrame([(row.name, KIND_LABELS[row.kind], row.amount_nok, row.note)
-                          for row in rows], columns=holdings.FIELDS)
-    frame = frame.astype({'amount_nok': 'float64'})
+
+def holdings_editor(frame):
+    """The editable table and Save button (local use only)."""
     if st.session_state.pop('holdings_saved', False):
         st.success('Holdings saved.')
     with st.form('holdings_form'):
@@ -71,6 +71,31 @@ def show_holdings():
             },
         )
         submitted = st.form_submit_button('Save holdings')
+    return edited, submitted
+
+
+def show_holdings():
+    st.title('My holdings')
+    st.caption('History after similar events, not advice. You decide.')
+    try:
+        rows = holdings.load()
+    except (OSError, ValueError) as error:
+        st.error(f'Holdings file could not be loaded. Correct the file and reload.\n\n{error}')
+        return
+
+    frame = pd.DataFrame([(row.name, KIND_LABELS[row.kind], row.amount_nok, row.note)
+                          for row in rows], columns=holdings.FIELDS)
+    frame = frame.astype({'amount_nok': 'float64'})
+    if HOSTED and not holdings.holdings_path().exists():
+        st.info('No holdings file found yet. ' + HOSTED_EDIT)
+    elif HOSTED:
+        st.dataframe(frame.rename(columns={'name': 'Name', 'kind': 'Kind', 'amount_nok': 'Amount (NOK)',
+                                           'note': 'Note'}),
+                     hide_index=True, width='stretch')
+        st.caption(HOSTED_EDIT)
+        submitted = False
+    else:
+        edited, submitted = holdings_editor(frame)
     if submitted:
         updated = [holdings.Holding(row.name, LABEL_KINDS.get(row.kind), row.amount_nok,
                                     '' if pd.isna(row.note) else row.note)
@@ -92,12 +117,12 @@ def show_holdings():
             radar_date, radar_data = holdings.clean_radar(json.load(file))
         matched = [(row, holdings.matching_signals(row, radar_data)) for row in rows]
     except (OSError, ValueError, KeyError, TypeError):
-        st.warning('Radar data unavailable. Run `git pull` after today\'s daily run.')
+        st.warning(stale_text('Radar data unavailable.'))
         radar_available = False
         matched = [(row, []) for row in rows]
     if radar_available:
         if radar_date < date.today():
-            st.warning(f"Radar from {radar_date}; run `git pull` after today's daily run.")
+            st.warning(stale_text(f'Radar from {radar_date};'))
         red, green = holdings.signal_totals(matched)
         percent = red / total if total else 0
         st.write(f'{nok(red)} ({percent:.0%}) in holdings with a 🔴 today, '
@@ -141,7 +166,12 @@ def show_holdings():
 
 
 st.set_page_config(page_title='Huginn & Muninn: event base rates', layout='wide')
-category = st.sidebar.radio('Category', ['Middle East conflicts', 'Sudden CEO exits (stocks)', 'My holdings'])
+CATEGORIES = ['Middle East conflicts', 'Sudden CEO exits (stocks)', 'My holdings']
+if HOSTED:
+    CATEGORIES = CATEGORIES[-1:] + CATEGORIES[:-1]
+    if os.environ.get('HM_HOSTED_NOTE'):
+        st.sidebar.warning(os.environ['HM_HOSTED_NOTE'])
+category = st.sidebar.radio('Category', CATEGORIES)
 
 if category == 'My holdings':
     show_holdings()

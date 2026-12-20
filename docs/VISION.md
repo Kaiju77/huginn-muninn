@@ -47,6 +47,8 @@ Kai, for his own decisions. The public site is a portfolio piece framed as "hist
 
 - **2026-12-19:** no automatic dip-buying. Kai sets up his own weekly or monthly buys; the tool keeps its focus on catching the historical event patterns. A later analysis of how Kai sets up his DCA is an idea, not scheduled (`ideas.md`).
 
+- **2026-12-20:** a private hosted app (Kai chose "private Streamlit app"): the same page, always up to date, on Streamlit Community Cloud, deployed from a new private GitHub repo `huginn-muninn-private` that holds only his holdings file and a small starter. It replaces "runs only on Kai's PC" for the holdings view: holdings now sit in that private repo and on Streamlit's servers, behind Kai's login. They still never enter the public repo or site. No buy, sell or add-money calls, as before.
+
 ## Still open
 
 - Event types after tech shocks: M&A, central bank surprises, sanctions.

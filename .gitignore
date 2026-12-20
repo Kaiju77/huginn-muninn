@@ -12,3 +12,4 @@ data/prices/stocks/
 
 # Personal holdings (local only)
 data/private/
+private/
