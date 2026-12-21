@@ -1,100 +1,30 @@
 {
- "fetched_at": "2026-12-21T15:56:19+00:00",
+ "fetched_at": "2026-12-21T20:03:16+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
-  "gdelt": "ok",
+  "gdelt": "failed",
   "feeds": 15
  },
  "articles": [
   {
-   "title": "AI trade in focus as Senate passes bill to tighten chip export controls",
-   "url": "https://www.cnbc.com/2026/12/21/briefing-room-chip-exports-nvidia.html",
-   "domain": "cnbc.com",
-   "seendate": "20261221T131500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "US futures climb following last week blistering pace",
-   "url": "https://www.2news.com/news/national/us-futures-climb-following-last-weeks-blistering-pace/article_21b12ce6-ed68-5378-b53b-6b530e558e21.html",
-   "domain": "2news.com",
-   "seendate": "20261221T131500Z",
+   "title": "Netanyahu says Israel must strike Iran ‘with or without the US’",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/netanyahu-says-israel-must-strike-iran-with-or-without-the?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261221T160803Z",
    "sourcecountry": ""
   },
   {
-   "title": "Americans keep traveling despite a costly year for flights and road trips",
-   "url": "http://www.reflector.com/news/national/americans-keep-traveling-despite-a-costly-year-for-flights-and-road-trips/article_0f23e9cb-b2d2-54bd-a9d5-52864730b479.html",
-   "domain": "reflector.com",
-   "seendate": "20261221T131500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "YEAR - ENDER - 2026 brings renewed war and deeper humanitarian pain to Yemen",
-   "url": "https://aa.com.tr/en/middle-east/year-ender-2026-brings-renewed-war-and-deeper-humanitarian-pain-to-yemen/4165886",
-   "domain": "aa.com.tr",
-   "seendate": "20261221T131500Z",
-   "sourcecountry": "Turkey"
-  },
-  {
-   "title": "Two oil tankers catch fire after hitting sea mines in Strait of Hormuz : Report",
-   "url": "http://www.azerbaijannews.net/news/279515784/two-oil-tankers-catch-fire-after-hitting-sea-mines-in-strait-of-hormuz-report",
-   "domain": "azerbaijannews.net",
-   "seendate": "20261221T061500Z",
-   "sourcecountry": "Azerbaijan"
-  },
-  {
-   "title": "21 Indian seafarers safe after Iraq drone attack ; 19 safe after Red Sea tanker hit : Sonowal",
-   "url": "http://www.arabherald.com/news/279515808/21-indian-seafarers-safe-after-iraq-drone-attack-19-safe-after-red-sea-tanker-hit-sonowal",
-   "domain": "arabherald.com",
-   "seendate": "20261221T061500Z",
-   "sourcecountry": "Syria"
-  },
-  {
-   "title": "Jordan executes 9 , including 3 convicted in church attack , and other Mideast news",
-   "url": "http://www.dailyadvance.com/news/national/jordan-executes-9-including-3-convicted-in-church-attack-and-other-mideast-news/article_27472910-801d-5663-aa28-a26172755fb4.html",
-   "domain": "dailyadvance.com",
-   "seendate": "20261220T174500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "No Pinoy seafarer on ship attacked in Arabian Gulf",
-   "url": "https://www.philstar.com/nation/2026/12/21/2578109/no-pinoy-seafarer-ship-attacked-arabian-gulf",
-   "domain": "philstar.com",
-   "seendate": "20261220T174500Z",
-   "sourcecountry": "Philippines"
-  },
-  {
-   "title": "Iran says 2 oil tankers hit sea mines in Strait of Hormuz",
-   "url": "https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-hit-sea-mines-in-strait-of-hormuz/4165340",
-   "domain": "aa.com.tr",
-   "seendate": "20261220T174500Z",
-   "sourcecountry": "Turkey"
-  },
-  {
-   "title": "Drum - Tidbit - Post Courier",
-   "url": "https://www.postcourier.com.pg/drum21-12-26/",
-   "domain": "postcourier.com.pg",
-   "seendate": "20261220T174500Z",
-   "sourcecountry": "Papua New Guinea"
+   "title": "At least three killed after Israel shells UNRWA building in Gaza",
+   "url": "https://www.aljazeera.com/news/2026/12/21/at-least-three-killed-after-israel-shells-unrwa-building-in-gaza?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261221T160121Z",
+   "sourcecountry": ""
   },
   {
    "title": "French FM enters Gaza, calls on Israel to lift blockade",
    "url": "https://www.aljazeera.com/news/2026/12/21/door-to-gaza-is-open-french-fm-calls-on-israel-to-lift-blockade?traffic_source=rss",
    "domain": "aljazeera.com",
    "seendate": "20261221T121228Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Iranian ‘expert’ killed in a ‘targeted assassination’: What do we know?",
-   "url": "https://www.aljazeera.com/news/2026/12/21/iranian-expert-killed-in-a-targeted-assassination-what-do-we-know?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261221T094743Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Two more ships attacked in Hormuz as Iran remains defiant",
-   "url": "https://www.aljazeera.com/news/2026/12/21/two-more-ships-attacked-in-hormuz-as-iran-remains-defiant?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261221T083750Z",
    "sourcecountry": ""
   },
   {
@@ -108,7 +38,7 @@
    "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
    "url": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html",
    "domain": "cnbc.com",
-   "seendate": "20261221T155237Z",
+   "seendate": "20261221T160238Z",
    "sourcecountry": ""
   }
  ]

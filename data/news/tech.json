@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-21T15:56:19+00:00",
+ "fetched_at": "2026-12-21T20:03:16+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -35,17 +35,17 @@
    "sourcecountry": ""
   },
   {
-   "title": "‘Everyone is a target now’: AI-enabled hacks leave cybersecurity firms ‘maxed out’",
-   "url": "https://www.theguardian.com/technology/2026/dec/19/ai-enabled-hacks-cybersecurity-firms-maxed-out",
-   "domain": "theguardian.com",
-   "seendate": "20261219T170041Z",
-   "sourcecountry": ""
-  },
-  {
    "title": "Australia’s summer of cyber-attacks: why there may be no end in sight for the hackpocalypse | Josh Taylor",
    "url": "https://www.theguardian.com/technology/2026/dec/20/australias-summer-of-cyber-attacks-why-there-may-be-no-end-in-sight-for-the-hackpocalypse",
    "domain": "theguardian.com",
    "seendate": "20261220T022723Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Quest Diagnostics says data stolen in cyberattack affects more than 2.4 million people",
+   "url": "https://therecord.media/quest-cyberattack-data-sec",
+   "domain": "therecord.media",
+   "seendate": "20261221T161500Z",
    "sourcecountry": ""
   },
   {
@@ -63,8 +63,15 @@
    "sourcecountry": ""
   },
   {
-   "title": "Coinbase data breach exposes customer KYC verification information",
-   "url": "https://www.bleepingcomputer.com/news/security/coinbase-data-breach-exposes-customer-kyc-verification-information/",
+   "title": "LastPass warns of new phishing attacks targeting master passwords",
+   "url": "https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261221T160121Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Coinbase discloses vendor data breach exposing KYC verification info",
+   "url": "https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/",
    "domain": "bleepingcomputer.com",
    "seendate": "20261221T152655Z",
    "sourcecountry": ""
