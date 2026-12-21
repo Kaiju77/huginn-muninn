@@ -26,7 +26,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 🟡 Defence (ITA): after 20 days rose in 8 of 16 (50%, 95% CI 28%-72%), usually 63% (n=259, 95% CI 57%-69%, range -35.0% to +17.9%); median -0.2%, range -15.8% to +7.8%. 5 days: 53%, 95% CI 31%-74% (n=17), usually 58% (n=1037, 95% CI 55%-61%, range -26.0% to +17.8%); median +0.0%, range -4.9% to +1.9%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
 
-11 tech and security headlines; figures stay off until you have tested the tech-shock report.
+13 tech and security headlines; figures stay off until you have tested the tech-shock report.
 
 ## Moves
 
@@ -107,13 +107,17 @@ Track record: 5 days: no better than the baseline in the backtest (11 cases); 20
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 9 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 5 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
 - `c-20261221-hormuz-gulf`: [Multiple attacks on vessels in Strait of Hormuz](https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-hit-sea-mines-in-strait-of-hormuz/4165340) (attack,3 sites, may belong to episode 2026-hormuz-gulf-1112)
 
 To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
+
+**Also noted** (not conflict escalations, so no base rates yet):
+
+- French foreign minister visits Gaza urging Israel to lift blockade (talks, gaza, [source](https://www.aljazeera.com/news/2026/12/21/door-to-gaza-is-open-french-fm-calls-on-israel-to-lift-blockade?traffic_source=rss))
 
 ## CEO exits
 
@@ -125,7 +129,9 @@ No 8-K item 5.02 filing from these companies in the last 3 days.
 
 **Tech and security headlines (check the headline; a person decides):**
 
-- [Coinbase data breach exposes customer KYC verification information](https://www.bleepingcomputer.com/news/security/coinbase-data-breach-exposes-customer-kyc-verification-information/) (bleepingcomputer.com)
+- [Quest Diagnostics says data stolen in cyberattack affects more than 2.4 million people](https://therecord.media/quest-cyberattack-data-sec) (therecord.media)
+- [LastPass warns of new phishing attacks targeting master passwords](https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/) (bleepingcomputer.com)
+- [Coinbase discloses vendor data breach exposing KYC verification info](https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/) (bleepingcomputer.com)
 - [Microsoft CEO warns AI could impose a 'permanent tax' on businesses defending against cyberattacks](https://www.cnbc.com/2026/12/21/microsoft-nadella-ai-cyberattack-defense-costs.html) (cnbc.com)
 - [Hackers target Libyan state-owned telecom provider, disrupting government services](https://therecord.media/libya-telecommunications-ltt-cyberattack-websites-disrupted) (therecord.media)
 - [What is Yotpo? The third-party company in every cyber-attack email notice](https://www.theguardian.com/technology/2026/dec/22/yotpo-cyber-attack-email-notice-online-shopping) (theguardian.com)
@@ -133,22 +139,17 @@ No 8-K item 5.02 filing from these companies in the last 3 days.
 - [Nestlé data breach exposed information of 1 million accounts](https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/) (bleepingcomputer.com)
 - [European railway operator Eurostar discloses data breach](https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/) (bleepingcomputer.com)
 - [Eurostar hit by cyber-attack that may have stolen customer travel details](https://www.theguardian.com/business/2026/dec/21/eurostar-cyber-attack-customer-travel-details-rail-renfe) (theguardian.com)
-- [Bank cyber-attacks: how to pick a second account so you can get cash](https://www.theguardian.com/money/2026/dec/21/bank-cyber-attacks-what-can-you-do-to-make-sure-you-can-access-cash) (theguardian.com)
-- [Critical Keycloak flaw reportedly exploited to hijack accounts](https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/) (bleepingcomputer.com)
 
 Base rates for tech and security shocks are not published yet.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-21 15:56 UTC, covering the previous 36 hours.
+Fetched 2026-12-21 20:03 UTC, covering the previous 36 hours.
 
+- [Netanyahu says Israel must strike Iran ‘with or without the US’](https://www.aljazeera.com/video/newsfeed/2026/12/21/netanyahu-says-israel-must-strike-iran-with-or-without-the?traffic_source=rss) (aljazeera.com)
 - [Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue](https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html) (cnbc.com)
-- [YEAR - ENDER - 2026 brings renewed war and deeper humanitarian pain to Yemen](https://aa.com.tr/en/middle-east/year-ender-2026-brings-renewed-war-and-deeper-humanitarian-pain-to-yemen/4165886) (aa.com.tr)
+- [At least three killed after Israel shells UNRWA building in Gaza](https://www.aljazeera.com/news/2026/12/21/at-least-three-killed-after-israel-shells-unrwa-building-in-gaza?traffic_source=rss) (aljazeera.com)
 - [French FM enters Gaza, calls on Israel to lift blockade](https://www.aljazeera.com/news/2026/12/21/door-to-gaza-is-open-french-fm-calls-on-israel-to-lift-blockade?traffic_source=rss) (aljazeera.com)
-- [Iranian ‘expert’ killed in a ‘targeted assassination’: What do we know?](https://www.aljazeera.com/news/2026/12/21/iranian-expert-killed-in-a-targeted-assassination-what-do-we-know?traffic_source=rss) (aljazeera.com)
-- [Two more ships attacked in Hormuz as Iran remains defiant](https://www.aljazeera.com/news/2026/12/21/two-more-ships-attacked-in-hormuz-as-iran-remains-defiant?traffic_source=rss) (aljazeera.com)
-- [Two oil tankers catch fire after hitting sea mines in Strait of Hormuz : Report](http://www.azerbaijannews.net/news/279515784/two-oil-tankers-catch-fire-after-hitting-sea-mines-in-strait-of-hormuz-report) (azerbaijannews.net)
-- [21 Indian seafarers safe after Iraq drone attack ; 19 safe after Red Sea tanker hit : Sonowal](http://www.arabherald.com/news/279515808/21-indian-seafarers-safe-after-iraq-drone-attack-19-safe-after-red-sea-tanker-hit-sonowal) (arabherald.com)
-- [Iran says 2 oil tankers hit sea mines in Strait of Hormuz](https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-hit-sea-mines-in-strait-of-hormuz/4165340) (aa.com.tr)
+- [Middle East oil pipeline expansions will reduce dependence on Strait of Hormuz in 2027](https://www.cnbc.com/2026/12/20/middle-east-oil-pipelines-will-reduce-dependence-on-hormuz-in-2027.html) (cnbc.com)
 
 Headlines from the same day are context. They do not prove why a price moved.
