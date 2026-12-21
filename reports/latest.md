@@ -1,4 +1,4 @@
-# Daily market brief, 2026-12-20
+# Daily market brief, 2026-12-21
 
 _Historical base rates and headlines. Not a forecast or advice. You make the decisions._
 
@@ -8,7 +8,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 **Middle East conflict**
 
-- [Iraq seizes weapons, group rejects confiscations](https://www.gdnonline.com:443/Details/1416275) (unconfirmed, needs your approval)
+- [Multiple attacks on vessels in Strait of Hormuz](https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-hit-sea-mines-in-strait-of-hormuz/4165340) (unconfirmed, needs your approval)
 
 🔴 Henry Hub gas: after 20 days rose in 5 of 19 (26%, 95% CI 12%-49%), usually 50% (n=376, 95% CI 45%-55%, range -82.4% to +408.6%); median -4.0%, range -40.1% to +49.6%. 5 days: 37%, 95% CI 19%-59% (n=19), usually 49% (n=1505, 95% CI 46%-51%, range -82.2% to +380.0%); median -2.5%, range -12.0% to +32.1%. Track record: no better than the baseline in the backtest (11 cases).
 
@@ -26,7 +26,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 🟡 Defence (ITA): after 20 days rose in 8 of 16 (50%, 95% CI 28%-72%), usually 63% (n=259, 95% CI 57%-69%, range -35.0% to +17.9%); median -0.2%, range -15.8% to +7.8%. 5 days: 53%, 95% CI 31%-74% (n=17), usually 58% (n=1037, 95% CI 55%-61%, range -26.0% to +17.8%); median +0.0%, range -4.9% to +1.9%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
 
-9 tech and security headlines; figures stay off until you have tested the tech-shock report.
+11 tech and security headlines; figures stay off until you have tested the tech-shock report.
 
 ## Moves
 
@@ -35,7 +35,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 | Brent | 2026-12-15 | 83.33 USD/barrel | -1.1% | -17.8% | normal |
 | WTI | 2026-12-15 | 77.73 USD/barrel | -1.8% | -7.7% | normal |
 | Henry Hub gas | 2026-12-15 | 3.29 USD/MMBtu | +4.1% | +6.5% | normal |
-| USD/NOK | 2026-12-18 | 9.9963 NOK per USD | -0.5% | +0.8% | normal |
+| USD/NOK | 2026-12-21 | 9.95 NOK per USD | -0.5% | -0.6% | normal |
 
 EIA publishes a few days late, so the latest close can be several days old.
 
@@ -45,7 +45,7 @@ EIA publishes a few days late, so the latest close can be several days old.
 
 Source: https://www.ibtimes.com.au/iran-strait-hormuz-prewar-status-shipping-concerns-1878465
 
-**USD/NOK**: 26 trading days since the news, +4.9% since then. After comparable past events:
+**USD/NOK**: 27 trading days since the news, +4.4% since then. After comparable past events:
 - 5 trading days: in 21 comparable events, USD/NOK rose in 16 (76%, 95% CI 55-89%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2319 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
 - 20 trading days: in 21 comparable events, USD/NOK rose in 10 (48%, 95% CI 28-68%). Median -0.1%, range -4.3% to +4.7%. Baseline: 579 non-overlapping 20-day windows, 298 rose (51%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
 - 60 trading days: in 21 comparable events, USD/NOK rose in 11 (52%, 95% CI 32-72%). Median +1.1%, range -6.4% to +20.4%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
@@ -77,7 +77,7 @@ Track record: 5 days: no better than the baseline in the backtest (11 cases); 20
 
 Source: https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in-gaza-on-eisenkots-first-day-as-pm
 
-**USD/NOK**: 5 trading days since the news, +0.8% since then. After comparable past events:
+**USD/NOK**: 6 trading days since the news, +0.4% since then. After comparable past events:
 - 5 trading days: in 22 comparable events, USD/NOK rose in 17 (77%, 95% CI 57-90%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2319 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
 - 20 trading days: in 22 comparable events, USD/NOK rose in 11 (50%, 95% CI 31-69%). Median +0.3%, range -4.3% to +4.7%. Baseline: 579 non-overlapping 20-day windows, 298 rose (51%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
 - 60 trading days: in 21 comparable events, USD/NOK rose in 11 (52%, 95% CI 32-72%). Median +1.1%, range -6.4% to +20.4%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
@@ -107,17 +107,13 @@ Track record: 5 days: no better than the baseline in the backtest (11 cases); 20
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 3 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 9 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
-- `c-20261219-iraq`: [Iraq seizes weapons, group rejects confiscations](https://www.gdnonline.com:443/Details/1416275) (seizure,2 sites)
+- `c-20261221-hormuz-gulf`: [Multiple attacks on vessels in Strait of Hormuz](https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-hit-sea-mines-in-strait-of-hormuz/4165340) (attack,3 sites, may belong to episode 2026-hormuz-gulf-1112)
 
 To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
-
-**Also noted** (not conflict escalations, so no base rates yet):
-
-- U.S. moves to provide Israel with $7 bn offensive weapons (other, israel, [source](https://www.theguardian.com/us-news/2026/dec/19/trump-israel-weapons))
 
 ## CEO exits
 
@@ -129,24 +125,30 @@ No 8-K item 5.02 filing from these companies in the last 3 days.
 
 **Tech and security headlines (check the headline; a person decides):**
 
-- [Hacker sentenced for Russian-backed attacks on U.S. energy sector](https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/) (bleepingcomputer.com)
-- [India cricket board says funds recovered after bank cyberattack](https://www.aljazeera.com/sports/2026/12/20/india-cricket-board-says-funds-recovered-after-bank-cyberattack?traffic_source=rss) (aljazeera.com)
-- [Australia's Home Affairs department hit in latest wave of cyber-attacks](https://www.bbc.co.uk/news/articles/cqp8686d0k52o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
-- [Home affairs, Aldi, Kmart among latest affected by cyber-attacks as Australia braces for more](https://www.theguardian.com/australia-news/2026/dec/20/home-affairs-aldi-kmart-among-latest-affected-by-cyber-attacks-as-australia-braces-for-more) (theguardian.com)
-- [Australia’s summer of cyber-attacks: why there may be no end in sight for the hackpocalypse &#124; Josh Taylor](https://www.theguardian.com/technology/2026/dec/20/australias-summer-of-cyber-attacks-why-there-may-be-no-end-in-sight-for-the-hackpocalypse) (theguardian.com)
-- [‘Everyone is a target now’: AI-enabled hacks leave cybersecurity firms ‘maxed out’](https://www.theguardian.com/technology/2026/dec/19/ai-enabled-hacks-cybersecurity-firms-maxed-out) (theguardian.com)
-- [Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware](https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/) (bleepingcomputer.com)
-- [Base and Arbitrum Race to Quantum-Proof Your Crypto Wallet by 2027](https://decrypt.co/385513/base-arbitrum-quantum-proof-crypto-wallets-2027) (decrypt.co)
-- [From cyber-attacks to natural disasters, how to be prepared for any emergency](https://www.theguardian.com/society/2026/dec/19/how-to-be-prepared-for-any-emergency-cyber-attacks-natural-disasters) (theguardian.com)
+- [Coinbase data breach exposes customer KYC verification information](https://www.bleepingcomputer.com/news/security/coinbase-data-breach-exposes-customer-kyc-verification-information/) (bleepingcomputer.com)
+- [Microsoft CEO warns AI could impose a 'permanent tax' on businesses defending against cyberattacks](https://www.cnbc.com/2026/12/21/microsoft-nadella-ai-cyberattack-defense-costs.html) (cnbc.com)
+- [Hackers target Libyan state-owned telecom provider, disrupting government services](https://therecord.media/libya-telecommunications-ltt-cyberattack-websites-disrupted) (therecord.media)
+- [What is Yotpo? The third-party company in every cyber-attack email notice](https://www.theguardian.com/technology/2026/dec/22/yotpo-cyber-attack-email-notice-online-shopping) (theguardian.com)
+- [Rail operator Eurostar discloses data breach involving third-party software provider](https://therecord.media/eurostar-cyberattack-europe-trains) (therecord.media)
+- [Nestlé data breach exposed information of 1 million accounts](https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/) (bleepingcomputer.com)
+- [European railway operator Eurostar discloses data breach](https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/) (bleepingcomputer.com)
+- [Eurostar hit by cyber-attack that may have stolen customer travel details](https://www.theguardian.com/business/2026/dec/21/eurostar-cyber-attack-customer-travel-details-rail-renfe) (theguardian.com)
+- [Bank cyber-attacks: how to pick a second account so you can get cash](https://www.theguardian.com/money/2026/dec/21/bank-cyber-attacks-what-can-you-do-to-make-sure-you-can-access-cash) (theguardian.com)
+- [Critical Keycloak flaw reportedly exploited to hijack accounts](https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/) (bleepingcomputer.com)
 
 Base rates for tech and security shocks are not published yet.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-20 15:57 UTC, covering the previous 36 hours.
+Fetched 2026-12-21 15:56 UTC, covering the previous 36 hours.
 
-- [Explosion near Tehran kills two in suspected assassination](https://www.aljazeera.com/news/2026/12/20/explosion-near-tehran-kills-two-in-suspected-assassination?traffic_source=rss) (aljazeera.com)
-- [Iran-backed Houthis strike Jeddah gas company, Saudi-led coalition says](https://www.cnbc.com/2026/12/20/houthis-strike-saudi-gas-company.html) (cnbc.com)
-- [Trump administration reportedly moves to send Israel $7bn in offensive weapons](https://www.theguardian.com/us-news/2026/dec/19/trump-israel-weapons) (theguardian.com)
+- [Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue](https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html) (cnbc.com)
+- [YEAR - ENDER - 2026 brings renewed war and deeper humanitarian pain to Yemen](https://aa.com.tr/en/middle-east/year-ender-2026-brings-renewed-war-and-deeper-humanitarian-pain-to-yemen/4165886) (aa.com.tr)
+- [French FM enters Gaza, calls on Israel to lift blockade](https://www.aljazeera.com/news/2026/12/21/door-to-gaza-is-open-french-fm-calls-on-israel-to-lift-blockade?traffic_source=rss) (aljazeera.com)
+- [Iranian ‘expert’ killed in a ‘targeted assassination’: What do we know?](https://www.aljazeera.com/news/2026/12/21/iranian-expert-killed-in-a-targeted-assassination-what-do-we-know?traffic_source=rss) (aljazeera.com)
+- [Two more ships attacked in Hormuz as Iran remains defiant](https://www.aljazeera.com/news/2026/12/21/two-more-ships-attacked-in-hormuz-as-iran-remains-defiant?traffic_source=rss) (aljazeera.com)
+- [Two oil tankers catch fire after hitting sea mines in Strait of Hormuz : Report](http://www.azerbaijannews.net/news/279515784/two-oil-tankers-catch-fire-after-hitting-sea-mines-in-strait-of-hormuz-report) (azerbaijannews.net)
+- [21 Indian seafarers safe after Iraq drone attack ; 19 safe after Red Sea tanker hit : Sonowal](http://www.arabherald.com/news/279515808/21-indian-seafarers-safe-after-iraq-drone-attack-19-safe-after-red-sea-tanker-hit-sonowal) (arabherald.com)
+- [Iran says 2 oil tankers hit sea mines in Strait of Hormuz](https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-hit-sea-mines-in-strait-of-hormuz/4165340) (aa.com.tr)
 
 Headlines from the same day are context. They do not prove why a price moved.
