@@ -1,19 +1,24 @@
 {
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 3,
- "candidates": [],
- "notes": [
+ "headlines": 9,
+ "candidates": [
   {
-   "title": "U.S. moves to provide Israel with $7 bn offensive weapons",
-   "region": "israel",
-   "event_type": "other",
-   "url": "https://www.theguardian.com/us-news/2026/dec/19/trump-israel-weapons",
-   "sites": 1
+   "candidate_id": "c-20261221-hormuz-gulf",
+   "date_public": "2026-12-21",
+   "title": "Multiple attacks on vessels in Strait of Hormuz",
+   "region": "hormuz-gulf",
+   "episode_hint": "2026-hormuz-gulf-1112",
+   "source_url": "https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-hit-sea-mines-in-strait-of-hormuz/4165340",
+   "n_sites": 3,
+   "status": "pending",
+   "urls": "http://www.azerbaijannews.net/news/279515784/two-oil-tankers-catch-fire-after-hitting-sea-mines-in-strait-of-hormuz-report|https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-hit-sea-mines-in-strait-of-hormuz/4165340|https://www.aljazeera.com/news/2026/12/21/two-more-ships-attacked-in-hormuz-as-iran-remains-defiant?traffic_source=rss",
+   "event_type": "attack"
   }
  ],
- "rejected": 2,
+ "notes": [],
+ "rejected": 5,
  "error": "",
  "provider": "groq"
 }

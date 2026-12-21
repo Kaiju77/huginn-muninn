@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-20T15:57:27+00:00",
+ "fetched_at": "2026-12-21T15:56:19+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -7,45 +7,31 @@
  },
  "articles": [
   {
-   "title": "Australia's Home Affairs department hit in latest wave of cyber-attacks",
-   "url": "https://www.bbc.co.uk/news/articles/cqp8686d0k52o?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261220T052643Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "We have never seen this many cyber-attacks. This is why they're happening",
-   "url": "https://www.bbc.co.uk/news/articles/cm879zv1v791o?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261218T162548Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Home affairs, Aldi, Kmart among latest affected by cyber-attacks as Australia braces for more",
-   "url": "https://www.theguardian.com/australia-news/2026/dec/20/home-affairs-aldi-kmart-among-latest-affected-by-cyber-attacks-as-australia-braces-for-more",
+   "title": "Eurostar hit by cyber-attack that may have stolen customer travel details",
+   "url": "https://www.theguardian.com/business/2026/dec/21/eurostar-cyber-attack-customer-travel-details-rail-renfe",
    "domain": "theguardian.com",
-   "seendate": "20261220T051436Z",
+   "seendate": "20261221T083135Z",
    "sourcecountry": ""
   },
   {
-   "title": "Australia’s summer of cyber-attacks: why there may be no end in sight for the hackpocalypse | Josh Taylor",
-   "url": "https://www.theguardian.com/technology/2026/dec/20/australias-summer-of-cyber-attacks-why-there-may-be-no-end-in-sight-for-the-hackpocalypse",
+   "title": "What is Yotpo? The third-party company in every cyber-attack email notice",
+   "url": "https://www.theguardian.com/technology/2026/dec/22/yotpo-cyber-attack-email-notice-online-shopping",
    "domain": "theguardian.com",
-   "seendate": "20261220T022723Z",
+   "seendate": "20261221T140038Z",
    "sourcecountry": ""
   },
   {
-   "title": "From cyber-attacks to natural disasters, how to be prepared for any emergency",
-   "url": "https://www.theguardian.com/society/2026/dec/19/how-to-be-prepared-for-any-emergency-cyber-attacks-natural-disasters",
+   "title": "Bank cyber-attacks: how to pick a second account so you can get cash",
+   "url": "https://www.theguardian.com/money/2026/dec/21/bank-cyber-attacks-what-can-you-do-to-make-sure-you-can-access-cash",
    "domain": "theguardian.com",
-   "seendate": "20261219T120038Z",
+   "seendate": "20261221T070028Z",
    "sourcecountry": ""
   },
   {
-   "title": "India cricket board says funds recovered after bank cyberattack",
-   "url": "https://www.aljazeera.com/sports/2026/12/20/india-cricket-board-says-funds-recovered-after-bank-cyberattack?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261220T130120Z",
+   "title": "Microsoft CEO warns AI could impose a 'permanent tax' on businesses defending against cyberattacks",
+   "url": "https://www.cnbc.com/2026/12/21/microsoft-nadella-ai-cyberattack-defense-costs.html",
+   "domain": "cnbc.com",
+   "seendate": "20261221T151625Z",
    "sourcecountry": ""
   },
   {
@@ -56,52 +42,59 @@
    "sourcecountry": ""
   },
   {
+   "title": "Australia’s summer of cyber-attacks: why there may be no end in sight for the hackpocalypse | Josh Taylor",
+   "url": "https://www.theguardian.com/technology/2026/dec/20/australias-summer-of-cyber-attacks-why-there-may-be-no-end-in-sight-for-the-hackpocalypse",
+   "domain": "theguardian.com",
+   "seendate": "20261220T022723Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Hackers target Libyan state-owned telecom provider, disrupting government services",
+   "url": "https://therecord.media/libya-telecommunications-ltt-cyberattack-websites-disrupted",
+   "domain": "therecord.media",
+   "seendate": "20261221T150000Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Rail operator Eurostar discloses data breach involving third-party software provider",
+   "url": "https://therecord.media/eurostar-cyberattack-europe-trains",
+   "domain": "therecord.media",
+   "seendate": "20261221T131500Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Coinbase data breach exposes customer KYC verification information",
+   "url": "https://www.bleepingcomputer.com/news/security/coinbase-data-breach-exposes-customer-kyc-verification-information/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261221T152655Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Nestlé data breach exposed information of 1 million accounts",
+   "url": "https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261221T125624Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "European railway operator Eurostar discloses data breach",
+   "url": "https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261221T113802Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Critical Keycloak flaw reportedly exploited to hijack accounts",
+   "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261221T035354Z",
+   "sourcecountry": ""
+  },
+  {
    "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
    "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
    "domain": "bleepingcomputer.com",
    "seendate": "20261220T152644Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
-   "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261219T152632Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Quest Diagnostics breach exposes health data of 2.45 million patients",
-   "url": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261218T224127Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Polish energy giants hit by cyberattacks disrupting gas station sales",
-   "url": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261218T201209Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Base and Arbitrum Race to Quantum-Proof Your Crypto Wallet by 2027",
-   "url": "https://decrypt.co/385513/base-arbitrum-quantum-proof-crypto-wallets-2027",
-   "domain": "decrypt.co",
-   "seendate": "20261219T150103Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Crypto Thefts Topped a Record $10 Billion in 2026—With North Korea Behind Most of It",
-   "url": "https://decrypt.co/385400/crypto-thefts-record-10-billion-2026-north-korea",
-   "domain": "decrypt.co",
-   "seendate": "20261218T213602Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Coinbase Drops Identity Verification Provider After Customer Data Breach",
-   "url": "https://decrypt.co/385389/coinbase-drops-identity-verification-provider-customer-data-breach",
-   "domain": "decrypt.co",
-   "seendate": "20261218T175203Z",
    "sourcecountry": ""
   }
  ]

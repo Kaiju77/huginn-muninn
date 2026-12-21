@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-20T16:02:02+00:00",
+ "fetched_at": "2026-12-21T16:01:01+00:00",
  "query": "(ceo OR \"chief executive\") (resigns OR resigned OR ousted OR \"steps down\" OR fired OR \"forced out\" OR \"dies\" OR leaves OR ouster OR replaced OR \"steps aside\") sourcelang:english",
  "sources": {
   "gdelt": "failed",
