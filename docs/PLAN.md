@@ -233,6 +233,18 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *9 built (20 December 2026, main session):* `hosted/streamlit_app.py` (starter, standard library), `hosted/requirements.txt`, `hosted/README.md`; hosted mode in `app/streamlit_app.py`; `private/` in `.gitignore`; `tests/test_hosted.py`, `e2e/hosted_check.py` (runs the real starter on a zip of the checkout). Decisions: holdings are read-only in the hosted app (a Save there would vanish on restart; saving through GitHub would need a token, left for later if Kai wants it); a failed update keeps the last copy and retries after 5 minutes. Review round 28; 666 tests. Left: Kai's Streamlit sign-up and deploy, and the private-window check.
 
+10. **A professional look, light and dark** (Kai, 22 December: "improve the look first"). Design 22 December.
+
+   *Theme:* `.streamlit/config.toml` with a light and a dark theme (neutral slate, one blue accent). The app follows the device; the ⋮ menu has System, Light and Dark buttons. No web fonts or outside files. The private repo needs a copy of this file, because Streamlit reads it at start.
+
+   *My holdings, top to bottom:* the total in large type with the radar's date under it; one bar split by colour (rose less often than usual, no clear difference, rose more often than usual, no figures), each part with its amount and share in words, so colour never stands alone; the events, folded, with their count; one card per holding, two across on a computer and one on a phone. A card has the name, amount, a worded colour label, a small 0-100% chart (dot = share after similar events, band = 95% CI, line = usual share) and the counts in words; the full sentence and figures under Details. The list of holdings (or the local editor) comes last, narrow enough for a phone.
+
+   *Rules kept:* no chart and no percentage below n = 8; every holding is counted once, under the colour on its card; no buy, sell or add-money words. The daily run is often hours late, so yesterday's radar shows only its date; the warning comes at two days old.
+
+   *Checks:* unit tests for the page pieces (`tests/test_holdings_view.py`: escaping, n < 8, shares sum); `e2e/holdings_check.py` and `e2e/hosted_check.py` updated, the latter also in dark mode and at phone width with no sideways scroll. eye: does it look right to Kai in both modes?
+
+   *10 built (22 December 2026, main session):* `.streamlit/config.toml`, `src/huginn_muninn/holdings_view.py` (the HTML pieces), the page in `app/streamlit_app.py`. Decisions: the page's own colours derive from the text colour, so a switch works at once; a holding with several signals counts under its most negative one, and "too few" only when nothing else has figures. The other two pages got the theme, not a redesign. Review round 29; 675 tests. Left: Kai's eye on both modes.
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).

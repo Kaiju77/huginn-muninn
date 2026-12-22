@@ -1,5 +1,14 @@
 # Review log
 
+## 2026-12-22: review round 29 (Sonnet reviewer agent; the new look of My holdings, light and dark, PLAN item 10; 674 tests ran, all OK; 675 after fixes, both browser checks pass)
+
+Checked and held: names, notes, labels and headlines are escaped; no chart or percentage below n = 8; every holding is counted once and the parts add up; the editor works with no file yet.
+1. Switching to dark in the menu left some text and chart colours in the light version until a reload. The page's colours now derive from the text colour. Check: `e2e/hosted_check.py` switches in the menu.
+2. A holding with "too few cases" from one category and figures from another counted as "No figures". Figures now come before "too few" (`COLOUR_ORDER`), and a colour without valid figures behind it becomes grey. Test: `test_too_few_in_one_category_does_not_hide_figures_from_another`.
+3. The bar could read as the holdings' own rise or fall. A line above it now says what it shows.
+4. A number too large for a float in radar.json crashed the page. Test: `test_huge_number_in_radar_file_is_ignored`.
+Noted, no change: in the local editor, a new row with an empty required cell is dropped by Streamlit while the page says "Holdings saved." (older than this change).
+
 ## 2026-12-20: review round 28 (Sonnet reviewer agent; the private hosted app's starter and hosted mode, PLAN item 9; 665 tests ran, all OK; 666 after fixes, both browser checks pass)
 
 Checked and held: zips with `..`, absolute or drive paths, several top folders or symlink entries are refused or unpacked harmlessly; a three-version refresh picks up new code each time; `private/` is ignored at any depth; hosted mode never shows "git pull" or the Save form and is set only by the starter.

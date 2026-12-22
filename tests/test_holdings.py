@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from src.huginn_muninn import holdings
+from src.huginn_muninn import holdings, holdings_view
 from src.huginn_muninn.assets import BY_ID
 
 
@@ -82,7 +82,7 @@ class HoldingsTest(unittest.TestCase):
         matched = [(row, holdings.matching_signals(row, {'categories': categories})) for row in rows]
         self.assertEqual([asset['colour'] for _, asset in matched[0][1]], ['red', 'green'])
         self.assertEqual(matched[-1][1], [])
-        self.assertEqual(holdings.signal_totals(matched), (100, 50))
+        self.assertEqual(holdings_view.colour_totals(matched), {'red': 100, 'yellow': 25, 'green': 50, 'none': 30})
 
 
 if __name__ == '__main__':
@@ -104,7 +104,7 @@ class ReviewRound26Test(unittest.TestCase):
         self.assertEqual(day.isoformat(), '2026-12-19')
         cat = data['categories'][0]
         self.assertEqual(cat['events'], [{'title': 'T', 'note': ''}])
-        self.assertEqual(cat['assets'], [{'asset_id': 'gold', 'colour': 'green', 'line': '', 'label': '',
+        self.assertEqual(cat['assets'], [{'asset_id': 'gold', 'colour': 'grey', 'line': '', 'label': '',
                                          'relative': False, 'figures20': None}])
         for bad in ([], {'categories': []}, {'date': None}):
             with self.assertRaises((ValueError, KeyError, TypeError)):

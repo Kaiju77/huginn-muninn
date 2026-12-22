@@ -50,8 +50,6 @@ def asset(kind, colour, line, rises=5, n=19, share=0.26, low=0.12, high=0.49, us
 
 RED_OIL = ('After similar past events (Conflict), it was higher 20 days later in 5 of 19 cases (26%, 95% CI 12%-49%), '
            'against 50% in ordinary 20-day periods. That is less often than usual.')
-GREEN_OIL = ('After similar past events (Tech shock), it was higher 20 days later in 15 of 19 cases (79%, 95% CI '
-             '57%-91%), against 50% in ordinary 20-day periods. That is more often than usual.')
 MISSING = ("Today's news (Conflict) concerns this kind of asset, but its prices were missing when the "
            'radar was made, so there are no figures today.')
 
@@ -61,42 +59,44 @@ def check_page(page, url, radar_file, radar_data, holdings_file, rows):
     page.get_by_text('My holdings', exact=True).click(timeout=60_000)
     expect(page.get_by_role('heading', name='My holdings')).to_be_visible(timeout=60_000)
     expect(page.get_by_text('History after similar events, not advice. You decide.', exact=True)).to_be_visible()
-    expect(page.get_by_text('NOK 2,200', exact=True)).to_be_visible()
-    summary = 'NOK 1,000 (45%) in holdings with a 🔴 today, NOK 400 with 🟢, the rest no signal.'
-    expect(page.get_by_text(summary, exact=True)).to_be_visible()
-    for text in ('🔴 Oil fund · NOK 1,000', '🟢 Gold fund · NOK 400', '🟡 Energy fund · NOK 100',
-                 '⚪ Bank fund · NOK 100', 'Technology fund · NOK 300', 'Other fund · NOK 200',
-                 'S&P fund · NOK 100', RED_OIL,
-                 'Too few similar past events (Conflict) to compare (7 so far).',
+    expect(page.locator('.hm-total')).to_have_text('NOK 2,200')
+    expect(page.locator('.hm-key')).to_have_text([
+        'Rose less often than usualNOK 1,000 · 45%', 'No clear differenceNOK 100 · 5%',
+        'Rose more often than usualNOK 400 · 18%', 'No figuresNOK 700 · 32%'])
+    # Red first, uncovered last, larger amounts first within a colour.
+    expect(page.locator('.hm-head')).to_have_text([
+        'Oil fundNOK 1,000', 'Energy fundNOK 100', 'Gold fundNOK 400', 'Bank fundNOK 100',
+        'Technology fundNOK 300', 'S&P fundNOK 100', 'Other fundNOK 200'])
+    expect(page.locator('.hm-chart')).to_have_count(4)  # oil twice, energy, gold; none for n = 7
+    for text in ('Too few similar past events (Conflict) to compare (7 so far).',
                  "Nothing in today's news has history for this.",
                  'Not covered: the tool has no history for this kind of asset.'):
-        expect(page.get_by_text(text, exact=True)).to_be_visible()
+        expect(page.get_by_text(text, exact=True).first).to_be_visible()
     expect(page.get_by_text(MISSING, exact=True)).to_have_count(2)  # gold and the S&P fund
-    expect(page.get_by_text(GREEN_OIL, exact=True)).to_have_count(2)  # oil and gold
     # The headline list appears once, folded away, and stays literal text.
-    page.get_by_text("Today's events", exact=True).click()
-    expect(page.get_by_text('<img id="unsafe-headline" src="x">', exact=True)).to_have_count(1)
+    page.get_by_text('Events in the news (2)', exact=True).click()
+    expect(page.get_by_text('<img id="unsafe-headline" src="x">', exact=True)).to_be_visible()
     assert page.locator('#unsafe-headline').count() == 0
-    # Full figures sit behind Details.
-    expect(page.get_by_text('🔴 Oil historical reasoning', exact=True)).not_to_be_visible()
+    # The full sentence and figures sit behind Details.
+    expect(page.get_by_text(RED_OIL, exact=True)).not_to_be_visible()
+    page.get_by_text('Details', exact=True).first.click()
+    expect(page.get_by_text(RED_OIL, exact=True)).to_be_visible()
+    expect(page.get_by_text('🔴 Oil historical reasoning', exact=True)).to_be_visible()
     text = page.locator('body').inner_text()
-    assert text.index(RED_OIL) < text.index(GREEN_OIL)
-    assert text.index('Oil fund · NOK 1,000') < text.index('Gold fund · NOK 400')
     for word in (' buy', ' sell', 'add money'):
         assert word not in text.lower(), word
-    expect(page.get_by_text('Radar from', exact=False)).to_have_count(0)
+    expect(page.get_by_test_id('stAlert')).to_have_count(0)
     page.get_by_role('button', name='Save holdings').click()
     expect(page.get_by_text('Holdings saved.', exact=True)).to_be_visible()
     assert holdings.load(holdings_file) == rows
 
-    yesterday = date.today() - timedelta(days=1)
-    radar_data['date'] = yesterday.isoformat()
+    old = date.today() - timedelta(days=2)
+    radar_data['date'] = old.isoformat()
     radar_file.write_text(json.dumps(radar_data), encoding='utf-8')
     page.reload()
     # Streamlit may retain the radio selection across reloads.
     page.get_by_text('My holdings', exact=True).first.click(timeout=60_000)
-    expect(page.get_by_text(f'Radar from {yesterday}; run', exact=False)).to_be_visible(timeout=60_000)
-    expect(page.get_by_text(summary, exact=True)).to_be_visible()
+    expect(page.get_by_text(f'Radar from {old}; run', exact=False)).to_be_visible(timeout=60_000)
 
 
 def main():
