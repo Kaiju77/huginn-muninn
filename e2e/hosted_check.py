@@ -6,6 +6,7 @@ checkout, with temporary holdings and radar files and a temporary cache.
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -22,6 +23,9 @@ EDIT = ('To change holdings, edit private/holdings.csv in your private GitHub re
         'the app restarts with them within a minute or two.')
 
 
+OLD = 'newer daily runs have not reached this app yet.'
+
+
 def zip_checkout(target):
     with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED) as archive:
         for folder in ('app', 'src', 'data'):
@@ -36,24 +40,48 @@ def check_page(page, url, radar_file, radar_data):
     expect(page.get_by_role('heading', name='My holdings')).to_be_visible(timeout=90_000)
     expect(page.get_by_text(EDIT, exact=True)).to_be_visible()
     expect(page.get_by_role('button', name='Save holdings')).to_have_count(0)
-    expect(page.get_by_text('NOK 1,400', exact=True)).to_be_visible()
-    expect(page.get_by_text('NOK 1,000 (71%) in holdings with a 🔴 today, NOK 0 with 🟢, the rest no signal.',
-                            exact=True)).to_be_visible()
-    expect(page.get_by_text('🔴 Oil fund · NOK 1,000', exact=True)).to_be_visible()
-    expect(page.get_by_text('Radar from', exact=False)).to_have_count(0)
+    expect(page.locator('.hm-total')).to_have_text('NOK 1,400')
+    expect(page.locator('.hm-key')).to_have_text(['Rose less often than usualNOK 1,000 · 71%',
+                                                  'No figuresNOK 400 · 29%'])
+    expect(page.locator('.hm-table')).to_contain_text('Oil fund')
     text = page.locator('body').inner_text().lower()
     for word in (' buy', ' sell', 'add money', 'git pull'):
         assert word not in text, word
 
-    yesterday = date.today() - timedelta(days=1)
-    radar_data['date'] = yesterday.isoformat()
-    radar_file.write_text(json.dumps(radar_data), encoding='utf-8')
-    page.reload()
-    expect(page.get_by_text(f"Radar from {yesterday}; today's daily run has not reached this app yet.",
-                            exact=True)).to_be_visible(timeout=90_000)
+    # The daily run is often late: yesterday's radar is no warning, two days old is.
+    for days, warnings in ((1, 0), (2, 1)):
+        day = date.today() - timedelta(days=days)
+        radar_data['date'] = day.isoformat()
+        radar_file.write_text(json.dumps(radar_data), encoding='utf-8')
+        page.reload()
+        expect(page.get_by_text(f'Radar from {day.day} {day:%B %Y}', exact=True)).to_be_visible(timeout=90_000)
+        expect(page.get_by_text(OLD, exact=False)).to_have_count(warnings)
     # The other pages still work from the downloaded copy.
     page.get_by_text('Middle East conflicts', exact=True).click()
     expect(page.get_by_role('heading', name='What happened after Middle East conflicts?')).to_be_visible(timeout=60_000)
+
+
+LOOK = """() => {
+    const css = (name, key) => getComputedStyle(document.querySelector(name))[key];
+    return {back: css('.stApp', 'backgroundColor'), track: css('.hm-track', 'backgroundColor'),
+            muted: css('.hm-muted', 'color'),
+            wide: [...document.querySelectorAll('.stMain, .stMain *')].filter(
+                e => e.getBoundingClientRect().right > innerWidth + 1).length}}"""
+
+
+def check_dark_phone(browser, url):
+    page = browser.new_context(color_scheme='dark', viewport={'width': 390, 'height': 800}).new_page()
+    page.goto(url)
+    expect(page.locator('.hm-table')).to_be_visible(timeout=90_000)
+    dark = page.evaluate(LOOK)
+    assert dark['back'] == 'rgb(17, 22, 30)' and dark['wide'] == 0, dark
+    # Switching in the menu changes the page's own colours too, without a reload.
+    page.get_by_test_id('stMainMenu').click()
+    page.get_by_test_id('stMainMenuItem-theme-Light').click()
+    page.wait_for_function("getComputedStyle(document.querySelector('.stApp')).backgroundColor === 'rgb(255, 255, 255)'")
+    light = page.evaluate(LOOK)
+    for part in ('track', 'muted'):
+        assert light[part] != dark[part], (light, dark)
 
 
 def main():
@@ -62,6 +90,7 @@ def main():
         cache = path / 'tmp'
         cache.mkdir()
         source = path / 'public.zip'
+        shutil.copytree(ROOT / '.streamlit', path / '.streamlit')  # as in the private repo
         zip_checkout(source)
         holdings_file = path / 'holdings.csv'
         holdings.save([holdings.Holding('Oil fund', 'brent', 1000), holdings.Holding('Other fund', 'other', 400)],
@@ -89,6 +118,7 @@ def main():
                     browser = playwright.chromium.launch(headless=True)
                     try:
                         check_page(browser.new_context().new_page(), url, radar_file, radar_data)
+                        check_dark_phone(browser, url)
                     finally:
                         browser.close()
             except Exception:

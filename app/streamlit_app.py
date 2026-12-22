@@ -7,7 +7,7 @@
 import json
 import os
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import pandas as pd
@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.huginn_muninn import ceo_exit, holdings, report  # noqa: E402
+from src.huginn_muninn import ceo_exit, holdings, holdings_view as view, report  # noqa: E402
 from src.huginn_muninn.assets import ALL_ASSETS  # noqa: E402
 from src.huginn_muninn.mdsafe import md  # noqa: E402
 from src.huginn_muninn.catalog import first_per_episode, load_catalog  # noqa: E402
@@ -35,7 +35,6 @@ KIND_LABELS.update(brent='Oil (Brent)', wti='Oil (WTI)', energy='Energy shares',
                    defence='Defence shares', tech='Technology shares',
                    cyber='Cybersecurity shares', banks='Bank shares', other='Other')
 LABEL_KINDS = {label: kind for kind, label in KIND_LABELS.items()}
-MARKS = {'red': '🔴', 'green': '🟢', 'yellow': '🟡', 'grey': '⚪'}
 
 
 def safe(text):
@@ -46,14 +45,10 @@ def safe(text):
     return out
 
 
-def nok(amount):
-    return 'NOK ' + f'{amount:,.2f}'.rstrip('0').rstrip('.')
-
-
 def stale_text(start):
     if HOSTED:
-        return f"{start} today's daily run has not reached this app yet."
-    return f"{start} run `git pull` after today's daily run."
+        return f"{start} newer daily runs have not reached this app yet."
+    return f"{start} run `git pull` to get newer daily runs."
 
 
 def holdings_editor(frame):
@@ -74,28 +69,17 @@ def holdings_editor(frame):
     return edited, submitted
 
 
-def show_holdings():
-    st.title('My holdings')
-    st.caption('History after similar events, not advice. You decide.')
-    try:
-        rows = holdings.load()
-    except (OSError, ValueError) as error:
-        st.error(f'Holdings file could not be loaded. Correct the file and reload.\n\n{error}')
+def edit_holdings(rows):
+    """The list itself: read-only in the hosted app, an editor on Kai's PC."""
+    st.subheader('Your list')
+    if HOSTED:
+        if rows:
+            st.html(view.table(rows, KIND_LABELS))
+        st.caption(HOSTED_EDIT)
         return
-
     frame = pd.DataFrame([(row.name, KIND_LABELS[row.kind], row.amount_nok, row.note)
                           for row in rows], columns=holdings.FIELDS)
-    frame = frame.astype({'amount_nok': 'float64'})
-    if HOSTED and not holdings.holdings_path().exists():
-        st.info('No holdings file found yet. ' + HOSTED_EDIT)
-    elif HOSTED:
-        st.dataframe(frame.rename(columns={'name': 'Name', 'kind': 'Kind', 'amount_nok': 'Amount (NOK)',
-                                           'note': 'Note'}),
-                     hide_index=True, width='stretch')
-        st.caption(HOSTED_EDIT)
-        submitted = False
-    else:
-        edited, submitted = holdings_editor(frame)
+    edited, submitted = holdings_editor(frame.astype({'amount_nok': 'float64'}))
     if submitted:
         updated = [holdings.Holding(row.name, LABEL_KINDS.get(row.kind), row.amount_nok,
                                     '' if pd.isna(row.note) else row.note)
@@ -108,70 +92,90 @@ def show_holdings():
             st.session_state['holdings_saved'] = True
             st.rerun()
 
-    st.subheader("Today's news and your holdings")
-    total = sum(row.amount_nok for row in rows)
-    st.metric('Total holdings', nok(total))
-    radar_available = True
+
+def show_card(row, signals, radar_data):
+    with st.container(border=True):
+        head = view.card_head(row.name, row.amount_nok)
+        missing = holdings.missing_prices(row, radar_data) if radar_data else []
+        if row.kind == 'other':
+            head += view.note('Not covered: the tool has no history for this kind of asset.')
+        elif not radar_data:
+            head += view.note('Radar data unavailable.')
+        elif missing:
+            head += view.note(f"Today's news ({', '.join(missing)}) concerns this kind of asset, but its "
+                              'prices were missing when the radar was made, so there are no figures today.')
+        elif not signals:
+            head += view.note("Nothing in today's news has history for this.")
+        st.html(head + ''.join(view.signal(category, asset) for category, asset in signals))
+        if signals:
+            with st.expander('Details'):
+                for category, asset in signals:
+                    st.markdown(safe(holdings.plain_reason(category, asset)))
+                    st.markdown(asset['line'])
+
+
+def show_holdings():
+    st.html(view.style())
+    st.title('My holdings')
+    try:
+        rows = holdings.load()
+    except (OSError, ValueError) as error:
+        st.error(f'Holdings file could not be loaded. Correct the file and reload.\n\n{error}')
+        return
+    if not rows:
+        st.info('No holdings yet.' if holdings.holdings_path().exists() else 'No holdings file found yet.')
+        edit_holdings(rows)
+        return
+
+    radar_date = radar_data = None
     try:
         with holdings.radar_path().open(encoding='utf-8') as file:
             radar_date, radar_data = holdings.clean_radar(json.load(file))
         matched = [(row, holdings.matching_signals(row, radar_data)) for row in rows]
     except (OSError, ValueError, KeyError, TypeError):
-        st.warning(stale_text('Radar data unavailable.'))
-        radar_available = False
+        radar_data = None
         matched = [(row, []) for row in rows]
-    if radar_available:
-        if radar_date < date.today():
-            st.warning(stale_text(f'Radar from {radar_date};'))
-        red, green = holdings.signal_totals(matched)
-        percent = red / total if total else 0
-        st.write(f'{nok(red)} ({percent:.0%}) in holdings with a 🔴 today, '
-                 f'{nok(green)} with 🟢, the rest no signal.')
 
-    if radar_available:
+    total = sum(row.amount_nok for row in rows)
+    # The daily run is often hours late, so yesterday's radar is normal: only its date is shown.
+    date_text = f'Radar from {radar_date.day} {radar_date:%B %Y}' if radar_data else 'No radar today'
+    st.html(view.summary(total, view.colour_totals(matched) if radar_data else None, date_text))
+    if not radar_data:
+        st.warning(stale_text('Radar data unavailable.'))
+    elif radar_date < date.today() - timedelta(days=1):
+        st.warning(stale_text(f'Radar from {radar_date};'))
+
+    if radar_data:
         active = [c for c in radar_data['categories'] if c['events']]
         if active:
-            with st.expander("Today's events", expanded=False):
+            with st.expander(f"Events in the news ({sum(len(c['events']) for c in active)})"):
                 for category in active:
                     st.markdown(f"**{safe(category['label'])}**")
                     for event in category['events']:
                         note = f" ({event['note']})" if event.get('note') else ''
                         st.markdown('- ' + safe(event['title'] + note))
 
-    def rank(match):
-        row, signals = match
-        if signals:
-            return holdings.COLOUR_ORDER[signals[0][1]['colour']]
-        return 5 if row.kind == 'other' else 4
-
-    for row, signals in sorted(matched, key=rank):
-        with st.container(border=True):
-            mark = MARKS[signals[0][1]['colour']] + ' ' if signals else ''
-            st.markdown(f'**{mark}{safe(row.name)}** · {nok(row.amount_nok)}')
-            missing = holdings.missing_prices(row, radar_data) if radar_available else []
-            if row.kind == 'other':
-                st.caption('Not covered: the tool has no history for this kind of asset.')
-            elif not radar_available:
-                st.caption('Radar data unavailable.')
-            elif missing:
-                st.caption(f"Today's news ({safe(', '.join(missing))}) concerns this kind of "
-                           'asset, but its prices were missing when the radar was made, so there '
-                           'are no figures today.')
-            elif not signals:
-                st.caption("Nothing in today's news has history for this.")
-            for category, asset in signals:
-                st.markdown(safe(holdings.plain_reason(category, asset)))
-                with st.expander('Details'):
-                    st.markdown(asset['line'])
+    st.subheader('Each holding')
+    if any(signals for _, signals in matched):
+        st.caption('Dot: how often it was higher 20 days after similar events. Band: 95% confidence '
+                   'interval. Line: how often in ordinary 20-day periods.')
+    cards = view.ordered(matched)
+    for start in range(0, len(cards), 2):  # row by row, so the order holds on a phone
+        for column, (row, signals) in zip(st.columns(2), cards[start:start + 2]):
+            with column:
+                show_card(row, signals, radar_data)
+    edit_holdings(rows)
+    st.caption('History after similar events, not advice. You decide.')
 
 
-st.set_page_config(page_title='Huginn & Muninn: event base rates', layout='wide')
+st.set_page_config(page_title='Huginn & Muninn', layout='wide')
+st.sidebar.markdown('### Huginn & Muninn')
 CATEGORIES = ['Middle East conflicts', 'Sudden CEO exits (stocks)', 'My holdings']
 if HOSTED:
     CATEGORIES = CATEGORIES[-1:] + CATEGORIES[:-1]
     if os.environ.get('HM_HOSTED_NOTE'):
         st.sidebar.warning(os.environ['HM_HOSTED_NOTE'])
-category = st.sidebar.radio('Category', CATEGORIES)
+category = st.sidebar.radio('View', CATEGORIES)
 
 if category == 'My holdings':
     show_holdings()

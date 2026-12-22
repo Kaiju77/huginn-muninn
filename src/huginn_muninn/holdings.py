@@ -12,7 +12,7 @@ from src.huginn_muninn.assets import BY_ID, CATEGORY_ASSETS, ROOT
 
 FIELDS = ('name', 'kind', 'amount_nok', 'note')
 KINDS = (*BY_ID, 'other')
-COLOUR_ORDER = {'red': 0, 'yellow': 1, 'grey': 2, 'green': 3}
+COLOUR_ORDER = {'red': 0, 'yellow': 1, 'green': 2, 'grey': 3}  # any figure before 'too few'
 MAX_AMOUNT = 1e12  # NOK; keeps totals finite
 
 
@@ -118,18 +118,6 @@ def matching_signals(holding, radar_data):
     return sorted(matches, key=lambda match: COLOUR_ORDER[match[1]['colour']])
 
 
-def signal_totals(matched):
-    """Count every holding once, with red taking precedence over green."""
-    red, green = 0.0, 0.0
-    for holding, signals in matched:
-        colours = {asset['colour'] for _, asset in signals}
-        if 'red' in colours:
-            red += holding.amount_nok
-        elif 'green' in colours:
-            green += holding.amount_nok
-    return red, green
-
-
 def clean_radar(data):
     """Keep only well-formed parts of radar.json so the page never crashes on a
     hand-edited or half-written file. Raises ValueError if the date is unusable."""
@@ -149,6 +137,9 @@ def clean_radar(data):
                    'figures20': _figures(a, '20')}
                   for a in (category.get('assets') or [])
                   if isinstance(a, dict) and a.get('colour') in COLOUR_ORDER]
+        for asset in assets:
+            if comparison(asset) is None:
+                asset['colour'] = 'grey'  # no colour without figures to back it
         categories.append({'label': str(category.get('label', '')),
                            'category_id': str(category.get('category_id') or ''),
                            'events': events, 'assets': assets})
@@ -156,7 +147,10 @@ def clean_radar(data):
 
 
 def _number(value):
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+    try:
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+            return None
+    except OverflowError:  # an integer too large for a float
         return None
     return value
 
@@ -171,20 +165,30 @@ def _figures(asset, horizon):
         return None
 
 
-def plain_reason(category, asset):
-    """One plain sentence for a holding card. The full figures stay under Details."""
-    what = category['label'] or 'such events'
-    figures = asset.get('figures20')
-    events, baseline = figures if figures else ({}, {})
+def comparison(asset):
+    """(n, rises, share, ci_low, ci_high, usual share or None) at 20 days, or None
+    when there are too few cases or the figures do not make sense together."""
+    events, baseline = asset.get('figures20') or ({}, {})
     n, rises = events.get('n'), events.get('rises')
     share, low, high = events.get('share'), events.get('ci_low'), events.get('ci_high')
+    if None in (n, rises, share, low, high) or n < 8 or not 0 <= low <= share <= high <= 1:
+        return None
+    usual = baseline.get('share')
+    return n, rises, share, low, high, usual if usual is not None and 0 <= usual <= 1 else None
+
+
+def plain_reason(category, asset):
+    """One plain sentence for a holding, shown under Details."""
+    what = category['label'] or 'such events'
+    figures = comparison(asset)
     verb = 'had done better than the S&P 500' if asset.get('relative') else 'was higher'
-    if n is None or n < 8 or share is None or low is None or high is None or rises is None:
+    if figures is None:
+        n = (asset.get('figures20') or ({},))[0].get('n')
         cases = f' ({int(n)} so far)' if n is not None else ''
         return f'Too few similar past events ({what}) to compare{cases}.'
+    n, rises, share, low, high, usual = figures
     text = (f'After similar past events ({what}), it {verb} 20 days later in {int(rises)} of {int(n)} '
             f'cases ({share:.0%}, 95% CI {low:.0%}-{high:.0%})')
-    usual = baseline.get('share')
     text += f', against {usual:.0%} in ordinary 20-day periods.' if usual is not None else '.'
     if asset['colour'] == 'green':
         text += ' That is more often than usual.'

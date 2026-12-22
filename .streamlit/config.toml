@@ -1,0 +1,28 @@
+# Light and dark look (PLAN item 10). The app follows the device; the three-dot
+# menu has Light and Dark buttons. Copy to the private repo when changed.
+
+[client]
+toolbarMode = "viewer"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+baseRadius = "0.5rem"
+showWidgetBorder = true
+headingFontWeights = [650, 600, 600]
+headingFontSizes = ["2rem", "1.35rem", "1.1rem"]
+
+[theme.light]
+primaryColor = "#1f5fbf"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f5f7fa"
+textColor = "#18202c"
+borderColor = "#dfe4ea"
+
+[theme.dark]
+primaryColor = "#6ea8f5"
+backgroundColor = "#11161e"
+secondaryBackgroundColor = "#1a212c"
+textColor = "#e7ebf1"
+borderColor = "#2d3645"

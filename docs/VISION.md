@@ -49,6 +49,8 @@ Kai, for his own decisions. The public site is a portfolio piece framed as "hist
 
 - **2026-12-20:** a private hosted app (Kai chose "private Streamlit app"): the same page, always up to date, on Streamlit Community Cloud, deployed from a new private GitHub repo `huginn-muninn-private` that holds only his holdings file and a small starter. It replaces "runs only on Kai's PC" for the holdings view: holdings now sit in that private repo and on Streamlit's servers, behind Kai's login. They still never enter the public repo or site. No buy, sell or add-money calls, as before.
 
+- **2026-12-22:** the app should look professional, simple and stylish, "as if a company was going to use it", and have a dark mode.
+
 ## Still open
 
 - Event types after tech shocks: M&A, central bank surprises, sanctions.
