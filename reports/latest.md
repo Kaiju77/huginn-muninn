@@ -27,7 +27,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 🟡 Gold, GLD fund: after 20 days rose in 6 of 16 (38%, 95% CI 18%-61%), usually 53% (n=277, 95% CI 48%-59%, range -15.8% to +18.1%); median -0.5%, range -15.4% to +6.1%. 5 days: 41%, 95% CI 22%-64% (n=17), usually 53% (n=1111, 95% CI 50%-56%, range -11.9% to +13.8%); median -1.3%, range -5.6% to +3.5%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
 
-🟡 USD/NOK: after 20 days rose in 11 of 22 (50%, 95% CI 31%-69%), usually 51% (n=579, 95% CI 47%-56%, range -7.6% to +17.8%); median +0.3%, range -4.3% to +4.7%. 5 days: 78%, 95% CI 58%-90% (n=23), usually 50% (n=2319, 95% CI 48%-52%, range -6.7% to +10.1%); median +0.6%, range -2.7% to +2.7%. No clear difference. Track record: no better than the baseline in the backtest (14 cases).
+🟡 USD/NOK: after 20 days rose in 11 of 22 (50%, 95% CI 31%-69%), usually 52% (n=580, 95% CI 47%-56%, range -7.6% to +17.8%); median +0.3%, range -4.3% to +4.7%. 5 days: 78%, 95% CI 58%-90% (n=23), usually 50% (n=2320, 95% CI 48%-52%, range -6.7% to +10.1%); median +0.6%, range -2.7% to +2.7%. No clear difference. Track record: no better than the baseline in the backtest (14 cases).
 
 🟡 Defence (ITA): after 20 days rose in 8 of 16 (50%, 95% CI 28%-72%), usually 63% (n=259, 95% CI 57%-69%, range -35.0% to +17.9%); median -0.2%, range -15.8% to +7.8%. 5 days: 53%, 95% CI 31%-74% (n=17), usually 58% (n=1037, 95% CI 55%-61%, range -26.0% to +17.8%); median +0.0%, range -4.9% to +1.9%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
 
@@ -40,7 +40,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 | Brent | 2026-12-15 | 83.33 USD/barrel | -1.1% | -17.8% | normal |
 | WTI | 2026-12-15 | 77.73 USD/barrel | -1.8% | -7.7% | normal |
 | Henry Hub gas | 2026-12-15 | 3.29 USD/MMBtu | +4.1% | +6.5% | normal |
-| USD/NOK | 2026-12-21 | 9.95 NOK per USD | -0.5% | -0.6% | normal |
+| USD/NOK | 2026-12-22 | 9.9242 NOK per USD | -0.3% | -1.8% | normal |
 
 EIA publishes a few days late, so the latest close can be several days old.
 
@@ -50,9 +50,9 @@ EIA publishes a few days late, so the latest close can be several days old.
 
 Source: https://www.ibtimes.com.au/iran-strait-hormuz-prewar-status-shipping-concerns-1878465
 
-**USD/NOK**: 27 trading days since the news, +4.4% since then. After comparable past events:
-- 5 trading days: in 21 comparable events, USD/NOK rose in 16 (76%, 95% CI 55-89%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2319 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
-- 20 trading days: in 21 comparable events, USD/NOK rose in 10 (48%, 95% CI 28-68%). Median -0.1%, range -4.3% to +4.7%. Baseline: 579 non-overlapping 20-day windows, 298 rose (51%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
+**USD/NOK**: 28 trading days since the news, +4.1% since then. After comparable past events:
+- 5 trading days: in 21 comparable events, USD/NOK rose in 16 (76%, 95% CI 55-89%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2320 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
+- 20 trading days: in 21 comparable events, USD/NOK rose in 10 (48%, 95% CI 28-68%). Median -0.1%, range -4.3% to +4.7%. Baseline: 580 non-overlapping 20-day windows, 299 rose (52%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
 - 60 trading days: in 21 comparable events, USD/NOK rose in 11 (52%, 95% CI 32-72%). Median +1.1%, range -6.4% to +20.4%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
 
 Track record: 5 days: beat the baseline in the backtest (15 cases); 20 days: no better than the baseline in the backtest (14 cases); 60 days: no better than the baseline in the backtest (13 cases).
@@ -82,9 +82,9 @@ Track record: 5 days: no better than the baseline in the backtest (11 cases); 20
 
 Source: https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in-gaza-on-eisenkots-first-day-as-pm
 
-**USD/NOK**: 6 trading days since the news, +0.4% since then. After comparable past events:
-- 5 trading days: in 22 comparable events, USD/NOK rose in 17 (77%, 95% CI 57-90%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2319 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
-- 20 trading days: in 22 comparable events, USD/NOK rose in 11 (50%, 95% CI 31-69%). Median +0.3%, range -4.3% to +4.7%. Baseline: 579 non-overlapping 20-day windows, 298 rose (51%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
+**USD/NOK**: 7 trading days since the news, +0.1% since then. After comparable past events:
+- 5 trading days: in 22 comparable events, USD/NOK rose in 17 (77%, 95% CI 57-90%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2320 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
+- 20 trading days: in 22 comparable events, USD/NOK rose in 11 (50%, 95% CI 31-69%). Median +0.3%, range -4.3% to +4.7%. Baseline: 580 non-overlapping 20-day windows, 299 rose (52%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
 - 60 trading days: in 21 comparable events, USD/NOK rose in 11 (52%, 95% CI 32-72%). Median +1.1%, range -6.4% to +20.4%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
 
 Track record: 5 days: beat the baseline in the backtest (15 cases); 20 days: no better than the baseline in the backtest (14 cases); 60 days: no better than the baseline in the backtest (13 cases).
@@ -135,7 +135,9 @@ No 8-K item 5.02 filing from these companies in the last 3 days.
 
 **Tech and security headlines (check the headline; a person decides):**
 
-- [Major Xbox outage stops some gamers from logging in and playing games](https://www.bbc.co.uk/news/articles/cqvggl7ee3j3o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
+- [Major Xbox outage resolved after gamers were unable to log in and play games](https://www.bbc.co.uk/news/articles/cqvggl7ee3j3o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
+- [USPS confirms cyberattack after 'The Cabal' claims data theft](https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/) (bleepingcomputer.com)
+- [USPS says it contained cyberattack after finding suspicious activity on servers](https://therecord.media/usps-contained-cyberattack-after-suspicious-activity) (therecord.media)
 - [Suspected cyberattack disrupts major Russian pharmacy chains](https://therecord.media/russia-pharmacies-cyberattack-outage) (therecord.media)
 - [AI agents used in hacking campaign targeting US, European defense industries](https://therecord.media/ai-agents-in-hacking-campaign-targeting-defense-companies) (therecord.media)
 - [British tax agency rejects hack ‘cover-up’ claims after 8.5 million people’s data stolen](https://therecord.media/hmrc-denies-cover-up-amid-breach-criticism) (therecord.media)
@@ -143,22 +145,20 @@ No 8-K item 5.02 filing from these companies in the last 3 days.
 - [HMRC denies 'covering up' hack stealing 8.5 million people's data](https://www.bbc.co.uk/news/articles/cjlyy6wxwpkxo?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
 - [Apple patches MobileBackup zero-day flaw exploited in attacks](https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/) (bleepingcomputer.com)
 - [US charges ShinyHunters members with operating BreachForums hacker forum](https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/) (bleepingcomputer.com)
-- [HMRC failed to tell 8.5m taxpayers that hackers stole their data](https://www.theguardian.com/politics/2026/dec/22/hmrc-taxpayers-hack-stole-data-tax-office) (theguardian.com)
-- [Hack involving Queensland Health affects 30,000 people as cyber-attacks in Australia surge 70&#37; in a year](https://www.theguardian.com/technology/2026/dec/22/australia-cyber-attacks-national-cabinet-protect-yourself-online-albanese-warns) (theguardian.com)
 
 Base rates for tech and security shocks are not published yet.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-22 14:27 UTC, covering the previous 36 hours.
+Fetched 2026-12-22 17:43 UTC, covering the previous 36 hours.
 
+- [Israeli attacks kill five Palestinians across Gaza](https://www.aljazeera.com/video/newsfeed/2026/12/22/israeli-attacks-kill-five-palestinians-across-gaza?traffic_source=rss) (aljazeera.com)
+- [Houthis and Yemen government trade blame after strike kills 17](https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
+- [Mystery drone attack kills one Iraqi and three Iranians: What do we know?](https://www.aljazeera.com/news/2026/12/22/mystery-drone-attack-kills-one-iraqi-and-three-iranians-what-do-we-know?traffic_source=rss) (aljazeera.com)
 - [Israeli drone strike kills three in central Gaza](https://www.aljazeera.com/news/2026/12/22/drone-strike-kills-three-in-central-gaza?traffic_source=rss) (aljazeera.com)
 - [Tehran vows ‘painful revenge’ after US strike kills three Iranians inside Iraq](https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq) (theguardian.com)
 - [Deadly Israeli attacks on Gaza surge as Eisenkot set to meet Trump in US](https://www.aljazeera.com/news/2026/12/22/deadly-israeli-attacks-on-gaza-surge-as-eisenkot-set-to-meet-trump-in-us?traffic_source=rss) (aljazeera.com)
 - [Iran blames US for deadly drone strike in Iraq](https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
 - [Israeli forces besiege Balata camp, arrest dozens in West Bank raids](https://www.aljazeera.com/news/2026/12/22/israeli-forces-besiege-balata-camp-arrest-dozens-in-west-bank-raids?traffic_source=rss) (aljazeera.com)
-- [Bodies of Iranians killed in drone strike arrive in Iran](https://www.aljazeera.com/video/newsfeed/2026/12/22/bodies-of-iranians-killed-in-drone-strike-arrive-in-iran?traffic_source=rss) (aljazeera.com)
-- [Iran blames US for Iraq strike that killed three Iranians and an Iraqi](https://www.aljazeera.com/news/2026/12/22/iran-blames-us-for-iraq-strike-that-kills-three-iranians-and-an-iraqi?traffic_source=rss) (aljazeera.com)
-- [Iran to refer UAE to UN Security Council over official’s claim on strikes](https://www.aljazeera.com/news/2026/12/22/iran-to-refer-uae-to-un-security-council-over-officials-claim-on-strikes?traffic_source=rss) (aljazeera.com)
 
 Headlines from the same day are context. They do not prove why a price moved.

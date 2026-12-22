@@ -390,7 +390,7 @@
      "label": "USD/NOK",
      "colour": "yellow",
      "relative": false,
-     "line": "🟡 USD/NOK: after 20 days rose in 11 of 22 (50%, 95% CI 31%-69%), usually 51% (n=579, 95% CI 47%-56%, range -7.6% to +17.8%); median +0.3%, range -4.3% to +4.7%. 5 days: 78%, 95% CI 58%-90% (n=23), usually 50% (n=2319, 95% CI 48%-52%, range -6.7% to +10.1%); median +0.6%, range -2.7% to +2.7%. No clear difference. Track record: no better than the baseline in the backtest (14 cases).",
+     "line": "🟡 USD/NOK: after 20 days rose in 11 of 22 (50%, 95% CI 31%-69%), usually 52% (n=580, 95% CI 47%-56%, range -7.6% to +17.8%); median +0.3%, range -4.3% to +4.7%. 5 days: 78%, 95% CI 58%-90% (n=23), usually 50% (n=2320, 95% CI 48%-52%, range -6.7% to +10.1%); median +0.6%, range -2.7% to +2.7%. No clear difference. Track record: no better than the baseline in the backtest (14 cases).",
      "horizons": {
       "5": {
        "events": {
@@ -404,12 +404,12 @@
         "high": 0.026843925030939353
        },
        "baseline": {
-        "n": 2319,
+        "n": 2320,
         "rises": 1151,
-        "share": 0.4963346269943941,
-        "ci_low": 0.4760079134358118,
-        "ci_high": 0.5166734639627856,
-        "median": -0.00013499831252106187,
+        "share": 0.4961206896551724,
+        "ci_low": 0.4757987679500255,
+        "ci_high": 0.5164554368574166,
+        "median": -0.00014709164272985742,
         "low": -0.06692344727973043,
         "high": 0.10056722689075626
        }
@@ -426,12 +426,12 @@
         "high": 0.047159230084958814
        },
        "baseline": {
-        "n": 579,
-        "rises": 298,
-        "share": 0.5146804835924007,
-        "ci_low": 0.4740088839032218,
-        "ci_high": 0.5551585676270748,
-        "median": 0.0009017584289363612,
+        "n": 580,
+        "rises": 299,
+        "share": 0.5155172413793103,
+        "ci_low": 0.47487710218331364,
+        "ci_high": 0.5559531852655399,
+        "median": 0.001137162134602021,
         "low": -0.07649413648565917,
         "high": 0.17826240037555885
        }
