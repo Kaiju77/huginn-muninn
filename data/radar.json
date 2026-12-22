@@ -1,5 +1,5 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "categories": [
   {
    "label": "Middle East conflict",
@@ -8,6 +8,31 @@
     {
      "title": "Multiple attacks on vessels in Strait of Hormuz",
      "link": "https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-hit-sea-mines-in-strait-of-hormuz/4165340",
+     "note": "unconfirmed, needs your approval"
+    },
+    {
+     "title": "Vessel attacks in Strait of Hormuz disrupt shipping",
+     "link": "https://www.surinametimes.com/artikel/two-vessels-struck-set-ablaze-in-hormuz",
+     "note": "unconfirmed, needs your approval"
+    },
+    {
+     "title": "US drone strike in Iraq kills Iranian nationals",
+     "link": "https://www.aljazeera.com/news/2026/12/22/iran-blames-us-for-iraq-strike-that-kills-three-iranians-and-an-iraqi?traffic_source=rss",
+     "note": "unconfirmed, needs your approval"
+    },
+    {
+     "title": "Iranian missile and drone attack on US base in Kuwait",
+     "link": "http://www.jpost.com/middle-east/iran-news/article-918937",
+     "note": "unconfirmed, needs your approval"
+    },
+    {
+     "title": "Iran claims missile and drone attack on US base in Kuwait as sirens sound",
+     "link": "https://www.foxnews.com/world/iran-claims-missile-drone-barrage-targeting-us-air-base-patriot-defenses-kuwait",
+     "note": "unconfirmed, needs your approval"
+    },
+    {
+     "title": "Houthi Strike Kills One Worker at Saudi Port of Jazan",
+     "link": "https://maritime-executive.com/article/houthi-strike-kills-one-worker-at-saudi-port-of-jazan",
      "note": "unconfirmed, needs your approval"
     }
    ],
@@ -258,9 +283,9 @@
         "share": 0.5263157894736842,
         "ci_low": 0.3170780924511316,
         "ci_high": 0.7267019483882042,
-        "median": 0.003780259651907869,
-        "low": -0.05508562453832189,
-        "high": 0.030879265732558725
+        "median": 0.0037800020543488078,
+        "low": -0.05508650989765185,
+        "high": 0.030881690486916025
        },
        "baseline": {
         "n": 1356,
@@ -268,9 +293,9 @@
         "share": 0.5471976401179941,
         "ci_low": 0.5206075952183984,
         "ci_high": 0.5735210248275049,
-        "median": 0.0041513033856600545,
-        "low": -0.24258820179158447,
-        "high": 0.25825160065977326
+        "median": 0.004152468630332806,
+        "low": -0.24258776903999302,
+        "high": 0.25826348534754384
        }
       },
       "20": {
@@ -280,9 +305,9 @@
         "share": 0.3888888888888889,
         "ci_low": 0.2030524657216362,
         "ci_high": 0.613809583977621,
-        "median": -0.015937694588794515,
-        "low": -0.126821363697744,
-        "high": 0.0932728082141574
+        "median": -0.01593896819476809,
+        "low": -0.1268179964659507,
+        "high": 0.09327231434258221
        },
        "baseline": {
         "n": 339,
@@ -290,9 +315,9 @@
         "share": 0.56047197640118,
         "ci_low": 0.5072522597750487,
         "ci_high": 0.612336544160834,
-        "median": 0.009501207154236635,
-        "low": -0.4133388956019718,
-        "high": 0.36239289364043703
+        "median": 0.009500284485026933,
+        "low": -0.41333873910399344,
+        "high": 0.3623935080577805
        }
       }
      },

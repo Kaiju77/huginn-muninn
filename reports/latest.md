@@ -1,4 +1,4 @@
-# Daily market brief, 2026-12-21
+# Daily market brief, 2026-12-22
 
 _Historical base rates and headlines. Not a forecast or advice. You make the decisions._
 
@@ -9,6 +9,11 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 **Middle East conflict**
 
 - [Multiple attacks on vessels in Strait of Hormuz](https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-hit-sea-mines-in-strait-of-hormuz/4165340) (unconfirmed, needs your approval)
+- [Vessel attacks in Strait of Hormuz disrupt shipping](https://www.surinametimes.com/artikel/two-vessels-struck-set-ablaze-in-hormuz) (unconfirmed, needs your approval)
+- [US drone strike in Iraq kills Iranian nationals](https://www.aljazeera.com/news/2026/12/22/iran-blames-us-for-iraq-strike-that-kills-three-iranians-and-an-iraqi?traffic_source=rss) (unconfirmed, needs your approval)
+- [Iranian missile and drone attack on US base in Kuwait](http://www.jpost.com/middle-east/iran-news/article-918937) (unconfirmed, needs your approval)
+- [Iran claims missile and drone attack on US base in Kuwait as sirens sound](https://www.foxnews.com/world/iran-claims-missile-drone-barrage-targeting-us-air-base-patriot-defenses-kuwait) (unconfirmed, needs your approval)
+- and 1 more
 
 🔴 Henry Hub gas: after 20 days rose in 5 of 19 (26%, 95% CI 12%-49%), usually 50% (n=376, 95% CI 45%-55%, range -82.4% to +408.6%); median -4.0%, range -40.1% to +49.6%. 5 days: 37%, 95% CI 19%-59% (n=19), usually 49% (n=1505, 95% CI 46%-51%, range -82.2% to +380.0%); median -2.5%, range -12.0% to +32.1%. Track record: no better than the baseline in the backtest (11 cases).
 
@@ -26,7 +31,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 🟡 Defence (ITA): after 20 days rose in 8 of 16 (50%, 95% CI 28%-72%), usually 63% (n=259, 95% CI 57%-69%, range -35.0% to +17.9%); median -0.2%, range -15.8% to +7.8%. 5 days: 53%, 95% CI 31%-74% (n=17), usually 58% (n=1037, 95% CI 55%-61%, range -26.0% to +17.8%); median +0.0%, range -4.9% to +1.9%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
 
-13 tech and security headlines; figures stay off until you have tested the tech-shock report.
+20 tech and security headlines; figures stay off until you have tested the tech-shock report.
 
 ## Moves
 
@@ -107,17 +112,18 @@ Track record: 5 days: no better than the baseline in the backtest (11 cases); 20
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 5 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 31 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
 - `c-20261221-hormuz-gulf`: [Multiple attacks on vessels in Strait of Hormuz](https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-hit-sea-mines-in-strait-of-hormuz/4165340) (attack,3 sites, may belong to episode 2026-hormuz-gulf-1112)
+- `c-20261222-hormuz-gulf`: [Vessel attacks in Strait of Hormuz disrupt shipping](https://www.surinametimes.com/artikel/two-vessels-struck-set-ablaze-in-hormuz) (attack,3 sites, may belong to episode 2026-hormuz-gulf-1112)
+- `c-20261222-iraq`: [US drone strike in Iraq kills Iranian nationals](https://www.aljazeera.com/news/2026/12/22/iran-blames-us-for-iraq-strike-that-kills-three-iranians-and-an-iraqi?traffic_source=rss) (airstrike,3 sites)
+- `c-20261222-qatar-uae-kuwait`: [Iranian missile and drone attack on US base in Kuwait](http://www.jpost.com/middle-east/iran-news/article-918937) (attack,3 sites)
+- `c-20261222-iran`: [Iran claims missile and drone attack on US base in Kuwait as sirens sound](https://www.foxnews.com/world/iran-claims-missile-drone-barrage-targeting-us-air-base-patriot-defenses-kuwait) (7 sites, may belong to episode 2026-hormuz-gulf-1112)
+- `c-20261222-saudi`: [Houthi Strike Kills One Worker at Saudi Port of Jazan](https://maritime-executive.com/article/houthi-strike-kills-one-worker-at-saudi-port-of-jazan) (3 sites)
 
 To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
-
-**Also noted** (not conflict escalations, so no base rates yet):
-
-- French foreign minister visits Gaza urging Israel to lift blockade (talks, gaza, [source](https://www.aljazeera.com/news/2026/12/21/door-to-gaza-is-open-french-fm-calls-on-israel-to-lift-blockade?traffic_source=rss))
 
 ## CEO exits
 
@@ -129,27 +135,30 @@ No 8-K item 5.02 filing from these companies in the last 3 days.
 
 **Tech and security headlines (check the headline; a person decides):**
 
-- [Quest Diagnostics says data stolen in cyberattack affects more than 2.4 million people](https://therecord.media/quest-cyberattack-data-sec) (therecord.media)
-- [LastPass warns of new phishing attacks targeting master passwords](https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/) (bleepingcomputer.com)
-- [Coinbase discloses vendor data breach exposing KYC verification info](https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/) (bleepingcomputer.com)
-- [Microsoft CEO warns AI could impose a 'permanent tax' on businesses defending against cyberattacks](https://www.cnbc.com/2026/12/21/microsoft-nadella-ai-cyberattack-defense-costs.html) (cnbc.com)
-- [Hackers target Libyan state-owned telecom provider, disrupting government services](https://therecord.media/libya-telecommunications-ltt-cyberattack-websites-disrupted) (therecord.media)
-- [What is Yotpo? The third-party company in every cyber-attack email notice](https://www.theguardian.com/technology/2026/dec/22/yotpo-cyber-attack-email-notice-online-shopping) (theguardian.com)
-- [Rail operator Eurostar discloses data breach involving third-party software provider](https://therecord.media/eurostar-cyberattack-europe-trains) (therecord.media)
-- [Nestlé data breach exposed information of 1 million accounts](https://www.bleepingcomputer.com/news/security/nestl-data-breach-exposed-information-of-1-million-accounts/) (bleepingcomputer.com)
-- [European railway operator Eurostar discloses data breach](https://www.bleepingcomputer.com/news/security/european-railway-operator-eurostar-discloses-data-breach/) (bleepingcomputer.com)
-- [Eurostar hit by cyber-attack that may have stolen customer travel details](https://www.theguardian.com/business/2026/dec/21/eurostar-cyber-attack-customer-travel-details-rail-renfe) (theguardian.com)
+- [Major Xbox outage stops some gamers from logging in and playing games](https://www.bbc.co.uk/news/articles/cqvggl7ee3j3o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
+- [Suspected cyberattack disrupts major Russian pharmacy chains](https://therecord.media/russia-pharmacies-cyberattack-outage) (therecord.media)
+- [AI agents used in hacking campaign targeting US, European defense industries](https://therecord.media/ai-agents-in-hacking-campaign-targeting-defense-companies) (therecord.media)
+- [British tax agency rejects hack ‘cover-up’ claims after 8.5 million people’s data stolen](https://therecord.media/hmrc-denies-cover-up-amid-breach-criticism) (therecord.media)
+- [Ivanti shuts down ITSM cloud services after AI-driven cyberattack](https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/) (bleepingcomputer.com)
+- [HMRC denies 'covering up' hack stealing 8.5 million people's data](https://www.bbc.co.uk/news/articles/cjlyy6wxwpkxo?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
+- [Apple patches MobileBackup zero-day flaw exploited in attacks](https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/) (bleepingcomputer.com)
+- [US charges ShinyHunters members with operating BreachForums hacker forum](https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/) (bleepingcomputer.com)
+- [HMRC failed to tell 8.5m taxpayers that hackers stole their data](https://www.theguardian.com/politics/2026/dec/22/hmrc-taxpayers-hack-stole-data-tax-office) (theguardian.com)
+- [Hack involving Queensland Health affects 30,000 people as cyber-attacks in Australia surge 70&#37; in a year](https://www.theguardian.com/technology/2026/dec/22/australia-cyber-attacks-national-cabinet-protect-yourself-online-albanese-warns) (theguardian.com)
 
 Base rates for tech and security shocks are not published yet.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-21 20:03 UTC, covering the previous 36 hours.
+Fetched 2026-12-22 14:27 UTC, covering the previous 36 hours.
 
-- [Netanyahu says Israel must strike Iran ‘with or without the US’](https://www.aljazeera.com/video/newsfeed/2026/12/21/netanyahu-says-israel-must-strike-iran-with-or-without-the?traffic_source=rss) (aljazeera.com)
-- [Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue](https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html) (cnbc.com)
-- [At least three killed after Israel shells UNRWA building in Gaza](https://www.aljazeera.com/news/2026/12/21/at-least-three-killed-after-israel-shells-unrwa-building-in-gaza?traffic_source=rss) (aljazeera.com)
-- [French FM enters Gaza, calls on Israel to lift blockade](https://www.aljazeera.com/news/2026/12/21/door-to-gaza-is-open-french-fm-calls-on-israel-to-lift-blockade?traffic_source=rss) (aljazeera.com)
-- [Middle East oil pipeline expansions will reduce dependence on Strait of Hormuz in 2027](https://www.cnbc.com/2026/12/20/middle-east-oil-pipelines-will-reduce-dependence-on-hormuz-in-2027.html) (cnbc.com)
+- [Israeli drone strike kills three in central Gaza](https://www.aljazeera.com/news/2026/12/22/drone-strike-kills-three-in-central-gaza?traffic_source=rss) (aljazeera.com)
+- [Tehran vows ‘painful revenge’ after US strike kills three Iranians inside Iraq](https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq) (theguardian.com)
+- [Deadly Israeli attacks on Gaza surge as Eisenkot set to meet Trump in US](https://www.aljazeera.com/news/2026/12/22/deadly-israeli-attacks-on-gaza-surge-as-eisenkot-set-to-meet-trump-in-us?traffic_source=rss) (aljazeera.com)
+- [Iran blames US for deadly drone strike in Iraq](https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
+- [Israeli forces besiege Balata camp, arrest dozens in West Bank raids](https://www.aljazeera.com/news/2026/12/22/israeli-forces-besiege-balata-camp-arrest-dozens-in-west-bank-raids?traffic_source=rss) (aljazeera.com)
+- [Bodies of Iranians killed in drone strike arrive in Iran](https://www.aljazeera.com/video/newsfeed/2026/12/22/bodies-of-iranians-killed-in-drone-strike-arrive-in-iran?traffic_source=rss) (aljazeera.com)
+- [Iran blames US for Iraq strike that killed three Iranians and an Iraqi](https://www.aljazeera.com/news/2026/12/22/iran-blames-us-for-iraq-strike-that-kills-three-iranians-and-an-iraqi?traffic_source=rss) (aljazeera.com)
+- [Iran to refer UAE to UN Security Council over official’s claim on strikes](https://www.aljazeera.com/news/2026/12/22/iran-to-refer-uae-to-un-security-council-over-officials-claim-on-strikes?traffic_source=rss) (aljazeera.com)
 
 Headlines from the same day are context. They do not prove why a price moved.
