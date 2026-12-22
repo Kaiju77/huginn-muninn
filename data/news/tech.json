@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-21T20:03:16+00:00",
+ "fetched_at": "2026-12-22T14:27:58+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -7,17 +7,38 @@
  },
  "articles": [
   {
-   "title": "Eurostar hit by cyber-attack that may have stolen customer travel details",
-   "url": "https://www.theguardian.com/business/2026/dec/21/eurostar-cyber-attack-customer-travel-details-rail-renfe",
-   "domain": "theguardian.com",
-   "seendate": "20261221T083135Z",
+   "title": "Major Xbox outage stops some gamers from logging in and playing games",
+   "url": "https://www.bbc.co.uk/news/articles/cqvggl7ee3j3o?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261222T142221Z",
    "sourcecountry": ""
   },
   {
-   "title": "What is Yotpo? The third-party company in every cyber-attack email notice",
+   "title": "HMRC denies 'covering up' hack stealing 8.5 million people's data",
+   "url": "https://www.bbc.co.uk/news/articles/cjlyy6wxwpkxo?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261222T101207Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Hack involving Queensland Health affects 30,000 people as cyber-attacks in Australia surge 70% in a year",
+   "url": "https://www.theguardian.com/technology/2026/dec/22/australia-cyber-attacks-national-cabinet-protect-yourself-online-albanese-warns",
+   "domain": "theguardian.com",
+   "seendate": "20261222T071212Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "HMRC failed to tell 8.5m taxpayers that hackers stole their data",
+   "url": "https://www.theguardian.com/politics/2026/dec/22/hmrc-taxpayers-hack-stole-data-tax-office",
+   "domain": "theguardian.com",
+   "seendate": "20261222T083526Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "What is Yotpo? The third-party company in so many cyber-attack email notices",
    "url": "https://www.theguardian.com/technology/2026/dec/22/yotpo-cyber-attack-email-notice-online-shopping",
    "domain": "theguardian.com",
-   "seendate": "20261221T140038Z",
+   "seendate": "20261222T033908Z",
    "sourcecountry": ""
   },
   {
@@ -35,10 +56,24 @@
    "sourcecountry": ""
   },
   {
-   "title": "Australia’s summer of cyber-attacks: why there may be no end in sight for the hackpocalypse | Josh Taylor",
-   "url": "https://www.theguardian.com/technology/2026/dec/20/australias-summer-of-cyber-attacks-why-there-may-be-no-end-in-sight-for-the-hackpocalypse",
-   "domain": "theguardian.com",
-   "seendate": "20261220T022723Z",
+   "title": "Suspected cyberattack disrupts major Russian pharmacy chains",
+   "url": "https://therecord.media/russia-pharmacies-cyberattack-outage",
+   "domain": "therecord.media",
+   "seendate": "20261222T141500Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "AI agents used in hacking campaign targeting US, European defense industries",
+   "url": "https://therecord.media/ai-agents-in-hacking-campaign-targeting-defense-companies",
+   "domain": "therecord.media",
+   "seendate": "20261222T121900Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "British tax agency rejects hack ‘cover-up’ claims after 8.5 million people’s data stolen",
+   "url": "https://therecord.media/hmrc-denies-cover-up-amid-breach-criticism",
+   "domain": "therecord.media",
+   "seendate": "20261222T115500Z",
    "sourcecountry": ""
   },
   {
@@ -49,17 +84,31 @@
    "sourcecountry": ""
   },
   {
-   "title": "Hackers target Libyan state-owned telecom provider, disrupting government services",
-   "url": "https://therecord.media/libya-telecommunications-ltt-cyberattack-websites-disrupted",
-   "domain": "therecord.media",
-   "seendate": "20261221T150000Z",
+   "title": "Ivanti shuts down ITSM cloud services after AI-driven cyberattack",
+   "url": "https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261222T111131Z",
    "sourcecountry": ""
   },
   {
-   "title": "Rail operator Eurostar discloses data breach involving third-party software provider",
-   "url": "https://therecord.media/eurostar-cyberattack-europe-trains",
-   "domain": "therecord.media",
-   "seendate": "20261221T131500Z",
+   "title": "Apple patches MobileBackup zero-day flaw exploited in attacks",
+   "url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261222T100505Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "US charges ShinyHunters members with operating BreachForums hacker forum",
+   "url": "https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261222T090111Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Yazio data breach exposes personal data of 26.5 million users",
+   "url": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261221T230016Z",
    "sourcecountry": ""
   },
   {

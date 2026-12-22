@@ -1,44 +1,261 @@
 {
- "fetched_at": "2026-12-21T20:03:16+00:00",
+ "fetched_at": "2026-12-22T14:27:58+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
-  "gdelt": "failed",
+  "gdelt": "ok",
   "feeds": 15
  },
  "articles": [
   {
-   "title": "Netanyahu says Israel must strike Iran ‘with or without the US’",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/21/netanyahu-says-israel-must-strike-iran-with-or-without-the?traffic_source=rss",
+   "title": "Our favorite shows of 2026 - Criticism",
+   "url": "https://www.e-flux.com/criticism/6782511/our-favorite-shows-of-2026",
+   "domain": "e-flux.com",
+   "seendate": "20261222T063000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Oil Prices Slip as Saudi Crude Exports Hit an Eight - Month High",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Slip-as-Saudi-Crude-Exports-Hit-an-Eight-Month-High.html",
+   "domain": "oilprice.com",
+   "seendate": "20261222T063000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "From Iran war to Trump - Xi - Putin talks : How geopolitics shaped 2026 globally",
+   "url": "https://www.business-standard.com/world-news/from-iran-war-to-trump-xi-putin-talks-how-geopolitics-shaped-2026-globally-126122200050_1.html",
+   "domain": "business-standard.com",
+   "seendate": "20261222T063000Z",
+   "sourcecountry": "India"
+  },
+  {
+   "title": "Vote : What was Utah top storyline in 2026 ? ",
+   "url": "https://www.ksl.com:443/article/51653150/vote-what-was-utahs-top-storyline-in-2026",
+   "domain": "ksl.com",
+   "seendate": "20261222T040000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Iran claims strike on US air defence system at Kuwait Ali Al Salem air base",
+   "url": "https://www.moneycontrol.com/world/iran-claims-strike-on-us-air-defence-system-at-kuwait-s-ali-al-salem-air-base-watch-article-14108815.html",
+   "domain": "moneycontrol.com",
+   "seendate": "20261222T040000Z",
+   "sourcecountry": "India"
+  },
+  {
+   "title": "GIFT Nifty gains , signals mildly positive start for Sensex , Nifty ; Asian markets fall , Brent above $90",
+   "url": "https://www.moneycontrol.com/news/business/markets/gift-nifty-gains-signals-mildly-positive-start-for-sensex-nifty-asian-markets-fall-brent-above-90-14108832.html",
+   "domain": "moneycontrol.com",
+   "seendate": "20261222T040000Z",
+   "sourcecountry": "India"
+  },
+  {
+   "title": "US approves possible sale to Saudi of ballistic missile warning , satellite communications system",
+   "url": "https://whbl.com/2026/12/21/us-approves-possible-sale-to-saudi-of-ballistic-missile-warning-satellite-communications-system/",
+   "domain": "whbl.com",
+   "seendate": "20261222T040000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Iran Presses UAE Over Ex - Commander Air Raid Claims",
+   "url": "https://www.eurasiareview.com/22122026-iran-presses-uae-over-ex-commanders-air-raid-claims/",
+   "domain": "eurasiareview.com",
+   "seendate": "20261222T040000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Iran claims missile and drone attack on US base in Kuwait as sirens sound",
+   "url": "https://www.foxnews.com/world/iran-claims-missile-drone-barrage-targeting-us-air-base-patriot-defenses-kuwait",
+   "domain": "foxnews.com",
+   "seendate": "20261222T011500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Rubio Says US Is Not Closer to Ending Iran War as Strait of Hormuz Tanker Attacks Continue",
+   "url": "https://www.military.com/rubio-says-us-is-not-closer-to-ending-iran-war-as-strait-of-hormuz-tanker-attacks-continue",
+   "domain": "military.com",
+   "seendate": "20261222T011500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Analysis : 7 Times Ukraine Shattered Putin Narrative in 2026",
+   "url": "https://www.kyivpost.com/analysis/93605",
+   "domain": "kyivpost.com",
+   "seendate": "20261222T011500Z",
+   "sourcecountry": "Ukraine"
+  },
+  {
+   "title": "Oil steadies with vessel attacks , Trump - Eisenkot meeting in focus",
+   "url": "https://www.businesstimes.com.sg/companies-markets/energy-commodities/oil-steadies-vessel-attacks-trump-eisenkot-meeting-focus",
+   "domain": "businesstimes.com.sg",
+   "seendate": "20261222T011500Z",
+   "sourcecountry": "Singapore"
+  },
+  {
+   "title": "Iran gas shortage forces third nationwide shutdown of offices and schools",
+   "url": "https://www.foxnews.com/world/iran-orders-third-nationwide-shutdown-energy-shortages-gas-crisis-spark-blackouts",
+   "domain": "foxnews.com",
+   "seendate": "20261222T011500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Big Oil Resists Spending Spree Despite Record 2026 Windfall",
+   "url": "https://oilprice.com/Energy/Crude-Oil/Big-Oil-Resists-Spending-Spree-Despite-Record-2026-Windfall.html",
+   "domain": "oilprice.com",
+   "seendate": "20261222T011500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Saudi Arabia Overtakes Russia as China Top Oil Supplier in November",
+   "url": "https://oilprice.com/Energy/Crude-Oil/Saudi-Arabia-Overtakes-Russia-as-Chinas-Top-Oil-Supplier-in-November.html",
+   "domain": "oilprice.com",
+   "seendate": "20261222T011500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "GasBuddy : Gas prices continue to fall in Wyoming , across the country",
+   "url": "http://www.wyomingnews.com/news/local_news/gasbuddy-gas-prices-continue-to-fall-in-wyoming-across-the-country/article_17804d84-18b2-4363-b099-67ed7327ca8e.html",
+   "domain": "wyomingnews.com",
+   "seendate": "20261222T011500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Houthi Strike Kills One Worker at Saudi Port of Jazan",
+   "url": "https://maritime-executive.com/article/houthi-strike-kills-one-worker-at-saudi-port-of-jazan",
+   "domain": "maritime-executive.com",
+   "seendate": "20261221T233000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Iran economic crisis could risk renewed military confrontation expert warns",
+   "url": "http://www.jpost.com/middle-east/iran-news/article-918926",
+   "domain": "jpost.com",
+   "seendate": "20261221T233000Z",
+   "sourcecountry": "Israel"
+  },
+  {
+   "title": "US stocks tick higher as Wall Street heads for a 4th straight gain",
+   "url": "https://www.kvoa.com/news/national/us-stocks-tick-higher-as-wall-street-heads-for-a-4th-straight-gain/article_879b9bc9-4c09-58aa-8f11-9398fd9c9308.html",
+   "domain": "kvoa.com",
+   "seendate": "20261221T233000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Analysis of Iranian Import of Gold ; A Follow - up to the New York Times | ISIS Reports | Institute For Science And International Security",
+   "url": "https://isis-online.org/isis-reports/analysis-of-iranian-import-of-gold-a-follow-up-to-the-new-york-times",
+   "domain": "isis-online.org",
+   "seendate": "20261221T233000Z",
+   "sourcecountry": "Iran"
+  },
+  {
+   "title": "So , When Does the Smart Prediction - Market Money Think We Invade Cuba ? ",
+   "url": "https://www.jezebel.com/us-cuba-invasion-prediction-markets-miguel-diaz-canel-threats-trump-rubio-soldier-convicted-polymarket-venezuela",
+   "domain": "jezebel.com",
+   "seendate": "20261221T233000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Kuwait responds to hostile drone , missile threats as sirens sound nationwide",
+   "url": "http://www.jpost.com/middle-east/iran-news/article-918937",
+   "domain": "jpost.com",
+   "seendate": "20261221T233000Z",
+   "sourcecountry": "Israel"
+  },
+  {
+   "title": "Recap 2026 : Gulf war nearly triples LNG bunker prices before late - year retreat | Hellenic Shipping News Worldwide",
+   "url": "https://www.hellenicshippingnews.com/recap-2026-gulf-war-nearly-triples-lng-bunker-prices-before-late-year-retreat/",
+   "domain": "hellenicshippingnews.com",
+   "seendate": "20261221T231500Z",
+   "sourcecountry": "China"
+  },
+  {
+   "title": "Strait of Hormuz disruptions leave developing economies facing higher costs and slower growth in 2027",
+   "url": "https://www.hellenicshippingnews.com/strait-of-hormuz-disruptions-leave-developing-economies-facing-higher-costs-and-slower-growth-in-2027/",
+   "domain": "hellenicshippingnews.com",
+   "seendate": "20261221T231500Z",
+   "sourcecountry": "China"
+  },
+  {
+   "title": "Hyundai Samho orders compressors for LNG trio | Hellenic Shipping News Worldwide",
+   "url": "https://www.hellenicshippingnews.com/hyundai-samho-orders-compressors-for-lng-trio/",
+   "domain": "hellenicshippingnews.com",
+   "seendate": "20261221T231500Z",
+   "sourcecountry": "China"
+  },
+  {
+   "title": "Two vessels struck , set ablaze in Hormuz",
+   "url": "https://www.surinametimes.com/artikel/two-vessels-struck-set-ablaze-in-hormuz",
+   "domain": "surinametimes.com",
+   "seendate": "20261221T231500Z",
+   "sourcecountry": "Suriname"
+  },
+  {
+   "title": "Barclays doubts the 2027 oil glut and sees upside risk to its $88 Brent forecast",
+   "url": "https://investinglive.com/commodities/barclays-doubts-the-2027-oil-glut-and-sees-upside-risk-to-its-88-brent-forecast/",
+   "domain": "investinglive.com",
+   "seendate": "20261221T231500Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Iran blames US for deadly drone strike in Iraq",
+   "url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261222T124713Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Tehran vows ‘painful revenge’ after US strike kills three Iranians inside Iraq",
+   "url": "https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq",
+   "domain": "theguardian.com",
+   "seendate": "20261222T132725Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Israeli drone strike kills three in central Gaza",
+   "url": "https://www.aljazeera.com/news/2026/12/22/drone-strike-kills-three-in-central-gaza?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261221T160803Z",
+   "seendate": "20261222T133601Z",
    "sourcecountry": ""
   },
   {
-   "title": "At least three killed after Israel shells UNRWA building in Gaza",
-   "url": "https://www.aljazeera.com/news/2026/12/21/at-least-three-killed-after-israel-shells-unrwa-building-in-gaza?traffic_source=rss",
+   "title": "Deadly Israeli attacks on Gaza surge as Eisenkot set to meet Trump in US",
+   "url": "https://www.aljazeera.com/news/2026/12/22/deadly-israeli-attacks-on-gaza-surge-as-eisenkot-set-to-meet-trump-in-us?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261221T160121Z",
+   "seendate": "20261222T130055Z",
    "sourcecountry": ""
   },
   {
-   "title": "French FM enters Gaza, calls on Israel to lift blockade",
-   "url": "https://www.aljazeera.com/news/2026/12/21/door-to-gaza-is-open-french-fm-calls-on-israel-to-lift-blockade?traffic_source=rss",
+   "title": "Israeli forces besiege Balata camp, arrest dozens in West Bank raids",
+   "url": "https://www.aljazeera.com/news/2026/12/22/israeli-forces-besiege-balata-camp-arrest-dozens-in-west-bank-raids?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261221T121228Z",
+   "seendate": "20261222T121237Z",
    "sourcecountry": ""
   },
   {
-   "title": "Middle East oil pipeline expansions will reduce dependence on Strait of Hormuz in 2027",
-   "url": "https://www.cnbc.com/2026/12/20/middle-east-oil-pipelines-will-reduce-dependence-on-hormuz-in-2027.html",
-   "domain": "cnbc.com",
-   "seendate": "20261220T123347Z",
+   "title": "Bodies of Iranians killed in drone strike arrive in Iran",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/bodies-of-iranians-killed-in-drone-strike-arrive-in-iran?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261222T121233Z",
    "sourcecountry": ""
   },
   {
-   "title": "Rubio confirms U.S. is not close to resolving Iran war as attacks in Hormuz continue",
-   "url": "https://www.cnbc.com/2026/12/21/us-iran-war-trump-hormuz-rubio.html",
-   "domain": "cnbc.com",
-   "seendate": "20261221T160238Z",
+   "title": "Iran blames US for Iraq strike that killed three Iranians and an Iraqi",
+   "url": "https://www.aljazeera.com/news/2026/12/22/iran-blames-us-for-iraq-strike-that-kills-three-iranians-and-an-iraqi?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261222T105411Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Iran to refer UAE to UN Security Council over official’s claim on strikes",
+   "url": "https://www.aljazeera.com/news/2026/12/22/iran-to-refer-uae-to-un-security-council-over-officials-claim-on-strikes?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261222T101830Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Saudi-led coalition strikes Houthi targets as UN warns of Taiz famine",
+   "url": "https://www.aljazeera.com/news/2026/12/22/saudi-led-coalition-strikes-houthi-targets-as-un-warns-of-taiz-famine?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261222T090735Z",
    "sourcecountry": ""
   }
  ]

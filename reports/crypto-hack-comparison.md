@@ -40,8 +40,8 @@ Unmatched episodes
 
 Bitcoin share higher after entry (after news)
 
-- 5 days: 50% (n=32, 95% CI 34-66%, range -28.3% to +33.2%), normal periods 53% (n=795)
-- 20 days: 50% (n=32, 95% CI 34-66%, range -35.5% to +82.9%), normal periods 57% (n=198)
+- 5 days: 50% (n=32, 95% CI 34-66%, range -28.3% to +33.2%), normal periods 53% (n=796)
+- 20 days: 50% (n=32, 95% CI 34-66%, range -35.5% to +82.9%), normal periods 57% (n=199)
 
 ## Hand list
 
