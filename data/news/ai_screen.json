@@ -5,33 +5,9 @@
  "headlines": 31,
  "candidates": [
   {
-   "candidate_id": "c-20261222-hormuz-gulf",
-   "date_public": "2026-12-22",
-   "title": "Vessel attacks in Strait of Hormuz disrupt shipping",
-   "region": "hormuz-gulf",
-   "episode_hint": "2026-hormuz-gulf-1112",
-   "source_url": "https://www.surinametimes.com/artikel/two-vessels-struck-set-ablaze-in-hormuz",
-   "n_sites": 3,
-   "status": "pending",
-   "urls": "https://www.hellenicshippingnews.com/strait-of-hormuz-disruptions-leave-developing-economies-facing-higher-costs-and-slower-growth-in-2027/|https://www.military.com/rubio-says-us-is-not-closer-to-ending-iran-war-as-strait-of-hormuz-tanker-attacks-continue|https://www.surinametimes.com/artikel/two-vessels-struck-set-ablaze-in-hormuz",
-   "event_type": "attack"
-  },
-  {
-   "candidate_id": "c-20261222-iraq",
-   "date_public": "2026-12-22",
-   "title": "US drone strike in Iraq kills Iranian nationals",
-   "region": "iraq",
-   "episode_hint": "",
-   "source_url": "https://www.aljazeera.com/news/2026/12/22/iran-blames-us-for-iraq-strike-that-kills-three-iranians-and-an-iraqi?traffic_source=rss",
-   "n_sites": 3,
-   "status": "pending",
-   "urls": "https://www.aljazeera.com/news/2026/12/22/iran-blames-us-for-iraq-strike-that-kills-three-iranians-and-an-iraqi?traffic_source=rss|https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss|https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq",
-   "event_type": "airstrike"
-  },
-  {
    "candidate_id": "c-20261222-qatar-uae-kuwait",
    "date_public": "2026-12-22",
-   "title": "Iranian missile and drone attack on US base in Kuwait",
+   "title": "Iran claims missile and drone attack on US base in Kuwait",
    "region": "qatar-uae-kuwait",
    "episode_hint": "",
    "source_url": "http://www.jpost.com/middle-east/iran-news/article-918937",
@@ -42,7 +18,7 @@
   }
  ],
  "notes": [],
- "rejected": 4,
- "error": "",
+ "rejected": 8,
+ "error": "openai/gpt-oss-120b: JSONDecodeError: Expecting ',' delimiter: line 58 column 6 (char 1609) '{   \"events\": [     {       \"title\": \"Iran missile/drone attack on US base in Kuwait\",       \"region\": \"qatar-uae-kuwait\",       \"event_type\": \"attack\",       \"'",
  "provider": "groq"
 }

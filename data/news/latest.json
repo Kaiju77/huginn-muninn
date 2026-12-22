@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-22T14:27:58+00:00",
+ "fetched_at": "2026-12-22T17:43:34+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
   "gdelt": "ok",
@@ -196,6 +196,13 @@
    "sourcecountry": ""
   },
   {
+   "title": "Houthis and Yemen government trade blame after strike kills 17",
+   "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261222T171151Z",
+   "sourcecountry": ""
+  },
+  {
    "title": "Iran blames US for deadly drone strike in Iraq",
    "url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss",
    "domain": "bbc.co.uk",
@@ -207,6 +214,20 @@
    "url": "https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq",
    "domain": "theguardian.com",
    "seendate": "20261222T132725Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Israeli attacks kill five Palestinians across Gaza",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/israeli-attacks-kill-five-palestinians-across-gaza?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261222T171514Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Mystery drone attack kills one Iraqi and three Iranians: What do we know?",
+   "url": "https://www.aljazeera.com/news/2026/12/22/mystery-drone-attack-kills-one-iraqi-and-three-iranians-what-do-we-know?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261222T163518Z",
    "sourcecountry": ""
   },
   {
@@ -235,27 +256,6 @@
    "url": "https://www.aljazeera.com/video/newsfeed/2026/12/22/bodies-of-iranians-killed-in-drone-strike-arrive-in-iran?traffic_source=rss",
    "domain": "aljazeera.com",
    "seendate": "20261222T121233Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Iran blames US for Iraq strike that killed three Iranians and an Iraqi",
-   "url": "https://www.aljazeera.com/news/2026/12/22/iran-blames-us-for-iraq-strike-that-kills-three-iranians-and-an-iraqi?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261222T105411Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Iran to refer UAE to UN Security Council over official’s claim on strikes",
-   "url": "https://www.aljazeera.com/news/2026/12/22/iran-to-refer-uae-to-un-security-council-over-officials-claim-on-strikes?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261222T101830Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Saudi-led coalition strikes Houthi targets as UN warns of Taiz famine",
-   "url": "https://www.aljazeera.com/news/2026/12/22/saudi-led-coalition-strikes-houthi-targets-as-un-warns-of-taiz-famine?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261222T090735Z",
    "sourcecountry": ""
   }
  ]

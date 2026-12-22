@@ -1,18 +1,11 @@
 {
- "fetched_at": "2026-12-22T14:27:58+00:00",
+ "fetched_at": "2026-12-22T17:43:34+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
   "feeds": 15
  },
  "articles": [
-  {
-   "title": "Major Xbox outage stops some gamers from logging in and playing games",
-   "url": "https://www.bbc.co.uk/news/articles/cqvggl7ee3j3o?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261222T142221Z",
-   "sourcecountry": ""
-  },
   {
    "title": "HMRC denies 'covering up' hack stealing 8.5 million people's data",
    "url": "https://www.bbc.co.uk/news/articles/cjlyy6wxwpkxo?at_medium=RSS&at_campaign=rss",
@@ -56,6 +49,20 @@
    "sourcecountry": ""
   },
   {
+   "title": "Major Xbox outage resolved after gamers were unable to log in and play games",
+   "url": "https://www.bbc.co.uk/news/articles/cqvggl7ee3j3o?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261222T172129Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "USPS says it contained cyberattack after finding suspicious activity on servers",
+   "url": "https://therecord.media/usps-contained-cyberattack-after-suspicious-activity",
+   "domain": "therecord.media",
+   "seendate": "20261222T153000Z",
+   "sourcecountry": ""
+  },
+  {
    "title": "Suspected cyberattack disrupts major Russian pharmacy chains",
    "url": "https://therecord.media/russia-pharmacies-cyberattack-outage",
    "domain": "therecord.media",
@@ -77,10 +84,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "Quest Diagnostics says data stolen in cyberattack affects more than 2.4 million people",
-   "url": "https://therecord.media/quest-cyberattack-data-sec",
-   "domain": "therecord.media",
-   "seendate": "20261221T161500Z",
+   "title": "USPS confirms cyberattack after 'The Cabal' claims data theft",
+   "url": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261222T153647Z",
    "sourcecountry": ""
   },
   {
@@ -144,13 +151,6 @@
    "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
    "domain": "bleepingcomputer.com",
    "seendate": "20261221T035354Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Hacker sentenced for Russian-backed attacks on U.S. energy sector",
-   "url": "https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261220T152644Z",
    "sourcecountry": ""
   }
  ]
