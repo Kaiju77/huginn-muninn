@@ -17,7 +17,7 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 - PLAN 5c (radar at the top of the brief, colour-coded) and item 8 (local-only My holdings page reading `data/radar.json`) are built and reviewed (rounds 25-27), 19 December; 656 tests; cards simplified after Kai saw them, `e2e/holdings_check.py` passes. Streamlit and Playwright's headless browser are now installed on this PC.
 - PLAN item 9 (private hosted app) is built and reviewed (round 28), 20 December; 666 tests. The private repo `Kaiju77/huginn-muninn-private` holds the starter and Kai's holdings file; Kai deploys it on Streamlit Community Cloud himself (sign-up, OAuth), then checks in a private window that it asks for sign-in.
 - PLAN item 10 (professional look for My holdings, light and dark) is built and reviewed (round 29), 22 December; 675 tests. The private repo holds copies of the starter, `requirements.txt` and `.streamlit/config.toml`. Kai has deployed the app and confirmed that a private window asks for sign-in (22 December). Holdings are entered in the private repo (23 December). Left: Kai looks at the page on the phone.
-- PLAN item 11 (long-term savings page) is designed, 23 December. Next: Kai's OK on the design and on fetching from `mba.tuck.dartmouth.edu` (no redistribution of its data), then build 11a and 11b.
+- PLAN item 11 (long-term savings page) is built and reviewed (round 30), 23 December; 697 tests. The app fetches its history itself (cache in `data/private/savings/`, or a temporary folder when hosted). Next: Kai looks at it on the phone.
 - The last manual daily run restored oil and stock prices. GDELT often returns HTTP 429. PLAN item 4 adds nine public news feeds as a second source.
 
 ## Next

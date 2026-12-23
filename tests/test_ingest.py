@@ -111,6 +111,7 @@ class ClientContractTest(unittest.TestCase):
                 'data.norges-bank.no',
                 'data-api.ecb.europa.eu',
                 'data.ssb.no',
+                'mba.tuck.dartmouth.edu',
                 'data.sec.gov',
                 'www.sec.gov',
                 'api.tiingo.com',

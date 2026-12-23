@@ -7,6 +7,7 @@
 import json
 import os
 import sys
+from html import escape
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -17,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.huginn_muninn import ceo_exit, holdings, holdings_view as view, report  # noqa: E402
+from src.huginn_muninn import ceo_exit, holdings, holdings_view as view, report, savings, savings_data  # noqa: E402
 from src.huginn_muninn.assets import ALL_ASSETS  # noqa: E402
 from src.huginn_muninn.mdsafe import md  # noqa: E402
 from src.huginn_muninn.catalog import first_per_episode, load_catalog  # noqa: E402
@@ -168,17 +169,179 @@ def show_holdings():
     st.caption('History after similar events, not advice. You decide.')
 
 
+def savings_nok(amount):
+    return view.nok(round(amount)).removeprefix('NOK ').replace(',', '\u00a0') + ' kr'
+
+
+def savings_month(month):
+    return date.fromisoformat(month + '-01').strftime('%B %Y')
+
+
+def savings_length(months):
+    years, rest = divmod(months, 12)
+    parts = [f'{n} {word}' + ('' if n == 1 else 's') for n, word in ((years, 'year'), (rest, 'month')) if n]
+    return ' and '.join(parts)
+
+
+class SavingsUnavailable(Exception):
+    pass
+
+
+@st.cache_data(ttl=3600)
+def load_savings():
+    loaded = savings_data.load()
+    if loaded.series is None:
+        raise SavingsUnavailable(loaded)
+    return loaded
+
+
+def savings_chart(result):
+    points = [{'Years': point.month / 12, 'Paid in': point.paid_in,
+               'Worst': point.worst, 'Middle': point.middle, 'Best': point.best,
+               'Band': 'Worst to best'} for point in result.path]
+    colour = {'field': 'Series', 'type': 'nominal', 'title': None,
+              'scale': {'domain': ['Paid in', 'Middle', 'Worst to best'],
+                        'range': ['#8b95a5', '#3f85e0', '#9575cd']},
+              'legend': {'orient': 'top', 'direction': 'horizontal', 'symbolOpacity': 1}}
+    y_axis = {'type': 'quantitative', 'title': "Today's kroner", 'scale': {'zero': True},
+              'axis': {'format': '~s', 'title': None}}
+    tooltip = [{'field': 'Years', 'type': 'quantitative', 'format': '.2f'}] + [
+        {'field': label, 'type': 'quantitative', 'format': ',.0f'}
+        for label in ('Paid in', 'Worst', 'Middle', 'Best')]
+    spec = {'data': {'values': points}, 'height': 340,
+            'encoding': {'x': {'field': 'Years', 'type': 'quantitative', 'title': 'Years',
+                               'axis': {'format': 'd', 'tickMinStep': 1}},
+                         'tooltip': tooltip},
+            'layer': [
+                {'transform': [{'calculate': 'datum.Band', 'as': 'Series'}],
+                 'mark': {'type': 'area', 'opacity': 0.25},
+                 'encoding': {'y': dict(y_axis, field='Worst'), 'y2': {'field': 'Best'}, 'color': colour}},
+                {'transform': [{'calculate': '"Middle"', 'as': 'Series'}],
+                 'mark': {'type': 'line', 'strokeWidth': 2},
+                 'encoding': {'y': dict(y_axis, field='Middle'), 'color': colour}},
+                {'transform': [{'calculate': '"Paid in"', 'as': 'Series'}],
+                 'mark': {'type': 'line', 'strokeDash': [5, 4], 'strokeWidth': 2},
+                 'encoding': {'y': dict(y_axis, field='Paid in'), 'color': colour}}]}
+    st.caption("Value in today's kroner, year by year")
+    st.vega_lite_chart(spec=spec, theme='streamlit', width='stretch')
+
+
+def savings_comparison(rows):
+    headers = ('Global shares', 'Worst start', 'Middle start', 'Best start', 'Deepest fall')
+    body = ''
+    for row in rows:
+        label = f'{row.share:.0%}' if row.share else '0% (safe interest only)'
+        amounts = [savings_nok(outcome.final).removesuffix(' kr')
+                   for outcome in (row.worst, row.middle, row.best)]
+        body += (f'<tr><th scope="row">{escape(label)}</th>'
+                 + ''.join(f'<td>{escape(amount)}<span class="unit"> kr</span></td>' for amount in amounts)
+                 + f'<td>{row.fall.depth:.0%}</td></tr>')
+    st.html('''<style>
+.savings-scroll{overflow-x:auto}
+.savings-table{font-variant-numeric:tabular-nums}
+.savings-table tbody th{font-size:inherit;color:inherit}
+.savings-table td,.savings-table th{padding:.5rem .25rem;white-space:normal!important;text-align:left!important}
+@media(max-width:600px){
+.savings-table{font-size:.8rem}
+.savings-table td,.savings-table th{padding:.5rem .1rem;overflow-wrap:normal}
+.savings-table .unit{display:none}
+}
+</style>''' + '<div class="savings-scroll"><table class="hm-table savings-table"><thead><tr>'
+            + ''.join(f'<th scope="col">{header}</th>' for header in headers) + '</tr></thead><tbody>' + body
+            + '</tbody></table></div>')
+
+
+def show_savings():
+    st.html(view.style())
+    st.title('Long-term savings')
+    first, second = st.columns(2)
+    with first:
+        start = float(st.number_input('Amount already saved (kr)', min_value=0, max_value=1_000_000_000,
+                                      value=0, step=1000))
+    with second:
+        monthly = float(st.number_input('Amount per month (kr)', min_value=0, max_value=10_000_000,
+                                        value=1000, step=100))
+    first, second = st.columns(2)
+    with first:
+        years = st.slider('Years', 3, 20, 10)
+    with second:
+        share = st.slider('Global shares (%), the rest in safe interest', 0, 100, 80, step=10) / 100
+    fee = st.number_input('Yearly fee on shares (%)', min_value=0.0, max_value=5.0,
+                          value=0.3, step=0.1) / 100
+    if start == monthly == 0:
+        st.info('Enter an amount already saved or a monthly payment to see your plan.')
+        return
+    try:
+        loaded = load_savings()
+    except SavingsUnavailable as error:
+        loaded = error.args[0]
+        for problem in loaded.problems:
+            st.warning(safe(problem))
+        st.info(safe(loaded.reason))
+        return
+    for problem in loaded.problems:
+        st.warning(safe(problem))
+    try:
+        result = savings.plan(loaded.series, start, monthly, years, share, fee)
+    except ValueError as error:
+        st.info(safe(str(error)))
+        return
+    st.write(f"You would have paid in {savings_nok(result.paid_in)}. In today's kroner it ended at:")
+    for column, label, outcome in zip(st.columns(3), ('Worst start', 'Middle start', 'Best start'),
+                                      (result.worst, result.middle, result.best)):
+        with column.container(border=True):
+            st.markdown(f'**{label}**')
+            st.html(f'<div class="hm-total savings-amount" style="font-size:1.65rem;overflow-wrap:anywhere">'
+                    f'{escape(savings_nok(outcome.final))}</div>')
+            st.caption(safe(f'{savings_month(outcome.start)} to {savings_month(outcome.end)}'))
+    savings_chart(result)
+    st.subheader('The hard part')
+    fall = savings.deepest_fall(loaded.series, share, fee)
+    if not fall.depth:
+        st.write('This mix had no fall from a peak in today\'s kroner.')
+    else:
+        recovery = (f'was back after {savings_length(fall.months)} ({savings_month(fall.recovery)})'
+                    if fall.recovery else 'has not yet recovered')
+        st.write(safe(f'This mix fell {fall.depth:.0%} from {savings_month(fall.peak)} to '
+                      f'{savings_month(fall.low)} in today\'s kroner and {recovery}.'))
+    st.subheader('Compare mixes')
+    savings_comparison(savings.compare(loaded.series, start, monthly, years, fee))
+    st.caption('Deepest fall is measured after price rises, so safe interest can fall too: '
+               'that happens when prices rise faster than the interest.')
+    st.write(f'History holds {result.separate} separate {years}-year period'
+             f'{"" if result.separate == 1 else "s"}; '
+             f'the {result.starts} start months overlap.')
+    if result.evidence is None:
+        st.caption('Too few separate periods for a probability.')
+    else:
+        evidence = result.evidence
+        st.write(f'{evidence.k} of {evidence.n} separate periods ended above what was paid in '
+                 f'({evidence.share:.0%}, 95% confidence interval {evidence.ci_low:.0%} to {evidence.ci_high:.0%}).')
+    st.caption('History since 1991, not a forecast. The future can be worse than the worst case here.')
+    st.subheader('Not covered')
+    st.write('Tax, bond funds (including high yield), emerging markets, your own fund\'s exact mix, and periods longer than 20 years.')
+    st.caption('Global shares means companies in developed countries, dividends included. '
+               'Safe interest uses Norges Bank\'s policy rate as a stand-in for a savings account. '
+               'Actual savings accounts can pay different rates. Payments are assumed to rise with prices.')
+    st.caption(safe(f'Data through {savings_month(loaded.last)}. Sources: Kenneth R. French data library, '
+                    'Norges Bank, Statistics Norway.'))
+
+
 st.set_page_config(page_title='Huginn & Muninn', layout='wide')
 st.sidebar.markdown('### Huginn & Muninn')
-CATEGORIES = ['Middle East conflicts', 'Sudden CEO exits (stocks)', 'My holdings']
+CATEGORIES = ['Middle East conflicts', 'Sudden CEO exits (stocks)', 'My holdings', 'Long-term savings']
 if HOSTED:
-    CATEGORIES = CATEGORIES[-1:] + CATEGORIES[:-1]
+    CATEGORIES = CATEGORIES[-2:] + CATEGORIES[:-2]
     if os.environ.get('HM_HOSTED_NOTE'):
         st.sidebar.warning(os.environ['HM_HOSTED_NOTE'])
 category = st.sidebar.radio('View', CATEGORIES)
 
 if category == 'My holdings':
     show_holdings()
+    st.stop()
+
+if category == 'Long-term savings':
+    show_savings()
     st.stop()
 
 if category.startswith('Sudden'):
