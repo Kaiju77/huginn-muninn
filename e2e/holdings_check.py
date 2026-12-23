@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from contextlib import contextmanager
 from datetime import date, timedelta
 from pathlib import Path
 from urllib.error import URLError
@@ -38,6 +39,28 @@ def wait_for_server(process, url):
         except (URLError, TimeoutError):
             time.sleep(0.25)
     raise RuntimeError('Streamlit did not become ready')
+
+
+@contextmanager
+def serve(env, log_path, script='app/streamlit_app.py'):
+    """A Streamlit server of the check's own; yields its address and stops it after."""
+    port = free_port()
+    url = f'http://127.0.0.1:{port}'
+    with log_path.open('w', encoding='utf-8') as log:
+        process = subprocess.Popen([sys.executable, '-m', 'streamlit', 'run', str(ROOT / script),
+                                    '--server.headless=true', '--server.address=127.0.0.1',
+                                    f'--server.port={port}', '--browser.gatherUsageStats=false'],
+                                   cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
+        try:
+            wait_for_server(process, url)
+            yield url
+        finally:
+            process.terminate()
+            try:
+                process.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait()
 
 
 def asset(kind, colour, line, rises=5, n=19, share=0.26, low=0.12, high=0.49, usual=0.5):
@@ -123,30 +146,14 @@ def main():
                         asset('banks', 'grey', '⚪ Bank historical reasoning', n=7)]}]}
         radar_file.write_text(json.dumps(radar_data), encoding='utf-8')
         env = dict(os.environ, HM_HOLDINGS_PATH=str(holdings_file), HM_RADAR_PATH=str(radar_file))
-        port = free_port()
-        url = f'http://127.0.0.1:{port}'
-        with (path / 'streamlit.log').open('w', encoding='utf-8') as log:
-            process = subprocess.Popen([sys.executable, '-m', 'streamlit', 'run',
-                                        str(ROOT / 'app/streamlit_app.py'), '--server.headless=true',
-                                        '--server.address=127.0.0.1', f'--server.port={port}',
-                                        '--browser.gatherUsageStats=false'], cwd=ROOT, env=env,
-                                       stdout=log, stderr=subprocess.STDOUT)
-            try:
-                wait_for_server(process, url)
-                with sync_playwright() as playwright:
-                    browser = playwright.chromium.launch(headless=True)
-                    try:
-                        context = browser.new_context()
-                        check_page(context.new_page(), url, radar_file, radar_data, holdings_file, rows)
-                    finally:
-                        browser.close()
-            finally:
-                process.terminate()
+        with serve(env, path / 'streamlit.log') as url:
+            with sync_playwright() as playwright:
+                browser = playwright.chromium.launch(headless=True)
                 try:
-                    process.wait(timeout=10)
-                except subprocess.TimeoutExpired:
-                    process.kill()
-                    process.wait()
+                    context = browser.new_context()
+                    check_page(context.new_page(), url, radar_file, radar_data, holdings_file, rows)
+                finally:
+                    browser.close()
     print('Holdings browser check passed.')
 
 

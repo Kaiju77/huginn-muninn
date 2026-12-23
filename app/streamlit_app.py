@@ -6,6 +6,7 @@
 
 import json
 import os
+import re
 import sys
 from html import escape
 from datetime import date, timedelta
@@ -18,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.huginn_muninn import ceo_exit, holdings, holdings_view as view, report, savings, savings_data  # noqa: E402
+from src.huginn_muninn import ceo_exit, goal, holdings, holdings_view as view, report, savings, savings_data  # noqa: E402
 from src.huginn_muninn.assets import ALL_ASSETS  # noqa: E402
 from src.huginn_muninn.mdsafe import md  # noqa: E402
 from src.huginn_muninn.catalog import first_per_episode, load_catalog  # noqa: E402
@@ -183,6 +184,14 @@ def savings_length(months):
     return ' and '.join(parts)
 
 
+STANDING = 'History since 1991, not a forecast. The future can be worse than the worst case here.'
+
+
+def sources(loaded):
+    return (f'Data through {savings_month(loaded.last)}. Sources: Kenneth R. French data library, '
+            'Norges Bank, Statistics Norway.')
+
+
 class SavingsUnavailable(Exception):
     pass
 
@@ -226,16 +235,13 @@ def savings_chart(result):
     st.vega_lite_chart(spec=spec, theme='streamlit', width='stretch')
 
 
-def savings_comparison(rows):
-    headers = ('Global shares', 'Worst start', 'Middle start', 'Best start', 'Deepest fall')
-    body = ''
-    for row in rows:
-        label = f'{row.share:.0%}' if row.share else '0% (safe interest only)'
-        amounts = [savings_nok(outcome.final).removesuffix(' kr')
-                   for outcome in (row.worst, row.middle, row.best)]
-        body += (f'<tr><th scope="row">{escape(label)}</th>'
-                 + ''.join(f'<td>{escape(amount)}<span class="unit"> kr</span></td>' for amount in amounts)
-                 + f'<td>{row.fall.depth:.0%}</td></tr>')
+def kroner(amount):
+    """An amount in a table cell; the unit is left out on a phone."""
+    return f'{escape(savings_nok(amount).removesuffix(" kr"))}<span class="unit"> kr</span>'
+
+
+def savings_table(headers, body, name=''):
+    """A table of amounts that stays side by side on a phone."""
     st.html('''<style>
 .savings-scroll{overflow-x:auto}
 .savings-table{font-variant-numeric:tabular-nums}
@@ -246,9 +252,47 @@ def savings_comparison(rows):
 .savings-table td,.savings-table th{padding:.5rem .1rem;overflow-wrap:normal}
 .savings-table .unit{display:none}
 }
-</style>''' + '<div class="savings-scroll"><table class="hm-table savings-table"><thead><tr>'
+</style>''' + f'<div class="savings-scroll"><table class="hm-table savings-table {name}"><thead><tr>'
             + ''.join(f'<th scope="col">{header}</th>' for header in headers) + '</tr></thead><tbody>' + body
             + '</tbody></table></div>')
+
+
+def start_cards(cards):
+    """Worst, middle and best start side by side: an amount and the lines under it."""
+    for column, label, (amount, *lines) in zip(st.columns(3), ('Worst start', 'Middle start', 'Best start'),
+                                               cards):
+        with column.container(border=True):
+            st.markdown(f'**{label}**')
+            st.html(f'<div class="hm-total savings-amount" style="font-size:1.65rem;overflow-wrap:anywhere">'
+                    f'{escape(amount)}</div>')
+            for line in lines:
+                # Escaping turns the fixed spaces inside amounts into ordinary ones; put them back.
+                st.caption(re.sub(r'(?<=\d) (?=\d{3}\b|kr\b)', '\u00a0', safe(line)))
+
+
+def savings_history():
+    """The history with its warnings, or None after saying what is missing."""
+    try:
+        loaded = load_savings()
+    except SavingsUnavailable as error:
+        loaded = error.args[0]
+    for problem in loaded.problems:
+        st.warning(safe(problem))
+    if loaded.series is None:
+        st.info(safe(loaded.reason))
+        return None
+    return loaded
+
+
+def savings_comparison(rows):
+    headers = ('Global shares', 'Worst start', 'Middle start', 'Best start', 'Deepest fall')
+    body = ''
+    for row in rows:
+        label = f'{row.share:.0%}' if row.share else '0% (safe interest only)'
+        body += (f'<tr><th scope="row">{escape(label)}</th>'
+                 + ''.join(f'<td>{kroner(outcome.final)}</td>' for outcome in (row.worst, row.middle, row.best))
+                 + f'<td>{row.fall.depth:.0%}</td></tr>')
+    savings_table(headers, body)
 
 
 def show_savings():
@@ -271,29 +315,18 @@ def show_savings():
     if start == monthly == 0:
         st.info('Enter an amount already saved or a monthly payment to see your plan.')
         return
-    try:
-        loaded = load_savings()
-    except SavingsUnavailable as error:
-        loaded = error.args[0]
-        for problem in loaded.problems:
-            st.warning(safe(problem))
-        st.info(safe(loaded.reason))
+    loaded = savings_history()
+    if loaded is None:
         return
-    for problem in loaded.problems:
-        st.warning(safe(problem))
     try:
         result = savings.plan(loaded.series, start, monthly, years, share, fee)
     except ValueError as error:
         st.info(safe(str(error)))
         return
     st.write(f"You would have paid in {savings_nok(result.paid_in)}. In today's kroner it ended at:")
-    for column, label, outcome in zip(st.columns(3), ('Worst start', 'Middle start', 'Best start'),
-                                      (result.worst, result.middle, result.best)):
-        with column.container(border=True):
-            st.markdown(f'**{label}**')
-            st.html(f'<div class="hm-total savings-amount" style="font-size:1.65rem;overflow-wrap:anywhere">'
-                    f'{escape(savings_nok(outcome.final))}</div>')
-            st.caption(safe(f'{savings_month(outcome.start)} to {savings_month(outcome.end)}'))
+    start_cards((savings_nok(outcome.final),
+                 f'{savings_month(outcome.start)} to {savings_month(outcome.end)}')
+                for outcome in (result.worst, result.middle, result.best))
     savings_chart(result)
     st.subheader('The hard part')
     fall = savings.deepest_fall(loaded.series, share, fee)
@@ -317,27 +350,214 @@ def show_savings():
         evidence = result.evidence
         st.write(f'{evidence.k} of {evidence.n} separate periods ended above what was paid in '
                  f'({evidence.share:.0%}, 95% confidence interval {evidence.ci_low:.0%} to {evidence.ci_high:.0%}).')
-    st.caption('History since 1991, not a forecast. The future can be worse than the worst case here.')
+    st.caption(STANDING)
     st.subheader('Not covered')
     st.write('Tax, bond funds (including high yield), emerging markets, your own fund\'s exact mix, and periods longer than 20 years.')
     st.caption('Global shares means companies in developed countries, dividends included. '
                'Safe interest uses Norges Bank\'s policy rate as a stand-in for a savings account. '
                'Actual savings accounts can pay different rates. Payments are assumed to rise with prices.')
-    st.caption(safe(f'Data through {savings_month(loaded.last)}. Sources: Kenneth R. French data library, '
-                    'Norges Bank, Statistics Norway.'))
+    st.caption(safe(sources(loaded)))
+
+
+def goal_input(widget, name, label, default, low, high, **options):
+    """An input that keeps what was typed for as long as the page is open, also
+    while another view is shown. Nothing typed is written anywhere."""
+    typed = st.session_state.setdefault('goal_typed', {})
+    key = 'goal_' + name
+    # `value` is also what a cleared field goes back to; without it that is the lowest allowed.
+    return widget(label, min_value=low, max_value=high, key=key,
+                  value=min(max(typed.get(name, default), low), high),
+                  on_change=lambda: typed.update({name: st.session_state[key]}), **options)
+
+
+def goal_inputs():
+    start = goal.load()
+    try:
+        saved = round(sum(row.amount_nok for row in holdings.load()))
+    except (OSError, ValueError):
+        saved = 0  # the holdings page says what is wrong with the file
+
+    def amount(name, label, default, high=None, **options):
+        return goal_input(st.number_input, name, label, default, 0,
+                          high or goal.LIMITS[name][1], step=1000, **options)
+
+    first, second = st.columns(2)
+    with first:
+        age = goal_input(st.number_input, 'age', 'Age now', start['age'], *goal.LIMITS['age'], step=1)
+    with second:
+        stop = goal_input(st.number_input, 'stop_age', 'Age to stop working', start['stop_age'],
+                          *goal.stop_range(age), step=1, help='From 3 to 20 years ahead.')
+    first, second = st.columns(2)
+    with first:
+        saved = amount('saved', 'Already saved (kr)', saved, goal.SAVED_MAX)
+    with second:
+        monthly = amount('monthly', 'Saved per month (kr)', start['monthly'],
+                         help="Include the employer's part. Kron or your payslip shows it.")
+    first, second = st.columns(2)
+    with first:
+        wanted = amount('wanted', 'Wanted per month after you stop (kr)', start['wanted'],
+                        help="From the day you stop, before tax, in today's kroner.")
+    with second:
+        other = amount('other_pensions', 'Other pensions per month (kr)', start['other_pensions'],
+                       help="See norskpensjon.no and NAV's pension calculator.")
+    first, second = st.columns(2)
+    with first:
+        payout = goal_input(st.slider, 'payout_years', 'Years the savings should last',
+                            start['payout_years'], *goal.LIMITS['payout_years'])
+    with second:
+        share = goal_input(st.slider, 'share', 'Global shares (%), the rest in safe interest',
+                           start['share'], *goal.LIMITS['share'], step=10)
+    low, high = goal.LIMITS['fee']
+    fee = goal_input(st.number_input, 'fee', 'Yearly fee on shares (%)', start['fee'],
+                     float(low), float(high), step=0.1)
+    st.caption('Numbers you type here last until the page is closed. They are not saved.')
+    return age, stop, float(saved), float(monthly), wanted, other, payout, share / 100, fee / 100
+
+
+def goal_gap(wanted, other, payout, target, result, amounts):
+    st.subheader('The gap')
+    if not target:
+        st.write(f'Your other pensions already cover the {savings_nok(wanted)} a month you want, '
+                 'so the savings do not need to pay any of it.')
+        return
+    st.write(f'The savings would have to pay {savings_nok(wanted - other)} a month: {savings_nok(wanted)} '
+             f'wanted, less {savings_nok(other)} from other pensions. For {payout} years that takes '
+             f'{savings_nok(target)} in savings on the day you stop.')
+    if result:
+        middle, worst = (outcome.final >= target - 0.01 for outcome in (result.middle, result.worst))
+        reached = ('both the middle and the worst start would have reached it' if worst
+                   else 'the middle start would have reached it, but not the worst start' if middle
+                   else 'neither the middle nor the worst start would have reached it')
+        st.write(f'With what you save now, {reached}.')
+    for amount, who in zip(amounts, ('the middle start', 'even the worst start')):
+        if amount := goal.round_up(amount):
+            st.write(f'With {savings_nok(amount)} saved a month, {who} would have reached it.')
+        else:
+            st.write(f'With no further monthly saving, {who} would have reached it.')
+
+
+def goal_ages(rows, stop, payout):
+    """Rows of (stop age, plan or None, monthly amount needed or None)."""
+    st.subheader('Stopping earlier or later')
+    plans, amounts = rows[0][1] is not None, rows[0][2] is not None
+    headers = (['Stop at'] + (['Worst start', 'Middle start'] if plans else [])
+               + (['Monthly saving needed'] if amounts else []))
+    body = ''
+    for age, result, needed in rows:
+        chosen = ' (chosen)' if age == stop else ''
+        body += f'<tr><th scope="row">{age}{chosen}</th>'
+        if result:
+            body += ''.join(
+                f'<td>{kroner(outcome.final)}<br><span class="hm-muted">'
+                f'{kroner(goal.monthly_payment(outcome.final, payout))} a month</span></td>'
+                for outcome in (result.worst, result.middle))
+        if needed:
+            body += f'<td>{kroner(goal.round_up(needed.middle))}</td>'
+        body += '</tr>'
+    savings_table(headers, body, 'goal-ages')
+    words = []
+    if plans:
+        words.append('Savings on the day you stop, and under them what they could pay per month.')
+    if amounts:
+        words.append('Monthly saving needed: for the goal, with the middle start.')
+    st.caption(' '.join(words + ["All in today's kroner."]))
+
+
+def goal_end_fall(series, result, payout, share, fee):
+    st.subheader('The last years before you stop')
+    fall = savings.deepest_fall(series, share, fee)
+    if fall.depth:
+        left = result.middle.final * (1 - fall.depth)
+        st.write(f"This mix's deepest fall since 1991 was {fall.depth:.0%}. Had it come right at the end, "
+                 f'the middle result of {savings_nok(result.middle.final)} would have been '
+                 f'{savings_nok(left)}, or {savings_nok(goal.monthly_payment(left, payout))} a month.')
+    else:
+        st.write("This mix had no fall from a top since 1991 in today's kroner.")
+    if share:
+        st.write('Less in shares has meant a smaller fall. The Long-term savings page shows '
+                 'what each mix gave in return.')
+
+
+def goal_shares_now(series):
+    st.subheader('Where global shares are now')
+    below, found = goal.falls(series)
+    where = ('at their top' if below < 1e-9 else 'less than 1% below their top' if below < 0.01
+             else f'{int(below * 100 + 1e-9)}% below their top')  # rounded down: 19.6% is not a 20% fall
+    st.write(f"At the end of {savings_month(series[-1].month)} global shares were {where}, in today's kroner and before fees.")
+    if not found:
+        st.write('They have had no fall of 20% or more since 1991.')
+        return
+    deepest = max(found, key=lambda fall: fall.depth)
+    recovery = (f'were back after {savings_length(deepest.months)} ({savings_month(deepest.recovery)})'
+                if deepest.recovery else 'have not yet been back')
+    st.write('Since 1991 there has been one separate fall of 20% or more.' if len(found) == 1
+             else f'Since 1991 there have been {len(found)} separate falls of 20% or more.')
+    st.write(f'The deepest was {deepest.depth:.0%}, from {savings_month(deepest.peak)} to '
+             f'{savings_month(deepest.low)}; they {recovery}.')
+
+
+def show_goal():
+    st.html(view.style())
+    st.title('My goal')
+    age, stop, saved, monthly, wanted, other, payout, share, fee = goal_inputs()
+    saving = saved > 0 or monthly > 0
+    if not saving:
+        st.info('Enter an amount already saved or a monthly payment to see what it could pay.')
+    loaded = savings_history()
+    if loaded is None:
+        return
+    series = loaded.series
+    target = goal.pot_needed(wanted, other, payout)
+    try:
+        rows = []
+        for at in goal.table_ages(age, stop):
+            result = savings.plan(series, saved, monthly, at - age, share, fee) if saving else None
+            needed = goal.needed(series, saved, target, at - age, share, fee) if target else None
+            rows.append((at, result, needed))
+    except ValueError as error:
+        st.info(safe(str(error)))
+        return
+    result, needed = next((result, needed) for at, result, needed in rows if at == stop)
+    if result:
+        st.subheader(f'If you stop at {stop}')
+        st.write(f"What the savings could have paid per month for {payout} years, in today's kroner.")
+        start_cards((f'{savings_nok(goal.monthly_payment(outcome.final, payout))} a month',
+                     f'Savings at {stop}: {savings_nok(outcome.final)}',
+                     f'{savings_month(outcome.start)} to {savings_month(outcome.end)}')
+                    for outcome in (result.worst, result.middle, result.best))
+        st.caption('After you stop, the savings are assumed only to keep up with prices. Monthly payments '
+                   'until then are assumed to rise with prices.')
+    if wanted:
+        goal_gap(wanted, other, payout, target, result, needed)
+    if result or target:
+        goal_ages(rows, stop, payout)
+    if result:
+        goal_end_fall(series, result, payout, share, fee)
+    goal_shares_now(series)
+    separate = len(series) // ((stop - age) * 12)
+    st.write(f'History holds {separate} separate {stop - age}-year period{"" if separate == 1 else "s"}; '
+             'the start months overlap. No chance of reaching a goal is shown.')
+    st.caption(STANDING)
+    st.subheader('Not covered')
+    st.write("Tax, the state pension's rules, returns after you stop, and periods longer than 20 years.")
+    st.caption(safe(sources(loaded)))
 
 
 st.set_page_config(page_title='Huginn & Muninn', layout='wide')
 st.sidebar.markdown('### Huginn & Muninn')
-CATEGORIES = ['Middle East conflicts', 'Sudden CEO exits (stocks)', 'My holdings', 'Long-term savings']
+CATEGORIES = ['Middle East conflicts', 'Sudden CEO exits (stocks)', 'My holdings', 'My goal', 'Long-term savings']
 if HOSTED:
-    CATEGORIES = CATEGORIES[-2:] + CATEGORIES[:-2]
+    CATEGORIES = CATEGORIES[-3:] + CATEGORIES[:-3]
     if os.environ.get('HM_HOSTED_NOTE'):
         st.sidebar.warning(os.environ['HM_HOSTED_NOTE'])
 category = st.sidebar.radio('View', CATEGORIES)
 
 if category == 'My holdings':
     show_holdings()
+    st.stop()
+
+if category == 'My goal':
+    show_goal()
     st.stop()
 
 if category == 'Long-term savings':

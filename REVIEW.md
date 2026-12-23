@@ -1,5 +1,14 @@
 # Review log
 
+## 2026-12-23: review round 31 (Sonnet reviewer agent; the My goal page, PLAN item 12; 715 tests ran, all OK; 718 after fixes, all four browser checks pass)
+
+Checked and held: hostile starting-values files, extreme inputs, the needed amounts against `savings.plan`, phone widths down to 320 px, no path or private figure on the page.
+1. "Less in shares means ... a smaller result" is not true for every plan. The page now claims only the smaller fall, and nothing when there are no shares. Tests: `test_no_claim_that_less_in_shares_gave_less`, `test_nothing_about_fewer_shares_when_there_are_none`.
+2. A fall of 19.6% read "20% below" next to "no fall of 20% or more". Now rounded down. Test: `test_a_fall_just_under_20_percent_is_not_called_20`.
+3. A cleared field silently became the lowest allowed value (fee 0%, age 18). Now it goes back to a real value. Check: `e2e/goal_check.py`.
+4. Amounts under the cards could break across lines. Check: `e2e/goal_check.py`.
+Also from the main session: "neither ... would have reached it", and "before fees" beside the share figure.
+
 ## 2026-12-23: review round 30 (Sonnet reviewer agent; the Long-term savings page, PLAN item 11; 693 tests ran, all OK; 697 after fixes, all three browser checks pass)
 
 Checked and held: partial months stay out; no percentage below 8 separate periods; the French data stays in the ignored folder or the temporary one, outside the site build; table text is escaped. The figures were checked separately against a second calculation on live data.
