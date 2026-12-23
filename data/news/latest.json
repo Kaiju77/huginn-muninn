@@ -1,72 +1,23 @@
 {
- "fetched_at": "2026-12-23T14:10:35+00:00",
+ "fetched_at": "2026-12-23T17:42:07+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
-  "gdelt": "ok",
+  "gdelt": "failed",
   "feeds": 15
  },
  "articles": [
   {
-   "title": "3 Tankers Carrying Indian Seafarers Hit By Projectiles In Gulf Waters , India Closely Monitors Situation Amid Maritime Security Concerns",
-   "url": "https://www.freepressjournal.in/world/3-tankers-carrying-indian-seafarers-hit-by-projectiles-in-gulf-waters-india-closely-monitors-situation-amid-maritime-security-concerns",
-   "domain": "freepressjournal.in",
-   "seendate": "20261222T181500Z",
-   "sourcecountry": "India"
-  },
-  {
-   "title": "Two merchant vessels carrying Indian crew struck by projectiles in West Asia , no injuries reported",
-   "url": "https://www.thehindu.com/news/national/two-merchant-vessels-carrying-indian-crew-struck-by-projectiles-in-west-asia-no-injuries-reported/article71845429.ece",
-   "domain": "thehindu.com",
-   "seendate": "20261222T181500Z",
-   "sourcecountry": "India"
-  },
-  {
-   "title": "Iran Revolutionary Guard reports explosions on 4 oil tankers near Strait of Hormuz",
-   "url": "https://aa.com.tr/en/middle-east/iran-s-revolutionary-guard-reports-explosions-on-4-oil-tankers-near-strait-of-hormuz/4167537",
-   "domain": "aa.com.tr",
-   "seendate": "20261222T181500Z",
-   "sourcecountry": "Turkey"
-  },
-  {
-   "title": "Six ways electric vehicles changed Australia in 2026",
-   "url": "https://www.cairnspost.com.au/motoring/motoring-news/six-ways-electric-vehicles-changed-australia-in-2026/news-story/3df1ff08b020ccd610a1aec21a3c62f2?nk=2e78e5b8d7d99b157845d60a296bef69-1797962510",
-   "domain": "cairnspost.com.au",
-   "seendate": "20261222T181500Z",
-   "sourcecountry": "Australia"
-  },
-  {
-   "title": "FM Sitharaman takes on Opposition on budget planning , rupee , inflation and measures for poll - bound States",
-   "url": "https://www.thehindu.com/news/national/fm-sitharaman-takes-on-opposition-on-budget-planning-rupee-inflation-and-measures-for-poll-bound-states/article71846402.ece",
-   "domain": "thehindu.com",
-   "seendate": "20261222T181500Z",
-   "sourcecountry": "India"
-  },
-  {
-   "title": "Jack Reed warns US military operation in Cuba would invite disaster – The New Statesman :: Ghana Oldest Mainstream Newspaper since 1949",
-   "url": "https://thestatesmanonline.com/jack-reed-warns-us-military-operation-in-cuba-would-invite-disaster/",
-   "domain": "thestatesmanonline.com",
-   "seendate": "20261222T181500Z",
-   "sourcecountry": "Ghana"
-  },
-  {
-   "title": "Houthis and Yemen government trade blame after strike kills 17",
-   "url": "https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261222T171151Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Iran blames US for deadly drone strike in Iraq",
-   "url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261222T124713Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Tehran vows ‘painful revenge’ after US strike kills three Iranians inside Iraq",
-   "url": "https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq",
+   "title": "Oil price falls after Trump says no immediate plans for strikes on Iran",
+   "url": "https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran",
    "domain": "theguardian.com",
-   "seendate": "20261222T132725Z",
+   "seendate": "20261223T142217Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Settler raids and demolitions mount as Israel pushes ‘Greater Jerusalem’",
+   "url": "https://www.aljazeera.com/news/2026/12/23/settler-raids-and-demolitions-mount-as-israel-pushes-greater-jerusalem?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261223T163423Z",
    "sourcecountry": ""
   },
   {
@@ -74,20 +25,6 @@
    "url": "https://www.aljazeera.com/news/2026/12/23/israeli-forces-intensify-occupied-west-bank-raids-arrest-dozens?traffic_source=rss",
    "domain": "aljazeera.com",
    "seendate": "20261223T124218Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Israeli attacks kill at least five people in Gaza",
-   "url": "https://www.aljazeera.com/news/2026/12/23/israeli-attacks-kill-at-least-four-people-in-gaza?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261223T103905Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Did Trump and Eisenkot strike a chord on Iran war in first meeting?",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/did-trump-and-eisenkot-strike-a-chord-on-iran-war-in-first-meeting?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261223T075525Z",
    "sourcecountry": ""
   }
  ]

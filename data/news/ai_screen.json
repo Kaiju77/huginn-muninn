@@ -2,23 +2,18 @@
  "date": "2026-12-23",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 8,
- "candidates": [
+ "headlines": 3,
+ "candidates": [],
+ "notes": [
   {
-   "candidate_id": "c-20261223-iraq",
-   "date_public": "2026-12-23",
-   "title": "US drone strike in Iraq kills Iranians; Iran vows retaliation",
-   "region": "iraq",
-   "episode_hint": "",
-   "source_url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss",
-   "n_sites": 2,
-   "status": "pending",
-   "urls": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss|https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq",
-   "event_type": "airstrike"
+   "title": "Trump announces no immediate US strikes on Iran",
+   "region": "iran",
+   "event_type": "de_escalation",
+   "url": "https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran",
+   "sites": 1
   }
  ],
- "notes": [],
- "rejected": 4,
+ "rejected": 1,
  "error": "",
  "provider": "groq"
 }
