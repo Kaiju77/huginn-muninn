@@ -18,6 +18,7 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 - PLAN item 9 (private hosted app) is built and reviewed (round 28), 20 December; 666 tests. The private repo `Kaiju77/huginn-muninn-private` holds the starter and Kai's holdings file; Kai deploys it on Streamlit Community Cloud himself (sign-up, OAuth), then checks in a private window that it asks for sign-in.
 - PLAN item 10 (professional look for My holdings, light and dark) is built and reviewed (round 29), 22 December; 675 tests. The private repo holds copies of the starter, `requirements.txt` and `.streamlit/config.toml`. Kai has deployed the app and confirmed that a private window asks for sign-in (22 December). Holdings are entered in the private repo (23 December). Left: Kai looks at the page on the phone.
 - PLAN item 11 (long-term savings page) is built and reviewed (round 30), 23 December; 697 tests. The app fetches its history itself (cache in `data/private/savings/`, or a temporary folder when hosted). Next: Kai looks at it on the phone.
+- Kai set the mission of the private version on 23 December (VISION). Proposed next item, waiting for Kai's years to retirement: an overview of pension and savings together (split, his own horizon, what a change in monthly amount, fee or split did historically, and whether a current fall is within the normal range).
 - The last manual daily run restored oil and stock prices. GDELT often returns HTTP 429. PLAN item 4 adds nine public news feeds as a second source.
 
 ## Next

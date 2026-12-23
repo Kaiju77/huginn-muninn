@@ -53,6 +53,8 @@ Kai, for his own decisions. The public site is a portfolio piece framed as "hist
 
 - **2026-12-23:** Kai wants help with where to put savings going forward. The event signals are not used for that. Kai said yes to designing a long-term savings page (PLAN item 11): it shows how a monthly plan and a shares/safe split went historically, and never picks funds. Kai approved building it the same day, with the Kenneth French data library (Dartmouth) as a new source: the app fetches it, and its data never enters a repo or the public site.
 
+- **2026-12-23:** the mission of the private version, in Kai's words: "to help my pension and my investments grow", with "valuable intel that I can take as analytical advice"; Kai knows nothing is guaranteed. It serves that with evidence about what drives long-term results (years, monthly amount, split, fees, sitting through falls) and says plainly when news signals add nothing. The earlier rule stands: no buy, sell or fund picks. Kai's amounts never go in this public repo.
+
 ## Still open
 
 - Event types after tech shocks: M&A, central bank surprises, sanctions.
