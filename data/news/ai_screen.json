@@ -1,24 +1,24 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 31,
+ "headlines": 8,
  "candidates": [
   {
-   "candidate_id": "c-20261222-qatar-uae-kuwait",
-   "date_public": "2026-12-22",
-   "title": "Iran claims missile and drone attack on US base in Kuwait",
-   "region": "qatar-uae-kuwait",
+   "candidate_id": "c-20261223-iraq",
+   "date_public": "2026-12-23",
+   "title": "US drone strike in Iraq kills Iranians; Iran vows retaliation",
+   "region": "iraq",
    "episode_hint": "",
-   "source_url": "http://www.jpost.com/middle-east/iran-news/article-918937",
-   "n_sites": 3,
+   "source_url": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss",
+   "n_sites": 2,
    "status": "pending",
-   "urls": "http://www.jpost.com/middle-east/iran-news/article-918937|https://www.foxnews.com/world/iran-claims-missile-drone-barrage-targeting-us-air-base-patriot-defenses-kuwait|https://www.moneycontrol.com/world/iran-claims-strike-on-us-air-defence-system-at-kuwait-s-ali-al-salem-air-base-watch-article-14108815.html",
-   "event_type": "attack"
+   "urls": "https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss|https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq",
+   "event_type": "airstrike"
   }
  ],
  "notes": [],
- "rejected": 8,
- "error": "openai/gpt-oss-120b: JSONDecodeError: Expecting ',' delimiter: line 58 column 6 (char 1609) '{   \"events\": [     {       \"title\": \"Iran missile/drone attack on US base in Kuwait\",       \"region\": \"qatar-uae-kuwait\",       \"event_type\": \"attack\",       \"'",
+ "rejected": 4,
+ "error": "",
  "provider": "groq"
 }
