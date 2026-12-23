@@ -1,15 +1,10 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "categories": [
   {
    "label": "Middle East conflict",
    "category_id": "mideast-conflict",
    "events": [
-    {
-     "title": "Multiple attacks on vessels in Strait of Hormuz",
-     "link": "https://aa.com.tr/en/middle-east/iran-says-2-oil-tankers-hit-sea-mines-in-strait-of-hormuz/4165340",
-     "note": "unconfirmed, needs your approval"
-    },
     {
      "title": "Vessel attacks in Strait of Hormuz disrupt shipping",
      "link": "https://www.surinametimes.com/artikel/two-vessels-struck-set-ablaze-in-hormuz",
@@ -448,7 +443,7 @@
      "label": "Defence (ITA)",
      "colour": "yellow",
      "relative": false,
-     "line": "🟡 Defence (ITA): after 20 days rose in 8 of 16 (50%, 95% CI 28%-72%), usually 63% (n=259, 95% CI 57%-69%, range -35.0% to +17.9%); median -0.2%, range -15.8% to +7.8%. 5 days: 53%, 95% CI 31%-74% (n=17), usually 58% (n=1037, 95% CI 55%-61%, range -26.0% to +17.8%); median +0.0%, range -4.9% to +1.9%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).",
+     "line": "🟡 Defence (ITA): after 20 days rose in 8 of 16 (50%, 95% CI 28%-72%), usually 63% (n=259, 95% CI 57%-69%, range -35.0% to +17.9%); median -0.2%, range -15.8% to +7.8%. 5 days: 53%, 95% CI 31%-74% (n=17), usually 58% (n=1038, 95% CI 55%-61%, range -26.0% to +17.8%); median +0.0%, range -4.9% to +1.9%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).",
      "horizons": {
       "5": {
        "events": {
@@ -462,12 +457,12 @@
         "high": 0.01906485054039453
        },
        "baseline": {
-        "n": 1037,
-        "rises": 602,
-        "share": 0.5805207328833173,
-        "ci_low": 0.5502428885714684,
-        "ci_high": 0.610204217550934,
-        "median": 0.004470755545175731,
+        "n": 1038,
+        "rises": 603,
+        "share": 0.5809248554913294,
+        "ci_low": 0.5506641989321375,
+        "ci_high": 0.6105887427488035,
+        "median": 0.004476560550322084,
         "low": -0.2595985471229211,
         "high": 0.17783962985148616
        }
