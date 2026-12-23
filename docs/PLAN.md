@@ -245,7 +245,7 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *10 built (22 December 2026, main session):* `.streamlit/config.toml`, `src/huginn_muninn/holdings_view.py` (the HTML pieces), the page in `app/streamlit_app.py`. Decisions: the page's own colours derive from the text colour, so a switch works at once; a holding with several signals counts under its most negative one, and "too few" only when nothing else has figures. The other two pages got the theme, not a redesign. Review round 29; 675 tests. Left: Kai's eye on both modes.
 
-11. **Long-term savings page** (Kai, 23 December: "yes, design it"). Design 23 December; not built, waits for Kai's OK on the design and the new source.
+11. **Long-term savings page** (Kai, 23 December: "yes, design it"). Design 23 December; Kai approved it and the new source the same day ("yes, build it").
 
    *Why:* Kai wants help with long-term saving. The event signals cannot give that (one of 62 backtest cells beats the baseline). This page answers a different question: "if I save this much a month for this long, with this split, how has that gone before?" It compares choices; it never names a fund, says buy or sell, or calls a split the right one.
 
@@ -269,6 +269,8 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
    *Checks:* `tests/test_savings.py`: hand-worked small cases, constant returns against the annuity formula, fee, a fall and recovery, no recovery yet, incomplete years left out, separate-period count, no percentage below 8, CPI join, broken or empty source file; a test that the French file's path is ignored by git. `e2e/savings_check.py` (Playwright, made-up data through an env path): inputs change the figures, the five table rows, the standing line, no buy/sell/recommend words, dark mode, phone width with no sideways scroll. eye: does Kai understand it in a minute, and does the worst case feel clear?
 
    *Build:* 11a data and `savings.py`; 11b the page. Later, if Kai wants it: a second view on US history since 1871 (Shiller), which holds about 15 separate 10-year periods.
+
+   *11 built (23 December 2026):* `savings.py` and `savings_data.py`, the page in `app/streamlit_app.py`, `e2e/savings_check.py`. Built by Codex Sol; checked in the main session against a separate calculation on live data (all 45 amounts and 5 falls equal). Decisions: (1) the middle is a real start month (the lower median); (2) falls are measured after price rises, so safe interest falls too when prices rise faster; (3) a download that lost months never replaces a fuller copy; (4) the comparison stays a side-by-side table on the phone. Known: a slow source can hold the page for up to about 3 minutes on a first load, after which it says what is missing. Review round 30. Left: Kai's eye.
 
 ## Later ideas (not scheduled)
 

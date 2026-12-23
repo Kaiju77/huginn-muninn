@@ -1,5 +1,17 @@
 # Review log
 
+## 2026-12-23: review round 30 (Sonnet reviewer agent; the Long-term savings page, PLAN item 11; 693 tests ran, all OK; 697 after fixes, all three browser checks pass)
+
+Checked and held: partial months stay out; no percentage below 8 separate periods; the French data stays in the ignored folder or the temporary one, outside the site build; table text is escaped. The figures were checked separately against a second calculation on live data.
+1. A folder that could not be written took the page down although good copies existed, and showed a local path. Now the copy or the new download is used and no system error text is shown. Tests: `test_folder_that_cannot_be_written_keeps_the_copy_or_the_new_download`, `test_unexpected_error_text_is_not_shown`.
+2. A shorter but readable download replaced the full history. Now refused. Test: `test_download_with_lost_months_is_refused`.
+3. The phone table's first value had no label. It is now a real table with headings at every width.
+4. A huge amount crashed the page. The inputs now have a maximum. Check: `e2e/savings_check.py`.
+5. A cached file dated in the future stopped updates. Test: `test_files_dated_in_the_future_do_not_block_a_fetch`.
+6. "1 separate 20-year periods" and "1 months" are now correct.
+Also: the page says global shares means developed countries, and the browser check compares the worst, middle and best figures with the table.
+Noted, no change: a slow source can hold a first load for up to about 3 minutes.
+
 ## 2026-12-22: review round 29 (Sonnet reviewer agent; the new look of My holdings, light and dark, PLAN item 10; 674 tests ran, all OK; 675 after fixes, both browser checks pass)
 
 Checked and held: names, notes, labels and headlines are escaped; no chart or percentage below n = 8; every holding is counted once and the parts add up; the editor works with no file yet.
