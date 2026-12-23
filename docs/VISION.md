@@ -51,6 +51,8 @@ Kai, for his own decisions. The public site is a portfolio piece framed as "hist
 
 - **2026-12-22:** the app should look professional, simple and stylish, "as if a company was going to use it", and have a dark mode.
 
+- **2026-12-23:** Kai wants help with where to put savings going forward. The event signals are not used for that. Kai said yes to designing a long-term savings page (PLAN item 11): it shows how a monthly plan and a shares/safe split went historically, and never picks funds. Building it, and the new data source it needs, wait for Kai's OK.
+
 ## Still open
 
 - Event types after tech shocks: M&A, central bank surprises, sanctions.

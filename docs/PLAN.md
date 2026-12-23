@@ -245,6 +245,31 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *10 built (22 December 2026, main session):* `.streamlit/config.toml`, `src/huginn_muninn/holdings_view.py` (the HTML pieces), the page in `app/streamlit_app.py`. Decisions: the page's own colours derive from the text colour, so a switch works at once; a holding with several signals counts under its most negative one, and "too few" only when nothing else has figures. The other two pages got the theme, not a redesign. Review round 29; 675 tests. Left: Kai's eye on both modes.
 
+11. **Long-term savings page** (Kai, 23 December: "yes, design it"). Design 23 December; not built, waits for Kai's OK on the design and the new source.
+
+   *Why:* Kai wants help with long-term saving. The event signals cannot give that (one of 62 backtest cells beats the baseline). This page answers a different question: "if I save this much a month for this long, with this split, how has that gone before?" It compares choices; it never names a fund, says buy or sell, or calls a split the right one.
+
+   *Inputs:* amount already saved (default 0), amount per month, years (3 to 20), share in global shares (0-100% in steps of 10, the rest in safe interest), yearly fee on the shares part (default 0.3%, editable). Nothing is saved, and holdings are not read into it.
+
+   *Page, top to bottom (a sidebar choice "Long-term savings", in both the local and the hosted app):* (1) what you would have paid in, and the result from the worst, the middle and the best start month, in today's kroner, each with its start and end date; (2) one chart: paid in as a line, the worst-to-best band and the middle over the years; (3) "the hard part": the split's deepest fall from a top, when, and how many months until it was back (or "not yet"); (4) a table with the same plan at 100, 80, 60, 40 and 0% shares, so the choice is seen as a trade; (5) what is not covered.
+
+   *Data (monthly, from January 1991):*
+   - Global shares: "Developed 3 Factors" from the Kenneth French data library (Mkt-RF plus RF: value-weighted developed markets, US dollars, dividends included; from July 1990). **New host: `mba.tuck.dartmouth.edu`.** Its terms allow statistics and charts but no redistribution of the data. So the file never enters either repo, a report or the public site: the app fetches it itself, at most once a day, into `data/private/` locally or the starter's temporary folder when hosted. Tests use made-up numbers.
+   - Kroner: month-end USD/NOK, already in `data/prices/usd_nok.csv`.
+   - Safe interest: Norges Bank's key policy rate (`IR/M.KPRA.SD.R`, from January 1991) as a stand-in for a savings account or money-market fund; real accounts have often paid something different.
+   - Prices: Statistics Norway's consumer price index (closed table 08981 to 2025, joined to the current table 14700; the builder checks the overlap before joining).
+   - No free, long Norwegian bond history was found (Norges Bank's generic government yields start in 2019), so bond funds, high yield included, are "not covered", not approximated.
+
+   *Method:* new pure module `src/huginn_muninn/savings.py`, standard library. Monthly real NOK returns; fee taken monthly; payments at the start of each month, and assumed to rise with prices, so all amounts are in today's kroner; monthly rebalancing; no tax. Every start month that has the full number of years after it is run. Years not complete in the data are never filled in.
+
+   *Honesty rules:* overlapping starts are not separate evidence. The page shows how many separate periods the history holds (about 3 for 10 years, 1 for 20). Below 8 it shows no percentage or chance, only worst, middle and best, labelled "too few separate periods for a probability". With 8 or more (3 and 4 years) it also shows the share of separate periods that ended above what was paid in, with n and 95% CI. Standing line: "History since 1991, not a forecast. The future can be worse than the worst case here." Longer than 20 years is not offered, because the data cannot support it. The baseline is the 0% shares row.
+
+   *If a source fails:* the last copy is used, with its month shown; with no copy, the page says what is missing and shows no figures.
+
+   *Checks:* `tests/test_savings.py`: hand-worked small cases, constant returns against the annuity formula, fee, a fall and recovery, no recovery yet, incomplete years left out, separate-period count, no percentage below 8, CPI join, broken or empty source file; a test that the French file's path is ignored by git. `e2e/savings_check.py` (Playwright, made-up data through an env path): inputs change the figures, the five table rows, the standing line, no buy/sell/recommend words, dark mode, phone width with no sideways scroll. eye: does Kai understand it in a minute, and does the worst case feel clear?
+
+   *Build:* 11a data and `savings.py`; 11b the page. Later, if Kai wants it: a second view on US history since 1871 (Shiller), which holds about 15 separate 10-year periods.
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).
