@@ -30,7 +30,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 🟡 Defence (ITA): after 20 days rose in 8 of 16 (50%, 95% CI 28%-72%), usually 63% (n=259, 95% CI 57%-69%, range -35.0% to +17.9%); median -0.2%, range -15.8% to +7.8%. 5 days: 53%, 95% CI 31%-74% (n=17), usually 58% (n=1038, 95% CI 55%-61%, range -26.0% to +17.8%); median +0.0%, range -4.9% to +1.9%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
 
-18 tech and security headlines; figures stay off until you have tested the tech-shock report.
+20 tech and security headlines; figures stay off until you have tested the tech-shock report.
 
 ## Moves
 
@@ -39,7 +39,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 | Brent | 2026-12-15 | 83.33 USD/barrel | -1.1% | -17.8% | normal |
 | WTI | 2026-12-15 | 77.73 USD/barrel | -1.8% | -7.7% | normal |
 | Henry Hub gas | 2026-12-15 | 3.29 USD/MMBtu | +4.1% | +6.5% | normal |
-| USD/NOK | 2026-12-22 | 9.9242 NOK per USD | -0.3% | -1.8% | normal |
+| USD/NOK | 2026-12-23 | 9.9504 NOK per USD | +0.3% | -1.7% | normal |
 
 EIA publishes a few days late, so the latest close can be several days old.
 
@@ -49,7 +49,7 @@ EIA publishes a few days late, so the latest close can be several days old.
 
 Source: https://www.ibtimes.com.au/iran-strait-hormuz-prewar-status-shipping-concerns-1878465
 
-**USD/NOK**: 28 trading days since the news, +4.1% since then. After comparable past events:
+**USD/NOK**: 29 trading days since the news, +4.4% since then. After comparable past events:
 - 5 trading days: in 21 comparable events, USD/NOK rose in 16 (76%, 95% CI 55-89%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2320 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
 - 20 trading days: in 21 comparable events, USD/NOK rose in 10 (48%, 95% CI 28-68%). Median -0.1%, range -4.3% to +4.7%. Baseline: 580 non-overlapping 20-day windows, 299 rose (52%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
 - 60 trading days: in 21 comparable events, USD/NOK rose in 11 (52%, 95% CI 32-72%). Median +1.1%, range -6.4% to +20.4%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
@@ -81,7 +81,7 @@ Track record: 5 days: no better than the baseline in the backtest (11 cases); 20
 
 Source: https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in-gaza-on-eisenkots-first-day-as-pm
 
-**USD/NOK**: 7 trading days since the news, +0.1% since then. After comparable past events:
+**USD/NOK**: 8 trading days since the news, +0.4% since then. After comparable past events:
 - 5 trading days: in 22 comparable events, USD/NOK rose in 17 (77%, 95% CI 57-90%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2320 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
 - 20 trading days: in 22 comparable events, USD/NOK rose in 11 (50%, 95% CI 31-69%). Median +0.3%, range -4.3% to +4.7%. Baseline: 580 non-overlapping 20-day windows, 299 rose (52%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
 - 60 trading days: in 21 comparable events, USD/NOK rose in 11 (52%, 95% CI 32-72%). Median +1.1%, range -6.4% to +20.4%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
@@ -111,7 +111,7 @@ Track record: 5 days: no better than the baseline in the backtest (11 cases); 20
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 8 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 3 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
@@ -123,6 +123,10 @@ AI screen (groq openai/gpt-oss-120b) read 8 relevant headlines; every result is 
 
 To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
 
+**Also noted** (not conflict escalations, so no base rates yet):
+
+- Trump announces no immediate US strikes on Iran (de-escalation, iran, [source](https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran))
+
 ## CEO exits
 
 No headline today about a CEO leaving a large listed company.
@@ -133,6 +137,9 @@ No 8-K item 5.02 filing from these companies in the last 3 days.
 
 **Tech and security headlines (check the headline; a person decides):**
 
+- [Fidelity becomes latest UK investment platform to report data breach](https://therecord.media/fidelity-uk-investment-platform-data-breach) (therecord.media)
+- [InfraTrust warns of exploited network device flaws, AI-powered attacks](https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/) (bleepingcomputer.com)
+- [Hackers test bank accounts after cyberattack on French accounting software firm](https://therecord.media/hackers-test-bank-accounts-after-cyberattack-on-french-accounting-firm) (therecord.media)
 - [Game marketplace itch.io discloses data breach affecting early users](https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/) (bleepingcomputer.com)
 - [Pension provider Fidelity says customer data stolen in cyber-attack](https://www.theguardian.com/technology/2026/dec/23/pension-provider-fidelity-customer-data-stolen-cyber-attack) (theguardian.com)
 - [Zcash, Bitcoin Surge As Anthropic Highlights Post-Quantum Cryptography Efforts](https://decrypt.co/385624/zcash-bitcoin-surge-as-anthropic-highlights-post-quantum-cryptography-efforts) (decrypt.co)
@@ -140,23 +147,15 @@ No 8-K item 5.02 filing from these companies in the last 3 days.
 - [ServiceNow warns of AI Platform zero-day exploited in attacks](https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/) (bleepingcomputer.com)
 - [Man pleads guilty to laundering crypto stolen in $190 million heist](https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/) (bleepingcomputer.com)
 - [Australian government bodies shut down online services over Christmas break amid cyber-attack crisis](https://www.theguardian.com/australia-news/2026/dec/23/several-government-bodies-shut-down-online-services-over-christmas-break-amid-australias-cyber-attack-crisis) (theguardian.com)
-- [Bitcoin rallies after Anthropic research appears to temper quantum jitters](https://www.cnbc.com/2026/12/22/bitcoin-rallies-after-as-anthropic-research-tempers-quantum-jitters.html) (cnbc.com)
-- [Insurance giant Sompo warns of breach exposing 27.6 million records](https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/) (bleepingcomputer.com)
-- [Hackers breach Microsoft Cloud Partner environments at Dicker Data](https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/) (bleepingcomputer.com)
 
 Base rates for tech and security shocks are not published yet.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-23 14:10 UTC, covering the previous 36 hours.
+Fetched 2026-12-23 17:42 UTC, covering the previous 36 hours.
 
+- [Settler raids and demolitions mount as Israel pushes ‘Greater Jerusalem’](https://www.aljazeera.com/news/2026/12/23/settler-raids-and-demolitions-mount-as-israel-pushes-greater-jerusalem?traffic_source=rss) (aljazeera.com)
+- [Oil price falls after Trump says no immediate plans for strikes on Iran](https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran) (theguardian.com)
 - [Israeli forces intensify occupied West Bank raids, arrest dozens](https://www.aljazeera.com/news/2026/12/23/israeli-forces-intensify-occupied-west-bank-raids-arrest-dozens?traffic_source=rss) (aljazeera.com)
-- [Israeli attacks kill at least five people in Gaza](https://www.aljazeera.com/news/2026/12/23/israeli-attacks-kill-at-least-four-people-in-gaza?traffic_source=rss) (aljazeera.com)
-- [Did Trump and Eisenkot strike a chord on Iran war in first meeting?](https://www.aljazeera.com/video/newsfeed/2026/12/23/did-trump-and-eisenkot-strike-a-chord-on-iran-war-in-first-meeting?traffic_source=rss) (aljazeera.com)
-- [3 Tankers Carrying Indian Seafarers Hit By Projectiles In Gulf Waters , India Closely Monitors Situation Amid Maritime Security Concerns](https://www.freepressjournal.in/world/3-tankers-carrying-indian-seafarers-hit-by-projectiles-in-gulf-waters-india-closely-monitors-situation-amid-maritime-security-concerns) (freepressjournal.in)
-- [Iran Revolutionary Guard reports explosions on 4 oil tankers near Strait of Hormuz](https://aa.com.tr/en/middle-east/iran-s-revolutionary-guard-reports-explosions-on-4-oil-tankers-near-strait-of-hormuz/4167537) (aa.com.tr)
-- [Houthis and Yemen government trade blame after strike kills 17](https://www.bbc.co.uk/news/articles/crz99pyd2xn3o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
-- [Tehran vows ‘painful revenge’ after US strike kills three Iranians inside Iraq](https://www.theguardian.com/world/2026/dec/22/iran-vows-painful-revenge-us-attack-iraq) (theguardian.com)
-- [Iran blames US for deadly drone strike in Iraq](https://www.bbc.co.uk/news/articles/cm0rr81n0pn4o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
 
 Headlines from the same day are context. They do not prove why a price moved.
