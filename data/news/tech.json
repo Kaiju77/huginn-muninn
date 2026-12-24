@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-24T14:11:24+00:00",
+ "fetched_at": "2026-12-24T17:33:26+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -32,13 +32,6 @@
    "url": "https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html",
    "domain": "cnbc.com",
    "seendate": "20261223T210202Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Major Xbox outage resolved after gamers were unable to log in and play games",
-   "url": "https://www.bbc.co.uk/news/articles/cqvggl7ee3j3o?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261222T172129Z",
    "sourcecountry": ""
   },
   {
