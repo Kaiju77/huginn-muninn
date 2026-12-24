@@ -296,6 +296,22 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *12 built (23 December 2026):* `goal.py`, the page in `app/streamlit_app.py`, `e2e/goal_check.py`. Built by the `builder` subagent (Codex was out of allowance). Checked in the main session on live data: the amounts needed equal a separate search for six cases, and the results equal item 11's. Decisions: (1) with nothing saved and nothing monthly, a goal still shows the monthly amount it would take; (2) no percentage at any length, also not for 3 and 4 years; (3) "where global shares are now" is before fees and rounded down; (4) typed numbers survive a look at another view, and a cleared field goes back to a real value. Review round 31. Left: Kai's eye.
 
+13. **My goal, second version: stopping early and changing job** (Kai, 24 December: "do your best so our app is competitive with whatever else is out there"). Design 24 December; not built.
+
+   *What others do (looked up 24 December):* NAV's calculator and Norsk Pensjon know the real state and workplace pensions, but not own savings in a bad market. ProjectionLab and Boldin (both American) compare whole plans side by side and test them against history or random markets; no Norwegian pension rules were seen in them. So this page should not copy NAV's rules or link bank accounts. It should join NAV's figures with Kai's savings, in today's kroner after Norwegian price rises, and be open about the worst case. Item 12 lacks three things for that: the years between stopping and the state pension, a change in saving along the way, and comparing plans.
+
+   *13a. The years before the state pension.* Replaces the single "Other pensions per month" with: the state pension's start age, and its monthly amount for stopping at 62, 65 and 67 (typed from NAV's calculator; empty means "not known", and the page then says so and shows no answer for that age; it never guesses or reuses another age's figure). The savings must pay all of "wanted" from the stop day until the state pension starts, then wanted minus the state pension until the last year chosen. The table and "the gap" use this for each stop age. A bar per age shows where the money comes from (savings, state pension, missing).
+
+   *13b. A new job.* Monthly saving can change once: "from (month and year)" and "new amount per month". The page shows the two plans side by side: as now, and with the new job. `savings.plan` gets a list of monthly amounts in place of one; the needed amount is then the amount needed after the change. Exact as before (the result is still linear in the amount).
+
+   *13c. The years after stopping, and longer history.* Item 12 assumes savings only keep up with prices after stopping. Show instead how the money would have lasted through real historical markets while being paid out. Saving plus payout can be 25 years or more, and the data from 1991 holds one such period, so this needs the US history since 1871 (Shiller), shown as a separate view with its own label (American shares, dollars, American prices). A new source: ask Kai first.
+
+   *Rules kept:* those of items 11 and 12: no percentage below 8 separate periods, "would have", no fund picks, Kai's figures only in the private repo's `goal.json` (new keys, old keys still read). Not covered: tax (a later item; Norwegian tax on pensions differs from tax on salary), and the rules for when a workplace pension can be paid out. To check before 13a: an older Storting document says workplace pensions run at least 10 years and at least to age 77, so stopping at 62 may spread that part over 15 years; confirm in the law as it stands today, then say it on the page.
+
+   *Checks:* unit: hand-worked bridge cases, pension starting before, at and after the stop age, unknown pension, a saving change at the first, middle and last month, one constant list equal to item 12's result, old `goal.json` read. `e2e/goal_check.py`: both plans shown, unknown ages say so, phone width. eye: does Kai see what an early stop costs, and what the new job changes?
+
+   *Build order:* 13a and 13b in one session, then 13c after Kai's yes on the source.
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).

@@ -1,4 +1,4 @@
-# Handoff (updated 23 December 2026)
+# Handoff (updated 24 December 2026)
 
 For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`. The way of working is in `~/.claude/CLAUDE.md`. Older history: `docs/archive/HANDOFF_2026-12-23.md`.
 
@@ -13,9 +13,9 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 
 ## Next
 
-1. Kai looks at My goal, Long-term savings and My holdings on the phone (TESTING-NOTES), and finds the monthly saving and the other pensions (norskpensjon.no).
+1. Build PLAN 13a and 13b (stopping before the state pension starts; a new job). Kai's figures so far are in the private `goal.json`; still missing: NAV's state pension for stopping at 62 and 65. Kai opened the live app on 23 December and it works; the eye: lines in TESTING-NOTES are open.
 2. After a daily run: `python scripts/check_outputs.py` should print "0 failed"; then tick 5b-1, 6b and 6c and check the 7a-7d and 5c lines. Two fixes waited on this: Bitcoin prices stopped at 2023-09-08, and JPM and MS failed the SEC check.
-3. Later, with Kai: 5d analyst notes (paid API, only when ready); US history since 1871 as a second savings view.
+3. Later, with Kai: 5d analyst notes (paid API, only when ready); US history since 1871 (PLAN 13c, new source, ask first).
 
 ## Known loose ends
 
