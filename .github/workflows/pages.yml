@@ -9,7 +9,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: ['reports/**', 'scripts/build_site.py', '.github/workflows/pages.yml']
+    paths: ['reports/**', 'scripts/build_site.py', 'src/huginn_muninn/front_page.py', 'REVIEW.md', 'data/scorecard.json', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:

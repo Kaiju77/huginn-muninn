@@ -14,6 +14,8 @@ Rules:
 - Same numbers as the brief: ``daily.event_context`` on the same comparables
   (``comparables``) with the same horizons and the ``after_news`` entry.
 - A row is written once. A scored or void row is never changed.
+- Tiingo prices may not be published, and the log is public: for those assets
+  no price is written, and ``score`` takes the entry close from the series.
 """
 
 import csv
@@ -23,6 +25,7 @@ from datetime import date
 from typing import NamedTuple, Optional
 
 from src.huginn_muninn import daily
+from src.huginn_muninn.assets import BY_ID
 from src.huginn_muninn.calibration import brier
 from src.huginn_muninn.catalog import first_per_episode
 from src.huginn_muninn.study import AFTER_NEWS, DEFAULT_MAX_GAP_DAYS
@@ -65,6 +68,17 @@ class Row(NamedTuple):
 
 
 COLUMNS = Row._fields
+
+
+def private_price(asset_id):
+    """True for assets whose prices may not be passed on (Tiingo's terms)."""
+    asset = BY_ID.get(asset_id)
+    return asset is not None and asset.source.startswith('tiingo')
+
+
+def publishable(rows):
+    """The rows without prices that may not be passed on."""
+    return [r._replace(entry_close=None, exit_close=None) if private_price(r.asset_id) else r for r in rows]
 
 
 def comparables(catalog, event):
@@ -180,7 +194,7 @@ def record(existing_rows, today, recent_events, comparable_fn, closes_by_asset,
                     OPEN if entry else VOID,
                     scored_on=None if entry else today, category=category))
                 have.add(key)
-    return sorted(rows, key=sort_key)
+    return sorted(publishable(rows), key=sort_key)
 
 
 def sort_key(row):
@@ -214,10 +228,14 @@ def score(rows, closes_by_asset, today):
             out.append(r._replace(status=VOID, exit_date=exit_.on, exit_close=exit_.value,
                                   scored_on=today))
             continue
-        change = exit_.value / r.entry_close - 1
+        entry_close = closes[i].value if r.entry_close is None else r.entry_close
+        if entry_close <= 0:
+            out.append(r._replace(status=VOID, scored_on=today))
+            continue
+        change = exit_.value / entry_close - 1
         out.append(r._replace(status=SCORED, exit_date=exit_.on, exit_close=exit_.value,
                               change=change, rose=change > 0, scored_on=today))
-    return out
+    return publishable(out)
 
 
 class AssetScore(NamedTuple):
@@ -266,7 +284,7 @@ def to_csv(rows):
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator='\n')
     w.writerow(COLUMNS)
-    for r in sorted(rows, key=sort_key):
+    for r in sorted(publishable(rows), key=sort_key):
         w.writerow([_cell(v) for v in r])
     return buf.getvalue()
 

@@ -4,9 +4,9 @@ One opener per episode. Lower Brier scores are better. The difference is tool mi
 Each family uses 20,000 bootstrap draws per cell and Bonferroni intervals (1 − 0.05 / eligible cells). At least eight paired outcomes are required.
 Live counts show all scored outcomes and those with both probabilities.
 
-Backtest: 62 cells with at least eight cases. If the tool had no edge anywhere, the chance that any of them shows "beat the baseline" by luck alone is at most 0.025. With the plain 95% test about 1.6 cells would pass by luck alone.
+Backtest: 62 cells with at least eight cases. If the tool had no edge anywhere, the chance that any of them shows "beat the baseline" by luck alone would be at most 0.025 with exact intervals; with this few cases they are approximate and the real chance is higher. With the plain 95% test about 1.6 cells would pass by luck alone.
 
-Live: 0 cells with at least eight cases. If the tool had no edge anywhere, the chance that any of them shows "beat the baseline" by luck alone is at most 0.025. With the plain 95% test about 0.0 cells would pass by luck alone.
+Live: 0 cells with at least eight cases. If the tool had no edge anywhere, the chance that any of them shows "beat the baseline" by luck alone would be at most 0.025 with exact intervals; with this few cases they are approximate and the real chance is higher. With the plain 95% test about 0.0 cells would pass by luck alone.
 
 ## mideast-conflict
 

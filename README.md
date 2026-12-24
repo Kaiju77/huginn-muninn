@@ -1,20 +1,32 @@
 # Huginn & Muninn
 
-What did prices do after events like this one? Huginn & Muninn collects market-moving events, finds comparable past events, and reports what prices did afterwards as a historical base rate:
+When news breaks, what did prices do after similar events in the past? Huginn & Muninn answers that every day from public data, with the uncertainty shown, and then checks whether the answer was any use.
 
-> 5 trading days: in 21 comparable events, Brent rose in 11 (52%, 95% CI 32-72%). Median +1.0%, range -6.5% to +22.2%. Baseline: 2003 non-overlapping 5-day windows, 1057 rose (53%, 95% CI 51-55%).
+**The result so far: 62 signals tested, one beat the usual pattern** (24 December 2026). That one, USD/NOK five trading days after a Middle East conflict, holds on the hand-picked list but not on the list built by a fixed rule, so it may not last. The tool reports that openly. It does not forecast, recommend or trade.
 
-It reports history. It does not forecast, recommend or trade; the reader makes the decisions.
+**[See the site](https://kaiju77.github.io/huginn-muninn/)** · [today's brief](https://kaiju77.github.io/huginn-muninn/brief.html) · [all backtest figures](reports/scorecard.md)
 
-**Live page:** [kaiju77.github.io/huginn-muninn](https://kaiju77.github.io/huginn-muninn/): the daily brief, the backtest, the live prediction log and the crisis-list comparison, rebuilt after every scheduled run.
+[![The front page: 62 market signals tested, one beat the usual pattern](docs/images/front-page.png)](https://kaiju77.github.io/huginn-muninn/)
 
-## What it does today
+## Worth a look
 
-- **Event study.** Middle East conflict onsets since 1988 against Brent, WTI, Henry Hub gas and USD/NOK, at 5, 20 and 60 trading days. Every figure has n, a Wilson 95% CI, a range and a normal-period baseline.
-- **Daily brief** ([`reports/latest.md`](reports/latest.md)). Price moves, base rates for recent events, same-day headlines, and suggested new events found by a keyword screen and an AI screen. A person approves each new event.
-- **Honest scoring.** A walk-forward backtest ([`reports/calibration.md`](reports/calibration.md)) "predicts" each past event from earlier events only and scores it with the Brier score against the baseline. So far the event base rates are mostly no better than the baseline, and the report says so.
-- **Live prediction log** ([`reports/prediction-log.md`](reports/prediction-log.md)). Each new crisis is logged once with only the prices known that day, and scored when its horizon has passed. It cannot be backfilled.
-- **Two crisis lists.** The hand-picked list is biased towards famous crises. A second list will come from a fixed rule on UCDP conflict-death data. The code is ready; the data is waiting for a UCDP API token (`UCDP_TOKEN`). [`reports/catalog-comparison.md`](reports/catalog-comparison.md) will then show how far the two lists agree.
+- **A language model kept on a short lead.** It suggests which headlines may be new events. Its answer is treated as untrusted input and validated by code. It cannot add an event or set a probability; a person approves each event. [`ai_screen.py`](src/huginn_muninn/ai_screen.py)
+- **A backtest that cannot see the future**, scored against ordinary periods, with intervals widened for the number of signals tested. [`scorecard.py`](src/huginn_muninn/scorecard.py), [the results](reports/scorecard.md)
+- **A live log** that records the figures for each new crisis before the period ends and scores them afterwards. [`reports/prediction-log.md`](reports/prediction-log.md)
+- **Outside text is escaped in one place**, after a review found that a headline could put HTML on the public page. [`mdsafe.py`](src/huginn_muninn/mdsafe.py)
+- **More than 700 tests**, run before every publish, and [a public log of every review and fix](REVIEW.md).
+
+## How it is built
+
+Kai sets the goals, the rules and what counts as evidence, and directs AI coding agents that write most of the code. After each larger change, a separate AI reviewer tries to break it; its findings are fixed, tested and logged. The core uses only Python's standard library. GitHub Actions runs the daily jobs, the tests and the site.
+
+## What it covers
+
+| Events | Compared with | List |
+|---|---|---|
+| Middle East conflicts since 1988 | Oil, gas, USD/NOK, gold, US shares, energy and defence shares | Picked by hand, plus a second list from a fixed rule on UCDP conflict data |
+| Sudden CEO exits | The company's share against the S&P 500 | Picked by hand |
+| Technology and security shocks | Bitcoin, technology and cybersecurity shares | Picked by hand, plus crypto thefts from DeFiLlama by a fixed rule; still being checked |
 
 ## Method rules
 
@@ -35,10 +47,11 @@ Python 3.12, standard library only (Streamlit is needed only for the page).
     python scripts/daily_report.py                # the daily brief -> reports/latest.md
     python scripts/backtest.py                    # is it right? -> reports/calibration.md
     python scripts/compare_catalogs.py            # hand-picked vs UCDP rule list
+    python scripts/build_site.py                  # the public site -> site/
     pip install -r requirements-app.txt
     streamlit run app/streamlit_app.py            # interactive results page
 
-Live fetches run in GitHub Actions with keys stored as repository secrets (`EIA_API_KEY`, `GROQ_API_KEY`, `UCDP_TOKEN`). The price files in `data/prices/` are committed, so everything above runs without keys.
+Live fetches run in GitHub Actions with keys stored as repository secrets. The oil, gas and currency prices in `data/prices/` are committed, so the commands above run without keys. Share, gold and Bitcoin prices come from Tiingo and may not be passed on, so they are not in the repo.
 
 ## Architecture
 
@@ -47,7 +60,10 @@ flowchart LR
   subgraph Sources["Free data sources"]
     EIA["EIA API<br/>Brent, WTI, Henry Hub"]
     NB["Norges Bank<br/>USD/NOK"]
-    GD["GDELT<br/>headlines"]
+    TI["Tiingo<br/>shares, gold, Bitcoin"]
+    SE["SEC<br/>company filings"]
+    DL["DeFiLlama<br/>crypto thefts"]
+    GD["GDELT and news feeds<br/>headlines"]
     UC["UCDP GED<br/>conflict deaths"]
   end
   subgraph Actions["GitHub Actions (scheduled)"]
@@ -71,10 +87,14 @@ flowchart LR
     BR["reports/latest.md<br/>daily brief"]
     CB["reports/calibration.md"]
     CC["reports/catalog-comparison.md"]
+    SI["Public site"]
     ST2["Streamlit page"]
   end
   EIA --> FP --> P
   NB --> FP
+  TI --> FP
+  SE --> FP
+  DL --> FP
   GD --> FP --> SC --> C
   C -- "Kai approves" --> AE --> E
   UC --> FU --> R
@@ -88,6 +108,9 @@ flowchart LR
   E --> CA --> CB
   R --> CC
   E --> CC
+  BR --> SI
+  CB --> SI
+  CC --> SI
 ```
 
 Rules that hold everywhere: no look-ahead (an event counts from the first close on or after the day it was public), one event per crisis episode, and every probability comes with n, a 95% CI, a range and a normal-period baseline.
@@ -105,9 +128,9 @@ Rules that hold everywhere: no look-ahead (an event counts from the first close 
 
 ## Limits
 
-- Few events (about 20 independent crises), so the intervals are wide.
+- Few events (about 20 independent crises in the main hand-picked list), so the intervals are wide.
 - EIA prices arrive a few days late.
 - Same-day headlines are context. They do not prove why a price moved.
-- One category so far. Planned next: more event types (see [`ROADMAP.md`](ROADMAP.md) and `ideas.md`).
+- The hand-picked lists were chosen with hindsight.
 
 The repository also holds a parked ledger prototype from an earlier direction: [`docs/LEDGER_PROTOTYPE.md`](docs/LEDGER_PROTOTYPE.md).
