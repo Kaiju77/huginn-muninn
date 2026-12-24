@@ -323,6 +323,22 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *13a and 13b built (24 December 2026):* `goal.py`, the page in `app/streamlit_app.py`, `e2e/goal_check.py`. Built by Codex Astra 6.3; the main session's separate calculation on live data gave the same incomes, pots and needed amounts for 62, 65 and 67, with and without a new job. Decisions: (1) stop age at most 99; (2) stopping before the new job starts gives a dash in the new job row; (3) a new job without its own state pension figures borrows the current one, without "at most" or "at least", because a new salary can move it either way; (4) the new job's fields follow the current ones until something is typed there; (5) a payout shorter than 10 years gets a line saying why the income looks high. Review round 32. Left: Kai's eye; the payout rules were read as a summary, not word for word.
 
+14. **Fund values that update themselves** (Kai asked for it on 24 December 2026; design the same day).
+
+   *Why:* Kron offers customers no connection that we found, but it shows how many units of each fund you own. Units times the fund's daily price is the value, so only purchases and sales need a hand.
+
+   *Source:* Storebrand's open fund data service (`api.fund.storebrand.no/open/funddata/data`, no key), which its own public fund pages use. One request per fund (ISIN) returns every daily price since the fund started. Only the ISIN is sent, never units or amounts. It is undocumented and can change without notice, so a failure must never hide a holding.
+
+   *Holdings file:* five optional columns after `note`: `isin`, `units`, `units_on` (the day the units were read off), `monthly_nok` and `monthly_day` (1 to 28). The first three belong together. Files with the old four columns still load. `amount_nok` stays the last amount read off, used when there is no price.
+
+   *Method:* value = (units + units bought since) x latest price. A monthly payment after `units_on` buys at the first price on or after its day; until that price exists it is not counted. Payments are assumed, and the page says how much is assumed. The updated amounts are used on My holdings and My goal.
+
+   *Safety:* prices cached for 6 hours, a failed download is tried again after an hour, funds are fetched at the same time. A download must hold the right ISIN, positive prices, no future dates and nothing older than the copy we have. A jump of more than 25% between two prices since `units_on` (a split or an error) is not used: the amount read off is shown, with the reason. Prices older than 10 days are flagged.
+
+   *Built 24 December 2026:* `fund_prices.py`, the fund columns in `holdings.py`, both pages. The units times the source's price gave the same amounts as Kron for all of Kai's funds. Decisions: (1) amounts are shown in whole kroner; (2) the note says "last typed in", since the amount and the units can be from different days; (3) new units with the old date are refused, or payments would count twice; (4) many bond funds pay out in new units at year end and the price falls by that much, so a fall of more than 2% in one step then is pointed out, not corrected. Left: sales and extra purchases need new units by hand.
+
+   *Checks:* `tests/test_fund_prices.py`; `e2e/holdings_check.py` (value, price date and assumed payments on the card, a fund without a price keeps its amount with a note). eye: do the values match Kron?
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).

@@ -5,16 +5,17 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 ## Where things stand
 
 - The public site and the daily runs work; the daily run commits data and the brief to `main`.
-- Built and reviewed: PLAN items 4, 5a, 5b-1, 5c, 6a, 6b, 6c(i), 7a, 7b, 8, 9, 10, 11, 12, 13a and 13b. Last review: round 32. 723 tests, four browser checks.
+- Built and reviewed: PLAN items 4, 5a, 5b-1, 5c, 6a, 6b, 6c(i), 7a, 7b, 8, 9, 10, 11, 12, 13a, 13b and 14. Last review: round 33. 744 tests, four browser checks.
 - The scorecard so far: 1 of 62 backtest cells beats the baseline (USD/NOK, 5 days). The event signals do not say where to put savings.
 - The private app (Streamlit Community Cloud, repo `Kaiju77/huginn-muninn-private`) is deployed and asks for sign-in. It fetches this repo's `main` within about an hour, so page changes reach it without a deploy. By hand, in the private repo only: the starter, `requirements.txt`, the theme, `private/holdings.csv` and `private/goal.json` (starting values for My goal; keys in PLAN item 12).
 - Mission of the private version (VISION, 23 December): long-term growth of Kai's pension and savings, with evidence, never fund picks.
+- Fund values (item 14): `private/holdings.csv` has units, the day they were read and an assumed monthly payment; the app gets daily prices from Storebrand's open fund data. Change units and `units_on` together. Ask Kai for new units in early January (bond funds pay out at year end).
 - My goal (items 12, 13a, 13b): Kai fills in the numbers on the page. Typed numbers are not kept; to keep one, put it in `private/goal.json`.
 
 ## Next
 
 1. Kai looks at My goal with the new job switch. Kai's figures are in the private `goal.json`; still missing: NAV's state pension from 67 if work stops at 62 or 65 (Norsk Pensjon could not start it at 62). Kai opened the live app on 23 December and it works; the eye: lines in TESTING-NOTES are open.
-2. After a daily run: `python scripts/check_outputs.py` should print "0 failed"; then tick 5b-1, 6b and 6c and check the 7a-7d and 5c lines. Two fixes waited on this: Bitcoin prices stopped at 2023-09-08, and JPM and MS failed the SEC check.
+2. After a daily run: `python scripts/check_outputs.py` should print "0 failed" (it did on 24 December); then tick 5b-1, 6b and 6c and check the 7a-7d and 5c lines. Two fixes waited on this: Bitcoin prices stopped at 2023-09-08, and JPM and MS failed the SEC check.
 3. Later, with Kai: 5d analyst notes (paid API, only when ready); US history since 1871 (PLAN 13c, new source, ask first).
 
 ## Known loose ends

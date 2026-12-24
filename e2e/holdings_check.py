@@ -18,7 +18,7 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from src.huginn_muninn import holdings  # noqa: E402
+from src.huginn_muninn import fund_prices, holdings  # noqa: E402
 
 
 def free_port():
@@ -81,7 +81,7 @@ def check_page(page, url, radar_file, radar_data, holdings_file, rows):
     page.goto(url)
     page.get_by_text('My holdings', exact=True).click(timeout=60_000)
     expect(page.get_by_role('heading', name='My holdings')).to_be_visible(timeout=60_000)
-    expect(page.get_by_text('History after similar events, not advice. You decide.', exact=True)).to_be_visible()
+    expect(page.get_by_text('History after similar events, not advice. You decide.', exact=True)).to_be_visible(timeout=60_000)
     expect(page.locator('.hm-total')).to_have_text('NOK 2,200')
     expect(page.locator('.hm-key')).to_have_text([
         'Rose less often than usualNOK 1,000 · 45%', 'No clear differenceNOK 100 · 5%',
@@ -122,6 +122,44 @@ def check_page(page, url, radar_file, radar_data, holdings_file, rows):
     expect(page.get_by_text(f'Radar from {old}; run', exact=False)).to_be_visible(timeout=60_000)
 
 
+FUND = 'NO0000000001'
+PLAIN = 'NO0000000002'
+
+
+def check_funds(page, url, holdings_file):
+    """A fund follows its price; one without a price keeps the amount read off."""
+    read = date.today() - timedelta(days=40)
+    rows = [holdings.Holding('Fund with price', 'other', 1000, '', FUND, 10, read.isoformat(), 300, 28),
+            holdings.Holding('Fund without price', 'other', 500, '', PLAIN, 5, read.isoformat())]
+    holdings.save(rows, holdings_file)
+    page.goto(url)
+    page.get_by_text('My holdings', exact=True).first.click(timeout=60_000)
+    # 10 units, then 300 kr (or twice 300 kr) at 100 kr, all worth 120 kr today.
+    paid = sum(300 for _ in fund_prices.payments(rows[0], date.today()))
+    assert paid in (300, 600)
+    expect(page.locator('.hm-head').filter(has_text='Fund with price')).to_have_text(
+        f'Fund with priceNOK {(10 + paid / 100) * 120:,.0f}', timeout=60_000)
+    expect(page.locator('.hm-head').filter(has_text='Fund without price')).to_have_text('Fund without priceNOK 500')
+    expect(page.get_by_text(f'Counts {paid} kr in monthly payments since', exact=False)).to_be_visible()
+    expect(page.get_by_text('Not updated: No price could be fetched. This is the amount last typed in.',
+                            exact=False)).to_be_visible()
+    expect(page.get_by_text('1 of 2 fund values could not be updated', exact=False)).to_be_visible()
+    page.get_by_role('button', name='Save holdings').click()
+    expect(page.get_by_text('Holdings saved.', exact=True)).to_be_visible()
+    assert holdings.load(holdings_file) == rows  # the amount read off is kept, not the updated one
+    page.get_by_text('My goal', exact=True).first.click()
+    expect(page.get_by_text('Some fund prices could not be fetched', exact=False)).to_be_visible(timeout=60_000)
+
+
+def write_prices(folder):
+    folder.mkdir()
+    days = [date.today() - timedelta(days=n) for n in range(60, 0, -1)]
+    history = {day.isoformat(): 100 for day in days}
+    history[date.today().isoformat()] = 120
+    (folder / f'{FUND}.json').write_text(json.dumps(
+        {'funds': [{'isin': FUND, 'navHistory': history}]}), encoding='utf-8')
+
+
 def main():
     with tempfile.TemporaryDirectory() as directory:
         path = Path(directory)
@@ -145,13 +183,16 @@ def main():
                               rises=9, share=0.47, low=0.27, high=0.68),
                         asset('banks', 'grey', '⚪ Bank historical reasoning', n=7)]}]}
         radar_file.write_text(json.dumps(radar_data), encoding='utf-8')
-        env = dict(os.environ, HM_HOLDINGS_PATH=str(holdings_file), HM_RADAR_PATH=str(radar_file))
+        env = dict(os.environ, HM_HOLDINGS_PATH=str(holdings_file), HM_RADAR_PATH=str(radar_file),
+                   HM_FUND_PRICES_DIR=str(path / 'fund-prices'), HM_FUND_PRICES_OFFLINE='1')
+        write_prices(path / 'fund-prices')
         with serve(env, path / 'streamlit.log') as url:
             with sync_playwright() as playwright:
                 browser = playwright.chromium.launch(headless=True)
                 try:
                     context = browser.new_context()
                     check_page(context.new_page(), url, radar_file, radar_data, holdings_file, rows)
+                    check_funds(context.new_page(), url, holdings_file)
                 finally:
                     browser.close()
     print('Holdings browser check passed.')
