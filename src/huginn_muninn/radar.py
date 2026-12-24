@@ -166,8 +166,8 @@ def render(categories, tech_count=None, tech_enabled=False):
         else:
             out += ['No price files available.', '']
     if not tech_enabled and tech_count:
-        out += [f'{tech_count} tech and security headlines; figures stay off until you have '
-                'tested the tech-shock report.', '']
+        out += [f'{tech_count} tech and security headlines; figures are not shown until the '
+                'tech-shock report has been checked.', '']
     return out
 
 

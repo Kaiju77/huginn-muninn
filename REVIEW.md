@@ -1,5 +1,16 @@
 # Review log
 
+## 2026-12-24: review round 34 (Sonnet reviewer agent; the public front page and README, PLAN item 15; every claim checked against the code)
+
+Checked and held: the counts, the chart's direction, no look-ahead, escaping, no private figures or keys, the site build by inspection.
+1. The live log and its report held a few Tiingo closes, which may not be passed on. Prices are no longer written for those assets; scoring reads them from the series. Test: `PrivatePriceTest`. Older commits still hold them.
+2. "At most 2.5% by luck" is only true with exact intervals; with 8 to 15 cases they are approximate. Page, README and scorecard say so.
+3. The one win does not hold on the rule-based list. Now said beside it. Test: `test_a_win_the_rule_based_list_does_not_share_is_said_beside_it`.
+4. The Backtest page shows a smaller set with ordinary intervals. The front page now says so.
+5. to 8. Untrue or too strong: allowed hosts for every fetch, every list picked by hand, what the model can add, when the live log records. Reworded.
+9. A change to only the front page, the review log or the scorecard did not rebuild the site. Fixed in `pages.yml`.
+10. The chart's grey lines were too faint, and its text description did not name the winner. Fixed.
+
 ## 2026-12-24: review round 33 (Sonnet reviewer agent; fund values that update themselves, PLAN item 14; 741 tests ran, one expected allowlist failure; 744 after fixes, all OK, all four browser checks pass)
 
 Checked and held: payment days, the editor round trip, old four-column files, only the ISIN leaves the machine, escaping.

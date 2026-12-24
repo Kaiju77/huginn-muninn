@@ -47,6 +47,34 @@ def nth_after(day, k):
     return DAYS[DAYS.index(day) + k]
 
 
+class PrivatePriceTest(unittest.TestCase):
+    """Tiingo prices may not be passed on, and the log and report are public."""
+
+    def rows(self, asset_id):
+        made = pr.record([], LIVE_DAY, [LIVE], comp, {asset_id: CLOSES}, assets=(asset_id,))
+        return pr.from_csv(pr.to_csv(made))
+
+    def test_no_price_is_written_and_the_result_is_the_same(self):
+        self.assertTrue(all(r.entry_close is None for r in self.rows('gold')))
+        later = nth_after(LIVE_DAY, 70)
+        gold, brent = (pr.score(self.rows(a), {a: CLOSES}, later) for a in ('gold', 'brent'))
+        self.assertEqual([(r.status, r.change, r.rose) for r in gold], [(r.status, r.change, r.rose) for r in brent])
+        self.assertEqual({r.status for r in gold}, {pr.SCORED})
+        for line in pr.to_csv(gold).splitlines()[1:]:
+            cells = dict(zip(pr.COLUMNS, line.split(',')))
+            self.assertEqual((cells['entry_close'], cells['exit_close']), ('', ''))
+            self.assertNotEqual(cells['change'], '')
+
+    def test_the_report_shows_the_entry_date_only(self):
+        text = script.report(pr.record([], LIVE_DAY, [LIVE], comp, {'gold': CLOSES}, assets=('gold',)), LIVE_DAY)
+        self.assertIn(f'| {LIVE_DAY.isoformat()} |', text)
+        self.assertNotIn(f'{CLOSES[1500].value:g}', text)
+
+    def test_the_committed_log_holds_no_private_price(self):
+        rows = pr.from_csv(script.LOG.read_text(encoding='utf-8'))
+        self.assertFalse([r.key for r in rows if pr.private_price(r.asset_id) and (r.entry_close or r.exit_close)])
+
+
 class RecordTest(unittest.TestCase):
     def test_same_numbers_as_the_brief(self):
         rows = pr.record([], LIVE_DAY, [LIVE], comp, {'brent': CLOSES})

@@ -135,7 +135,8 @@ def report(rows, today):
              'are shown in the brief but not logged, so a crisis counts once), the list\'s base '
              'rates are recorded once, with only the prices known that day, and scored when the '
              'horizon has passed. EIA publishes late, so a few closes after the entry may already '
-             'be known when a row is recorded. '
+             'be known when a row is recorded. Share, fund and Bitcoin prices may not be passed on, so '
+             'only their entry dates are shown. '
              'This is the live test of the walk-forward backtest (`reports/calibration.md`).', '',
              f'{len(rows)} predictions: {len(open_rows)} open, {len(scored)} scored, '
              f'{len(void)} void.', '',
@@ -145,8 +146,9 @@ def report(rows, today):
                   'Comparable moves | Baseline P(rise) |',
                   '|---|---|---|---|---|---|---|---|']
         for r in open_rows:
+            price = '' if r.entry_close is None or pr.private_price(r.asset_id) else f' at {r.entry_close:g}'
             lines.append(f'| {r.made_on.isoformat()} | `{r.event_id}` | {label(r.asset_id)} | '
-                         f'{r.horizon} days | {r.entry_date.isoformat()} at {r.entry_close:g} | '
+                         f'{r.horizon} days | {r.entry_date.isoformat()}{price} | '
                          f'{base_rate(r)} | {spread(r)} | {baseline(r)} |')
     else:
         lines.append('No open predictions.')

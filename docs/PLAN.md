@@ -339,6 +339,16 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Checks:* `tests/test_fund_prices.py`; `e2e/holdings_check.py` (value, price date and assumed payments on the card, a fund without a price keeps its amount with a note). eye: do the values match Kron?
 
+15. **A public site to show employers** (Kai asked for it on 24 December 2026; designed and built the same day).
+
+   *Why:* a visitor landed on a wall of the day's headlines, with nothing on what the project is or shows, and the page was wider than a phone.
+
+   *What:* a front page that opens with the result ("N market signals tested. One beat the usual pattern."), a chart of every judged backtest cell with its interval, the steps from headline to figure, three problems with links to their code, how it is built, and what it cannot do. The daily brief moves to `brief.html`. All pages share one look, light and dark. The README opens with the same result.
+
+   *Rules:* every figure is computed at build time from the repo; no visitor tracking, outside fonts or scripts; the tech-shock report stays off the site (Kai, 13 December), so its cells are counted and drawn but not named; Kai's surname, contact details and private figures are not on it. It says openly that AI coding agents write most of the code.
+
+   *Files:* `src/huginn_muninn/front_page.py`, `scripts/build_site.py`. *Checks:* `tests/test_build_site.py`. eye: would Kai be comfortable explaining every sentence in an interview?
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).

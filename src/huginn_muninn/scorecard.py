@@ -102,7 +102,8 @@ def markdown(cells):
         count = sum(c[field] >= DEFAULT_MIN_N for c in cells)
         lines.append(f'{label}: {count} cells with at least eight cases. If the tool had no edge '
                      f'anywhere, the chance that any of them shows "beat the baseline" by luck '
-                     f'alone is at most {ALPHA / 2:g}. With the plain 95% test about '
+                     f'alone would be at most {ALPHA / 2:g} with exact intervals; with this few cases '
+                     f'they are approximate and the real chance is higher. With the plain 95% test about '
                      f'{count * ALPHA / 2:.1f} cells would pass by luck alone.')
         lines.append('')
     for category in dict.fromkeys(c['category'] for c in cells):

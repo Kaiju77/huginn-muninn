@@ -44,7 +44,7 @@ class EscapeTest(unittest.TestCase):
             reports.mkdir()
             (reports / 'latest.md').write_text('{{ site.x }}', encoding='utf-8')
             build(out, reports)
-            text = (out / 'index.md').read_text(encoding='utf-8')
+            text = (out / 'brief.md').read_text(encoding='utf-8')
             self.assertLess(text.index('{% raw %}'), text.index('{{ site.x }}'))
             self.assertLess(text.index('{{ site.x }}'), text.index('{% endraw %}'))
 

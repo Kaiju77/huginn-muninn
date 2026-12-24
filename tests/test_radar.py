@@ -110,9 +110,9 @@ class RadarTest(unittest.TestCase):
         self.assertIn('No new event today that the tool has history for.',
                       radar.render([]))
         hidden = '\n'.join(radar.render([], tech_count=3))
-        self.assertIn('3 tech and security headlines; figures stay off until you have tested '
-                      'the tech-shock report', hidden)
-        self.assertNotIn('figures stay off', '\n'.join(radar.render([], 3, True)))
+        self.assertIn('3 tech and security headlines; figures are not shown until the '
+                      'tech-shock report has been checked.', hidden)
+        self.assertNotIn('figures are not shown', '\n'.join(radar.render([], 3, True)))
 
 
 if __name__ == '__main__':

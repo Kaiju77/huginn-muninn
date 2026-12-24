@@ -289,14 +289,14 @@ class TechLinesTest(unittest.TestCase):
         with mock.patch.object(daily_report, 'TECH_FIGURES_IN_BRIEF', False), \
                 mock.patch.object(daily_report, 'load_closes', side_effect=AssertionError('prices read')):
             hidden = '\n'.join(daily_report.radar_lines(*args, stock_dir=self.dir, tech_events_path=events))
-        self.assertIn('1 tech and security headlines; figures stay off', hidden)
+        self.assertIn('1 tech and security headlines; figures are not shown', hidden)
         self.assertNotIn('Zero-day', hidden)
         with mock.patch.object(daily_report, 'TECH_FIGURES_IN_BRIEF', True):
             visible = '\n'.join(daily_report.radar_lines(*args, stock_dir=self.dir, tech_events_path=events))
         self.assertIn('Zero-day &lt;b&gt;', visible)
         self.assertIn('Technology (XLK)', visible)
         self.assertNotIn('Future ransomware', visible)
-        self.assertNotIn('figures stay off', visible)
+        self.assertNotIn('figures are not shown', visible)
 
     def test_radar_ceo_headlines_and_filings(self):
         ceo_news = self.dir / 'ceo.json'
