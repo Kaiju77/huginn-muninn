@@ -16,13 +16,13 @@ Live: 0 cells with at least eight cases. If the tool had no edge anywhere, the c
 
 | List | Asset | Days | n | Tool right | Baseline right | Tool Brier | Baseline Brier | Difference | Interval | Status | Live scored | Live paired | Live difference | Live status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| mideast-conflict | brent | 5 | 14 | 4 | 8 | 0.27873 | 0.24626 | 0.032477 | -0.015541 to 0.091298 | no better than the baseline | 0 | 0 | — | too few |
+| mideast-conflict | brent | 5 | 15 | 5 | 9 | 0.27682 | 0.24474 | 0.032073 | -0.011507 to 0.08533 | no better than the baseline | 1 | 1 | 0.026169 | too few |
 | mideast-conflict | brent | 20 | 14 | 8 | 3 | 0.24786 | 0.28009 | -0.032226 | -0.11183 to 0.0643 | no better than the baseline | 0 | 0 | — | too few |
 | mideast-conflict | brent | 60 | 13 | 7 | 3 | 0.25576 | 0.29508 | -0.039318 | -0.12809 to 0.072923 | no better than the baseline | 0 | 0 | — | too few |
-| mideast-conflict | wti | 5 | 14 | 8 | 8 | 0.26487 | 0.24533 | 0.019531 | -0.027533 to 0.068055 | no better than the baseline | 0 | 0 | — | too few |
+| mideast-conflict | wti | 5 | 15 | 9 | 9 | 0.26098 | 0.2437 | 0.017283 | -0.026452 to 0.065653 | no better than the baseline | 1 | 1 | -0.014197 | too few |
 | mideast-conflict | wti | 20 | 14 | 5 | 4 | 0.3036 | 0.27105 | 0.032543 | -0.078967 to 0.15662 | no better than the baseline | 0 | 0 | — | too few |
 | mideast-conflict | wti | 60 | 13 | 7 | 3 | 0.25576 | 0.28902 | -0.033253 | -0.12727 to 0.077909 | no better than the baseline | 0 | 0 | — | too few |
-| mideast-conflict | henry_hub | 5 | 11 | 7 | 7 | 0.24778 | 0.24509 | 0.0026849 | -0.16474 to 0.21975 | no better than the baseline | 0 | 0 | — | too few |
+| mideast-conflict | henry_hub | 5 | 12 | 7 | 7 | 0.26037 | 0.2464 | 0.013973 | -0.15352 to 0.21027 | no better than the baseline | 1 | 1 | 0.13849 | too few |
 | mideast-conflict | henry_hub | 20 | 11 | 9 | 8 | 0.17695 | 0.24648 | -0.06953 | -0.17917 to 0.15291 | no better than the baseline | 0 | 0 | — | too few |
 | mideast-conflict | henry_hub | 60 | 10 | 4 | 5 | 0.27911 | 0.25379 | 0.025325 | -0.044546 to 0.10517 | no better than the baseline | 0 | 0 | — | too few |
 | mideast-conflict | usd_nok | 5 | 15 | 14 | 1 | 0.13827 | 0.25551 | -0.11724 | -0.17529 to -0.019487 | beat the baseline | 1 | 1 | -0.20224 | too few |

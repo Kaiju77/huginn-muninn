@@ -1,4 +1,4 @@
-# Daily market brief, 2026-12-23
+# Daily market brief, 2026-12-24
 
 _Historical base rates and headlines. Not a forecast or advice. You make the decisions._
 
@@ -6,39 +6,21 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 🟢 rose more often than usual after such events · 🔴 fell more often than usual · 🟡 no clear difference · ⚪ too few cases to compare. History, not advice; you decide.
 
-**Middle East conflict**
+**CEO exits**
 
-- [Vessel attacks in Strait of Hormuz disrupt shipping](https://www.surinametimes.com/artikel/two-vessels-struck-set-ablaze-in-hormuz) (unconfirmed, needs your approval)
-- [US drone strike in Iraq kills Iranian nationals](https://www.aljazeera.com/news/2026/12/22/iran-blames-us-for-iraq-strike-that-kills-three-iranians-and-an-iraqi?traffic_source=rss) (unconfirmed, needs your approval)
-- [Iranian missile and drone attack on US base in Kuwait](http://www.jpost.com/middle-east/iran-news/article-918937) (unconfirmed, needs your approval)
-- [Iran claims missile and drone attack on US base in Kuwait as sirens sound](https://www.foxnews.com/world/iran-claims-missile-drone-barrage-targeting-us-air-base-patriot-defenses-kuwait) (unconfirmed, needs your approval)
-- [Houthi Strike Kills One Worker at Saudi Port of Jazan](https://maritime-executive.com/article/houthi-strike-kills-one-worker-at-saudi-port-of-jazan) (unconfirmed, needs your approval)
+- [WYNN RESORTS LTD, 8-K filed 2026-12-23](https://www.sec.gov/Archives/edgar/data/1174922/000117492226000083/wynn-20261223.htm) (WYNN: names the chief executive)
 
-🔴 Henry Hub gas: after 20 days rose in 5 of 19 (26%, 95% CI 12%-49%), usually 50% (n=376, 95% CI 45%-55%, range -82.4% to +408.6%); median -4.0%, range -40.1% to +49.6%. 5 days: 37%, 95% CI 19%-59% (n=19), usually 49% (n=1505, 95% CI 46%-51%, range -82.2% to +380.0%); median -2.5%, range -12.0% to +32.1%. Track record: no better than the baseline in the backtest (11 cases).
+🟡 Stocks vs SPY: after 20 days beat SPY in 10 of 21 (48%, 95% CI 28%-68%), usually 52% (n=5699, 95% CI 50%-53%, range -58.7% to +87.0%); median -0.4%, range -16.3% to +14.5%. 5 days: 38%, 95% CI 21%-59% (n=21), usually 51% (n=22852, 95% CI 50%-51%, range -56.7% to +62.1%); median -0.6%, range -13.2% to +11.7%. No clear difference. Track record: no better than the baseline in the backtest (13 cases).
 
-🟡 Brent: after 20 days rose in 8 of 22 (36%, 95% CI 20%-57%), usually 53% (n=502, 95% CI 49%-58%, range -61.8% to +82.1%); median -4.6%, range -16.4% to +57.8%. 5 days: 50%, 95% CI 31%-69% (n=22), usually 53% (n=2008, 95% CI 51%-55%, range -41.6% to +68.5%); median +0.5%, range -6.5% to +22.2%. No clear difference. Track record: no better than the baseline in the backtest (14 cases).
-
-🟡 WTI: after 20 days rose in 10 of 22 (45%, 95% CI 27%-65%), usually 55% (n=515, 95% CI 50%-59%, range -32.4% to +80.2%); median -3.1%, range -20.5% to +47.2%. 5 days: 55%, 95% CI 35%-73% (n=22), usually 53% (n=2060, 95% CI 51%-55%, range -38.6% to +83.2%); median +0.8%, range -8.3% to +33.1%. No clear difference. Track record: no better than the baseline in the backtest (14 cases).
-
-🟡 S&amp;P 500: after 20 days rose in 14 of 18 (78%, 95% CI 55%-91%), usually 65% (n=339, 95% CI 60%-70%, range -20.1% to +13.0%); median +1.9%, range -7.7% to +5.2%. 5 days: 42%, 95% CI 23%-64% (n=19), usually 59% (n=1356, 95% CI 56%-62%, range -18.9% to +19.4%); median -0.3%, range -5.4% to +4.6%. No clear difference. Track record: no better than the baseline in the backtest (10 cases).
-
-🟡 Energy (XLE): after 20 days rose in 7 of 18 (39%, 95% CI 20%-61%), usually 56% (n=339, 95% CI 51%-61%, range -41.3% to +36.2%); median -1.6%, range -12.7% to +9.3%. 5 days: 53%, 95% CI 32%-73% (n=19), usually 55% (n=1356, 95% CI 52%-57%, range -24.3% to +25.8%); median +0.4%, range -5.5% to +3.1%. No clear difference. Track record: no better than the baseline in the backtest (10 cases).
-
-🟡 Gold, GLD fund: after 20 days rose in 6 of 16 (38%, 95% CI 18%-61%), usually 53% (n=277, 95% CI 48%-59%, range -15.8% to +18.1%); median -0.5%, range -15.4% to +6.1%. 5 days: 41%, 95% CI 22%-64% (n=17), usually 53% (n=1111, 95% CI 50%-56%, range -11.9% to +13.8%); median -1.3%, range -5.6% to +3.5%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
-
-🟡 USD/NOK: after 20 days rose in 11 of 22 (50%, 95% CI 31%-69%), usually 52% (n=580, 95% CI 47%-56%, range -7.6% to +17.8%); median +0.3%, range -4.3% to +4.7%. 5 days: 78%, 95% CI 58%-90% (n=23), usually 50% (n=2320, 95% CI 48%-52%, range -6.7% to +10.1%); median +0.6%, range -2.7% to +2.7%. No clear difference. Track record: no better than the baseline in the backtest (14 cases).
-
-🟡 Defence (ITA): after 20 days rose in 8 of 16 (50%, 95% CI 28%-72%), usually 63% (n=259, 95% CI 57%-69%, range -35.0% to +17.9%); median -0.2%, range -15.8% to +7.8%. 5 days: 53%, 95% CI 31%-74% (n=17), usually 58% (n=1038, 95% CI 55%-61%, range -26.0% to +17.8%); median +0.0%, range -4.9% to +1.9%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
-
-20 tech and security headlines; figures stay off until you have tested the tech-shock report.
+21 tech and security headlines; figures stay off until you have tested the tech-shock report.
 
 ## Moves
 
 | Asset | Latest close | Price | 1 day | 5 days | 1-day move vs history |
 |---|---|---|---|---|---|
-| Brent | 2026-12-15 | 83.33 USD/barrel | -1.1% | -17.8% | normal |
-| WTI | 2026-12-15 | 77.73 USD/barrel | -1.8% | -7.7% | normal |
-| Henry Hub gas | 2026-12-15 | 3.29 USD/MMBtu | +4.1% | +6.5% | normal |
+| Brent | 2026-12-22 | 93.05 USD/barrel | +1.1% | +11.7% | normal |
+| WTI | 2026-12-22 | 86.64 USD/barrel | +2.6% | +11.5% | normal |
+| Henry Hub gas | 2026-12-22 | 2.7 USD/MMBtu | -9.7% | -17.9% | **larger than 95% of days** |
 | USD/NOK | 2026-12-23 | 9.9504 NOK per USD | +0.3% | -1.7% | normal |
 
 EIA publishes a few days late, so the latest close can be several days old.
@@ -56,22 +38,22 @@ Source: https://www.ibtimes.com.au/iran-strait-hormuz-prewar-status-shipping-con
 
 Track record: 5 days: beat the baseline in the backtest (15 cases); 20 days: no better than the baseline in the backtest (14 cases); 60 days: no better than the baseline in the backtest (13 cases).
 
-**Brent**: 23 trading days since the news, -12.7% since then. After comparable past events:
-- 5 trading days: in 21 comparable events, Brent rose in 11 (52%, 95% CI 32-72%). Median +1.0%, range -6.5% to +22.2%. Baseline: 2008 non-overlapping 5-day windows, 1058 rose (53%, 95% CI 51-55%), median +0.3%, range -41.6% to +68.5%.
+**Brent**: 28 trading days since the news, -2.5% since then. After comparable past events:
+- 5 trading days: in 21 comparable events, Brent rose in 11 (52%, 95% CI 32-72%). Median +1.0%, range -6.5% to +22.2%. Baseline: 2009 non-overlapping 5-day windows, 1059 rose (53%, 95% CI 51-55%), median +0.3%, range -41.6% to +68.5%.
 - 20 trading days: in 21 comparable events, Brent rose in 8 (38%, 95% CI 21-59%). Median -4.4%, range -16.4% to +57.8%. Baseline: 502 non-overlapping 20-day windows, 267 rose (53%, 95% CI 49-58%), median +0.9%, range -61.8% to +82.1%.
 - 60 trading days: in 21 comparable events, Brent rose in 8 (38%, 95% CI 21-59%). Median -2.9%, range -67.6% to +47.9%. Baseline: 167 non-overlapping 60-day windows, 93 rose (56%, 95% CI 48-63%), median +1.6%, range -67.1% to +107.3%.
 
 Track record: 5 days: no better than the baseline in the backtest (14 cases); 20 days: no better than the baseline in the backtest (14 cases); 60 days: no better than the baseline in the backtest (13 cases).
 
-**WTI**: 22 trading days since the news, -15.8% since then. After comparable past events:
-- 5 trading days: in 21 comparable events, WTI rose in 12 (57%, 95% CI 37-76%). Median +0.9%, range -8.3% to +33.1%. Baseline: 2060 non-overlapping 5-day windows, 1092 rose (53%, 95% CI 51-55%), median +0.3%, range -38.6% to +83.2%.
+**WTI**: 27 trading days since the news, -6.1% since then. After comparable past events:
+- 5 trading days: in 21 comparable events, WTI rose in 12 (57%, 95% CI 37-76%). Median +0.9%, range -8.3% to +33.1%. Baseline: 2061 non-overlapping 5-day windows, 1092 rose (53%, 95% CI 51-55%), median +0.3%, range -38.6% to +83.2%.
 - 20 trading days: in 21 comparable events, WTI rose in 10 (48%, 95% CI 28-68%). Median -2.0%, range -20.5% to +47.2%. Baseline: 515 non-overlapping 20-day windows, 282 rose (55%, 95% CI 50-59%), median +0.7%, range -32.4% to +80.2%.
 - 60 trading days: in 21 comparable events, WTI rose in 8 (38%, 95% CI 21-59%). Median -6.1%, range -67.4% to +44.9%. Baseline: 171 non-overlapping 60-day windows, 96 rose (56%, 95% CI 49-63%), median +2.3%, range -59.9% to +92.7%.
 
 Track record: 5 days: no better than the baseline in the backtest (14 cases); 20 days: no better than the baseline in the backtest (14 cases); 60 days: no better than the baseline in the backtest (13 cases).
 
-**Henry Hub gas**: 22 trading days since the news, +9.7% since then. After comparable past events:
-- 5 trading days: in 18 comparable events, Henry Hub gas rose in 6 (33%, 95% CI 16-56%). Median -3.0%, range -12.0% to +32.1%. Baseline: 1505 non-overlapping 5-day windows, 737 rose (49%, 95% CI 46-51%), median +0.0%, range -82.2% to +380.0%.
+**Henry Hub gas**: 27 trading days since the news, -10.0% since then. After comparable past events:
+- 5 trading days: in 18 comparable events, Henry Hub gas rose in 6 (33%, 95% CI 16-56%). Median -3.0%, range -12.0% to +32.1%. Baseline: 1506 non-overlapping 5-day windows, 737 rose (49%, 95% CI 46-51%), median +0.0%, range -82.2% to +380.0%.
 - 20 trading days: in 18 comparable events, Henry Hub gas rose in 5 (28%, 95% CI 12-51%). Median -3.9%, range -40.1% to +49.6%. Baseline: 376 non-overlapping 20-day windows, 187 rose (50%, 95% CI 45-55%), median +0.0%, range -82.4% to +408.6%.
 - 60 trading days: in 18 comparable events, Henry Hub gas rose in 10 (56%, 95% CI 34-75%). Median +0.3%, range -20.7% to +78.9%. Baseline: 125 non-overlapping 60-day windows, 60 rose (48%, 95% CI 39-57%), median -2.4%, range -53.8% to +80.0%.
 
@@ -88,22 +70,22 @@ Source: https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in
 
 Track record: 5 days: beat the baseline in the backtest (15 cases); 20 days: no better than the baseline in the backtest (14 cases); 60 days: no better than the baseline in the backtest (13 cases).
 
-**Brent**: 2 trading days since the news, -1.2% since then. After comparable past events:
-- 5 trading days: in 22 comparable events, Brent rose in 11 (50%, 95% CI 31-69%). Median +0.5%, range -6.5% to +22.2%. Baseline: 2008 non-overlapping 5-day windows, 1058 rose (53%, 95% CI 51-55%), median +0.3%, range -41.6% to +68.5%.
+**Brent**: 7 trading days since the news, +10.3% since then. After comparable past events:
+- 5 trading days: in 22 comparable events, Brent rose in 11 (50%, 95% CI 31-69%). Median +0.5%, range -6.5% to +22.2%. Baseline: 2009 non-overlapping 5-day windows, 1059 rose (53%, 95% CI 51-55%), median +0.3%, range -41.6% to +68.5%.
 - 20 trading days: in 22 comparable events, Brent rose in 8 (36%, 95% CI 20-57%). Median -4.6%, range -16.4% to +57.8%. Baseline: 502 non-overlapping 20-day windows, 267 rose (53%, 95% CI 49-58%), median +0.9%, range -61.8% to +82.1%.
 - 60 trading days: in 21 comparable events, Brent rose in 8 (38%, 95% CI 21-59%). Median -2.9%, range -67.6% to +47.9%. Baseline: 167 non-overlapping 60-day windows, 93 rose (56%, 95% CI 48-63%), median +1.6%, range -67.1% to +107.3%.
 
 Track record: 5 days: no better than the baseline in the backtest (14 cases); 20 days: no better than the baseline in the backtest (14 cases); 60 days: no better than the baseline in the backtest (13 cases).
 
-**WTI**: 2 trading days since the news, -1.6% since then. After comparable past events:
-- 5 trading days: in 22 comparable events, WTI rose in 12 (55%, 95% CI 35-73%). Median +0.8%, range -8.3% to +33.1%. Baseline: 2060 non-overlapping 5-day windows, 1092 rose (53%, 95% CI 51-55%), median +0.3%, range -38.6% to +83.2%.
+**WTI**: 7 trading days since the news, +9.7% since then. After comparable past events:
+- 5 trading days: in 22 comparable events, WTI rose in 12 (55%, 95% CI 35-73%). Median +0.8%, range -8.3% to +33.1%. Baseline: 2061 non-overlapping 5-day windows, 1092 rose (53%, 95% CI 51-55%), median +0.3%, range -38.6% to +83.2%.
 - 20 trading days: in 22 comparable events, WTI rose in 10 (45%, 95% CI 27-65%). Median -3.1%, range -20.5% to +47.2%. Baseline: 515 non-overlapping 20-day windows, 282 rose (55%, 95% CI 50-59%), median +0.7%, range -32.4% to +80.2%.
 - 60 trading days: in 21 comparable events, WTI rose in 8 (38%, 95% CI 21-59%). Median -6.1%, range -67.4% to +44.9%. Baseline: 171 non-overlapping 60-day windows, 96 rose (56%, 95% CI 49-63%), median +2.3%, range -59.9% to +92.7%.
 
 Track record: 5 days: no better than the baseline in the backtest (14 cases); 20 days: no better than the baseline in the backtest (14 cases); 60 days: no better than the baseline in the backtest (13 cases).
 
-**Henry Hub gas**: 2 trading days since the news, +14.6% since then. After comparable past events:
-- 5 trading days: in 19 comparable events, Henry Hub gas rose in 7 (37%, 95% CI 19-59%). Median -2.5%, range -12.0% to +32.1%. Baseline: 1505 non-overlapping 5-day windows, 737 rose (49%, 95% CI 46-51%), median +0.0%, range -82.2% to +380.0%.
+**Henry Hub gas**: 7 trading days since the news, -5.9% since then. After comparable past events:
+- 5 trading days: in 19 comparable events, Henry Hub gas rose in 7 (37%, 95% CI 19-59%). Median -2.5%, range -12.0% to +32.1%. Baseline: 1506 non-overlapping 5-day windows, 737 rose (49%, 95% CI 46-51%), median +0.0%, range -82.2% to +380.0%.
 - 20 trading days: in 19 comparable events, Henry Hub gas rose in 5 (26%, 95% CI 12-49%). Median -4.0%, range -40.1% to +49.6%. Baseline: 376 non-overlapping 20-day windows, 187 rose (50%, 95% CI 45-55%), median +0.0%, range -82.4% to +408.6%.
 - 60 trading days: in 18 comparable events, Henry Hub gas rose in 10 (56%, 95% CI 34-75%). Median +0.3%, range -20.7% to +78.9%. Baseline: 125 non-overlapping 60-day windows, 60 rose (48%, 95% CI 39-57%), median -2.4%, range -53.8% to +80.0%.
 
@@ -111,51 +93,50 @@ Track record: 5 days: no better than the baseline in the backtest (11 cases); 20
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 3 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 12 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
-**Possible new events (need your approval):**
-
-- `c-20261222-hormuz-gulf`: [Vessel attacks in Strait of Hormuz disrupt shipping](https://www.surinametimes.com/artikel/two-vessels-struck-set-ablaze-in-hormuz) (attack,3 sites, may belong to episode 2026-hormuz-gulf-1112)
-- `c-20261222-iraq`: [US drone strike in Iraq kills Iranian nationals](https://www.aljazeera.com/news/2026/12/22/iran-blames-us-for-iraq-strike-that-kills-three-iranians-and-an-iraqi?traffic_source=rss) (airstrike,3 sites)
-- `c-20261222-qatar-uae-kuwait`: [Iranian missile and drone attack on US base in Kuwait](http://www.jpost.com/middle-east/iran-news/article-918937) (attack,3 sites)
-- `c-20261222-iran`: [Iran claims missile and drone attack on US base in Kuwait as sirens sound](https://www.foxnews.com/world/iran-claims-missile-drone-barrage-targeting-us-air-base-patriot-defenses-kuwait) (7 sites, may belong to episode 2026-hormuz-gulf-1112)
-- `c-20261222-saudi`: [Houthi Strike Kills One Worker at Saudi Port of Jazan](https://maritime-executive.com/article/houthi-strike-kills-one-worker-at-saudi-port-of-jazan) (3 sites)
-
-To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
-
-**Also noted** (not conflict escalations, so no base rates yet):
-
-- Trump announces no immediate US strikes on Iran (de-escalation, iran, [source](https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran))
+No new conflict escalation found today.
 
 ## CEO exits
 
 No headline today about a CEO leaving a large listed company.
 
-No 8-K item 5.02 filing from these companies in the last 3 days.
+**Filed with the SEC (8-K item 5.02: an officer or director leaves or joins; a person reads the filing):**
+
+- [WYNN RESORTS LTD, 8-K filed 2026-12-23](https://www.sec.gov/Archives/edgar/data/1174922/000117492226000083/wynn-20261223.htm) (WYNN): names the chief executive
+
+After comparable sudden CEO exits: higher than SPY after 20 days: 10 of 21 (48%, 95% CI 28-68%); first day median +0.6%, range -4.2% to +22.9%; back at the pre-news price within 60 days: 7 of 9 (78%, 95% CI 45-94%). Historical, not a forecast.
+
+Track record: 20 days: no better than the baseline in the backtest (13 cases).
 
 ## Tech and security
 
 **Tech and security headlines (check the headline; a person decides):**
 
-- [Fidelity becomes latest UK investment platform to report data breach](https://therecord.media/fidelity-uk-investment-platform-data-breach) (therecord.media)
-- [InfraTrust warns of exploited network device flaws, AI-powered attacks](https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/) (bleepingcomputer.com)
-- [Hackers test bank accounts after cyberattack on French accounting software firm](https://therecord.media/hackers-test-bank-accounts-after-cyberattack-on-french-accounting-firm) (therecord.media)
-- [Game marketplace itch.io discloses data breach affecting early users](https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/) (bleepingcomputer.com)
-- [Pension provider Fidelity says customer data stolen in cyber-attack](https://www.theguardian.com/technology/2026/dec/23/pension-provider-fidelity-customer-data-stolen-cyber-attack) (theguardian.com)
-- [Zcash, Bitcoin Surge As Anthropic Highlights Post-Quantum Cryptography Efforts](https://decrypt.co/385624/zcash-bitcoin-surge-as-anthropic-highlights-post-quantum-cryptography-efforts) (decrypt.co)
-- [Financial services giant Voya discloses data breach affecting advisors](https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/) (bleepingcomputer.com)
-- [ServiceNow warns of AI Platform zero-day exploited in attacks](https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/) (bleepingcomputer.com)
-- [Man pleads guilty to laundering crypto stolen in $190 million heist](https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/) (bleepingcomputer.com)
-- [Australian government bodies shut down online services over Christmas break amid cyber-attack crisis](https://www.theguardian.com/australia-news/2026/dec/23/several-government-bodies-shut-down-online-services-over-christmas-break-amid-australias-cyber-attack-crisis) (theguardian.com)
+- [KFC Japan warns of data breach affecting up to 17.45 million customers](https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/) (bleepingcomputer.com)
+- [PaperCut NG, MF servers targeted in AI-assisted zero-day attacks](https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/) (bleepingcomputer.com)
+- [MongoDB warns of critical flaw enabling admin password resets](https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/) (bleepingcomputer.com)
+- [‘Sixty litres of custard’: Woolworths’ ‘weird’ Christmas Eve bargains after weeks of cyber-attack drama](https://www.theguardian.com/business/2026/dec/24/sixty-litres-of-custard-woolworths-weird-christmas-eve-bargains-after-weeks-of-cyber-attack-drama) (theguardian.com)
+- [AI is accelerating cyberattacks — experts warn of even more damage in 2027](https://www.cnbc.com/2026/12/24/ai-cyberattacks-hackers-defense-2027-outlook.html) (cnbc.com)
+- [MoneyGram agrees to $5 million settlement after 2024 cyberattack](https://therecord.media/moneygram-new-york-state-5-million-settlement) (therecord.media)
+- [Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand](https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html) (cnbc.com)
+- [The Year in Ethereum 2026: A Smaller 'Ship of Theseus' Races Quantum and AI Threats](https://decrypt.co/385622/the-year-in-ethereum-2026-a-smaller-ship-of-theseus-races-quantum-and-ai-threats) (decrypt.co)
+- [Casio says Yotpo breach exposed 1.35 million customer records](https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/) (bleepingcomputer.com)
+- [Australian agencies pause online services over holidays to thwart hackers](https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/) (bleepingcomputer.com)
 
 Base rates for tech and security shocks are not published yet.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-23 17:42 UTC, covering the previous 36 hours.
+Fetched 2026-12-24 14:11 UTC, covering the previous 36 hours.
 
-- [Settler raids and demolitions mount as Israel pushes ‘Greater Jerusalem’](https://www.aljazeera.com/news/2026/12/23/settler-raids-and-demolitions-mount-as-israel-pushes-greater-jerusalem?traffic_source=rss) (aljazeera.com)
-- [Oil price falls after Trump says no immediate plans for strikes on Iran](https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran) (theguardian.com)
-- [Israeli forces intensify occupied West Bank raids, arrest dozens](https://www.aljazeera.com/news/2026/12/23/israeli-forces-intensify-occupied-west-bank-raids-arrest-dozens?traffic_source=rss) (aljazeera.com)
+- [Israeli strike kills two in Gaza as children’s hospital generator fails](https://www.aljazeera.com/news/2026/12/24/israeli-strike-kills-two-in-gaza-as-childrens-hospital-generator-fails?traffic_source=rss) (aljazeera.com)
+- [Western oil firms’ profits likely to top $200bn this year amid Iran war](https://www.theguardian.com/business/2026/dec/24/western-oil-firms-profits-iran-war-oil-gas-prices) (theguardian.com)
+- [After Eisenkot Visit , Trump Strategy of Pressuring Iran Faces Growing Limits – NIAC](https://niacouncil.org/after-eisenkots-visit-trumps-strategy-of-pressuring-iran-faces-growing-limits/) (niacouncil.org)
+- [Qatar condemns Iranian attack on Al Shamal LNG carrier , reaffirms right to protect its security](https://www.emirates247.com/world/qatar-condemns-iranian-attack-on-al-shamal-lng-carrier-reaffirms-right-to-protect-its-security/9158) (emirates247.com)
+- [Asia fuel oil faces downside risk in early 2027 as supplies improve](https://www.hydrocarbonprocessing.com/news/2026/12/asia-fuel-oil-faces-downside-risk-in-early-2027-as-supplies-improve/) (hydrocarbonprocessing.com)
+- [Three Oil Tankers Struck By Drones Near Basra Port](https://www.marinelink.com/news/three-oil-tankers-struck-drones-near-545325) (marinelink.com)
+- [Russian Oil Revenue Set To Drop By 6 &#37;, Lowest Since](https://www.marinelink.com/news/russian-oil-revenue-set-drop-lowest-545326) (marinelink.com)
+- [Oil Prices Drop 3 &#37; After Trump Confirms No Military](https://www.marinelink.com/news/oil-prices-drop-trump-confirms-military-545327) (marinelink.com)
 
 Headlines from the same day are context. They do not prove why a price moved.
