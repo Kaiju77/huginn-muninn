@@ -57,6 +57,8 @@ Kai, for his own decisions. The public site is a portfolio piece framed as "hist
 
 - **2026-12-23:** Kai hopes to stop working before the normal pension age, and wants to fill in the numbers on the page. PLAN item 12 (My goal) starts from that; Kai's own age and amounts stay in the private repo.
 
+- **2026-12-24:** Kai wants the app to be "competitive with whatever else is out there". Read as: for Kai's own use, as good a basis for the pension and savings choice as other tools give (PLAN item 13). Not decided: offering it to other people, which would raise questions about advice rules, the French data licence and storing other people's figures.
+
 ## Still open
 
 - Event types after tech shocks: M&A, central bank surprises, sanctions.
