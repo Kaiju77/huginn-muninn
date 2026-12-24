@@ -1,5 +1,13 @@
 # Review log
 
+## 2026-12-24: review round 32 (Sonnet reviewer agent; My goal with early stop and new job, PLAN items 13a and 13b; 721 tests ran, all OK; 723 after fixes, all four browser checks pass)
+
+Checked and held: wrong-typed starting values, ages 18 and 80, clamping, emptied pension fields, speed, no path or private figure on the page.
+1. The new job's saving did not follow later edits of the current saving, so the comparison was silently wrong. Check: `e2e/goal_check.py`.
+2. "At most" and "at least" could be false for a new job that borrows the current state pension. Now no bound, and a sentence saying so. Test: `test_new_job_says_when_it_borrows_the_current_state_pension`.
+3. A late stop age paid everything out in a year or two and looked like a huge pension. Now explained. Test: `test_a_short_payout_is_explained`.
+Also from the main session: one labelled row for now and one for the new job, and a line on what the headline amount means.
+
 ## 2026-12-23: review round 31 (Sonnet reviewer agent; the My goal page, PLAN item 12; 715 tests ran, all OK; 718 after fixes, all four browser checks pass)
 
 Checked and held: hostile starting-values files, extreme inputs, the needed amounts against `savings.plan`, phone widths down to 320 px, no path or private figure on the page.

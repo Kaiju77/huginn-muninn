@@ -359,121 +359,197 @@ def show_savings():
     st.caption(safe(sources(loaded)))
 
 
-def goal_input(widget, name, label, default, low, high, **options):
-    """An input that keeps what was typed for as long as the page is open, also
-    while another view is shown. Nothing typed is written anywhere."""
+def goal_input(widget, name, label, default, low, high, optional=False, **options):
     typed = st.session_state.setdefault('goal_typed', {})
-    key = 'goal_' + name
-    # `value` is also what a cleared field goes back to; without it that is the lowest allowed.
-    return widget(label, min_value=low, max_value=high, key=key,
-                  value=min(max(typed.get(name, default), low), high),
+    # A new job starts from the current figures, so its fields follow when those change.
+    key = f'goal_{name}_{default}' if name.startswith('new_') else 'goal_' + name
+    value = typed.get(name, default)
+    if optional:
+        # Keep the widget nullable even when a file supplied a starting figure.
+        st.session_state[key] = value
+        value = None
+    else:
+        value = min(max(value, low), high)
+    return widget(label, min_value=low, max_value=high, key=key, value=value,
                   on_change=lambda: typed.update({name: st.session_state[key]}), **options)
 
 
 def goal_inputs():
     start = goal.load()
     try:
-        saved = round(sum(row.amount_nok for row in holdings.load()))
+        rows = holdings.load()
     except (OSError, ValueError):
-        saved = 0  # the holdings page says what is wrong with the file
+        rows = []
+    work = sum(row.amount_nok for row in rows if row.name.startswith('Pension:'))
+    own = sum(row.amount_nok for row in rows) - work
 
-    def amount(name, label, default, high=None, **options):
-        return goal_input(st.number_input, name, label, default, 0,
-                          high or goal.LIMITS[name][1], step=1000, **options)
+    def number(name, label, default, limits=goal.MONEY, step=1000, **options):
+        return goal_input(st.number_input, name, label, default, *limits, step=step, **options)
 
-    first, second = st.columns(2)
-    with first:
-        age = goal_input(st.number_input, 'age', 'Age now', start['age'], *goal.LIMITS['age'], step=1)
-    with second:
-        stop = goal_input(st.number_input, 'stop_age', 'Age to stop working', start['stop_age'],
-                          *goal.stop_range(age), step=1, help='From 3 to 20 years ahead.')
-    first, second = st.columns(2)
-    with first:
-        saved = amount('saved', 'Already saved (kr)', saved, goal.SAVED_MAX)
-    with second:
-        monthly = amount('monthly', 'Saved per month (kr)', start['monthly'],
-                         help="Include the employer's part. Kron or your payslip shows it.")
-    first, second = st.columns(2)
-    with first:
-        wanted = amount('wanted', 'Wanted per month after you stop (kr)', start['wanted'],
-                        help="From the day you stop, before tax, in today's kroner.")
-    with second:
-        other = amount('other_pensions', 'Other pensions per month (kr)', start['other_pensions'],
-                       help="See norskpensjon.no and NAV's pension calculator.")
-    first, second = st.columns(2)
-    with first:
-        payout = goal_input(st.slider, 'payout_years', 'Years the savings should last',
-                            start['payout_years'], *goal.LIMITS['payout_years'])
-    with second:
-        share = goal_input(st.slider, 'share', 'Global shares (%), the rest in safe interest',
-                           start['share'], *goal.LIMITS['share'], step=10)
-    low, high = goal.LIMITS['fee']
-    fee = goal_input(st.number_input, 'fee', 'Yearly fee on shares (%)', start['fee'],
-                     float(low), float(high), step=0.1)
+    def payments(defaults, prefix='', label=''):
+        left, right = st.columns(2)
+        with left:
+            monthly = number(prefix + 'monthly', label + 'Own saving per month (kr)', defaults['monthly'])
+        with right:
+            employer = number(prefix + 'employer', label + 'Employer payment per month (kr)', defaults['employer'])
+        st.caption("State pension per month at the chosen start age, from NAV. Leave unknown figures empty.")
+        figures = {}
+        for column, age in zip(st.columns(3), goal.COMMON_AGES):
+            with column:
+                value = number(prefix + f'state_{age}', label + f'If working until {age} (kr)',
+                               defaults['state_pension'].get(age), optional=True)
+                if value is not None:
+                    figures[age] = value
+        return dict(monthly=monthly, employer=employer, state_pension=figures)
+
+    left, right = st.columns(2)
+    with left:
+        age = number('age', 'Age now', start['age'], goal.LIMITS['age'], 1)
+    with right:
+        stop = number('stop_age', 'Age to stop working', start['stop_age'], goal.stop_range(age), 1,
+                      help='From 3 to 20 years ahead, before age 100.')
+    left, right = st.columns(2)
+    with left:
+        saved = number('saved', 'Own savings now (kr)', round(own), (0, goal.SAVED_MAX))
+        wanted = number('wanted', 'Wanted per month after you stop (kr)', start['wanted'],
+                        help="Before tax, in today's kroner. Enter zero to see the level income.")
+    with right:
+        workplace = number('workplace', 'Workplace pension now (kr)', round(work), (0, goal.SAVED_MAX))
+        until = number('until_age', 'Money needed until age', start['until_age'], (max(71, stop + 1), 100), 1)
+    state_age = number('state_age', 'State pension starts at age', start['state_age'], goal.LIMITS['state_age'], 1)
+    current = payments(start)
+    share = goal_input(st.slider, 'share', 'Global shares (%), the rest in safe interest',
+                       start['share'], *goal.LIMITS['share'], step=10)
+    fee = number('fee', 'Yearly fee on shares (%)', start['fee'], (0.0, 5.0), 0.1)
+    typed = st.session_state['goal_typed']
+    job = None
+    if st.toggle('Compare with a new job', value=typed.get('compare', False), key='goal_compare',
+                 on_change=lambda: typed.update(compare=st.session_state.goal_compare)):
+        defaults = dict(current, state_pension={}) | start['new_job']
+        months = number('months', 'New job starts in how many months?', defaults.get('months', 6),
+                        (0, (stop - age) * 12 - 1), 1)
+        job = dict(payments(defaults, 'new_', 'New job: '), months=months)
+        st.caption('Empty estimates keep the figures above. A higher salary normally gives more state pension.')
     st.caption('Numbers you type here last until the page is closed. They are not saved.')
-    return age, stop, float(saved), float(monthly), wanted, other, payout, share / 100, fee / 100
+    return dict(current, age=age, saved=saved, workplace=workplace, until_age=until,
+                state_age=state_age, wanted=wanted, share=share, fee=fee), stop, job
 
 
-def goal_gap(wanted, other, payout, target, result, amounts):
-    st.subheader('The gap')
-    if not target:
-        st.write(f'Your other pensions already cover the {savings_nok(wanted)} a month you want, '
-                 'so the savings do not need to pay any of it.')
+def goal_estimate(result, stop):
+    if result.source is None:
+        st.write('No state pension estimate entered. The calculation counts 0 kr.')
         return
-    st.write(f'The savings would have to pay {savings_nok(wanted - other)} a month: {savings_nok(wanted)} '
-             f'wanted, less {savings_nok(other)} from other pensions. For {payout} years that takes '
-             f'{savings_nok(target)} in savings on the day you stop.')
-    if result:
-        middle, worst = (outcome.final >= target - 0.01 for outcome in (result.middle, result.worst))
-        reached = ('both the middle and the worst start would have reached it' if worst
-                   else 'the middle start would have reached it, but not the worst start' if middle
-                   else 'neither the middle nor the worst start would have reached it')
-        st.write(f'With what you save now, {reached}.')
-    for amount, who in zip(amounts, ('the middle start', 'even the worst start')):
-        if amount := goal.round_up(amount):
-            st.write(f'With {savings_nok(amount)} saved a month, {who} would have reached it.')
-        else:
-            st.write(f'With no further monthly saving, {who} would have reached it.')
+    if result.borrowed:
+        st.write(f'Using your current state pension estimate, for working until {result.source}. A higher '
+                 'salary normally gives more, and stopping earlier normally gives less.')
+    elif result.source > stop:
+        st.write(f'Using the estimate for working until {result.source}. This is a best case. '
+                 'Stopping earlier normally gives less income and requires more saving.')
+    elif result.source < stop:
+        st.write(f'Using the estimate for working until {result.source}. Working longer normally gives more.')
+    st.caption(f'State pension counted from the chosen pension age: {savings_nok(result.state)} a month.')
 
 
-def goal_ages(rows, stop, payout, other):
-    """Rows of (stop age, plan or None, monthly amount needed or None)."""
-    st.subheader('Stopping earlier or later')
-    plans, amounts = rows[0][1] is not None, rows[0][2] is not None
-    headers = (['Stop at'] + (['Worst start', 'Middle start'] if plans else [])
-               + (['Monthly saving needed'] if amounts else []))
+def goal_bound(result, stop, needed=False):
+    if result.source and result.source > stop and not result.borrowed:
+        return 'at least ' if needed else 'at most '
+    return ''
+
+
+def goal_gap(inputs, stop, result, bases):
+    st.subheader('The gap')
+    wanted = inputs['wanted']
+    gaps = [max(0, wanted - sum(pair)) for pair in bases]
+    spans = []
+    for age, gap in enumerate(gaps, stop):
+        if gap:
+            if spans and spans[-1][1] == age - 1:
+                spans[-1][1] = age
+            else:
+                spans.append([age, age])
+    if spans:
+        ages = ', '.join(str(a) if a == b else f'{a} to {b}' for a, b in spans)
+        st.write(f'For the middle start, own savings would have to cover the shortfall at ages {ages}. '
+                 f'That takes {goal_bound(result, stop, True)}{savings_nok(12 * sum(gaps))} at {stop} '
+                 f'to provide {savings_nok(wanted)} a month.')
+    else:
+        st.write('For the middle start, pensions alone would have covered every year.')
+    for name, amount in [('middle', result.needed_middle), ('worst', result.needed_worst)]:
+        reached = 'reached' if inputs['monthly'] + 1e-8 >= amount else 'missed'
+        st.write(f'The {name} start would have {reached} the goal. Own saving needed per month: '
+                 f'{goal_bound(result, stop, True)}{savings_nok(goal.round_up(amount))}.')
+
+
+def goal_chart(inputs, stop, result, new=False):
+    bases = goal.pensions(stop, inputs['until_age'], inputs['state_age'], result.state, result.middle.workplace)
+    if inputs['wanted'] and not new:
+        goal_gap(inputs, stop, result, bases)
+    st.subheader('Monthly income by age' + (' with the new job' if new else ''))
+    target = inputs['wanted'] or result.middle.income
+    st.caption(f'Middle start. The level income would have been {goal_bound(result, stop)}'
+               f'{savings_nok(result.middle.income)} a month. Bars show how much of '
+               f'{savings_nok(target)} each source covers. Pensions above that are shown in full.')
+    labels = ['State', 'Workplace', 'Own savings', 'Missing']
+    data = []
+    for age, amounts in enumerate(goal.breakdown(bases, result.middle.own, inputs['wanted']), stop):
+        for i, amount in enumerate(amounts):
+            data.append({'Age': age, 'Source': labels[i], 'Amount': amount, 'Order': i,
+                         **dict(zip(labels, amounts))})
+    spec = {'data': {'values': data}, 'mark': 'bar', 'height': 340,
+            'encoding': {
+                'x': {'field': 'Age', 'type': 'ordinal', 'axis': {'labelOverlap': True}},
+                'y': {'field': 'Amount', 'type': 'quantitative', 'title': 'Kr per month', 'stack': 'zero',
+                      'axis': {'format': '~s'}},
+                'order': {'field': 'Order', 'type': 'quantitative'},
+                'color': {'field': 'Source', 'type': 'nominal', 'title': None,
+                          'scale': {'domain': labels, 'range': ['#397bd4', '#009d81', '#e38b27', '#c4cad3']},
+                          'legend': {'orient': 'top', 'columns': 2}},
+                'tooltip': [{'field': 'Age', 'type': 'ordinal'}] + [
+                    {'field': name, 'type': 'quantitative', 'format': ',.0f'} for name in labels]}}
+    st.vega_lite_chart(spec=spec, theme='streamlit', width='stretch', key='job_chart' if new else 'goal_chart')
+
+
+def goal_ages(rows, stop, wanted, jobs=None):
+    headers = ['Stop at', 'Worst start', 'Middle start'] + (['Saving needed'] if wanted else [])
     body = ''
-    for age, result, needed in rows:
-        chosen = ' (chosen)' if age == stop else ''
-        body += f'<tr><th scope="row">{age}{chosen}</th>'
-        if result:
-            body += ''.join(
-                f'<td>{kroner(outcome.final)}<br><span class="hm-muted">'
-                f'{kroner(goal.monthly_payment(outcome.final, payout))} a month</span></td>'
-                for outcome in (result.worst, result.middle))
-        if needed:
-            body += f'<td>{kroner(goal.round_up(needed.middle))}</td>'
-        body += '</tr>'
-    savings_table(headers, body, 'goal-ages')
-    words = []
-    if plans:
-        words.append('Savings on the day you stop, and under them what they could pay per month.')
-    if amounts:
-        words.append('Monthly saving needed: for the goal, with the middle start.')
-    st.caption(' '.join(words + ["All in today's kroner."]))
-    if amounts and other:
-        st.caption(f'Every row counts {savings_nok(other)} a month from other pensions. They are often lower, '
-                   'or not started yet, if you stop earlier, and then you need to save more than the table says.')
+    for age, current in rows.items():
+        lines = [('', current)] if jobs is None else [(', now', current), (', new job', jobs.get(age))]
+        for label, plan in lines:
+            chosen = ' (chosen)' if jobs is None and age == stop else ''
+            body += f'<tr><th scope="row">{age}{label}{chosen}</th>'
+            cells = 3 if wanted else 2
+            if plan is None:
+                body += '<td>&mdash;</td>' * cells + '</tr>'
+                continue
+            higher = plan.source and plan.source < age and not plan.borrowed
+            for outcome in (plan.worst, plan.middle):
+                note = 'normally higher<br>' if higher else goal_bound(plan, age)
+                body += f'<td>{note}{kroner(outcome.income)}</td>'
+            if wanted:
+                body += f'<td>{goal_bound(plan, age, True)}{kroner(goal.round_up(plan.needed_middle))}</td>'
+            body += '</tr>'
+    if jobs is not None and None in map(jobs.get, rows):
+        st.write('A dash means you would stop before the new job starts.')
+    savings_table(headers, body, 'goal-jobs' if jobs is not None else 'goal-ages')
+    st.caption("Monthly amounts in today's kroner." + (
+        ' Saving needed is your own monthly saving for the middle start '
+        + ('from now on, or in the new job rows from the new job on.' if jobs is not None
+           else 'from now on.') if wanted else ''))
+    if jobs is None and any(plan.source and plan.source != age for age, plan in rows.items()):
+        st.caption('At most and at least use a later state pension estimate. Normally higher uses an earlier one.')
 
 
-def goal_end_fall(series, result, payout, share, fee):
+def goal_end_fall(series, result, inputs, stop):
     st.subheader('The last years before you stop')
+    share, fee = inputs['share'] / 100, inputs['fee'] / 100
     fall = savings.deepest_fall(series, share, fee)
     if fall.depth:
-        left = result.middle.final * (1 - fall.depth)
+        keep = 1 - fall.depth
+        bases = goal.pensions(stop, inputs['until_age'], inputs['state_age'], result.state,
+                              result.middle.workplace * keep)
+        income = goal.level([sum(pair) for pair in bases], result.middle.own * keep)
         st.write(f"This mix's deepest fall since 1991 was {fall.depth:.0%}. Had it come right at the end, "
-                 f'the middle result of {savings_nok(result.middle.final)} would have been '
-                 f'{savings_nok(left)}, or {savings_nok(goal.monthly_payment(left, payout))} a month.')
+                 f'the middle start would have paid {goal_bound(result, stop)}{savings_nok(income)} a month.')
     else:
         st.write("This mix had no fall from a top since 1991 in today's kroner.")
     if share:
@@ -502,47 +578,55 @@ def goal_shares_now(series):
 def show_goal():
     st.html(view.style())
     st.title('My goal')
-    age, stop, saved, monthly, wanted, other, payout, share, fee = goal_inputs()
-    saving = saved > 0 or monthly > 0
-    if not saving:
-        st.info('Enter an amount already saved or a monthly payment to see what it could pay.')
+    inputs, stop, job = goal_inputs()
+    age, until = inputs['age'], inputs['until_age']
     loaded = savings_history()
     if loaded is None:
         return
     series = loaded.series
-    target = goal.pot_needed(wanted, other, payout)
     try:
-        rows = []
-        for at in goal.table_ages(age, stop):
-            result = savings.plan(series, saved, monthly, at - age, share, fee) if saving else None
-            needed = goal.needed(series, saved, target, at - age, share, fee) if target else None
-            rows.append((at, result, needed))
+        rows = {at: goal.plan(series, inputs, at) for at in goal.table_ages(age, stop)}
+        jobs = {at: goal.plan(series, inputs, at, job) for at in rows
+                if job and job['months'] < (at - age) * 12}
     except ValueError as error:
         st.info(safe(str(error)))
         return
-    result, needed = next((result, needed) for at, result, needed in rows if at == stop)
-    if result:
-        st.subheader(f'If you stop at {stop}')
-        st.write(f"What the savings could have paid per month for {payout} years, in today's kroner.")
-        start_cards((f'{savings_nok(goal.monthly_payment(outcome.final, payout))} a month',
-                     f'Savings at {stop}: {savings_nok(outcome.final)}',
-                     f'{savings_month(outcome.start)} to {savings_month(outcome.end)}')
-                    for outcome in (result.worst, result.middle, result.best))
-        st.caption('After you stop, the savings are assumed only to keep up with prices. Monthly payments '
-                   'until then are assumed to rise with prices.')
-    if wanted:
-        goal_gap(wanted, other, payout, target, result, needed)
-    if result or target:
-        goal_ages(rows, stop, payout, other)
-    if result:
-        goal_end_fall(series, result, payout, share, fee)
+    result = rows[stop]
+    st.subheader(f'If you stop at {stop}')
+    st.write(f"Monthly income from {stop} until {until}, before tax, in today's kroner. "
+             "The workplace pension starts when you stop or at 62, whichever is later. "
+             "It runs for at least 10 years and at least to 77 and cannot be taken faster here. "
+             "Own savings must therefore cover any shortfall in the first years.")
+    st.write('The amount is what every year would have had. Years with state pension can have more.')
+    if until - stop < 10:
+        st.info(f'Own savings are spread over only {until - stop} year{"" if until - stop == 1 else "s"}, so the '
+                'income looks high. Raise "Money needed until age" to make them last longer.')
+    goal_estimate(result, stop)
+    start_cards((f'{goal_bound(result, stop)}{savings_nok(outcome.income)} a month',
+                 f'Own savings at {stop}: {savings_nok(outcome.own)}',
+                 f'Workplace pot at {stop}: {savings_nok(outcome.workplace)}',
+                 f'{savings_month(outcome.start)} to {savings_month(outcome.end)}')
+                for outcome in (result.worst, result.middle, result.best))
+    st.caption('Both pots use the same mix. Monthly payments rise with prices. After stopping, '
+               'both pots only keep up with prices. Own savings top up the lowest years first.')
+    goal_chart(inputs, stop, result)
+    st.subheader('Stopping earlier or later')
+    goal_ages(rows, stop, inputs['wanted'])
+    if job:
+        st.subheader('With a new job')
+        goal_estimate(jobs[stop], stop)
+        goal_chart(inputs, stop, jobs[stop], new=True)
+        goal_ages(rows, stop, inputs['wanted'], jobs)
+    goal_end_fall(series, result, inputs, stop)
     goal_shares_now(series)
     separate = len(series) // ((stop - age) * 12)
     st.write(f'History holds {separate} separate {stop - age}-year period{"" if separate == 1 else "s"}; '
              'the start months overlap. No chance of reaching a goal is shown.')
+    if separate < 8:
+        st.caption('Too few separate periods for a probability.')
     st.caption(STANDING)
     st.subheader('Not covered')
-    st.write("Tax, the state pension's rules, returns after you stop, and periods longer than 20 years.")
+    st.write("Tax is not covered. Neither are state pension eligibility, faster payouts for small workplace pensions or investment returns after stopping.")
     st.caption(safe(sources(loaded)))
 
 

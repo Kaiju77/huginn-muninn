@@ -1,4 +1,4 @@
-"""The My goal page's figures (PLAN item 12): what a stop age would have paid,
+"""The My goal page's figures (PLAN items 13a and 13b): what a stop age would have paid,
 and what it would have taken to reach a wanted amount. All in today's kroner.
 Pure functions, except `load`, which reads the optional starting values."""
 
@@ -14,17 +14,33 @@ from src.huginn_muninn import holdings, savings
 
 AHEAD = (3, 20)  # years from now to the stop age, as far as the history carries
 SAVED_MAX = 1_000_000_000
-LIMITS = {'age': (18, 80), 'monthly': (0, 10_000_000), 'wanted': (0, 10_000_000),
-          'other_pensions': (0, 10_000_000), 'payout_years': (5, 30), 'share': (0, 100), 'fee': (0, 5)}
-DEFAULTS = {'age': 45, 'stop_age': 65, 'monthly': 0, 'wanted': 0, 'other_pensions': 0,
-            'payout_years': 10, 'share': 100, 'fee': 0.3}
+MONEY = (0, 10_000_000)
+LIMITS = {'age': (18, 80), 'until_age': (71, 100), 'state_age': (62, 75),
+          'share': (0, 100), 'fee': (0, 5)}
+DEFAULTS = {'age': 45, 'stop_age': 65, 'monthly': 0, 'employer': 0, 'wanted': 0,
+            'until_age': 77, 'state_age': 67, 'state_pension': {}, 'new_job': {},
+            'share': 100, 'fee': 0.3}
 COMMON_AGES = (62, 65, 67)
 LARGE_FALL = 0.2
 
 
-class Needed(NamedTuple):
-    middle: float
-    worst: float
+class Outcome(NamedTuple):
+    income: float
+    own: float
+    workplace: float
+    start: str
+    end: str
+
+
+class Plan(NamedTuple):
+    worst: Outcome
+    middle: Outcome
+    best: Outcome
+    needed_middle: float
+    needed_worst: float
+    state: float
+    source: int | None
+    borrowed: bool = False  # a new job counted with the current job's state pension
 
 
 def goal_path():
@@ -61,25 +77,54 @@ def load(path=None, today=None):
         age = int(age) + _years_since(found.get('age_on'), today or date.today())
         if _within(age, LIMITS['age']):
             values['age'] = age
-    for name in ('monthly', 'wanted', 'other_pensions', 'payout_years', 'share', 'fee'):
+    for name in ('state_age', 'share', 'fee'):
         value = found.get(name)
-        if not _within(value, LIMITS[name]):
-            continue
-        if name == 'fee':
-            values[name] = float(value)
-        elif name in ('payout_years', 'share'):
-            if value == int(value) and (name != 'share' or value % 10 == 0):
+        if _within(value, LIMITS[name]):
+            if name == 'fee':
+                values[name] = float(value)
+            elif value == int(value) and (name != 'share' or value % 10 == 0):
                 values[name] = int(value)
-        else:
-            values[name] = round(value)
+    low, high = stop_range(values['age'])
     stop = found.get('stop_age')
-    if _within(stop, stop_range(values['age'])) and stop == int(stop):
-        values['stop_age'] = int(stop)
+    if not _within(stop, (low, high)) or stop != int(stop):
+        stop = min(high, max(low, values['stop_age']))
+    values['stop_age'] = int(stop)
+    years = found.get('payout_years')
+    until = found.get('until_age')
+    if _within(until, LIMITS['until_age']) and until == int(until):
+        values['until_age'] = int(until)
+    elif _within(years, (5, 30)) and years == int(years):
+        values['until_age'] = min(100, max(71, int(stop + years)))
+    values['until_age'] = max(int(stop) + 1, values['until_age'])
+    values.update(payments(found))
+    if _within(found.get('wanted'), MONEY):
+        values['wanted'] = round(found['wanted'])
+    job = found.get('new_job')
+    if isinstance(job, dict):
+        new = payments(job)
+        try:
+            first = date.fromisoformat(job.get('from') + '-01')
+            now = today or date.today()
+            months = (first.year - now.year) * 12 + first.month - now.month
+            new['months'] = min(12 * (int(stop) - values['age']) - 1, max(0, months))
+        except (ValueError, TypeError):
+            pass
+        values['new_job'] = new
     return values
 
 
+def payments(data):
+    result = {name: round(data[name]) for name in ('monthly', 'employer')
+              if _within(data.get(name), MONEY)}
+    state = data.get('state_pension', {'67': data.get('other_pensions')})
+    if isinstance(state, dict):
+        result['state_pension'] = {age: round(state[str(age)]) for age in COMMON_AGES
+                                   if _within(state.get(str(age)), MONEY)}
+    return result
+
+
 def stop_range(age):
-    return age + AHEAD[0], age + AHEAD[1]
+    return age + AHEAD[0], min(99, age + AHEAD[1])
 
 
 def table_ages(age, stop):
@@ -88,45 +133,78 @@ def table_ages(age, stop):
     return sorted({stop} | {other for other in COMMON_AGES if low <= other <= high})
 
 
-def pot_needed(wanted, other_pensions, payout_years):
-    """Savings needed on the stop day for the part other pensions do not cover."""
-    return max(0, wanted - other_pensions) * 12 * payout_years
+def pension(figures, stop):
+    if not figures:
+        return 0, None
+    source = min((age for age in figures if age >= stop), default=max(figures))
+    return figures[source], source
 
 
-def monthly_payment(pot, payout_years):
-    """The pot is assumed only to keep up with prices after stopping."""
-    return pot / (12 * payout_years)
+def pensions(stop, until, state_age, state, workplace):
+    """Monthly state and workplace amounts at each whole age."""
+    first = max(62, stop)
+    end = max(77, first + 10)
+    payment = workplace / (12 * (end - first))
+    return [(state if age >= state_age else 0, payment if first <= age < end else 0)
+            for age in range(stop, until)]
 
 
-def _factors(series, years, share, fee):
-    """For each start month, (a, b): the result is a * saved + b * monthly."""
-    if type(years) is not int or not AHEAD[0] <= years <= AHEAD[1]:
-        raise ValueError('Choose a whole number of years from 3 to 20.')
-    months = years * 12
-    returns = savings._mix(series, share, fee)
-    if len(returns) < months:
+def level(bases, own):
+    """Raise the lowest years together until the next base or the money runs out."""
+    budget = own / 12
+    for count, base in enumerate(sorted(bases)):
+        if count and budget <= count * base:
+            return budget / count
+        budget += base
+    return budget / len(bases)
+
+
+def breakdown(bases, own, wanted):
+    income = level([sum(pair) for pair in bases], own)
+    for state, work in bases:
+        top_up = max(0, min(income, wanted or income) - state - work)
+        yield state, work, top_up, max(0, wanted - state - work - top_up)
+
+
+def plan(series, inputs, stop, job=None):
+    months = (stop - inputs['age']) * 12
+    if not 36 <= months <= 240 or stop >= inputs['until_age']:
+        raise ValueError('Choose a stop age 3 to 20 years ahead and before the final age.')
+    rates = savings._mix(series, inputs['share'] / 100, inputs['fee'] / 100)
+    if len(rates) < months:
         raise ValueError('There are too few complete months for this saving period.')
-    result = []
-    for start in range(len(returns) - months + 1):
-        a, b = 1.0, 0.0
-        for rate in returns[start:start + months]:
+    change = job['months'] if job else 0
+    if not 0 <= change < months:
+        raise ValueError('The new job must start before you stop.')
+    pay = job or inputs
+    state, source = pension(inputs['state_pension'] | pay['state_pension'], stop)
+    outcomes, needed = [], []
+    for start in range(len(rates) - months + 1):
+        # Growth of the initial balance and each of the two payment streams.
+        a, before, after = 1.0, 0.0, 0.0
+        for i, rate in enumerate(rates[start:start + months]):
             a *= 1 + rate
-            b = (b + 1) * (1 + rate)
-        result.append((a, b))
-    return result
-
-
-def needed(series, saved, target, years, share, fee):
-    """The monthly amounts with which the middle start and the worst start would
-    have reached the target. Exact, and never below zero."""
-    amounts = sorted(max(0.0, (target - a * saved) / b) for a, b in _factors(series, years, share, fee))
-    # savings.plan's middle is the lower median, so more than half must reach it.
-    return Needed(amounts[len(amounts) - (len(amounts) - 1) // 2 - 1], amounts[-1])
+            before = (before + (i < change)) * (1 + rate)
+            after = (after + (i >= change)) * (1 + rate)
+        fixed = a * inputs['saved'] + before * inputs['monthly']
+        own = fixed + after * pay['monthly']
+        work = a * inputs['workplace'] + before * inputs['employer'] + after * pay['employer']
+        bases = [sum(pair) for pair in pensions(stop, inputs['until_age'], inputs['state_age'], state, work)]
+        target = 12 * sum(max(0, inputs['wanted'] - base) for base in bases)
+        needed.append(max(0, (target - fixed) / after))
+        outcomes.append(Outcome(level(bases, own), own, work, series[start].month,
+                                series[start + months - 1].month))
+    outcomes.sort(key=lambda row: row.income)
+    # Lower median income requires the upper median contribution.
+    needed.sort(reverse=True)
+    mid = (len(outcomes) - 1) // 2
+    return Plan(outcomes[0], outcomes[mid], outcomes[-1], needed[mid], needed[0], state, source,
+                bool(job) and source is not None and source not in job['state_pension'])
 
 
 def round_up(amount):
     """Up to the next 100 kr, for display; float noise does not add a step."""
-    return ceil(round(amount, 2) / 100) * 100
+    return ceil(round(amount, 8) / 100) * 100
 
 
 def falls(series, share=1.0, fee=0.0):
