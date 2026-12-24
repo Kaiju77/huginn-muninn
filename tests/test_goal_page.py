@@ -41,9 +41,26 @@ class GoalPageTest(unittest.TestCase):
                 app.sidebar.radio[0].set_value('My goal').run()
                 streamlit.cache_data.clear()
         self.assertFalse(app.exception)
+        self.app = app
         text = ' '.join(item.value for item in app.markdown)
         self.assertIn('History holds', text)  # the whole page was drawn
         return text
+
+    def test_pensions_alone_and_unknown_estimates(self):
+        rates = [0.0] * 48
+        text = self.page(rates, '{"age": 64, "stop_age": 67, "wanted": 500, "state_pension": {"67": 800}}')
+        self.assertIn('pensions alone would have covered', text)
+        self.assertIn('Tax is not covered', text)
+        text = self.page(rates, '{"age": 30, "stop_age": 33, "wanted": 500}')
+        self.assertIn('No state pension estimate', text)
+        self.assertIn('worst start would have missed', text)
+        self.assertNotIn('will reach', text)
+
+    def test_a_short_payout_is_explained(self):
+        self.page([0.0] * 48, '{"age": 72, "stop_age": 75, "monthly": 1000}')
+        self.assertIn('spread over only 2 years', self.app.info[0].value)
+        self.page([0.0] * 48)
+        self.assertEqual(len(self.app.info), 0)
 
     def test_a_fall_just_under_20_percent_is_not_called_20(self):
         text = self.page([0.001] * 47 + [-0.196])

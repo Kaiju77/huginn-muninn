@@ -1,4 +1,4 @@
-"""My goal page figures (PLAN item 12), on made-up returns."""
+"""My goal page figures (PLAN items 13a and 13b), on made-up returns."""
 
 import json
 import os
@@ -24,10 +24,29 @@ UNEVEN = series([-0.12 if i % 29 == 7 else 0.011 + (i % 5) * 0.002 for i in rang
 
 
 class PaymentTest(unittest.TestCase):
-    def test_hand_worked_payments(self):
-        self.assertEqual(goal.monthly_payment(1_200_000, 10), 10_000)
-        self.assertEqual(goal.pot_needed(30_000, 20_000, 10), 1_200_000)
-        self.assertEqual(goal.pot_needed(20_000, 30_000, 10), 0)
+    def test_pension_timing_and_bridge(self):
+        for first in (62, 65, 67):
+            bases = goal.pensions(65, 78, first, 3000, 144000)
+            self.assertEqual(bases[0], (3000 if first <= 65 else 0, 1000))
+            self.assertEqual(bases[2:12], [(3000, 1000)] * 10)
+            self.assertEqual(bases[-1], (3000, 0))
+        bases = goal.pensions(60, 78, 67, 2000, 180000)
+        self.assertEqual(bases, [(0, 0)] * 2 + [(0, 1000)] * 5 + [(2000, 1000)] * 10 + [(2000, 0)])
+        self.assertEqual(goal.level(list(map(sum, bases)), 12 * (2 * 2000 + 5 * 1000)), 2000)
+        self.assertEqual(goal.pensions(70, 81, 67, 0, 120000), [(0, 1000)] * 10 + [(0, 0)])
+
+    def test_lowest_years_first(self):
+        bases = [(0, 0), (0, 1000), (3000, 0)]
+        self.assertEqual(list(goal.breakdown(bases, 24000, 2000)),
+                         [(0, 0, 1500, 500), (0, 1000, 500, 500), (3000, 0, 0, 0)])
+        self.assertEqual(list(goal.breakdown(bases, 24000, 0))[0], (0, 0, 1500, 0))
+        self.assertEqual(goal.level([0, 1000, 3000], 96000), 4000)
+
+    def test_state_estimates(self):
+        self.assertEqual(goal.pension({}, 60), (0, None))
+        known = {62: 0, 67: 500}
+        for age, source in [(60, 62), (62, 62), (63, 67), (68, 67)]:
+            self.assertEqual(goal.pension(known, age), (known[source], source))
 
     def test_round_up_to_100_without_float_noise(self):
         for amount, shown in ((0, 0), (1e-9, 0), (0.5, 100), (100, 100), (100.0000000001, 100),
@@ -42,42 +61,60 @@ class PaymentTest(unittest.TestCase):
 
 
 class NeededTest(unittest.TestCase):
-    def check(self, rows, saved, target, share=1.0, fee=0.003):
-        needed = goal.needed(rows, saved, target, 3, share, fee)
-        for amount, name in zip(needed, ('middle', 'worst')):
-            def final(monthly):
-                return getattr(savings.plan(rows, saved, monthly, 3, share, fee), name).final
-            self.assertGreater(amount, 1)
-            self.assertAlmostEqual(final(amount), target, delta=1e-4)
-            self.assertLess(final(amount - 1), target - 1)
-        self.assertGreaterEqual(needed.worst, needed.middle)
-        return needed
+    def setUp(self):
+        self.inputs = dict(goal.DEFAULTS, age=57, saved=50000, workplace=80000, monthly=1000,
+                           employer=500, wanted=12000, state_pension={67: 9000}, share=60)
 
-    def test_put_back_into_the_plan_gives_the_target(self):
-        # 85 starts and 84 starts: the lower median with an odd and an even count.
+    def test_exact_needed_with_even_and_odd_start_counts(self):
         for rows in (UNEVEN, UNEVEN[:-1]):
-            needed = self.check(rows, 50_000, 900_000)
-            self.assertGreater(needed.worst, needed.middle)
+            for change in (None, 0, 18, 35):
+                job = None if change is None else dict(months=change, monthly=900, employer=800,
+                                                       state_pension={62: 7000})
+                result = goal.plan(rows, self.inputs, 60, job)
+                self.assertGreater(result.needed_worst, result.needed_middle)
+                for name in ('middle', 'worst'):
+                    amount = getattr(result, 'needed_' + name)
+                    def income(payment):
+                        inputs = self.inputs if job else dict(self.inputs, monthly=payment)
+                        new = dict(job, monthly=payment) if job else None
+                        return getattr(goal.plan(rows, inputs, 60, new), name).income
+                    self.assertAlmostEqual(income(amount), 12000)
+                    self.assertLess(income(amount - 1), 12000)
 
-    def test_mixed_shares(self):
-        self.check(UNEVEN, 0, 500_000, share=0.6)
+    def test_change_month_and_identical_job(self):
+        rows = series([0] * 36)
+        inputs = dict(self.inputs, fee=0)
+        for months in (0, 18, 35):
+            job = dict(months=months, monthly=3000, employer=2000, state_pension={})
+            result = goal.plan(rows, inputs, 60, job)
+            self.assertEqual(result.middle.own, 50000 + months * 1000 + (36 - months) * 3000)
+            self.assertEqual(result.middle.workplace, 80000 + months * 500 + (36 - months) * 2000)
+            same = dict(job, monthly=1000, employer=500)
+            old = goal.plan(UNEVEN, inputs, 60)
+            new = goal.plan(UNEVEN, inputs, 60, same)
+            for name in ('worst', 'middle', 'best'):
+                self.assertAlmostEqual(getattr(old, name).income, getattr(new, name).income)
+            self.assertEqual(new.state, 9000)
 
-    def test_target_already_met_is_zero(self):
-        self.assertEqual(goal.needed(UNEVEN, 10_000_000, 1000, 3, 1.0, 0.003), (0, 0))
-        self.assertEqual(goal.needed(UNEVEN, 0, 0, 3, 1.0, 0.003), (0, 0))
+    def test_new_job_says_when_it_borrows_the_current_state_pension(self):
+        inputs = dict(age=60, saved=0, workplace=0, monthly=1000, employer=0, wanted=0, until_age=77,
+                      state_age=67, state_pension={67: 2000}, share=100, fee=0)
+        job = dict(months=6, monthly=2000, employer=0, state_pension={})
+        self.assertFalse(goal.plan(UNEVEN, inputs, 65).borrowed)
+        self.assertTrue(goal.plan(UNEVEN, inputs, 65, job).borrowed)
+        job['state_pension'] = {67: 2500}
+        self.assertFalse(goal.plan(UNEVEN, inputs, 65, job).borrowed)
 
-    def test_constant_returns_match_the_annuity_formula(self):
-        rows = series([0.01] * 60)
-        growth = 1.01 ** 36
-        expected = (100_000 - 10_000 * growth) / (1.01 * (growth - 1) / 0.01)
-        needed = goal.needed(rows, 10_000, 100_000, 3, 1.0, 0.0)
-        self.assertAlmostEqual(needed.middle, expected, places=6)
-        self.assertAlmostEqual(needed.worst, expected, places=6)
+    def test_no_own_savings(self):
+        inputs = dict(self.inputs, saved=0, monthly=0, state_age=62, age=64, wanted=8000)
+        result = goal.plan(UNEVEN, inputs, 67)
+        self.assertGreater(result.worst.income, 9000)
+        self.assertEqual(result.needed_worst, 0)
 
     def test_years_outside_the_history_are_refused(self):
-        for years in (2, 21, 3.0, 11):
+        for years in (2, 21, 11):
             with self.assertRaises(ValueError):
-                goal.needed(UNEVEN, 0, 1000, years, 1.0, 0.0)
+                goal.plan(UNEVEN, self.inputs, 57 + years)
 
 
 class FallsTest(unittest.TestCase):
@@ -131,9 +168,22 @@ class StartingValuesTest(unittest.TestCase):
     def test_good_values(self):
         values = {'age': 40, 'stop_age': 58, 'monthly': 3000, 'wanted': 25000, 'other_pensions': 12000,
                   'payout_years': 15, 'share': 60, 'fee': 0.5}
-        self.assertEqual(self.load(values), values)
+        self.assertEqual(self.load(values), dict(goal.DEFAULTS, age=40, stop_age=58, monthly=3000,
+                                                 wanted=25000, until_age=73, state_pension={67: 12000},
+                                                 share=60, fee=0.5))
         self.path.write_text('\ufeff{"monthly": 500}', encoding='utf-8')
         self.assertEqual(goal.load(self.path)['monthly'], 500)
+
+    def test_new_values(self):
+        values = self.load({'age': 80, 'stop_age': 99, 'employer': 100, 'until_age': 71,
+                            'state_age': 70, 'state_pension': {'62': 0, '65': None, '67': 600},
+                            'new_job': {'from': '2027-02', 'monthly': 200, 'employer': 500,
+                                        'state_pension': {'65': 300}}})
+        self.assertEqual(values['until_age'], 100)
+        self.assertEqual(values['state_pension'], {62: 0, 67: 600})
+        self.assertEqual(values['new_job'], dict(months=8, monthly=200, employer=500, state_pension={65: 300}))
+        self.assertEqual(values['employer'], 100)
+        self.assertEqual(values['state_age'], 70)
 
     def test_wrong_types_nan_and_out_of_range_fall_back_one_by_one(self):
         for bad in ('"5"', 'true', 'null', '[1]', 'NaN', 'Infinity', '-1', '1e400', '1' + '0' * 400):

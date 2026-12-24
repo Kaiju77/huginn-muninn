@@ -321,6 +321,8 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Build order:* 13a and 13b in one session, then 13c after Kai's yes on the source.
 
+   *13a and 13b built (24 December 2026):* `goal.py`, the page in `app/streamlit_app.py`, `e2e/goal_check.py`. Built by Codex Astra 6.3; the main session's separate calculation on live data gave the same incomes, pots and needed amounts for 62, 65 and 67, with and without a new job. Decisions: (1) stop age at most 99; (2) stopping before the new job starts gives a dash in the new job row; (3) a new job without its own state pension figures borrows the current one, without "at most" or "at least", because a new salary can move it either way; (4) the new job's fields follow the current ones until something is typed there; (5) a payout shorter than 10 years gets a line saying why the income looks high. Review round 32. Left: Kai's eye; the payout rules were read as a summary, not word for word.
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).

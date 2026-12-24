@@ -15,7 +15,7 @@ from savings_check import STANDING, write_sources
 
 GOAL = {'age': 45, 'age_on': date.today().isoformat(), 'stop_age': 60, 'monthly': 5000,
         'wanted': 30000, 'other_pensions': 10000}
-INFO = 'Enter an amount already saved or a monthly payment to see what it could pay.'
+INFO = 'No state pension estimate entered. The calculation counts 0 kr.'
 FITS = '''() => {
     const root = document.documentElement;
     const main = document.querySelector('[data-testid="stMain"]');
@@ -30,7 +30,7 @@ def heading(page, name):
 
 
 def field(page, name):
-    return page.get_by_role('spinbutton', name=name)
+    return page.get_by_role('spinbutton', name=name, exact=True)
 
 
 def enter(page, name, value):
@@ -57,33 +57,36 @@ def check_text(page, directory):
 
 
 def check_empty(page, url, directory):
-    """No goal.json and no holdings: defaults, an info line and no amounts."""
+    """No goal.json and no holdings: defaults, zero income and optional estimates."""
     open_page(page, url)
-    for name, value in (('Age now', '45'), ('Age to stop working', '65'), ('Already saved (kr)', '0'),
-                        ('Saved per month (kr)', '0'), ('Wanted per month after you stop (kr)', '0'),
-                        ('Other pensions per month (kr)', '0')):
+    for name, value in (('Age now', '45'), ('Age to stop working', '65'), ('Own savings now (kr)', '0'),
+                        ('Own saving per month (kr)', '0'), ('Wanted per month after you stop (kr)', '0'),
+                        ('If working until 67 (kr)', '')):
         expect(field(page, name)).to_have_value(value)
     expect(page.get_by_text(INFO, exact=True)).to_be_visible()
-    expect(page.locator('.savings-amount')).to_have_count(0)
-    expect(page.locator('.goal-ages')).to_have_count(0)
+    expect(page.locator('.savings-amount')).to_have_count(3)
+    expect(page.locator('.goal-ages thead th')).to_have_count(3)
     expect(heading(page, 'The gap')).to_have_count(0)
     expect(heading(page, 'Where global shares are now')).to_be_visible()
     # A goal alone still shows what it would take.
     enter(page, 'Wanted per month after you stop (kr)', 20000)
     expect(heading(page, 'The gap')).to_be_visible()
-    expect(page.get_by_text(re.compile(r'takes 2\s400\s000\s?kr in savings'))).to_be_visible()
-    expect(page.get_by_text(re.compile(r'saved a month, even the worst start would have'))).to_be_visible()
-    expect(page.locator('.goal-ages thead th')).to_have_text(['Stop at', 'Monthly saving needed'])
-    expect(page.get_by_text('Every row counts', exact=False)).to_have_count(0)
-    expect(page.get_by_text('With what you save now', exact=False)).to_have_count(0)
+    expect(page.get_by_text(re.compile(r'takes 2\s880\s000\s?kr at 65'))).to_be_visible()
+    expect(page.get_by_text('worst start would have missed', exact=False)).to_be_visible()
+    expect(page.locator('.goal-ages thead th')).to_have_count(4)
+    enter(page, 'If working until 65 (kr)', 12000)
+    expect(page.get_by_text(INFO, exact=True)).to_have_count(0)
+    enter(page, 'If working until 65 (kr)', '')
+    expect(page.get_by_text(INFO, exact=True)).to_be_visible()
     check_text(page, directory)
 
 
 def check_filled(page, url, directory):
     open_page(page, url)
-    for name, value in (('Age now', '45'), ('Age to stop working', '60'), ('Already saved (kr)', '200000'),
-                        ('Saved per month (kr)', '5000'), ('Wanted per month after you stop (kr)', '30000'),
-                        ('Other pensions per month (kr)', '10000')):
+    for name, value in (('Age now', '45'), ('Age to stop working', '60'), ('Own savings now (kr)', '150000'),
+                        ('Workplace pension now (kr)', '50000'),
+                        ('Own saving per month (kr)', '5000'), ('Wanted per month after you stop (kr)', '30000'),
+                        ('If working until 67 (kr)', '10000')):
         expect(field(page, name)).to_have_value(value)
     address = page.url
     expect(page.locator('.savings-amount')).to_have_count(3)
@@ -94,28 +97,43 @@ def check_filled(page, url, directory):
         expect(heading(page, name)).to_be_visible()
     expect(ages(page)).to_have_text(['60 (chosen)', '62', '65'])
     expect(page.locator('.goal-ages thead th')).to_have_text(
-        ['Stop at', 'Worst start', 'Middle start', 'Monthly saving needed'])
-    for text in ('With what you save now, ', 'and then you need to save more than the table says', 'History holds 2 separate 15-year periods;',
+        ['Stop at', 'Worst start', 'Middle start', 'Saving needed'])
+    for text in ('This is a best case', 'cannot be taken faster', 'History holds 2 separate 15-year periods;',
                  'global shares were', 'They have had no fall of 20% or more since 1991.',
                  "deepest fall since 1991 was"):
         expect(page.get_by_text(text, exact=False)).to_be_visible()
 
     first = page.locator('.savings-amount').first
     before = first.inner_text()
-    enter(page, 'Saved per month (kr)', 9000)
+    enter(page, 'Own saving per month (kr)', 9000)
     expect(first).not_to_have_text(before)
     enter(page, 'Wanted per month after you stop (kr)', 0)
     expect(heading(page, 'The gap')).to_have_count(0)
     expect(page.locator('.goal-ages thead th')).to_have_text(['Stop at', 'Worst start', 'Middle start'])
     enter(page, 'Wanted per month after you stop (kr)', 8000)
-    expect(page.get_by_text('already cover', exact=False)).to_be_visible()
+    expect(heading(page, 'The gap')).to_be_visible()
+    enter(page, 'If working until 67 (kr)', '')
+    expect(page.get_by_text(INFO, exact=True)).to_be_visible()
+    page.get_by_text('Compare with a new job', exact=True).click()
+    expect(heading(page, 'With a new job')).to_be_visible()
+    expect(page.locator('.goal-jobs tbody tr')).to_have_count(6)
+    # The new job's fields follow the current ones until something is typed there (review round 32).
+    before = field(page, 'Own saving per month (kr)').input_value()
+    enter(page, 'Own saving per month (kr)', 7700)
+    expect(field(page, 'New job: Own saving per month (kr)')).to_have_value('7700')
+    enter(page, 'Own saving per month (kr)', before)
+    enter(page, 'New job: Own saving per month (kr)', 12000)
+    enter(page, 'New job: If working until 62 (kr)', 7000)
+    expect(page.get_by_text('This is a best case', exact=False)).to_be_visible()
+    enter(page, 'New job starts in how many months?', 100)
+    expect(field(page, 'New job starts in how many months?')).to_have_value('100')
 
     # A cleared field goes back to a real value, never silently to the lowest allowed.
     enter(page, 'Yearly fee on shares (%)', '')
     expect(field(page, 'Yearly fee on shares (%)')).to_have_value(re.compile(r'^0[.,]30?$'))
     enter(page, 'Age now', '')
     expect(field(page, 'Age now')).to_have_value('45')
-    expect(page.get_by_text(re.compile(r'Savings at 60: \d[\d\u00a0]*\u00a0kr')).first).to_be_visible()
+    expect(page.get_by_text(re.compile(r'Own savings at 60: \d[\d\u00a0]*\u00a0kr')).first).to_be_visible()
 
     # The stop age stays 3 to 20 years ahead when the age changes.
     enter(page, 'Age now', 50)
@@ -123,17 +141,24 @@ def check_filled(page, url, directory):
     enter(page, 'Age now', 60)
     expect(field(page, 'Age to stop working')).to_have_value('63')
     expect(heading(page, 'If you stop at 63')).to_be_visible()
+    expect(field(page, 'New job starts in how many months?')).to_have_value('35')
     enter(page, 'Age to stop working', 66)
     expect(heading(page, 'If you stop at 66')).to_be_visible()
     expect(ages(page)).to_have_text(['65', '66 (chosen)', '67'])
 
+    expect(field(page, 'New job: If working until 62 (kr)')).to_have_value('7000')
     # Typed numbers survive a look at another view, and go nowhere else.
     page.get_by_text('Long-term savings', exact=True).click()
     expect(heading(page, 'Long-term savings')).to_be_visible()
     page.get_by_text('My goal', exact=True).click()
-    expect(field(page, 'Saved per month (kr)')).to_have_value('9000', timeout=60_000)
+    expect(field(page, 'Own saving per month (kr)')).to_have_value('9000', timeout=60_000)
     expect(field(page, 'Age now')).to_have_value('60')
     expect(field(page, 'Age to stop working')).to_have_value('66')
+    expect(field(page, 'If working until 67 (kr)')).to_have_value('')
+    expect(field(page, 'New job: Own saving per month (kr)')).to_have_value('12000')
+    field(page, 'New job: If working until 62 (kr)').scroll_into_view_if_needed()
+    expect(page.get_by_text('Working longer normally gives more.', exact=False)).to_be_visible()
+    expect(field(page, 'New job: If working until 62 (kr)')).to_have_value('7000')
     assert page.url == address and '9000' not in page.url, page.url
     expect(page.get_by_text('Session State API', exact=False)).to_have_count(0)
     check_text(page, directory)
@@ -149,6 +174,15 @@ def check_dark_phone(browser, url):
         page.get_by_test_id('stSidebarCollapseButton').click(timeout=60_000)
         expect(page.get_by_text(STANDING, exact=True)).to_be_visible(timeout=60_000)
         expect(page.locator('.goal-ages tbody tr')).to_have_count(3)
+        page.get_by_text('Compare with a new job', exact=True).click()
+        expect(page.locator('.goal-jobs tbody tr')).to_have_count(6)
+        expect(page.get_by_text('Using your current state pension estimate', exact=False)).to_be_visible()
+        for name in ('Monthly income by age', 'Monthly income by age with the new job'):
+            heading(page, name).scroll_into_view_if_needed()
+            page.wait_for_function('''() => [...document.querySelectorAll('canvas, svg')].some(el => {
+                const box = el.getBoundingClientRect();
+                return box.height > 200 && box.top < innerHeight && box.bottom > 0;
+            })''')
         page.wait_for_function(FITS)
         page.wait_for_function(r'''() => getComputedStyle(document.querySelector('.stApp'))
             .backgroundColor.match(/\d+/g).slice(0, 3).every(value => Number(value) < 128)''')
@@ -178,11 +212,11 @@ def main():
                     page = context.new_page()
                     open_page(page, url)
                     expect(field(page, 'Age now')).to_have_value('45')
-                    expect(field(page, 'Already saved (kr)')).to_have_value('0')
+                    expect(field(page, 'Own savings now (kr)')).to_have_value('0')
                     check_text(page, path)
                 goal_file.write_text(json.dumps(GOAL), encoding='utf-8')
                 holdings.save([holdings.Holding('Made-up fund', 'spy', 150000),
-                               holdings.Holding('Made-up account', 'other', 50000)], holdings_file)
+                               holdings.Holding('Pension: Made-up account', 'other', 50000)], holdings_file)
                 written = goal_file.read_bytes(), holdings_file.read_bytes()
                 with browser.new_context(viewport={'width': 1200, 'height': 900}) as context:
                     check_filled(context.new_page(), url, path)
