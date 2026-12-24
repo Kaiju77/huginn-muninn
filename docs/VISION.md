@@ -61,7 +61,7 @@ Kai, for his own decisions. The public site is a portfolio piece framed as "hist
 
 - **2026-12-24:** Kai wants the app to always know what the holdings are worth, and stays with Kron. The app works the values out from units and daily fund prices (PLAN item 14). Kai also asked about buying through the app; the advice was not to, and nothing is built for it.
 
-- **2026-12-24:** Kai wants the public site ready to show employers (PLAN item 15). The front page leads with the honest test result, not the daily brief.
+- **2026-12-24:** Kai wants the public site ready to show employers (PLAN item 15). The front page leads with the honest test result, not the daily brief. Kai chose to be named only as "Kai" there, with no full name or contact link.
 
 ## Still open
 
