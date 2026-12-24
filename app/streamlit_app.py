@@ -436,7 +436,7 @@ def goal_gap(wanted, other, payout, target, result, amounts):
             st.write(f'With no further monthly saving, {who} would have reached it.')
 
 
-def goal_ages(rows, stop, payout):
+def goal_ages(rows, stop, payout, other):
     """Rows of (stop age, plan or None, monthly amount needed or None)."""
     st.subheader('Stopping earlier or later')
     plans, amounts = rows[0][1] is not None, rows[0][2] is not None
@@ -461,6 +461,9 @@ def goal_ages(rows, stop, payout):
     if amounts:
         words.append('Monthly saving needed: for the goal, with the middle start.')
     st.caption(' '.join(words + ["All in today's kroner."]))
+    if amounts and other:
+        st.caption(f'Every row counts {savings_nok(other)} a month from other pensions. They are often lower, '
+                   'or not started yet, if you stop earlier, and then you need to save more than the table says.')
 
 
 def goal_end_fall(series, result, payout, share, fee):
@@ -530,7 +533,7 @@ def show_goal():
     if wanted:
         goal_gap(wanted, other, payout, target, result, needed)
     if result or target:
-        goal_ages(rows, stop, payout)
+        goal_ages(rows, stop, payout, other)
     if result:
         goal_end_fall(series, result, payout, share, fee)
     goal_shares_now(series)

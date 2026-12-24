@@ -74,6 +74,7 @@ def check_empty(page, url, directory):
     expect(page.get_by_text(re.compile(r'takes 2\s400\s000\s?kr in savings'))).to_be_visible()
     expect(page.get_by_text(re.compile(r'saved a month, even the worst start would have'))).to_be_visible()
     expect(page.locator('.goal-ages thead th')).to_have_text(['Stop at', 'Monthly saving needed'])
+    expect(page.get_by_text('Every row counts', exact=False)).to_have_count(0)
     expect(page.get_by_text('With what you save now', exact=False)).to_have_count(0)
     check_text(page, directory)
 
@@ -94,7 +95,7 @@ def check_filled(page, url, directory):
     expect(ages(page)).to_have_text(['60 (chosen)', '62', '65'])
     expect(page.locator('.goal-ages thead th')).to_have_text(
         ['Stop at', 'Worst start', 'Middle start', 'Monthly saving needed'])
-    for text in ('With what you save now, ', 'History holds 2 separate 15-year periods;',
+    for text in ('With what you save now, ', 'and then you need to save more than the table says', 'History holds 2 separate 15-year periods;',
                  'global shares were', 'They have had no fall of 20% or more since 1991.',
                  "deepest fall since 1991 was"):
         expect(page.get_by_text(text, exact=False)).to_be_visible()
