@@ -1,11 +1,102 @@
 {
- "fetched_at": "2026-12-23T17:42:07+00:00",
+ "fetched_at": "2026-12-24T14:11:24+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
-  "gdelt": "failed",
+  "gdelt": "ok",
   "feeds": 15
  },
  "articles": [
+  {
+   "title": "After Eisenkot Visit , Trump Strategy of Pressuring Iran Faces Growing Limits – NIAC",
+   "url": "https://niacouncil.org/after-eisenkots-visit-trumps-strategy-of-pressuring-iran-faces-growing-limits/",
+   "domain": "niacouncil.org",
+   "seendate": "20261224T011500Z",
+   "sourcecountry": "Iran"
+  },
+  {
+   "title": "Qatar condemns Iranian attack on Al Shamal LNG carrier , reaffirms right to protect its security",
+   "url": "https://www.emirates247.com/world/qatar-condemns-iranian-attack-on-al-shamal-lng-carrier-reaffirms-right-to-protect-its-security/9158",
+   "domain": "emirates247.com",
+   "seendate": "20261224T011500Z",
+   "sourcecountry": "United Arab Emirates"
+  },
+  {
+   "title": "Asia fuel oil faces downside risk in early 2027 as supplies improve",
+   "url": "https://www.hydrocarbonprocessing.com/news/2026/12/asia-fuel-oil-faces-downside-risk-in-early-2027-as-supplies-improve/",
+   "domain": "hydrocarbonprocessing.com",
+   "seendate": "20261223T211500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Three Oil Tankers Struck By Drones Near Basra Port",
+   "url": "https://www.marinelink.com/news/three-oil-tankers-struck-drones-near-545325",
+   "domain": "marinelink.com",
+   "seendate": "20261223T211500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Russian Oil Revenue Set To Drop By 6 %, Lowest Since",
+   "url": "https://www.marinelink.com/news/russian-oil-revenue-set-drop-lowest-545326",
+   "domain": "marinelink.com",
+   "seendate": "20261223T211500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Fed favored inflation measure shows prices climbed 3 . 8 % last month , above central bank target",
+   "url": "https://www.wtvy.com/2026/12/23/inflation-eases-slightly-prices-remain-high-fed-signals-more-rate-hikes/",
+   "domain": "wtvy.com",
+   "seendate": "20261223T211500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Oil Prices Drop 3 % After Trump Confirms No Military",
+   "url": "https://www.marinelink.com/news/oil-prices-drop-trump-confirms-military-545327",
+   "domain": "marinelink.com",
+   "seendate": "20261223T211500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "U . S .- China Year in Review : Trump - Xi Summits , AI Competition",
+   "url": "https://foreignpolicy.com/2026/12/23/china-us-trump-xi-competition-summits-ai-trade-huang/?tpcc=recirc_trending062921",
+   "domain": "foreignpolicy.com",
+   "seendate": "20261223T211500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Opportunities beyond the shore",
+   "url": "https://dailythepatriot.com/opportunities-beyond-the-shore-2/",
+   "domain": "dailythepatriot.com",
+   "seendate": "20261223T211500Z",
+   "sourcecountry": "Pakistan"
+  },
+  {
+   "title": "Two more oil tankers catch fire after hitting sea mines in Strait of Hormuz : IRGC Navy",
+   "url": "https://www.presstv.co.uk/Detail/2026/12/23/783917/two-more-oil-tankers-catch-fire-after-hitting-sea-mines-in-strait-of-hormuz-irgc-navy",
+   "domain": "presstv.co.uk",
+   "seendate": "20261223T211500Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Russia oil and gas revenue seen at 6 - yr low despite price surge",
+   "url": "https://www.hydrocarbonprocessing.com/news/2026/12/russias-oil-and-gas-revenue-seen-at-6-yr-low-despite-price-surge/",
+   "domain": "hydrocarbonprocessing.com",
+   "seendate": "20261223T211500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Qatar among GCC fastest - growing economies in 2027 with projected 10 . 9 % surge : Fitch",
+   "url": "https://www.zawya.com/en/economy/qatar-among-gccs-fastest-growing-economies-in-2027-with-projected-10.9-surge-fitch-3088885",
+   "domain": "zawya.com",
+   "seendate": "20261223T143000Z",
+   "sourcecountry": "United Arab Emirates"
+  },
+  {
+   "title": "Transcript : Trump Aides Leak Damning Details about His Angry Delusions",
+   "url": "https://newrepublic.com/article/219347/transcript-trump-aides-leak-damning-details-angry-delusions",
+   "domain": "newrepublic.com",
+   "seendate": "20261223T143000Z",
+   "sourcecountry": "United States"
+  },
   {
    "title": "Oil price falls after Trump says no immediate plans for strikes on Iran",
    "url": "https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran",
@@ -14,17 +105,17 @@
    "sourcecountry": ""
   },
   {
-   "title": "Settler raids and demolitions mount as Israel pushes ‘Greater Jerusalem’",
-   "url": "https://www.aljazeera.com/news/2026/12/23/settler-raids-and-demolitions-mount-as-israel-pushes-greater-jerusalem?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261223T163423Z",
+   "title": "Western oil firms’ profits likely to top $200bn this year amid Iran war",
+   "url": "https://www.theguardian.com/business/2026/dec/24/western-oil-firms-profits-iran-war-oil-gas-prices",
+   "domain": "theguardian.com",
+   "seendate": "20261224T070055Z",
    "sourcecountry": ""
   },
   {
-   "title": "Israeli forces intensify occupied West Bank raids, arrest dozens",
-   "url": "https://www.aljazeera.com/news/2026/12/23/israeli-forces-intensify-occupied-west-bank-raids-arrest-dozens?traffic_source=rss",
+   "title": "Israeli strike kills two in Gaza as children’s hospital generator fails",
+   "url": "https://www.aljazeera.com/news/2026/12/24/israeli-strike-kills-two-in-gaza-as-childrens-hospital-generator-fails?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261223T124218Z",
+   "seendate": "20261224T104642Z",
    "sourcecountry": ""
   }
  ]
