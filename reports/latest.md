@@ -43,21 +43,21 @@ Track record: 5 days: beat the baseline in the backtest (15 cases); 20 days: no 
 - 20 trading days: in 21 comparable events, Brent rose in 8 (38%, 95% CI 21-59%). Median -4.4%, range -16.4% to +57.8%. Baseline: 502 non-overlapping 20-day windows, 267 rose (53%, 95% CI 49-58%), median +0.9%, range -61.8% to +82.1%.
 - 60 trading days: in 21 comparable events, Brent rose in 8 (38%, 95% CI 21-59%). Median -2.9%, range -67.6% to +47.9%. Baseline: 167 non-overlapping 60-day windows, 93 rose (56%, 95% CI 48-63%), median +1.6%, range -67.1% to +107.3%.
 
-Track record: 5 days: no better than the baseline in the backtest (14 cases); 20 days: no better than the baseline in the backtest (14 cases); 60 days: no better than the baseline in the backtest (13 cases).
+Track record: 5 days: no better than the baseline in the backtest (15 cases); 20 days: no better than the baseline in the backtest (14 cases); 60 days: no better than the baseline in the backtest (13 cases).
 
 **WTI**: 27 trading days since the news, -6.1% since then. After comparable past events:
 - 5 trading days: in 21 comparable events, WTI rose in 12 (57%, 95% CI 37-76%). Median +0.9%, range -8.3% to +33.1%. Baseline: 2061 non-overlapping 5-day windows, 1092 rose (53%, 95% CI 51-55%), median +0.3%, range -38.6% to +83.2%.
 - 20 trading days: in 21 comparable events, WTI rose in 10 (48%, 95% CI 28-68%). Median -2.0%, range -20.5% to +47.2%. Baseline: 515 non-overlapping 20-day windows, 282 rose (55%, 95% CI 50-59%), median +0.7%, range -32.4% to +80.2%.
 - 60 trading days: in 21 comparable events, WTI rose in 8 (38%, 95% CI 21-59%). Median -6.1%, range -67.4% to +44.9%. Baseline: 171 non-overlapping 60-day windows, 96 rose (56%, 95% CI 49-63%), median +2.3%, range -59.9% to +92.7%.
 
-Track record: 5 days: no better than the baseline in the backtest (14 cases); 20 days: no better than the baseline in the backtest (14 cases); 60 days: no better than the baseline in the backtest (13 cases).
+Track record: 5 days: no better than the baseline in the backtest (15 cases); 20 days: no better than the baseline in the backtest (14 cases); 60 days: no better than the baseline in the backtest (13 cases).
 
 **Henry Hub gas**: 27 trading days since the news, -10.0% since then. After comparable past events:
 - 5 trading days: in 18 comparable events, Henry Hub gas rose in 6 (33%, 95% CI 16-56%). Median -3.0%, range -12.0% to +32.1%. Baseline: 1506 non-overlapping 5-day windows, 737 rose (49%, 95% CI 46-51%), median +0.0%, range -82.2% to +380.0%.
 - 20 trading days: in 18 comparable events, Henry Hub gas rose in 5 (28%, 95% CI 12-51%). Median -3.9%, range -40.1% to +49.6%. Baseline: 376 non-overlapping 20-day windows, 187 rose (50%, 95% CI 45-55%), median +0.0%, range -82.4% to +408.6%.
 - 60 trading days: in 18 comparable events, Henry Hub gas rose in 10 (56%, 95% CI 34-75%). Median +0.3%, range -20.7% to +78.9%. Baseline: 125 non-overlapping 60-day windows, 60 rose (48%, 95% CI 39-57%), median -2.4%, range -53.8% to +80.0%.
 
-Track record: 5 days: no better than the baseline in the backtest (11 cases); 20 days: no better than the baseline in the backtest (11 cases); 60 days: no better than the baseline in the backtest (10 cases).
+Track record: 5 days: no better than the baseline in the backtest (12 cases); 20 days: no better than the baseline in the backtest (11 cases); 60 days: no better than the baseline in the backtest (10 cases).
 
 ### Israeli airstrikes in Gaza causing civilian casualties (2026-12-11)
 
@@ -75,27 +75,31 @@ Track record: 5 days: beat the baseline in the backtest (15 cases); 20 days: no 
 - 20 trading days: in 22 comparable events, Brent rose in 8 (36%, 95% CI 20-57%). Median -4.6%, range -16.4% to +57.8%. Baseline: 502 non-overlapping 20-day windows, 267 rose (53%, 95% CI 49-58%), median +0.9%, range -61.8% to +82.1%.
 - 60 trading days: in 21 comparable events, Brent rose in 8 (38%, 95% CI 21-59%). Median -2.9%, range -67.6% to +47.9%. Baseline: 167 non-overlapping 60-day windows, 93 rose (56%, 95% CI 48-63%), median +1.6%, range -67.1% to +107.3%.
 
-Track record: 5 days: no better than the baseline in the backtest (14 cases); 20 days: no better than the baseline in the backtest (14 cases); 60 days: no better than the baseline in the backtest (13 cases).
+Track record: 5 days: no better than the baseline in the backtest (15 cases); 20 days: no better than the baseline in the backtest (14 cases); 60 days: no better than the baseline in the backtest (13 cases).
 
 **WTI**: 7 trading days since the news, +9.7% since then. After comparable past events:
 - 5 trading days: in 22 comparable events, WTI rose in 12 (55%, 95% CI 35-73%). Median +0.8%, range -8.3% to +33.1%. Baseline: 2061 non-overlapping 5-day windows, 1092 rose (53%, 95% CI 51-55%), median +0.3%, range -38.6% to +83.2%.
 - 20 trading days: in 22 comparable events, WTI rose in 10 (45%, 95% CI 27-65%). Median -3.1%, range -20.5% to +47.2%. Baseline: 515 non-overlapping 20-day windows, 282 rose (55%, 95% CI 50-59%), median +0.7%, range -32.4% to +80.2%.
 - 60 trading days: in 21 comparable events, WTI rose in 8 (38%, 95% CI 21-59%). Median -6.1%, range -67.4% to +44.9%. Baseline: 171 non-overlapping 60-day windows, 96 rose (56%, 95% CI 49-63%), median +2.3%, range -59.9% to +92.7%.
 
-Track record: 5 days: no better than the baseline in the backtest (14 cases); 20 days: no better than the baseline in the backtest (14 cases); 60 days: no better than the baseline in the backtest (13 cases).
+Track record: 5 days: no better than the baseline in the backtest (15 cases); 20 days: no better than the baseline in the backtest (14 cases); 60 days: no better than the baseline in the backtest (13 cases).
 
 **Henry Hub gas**: 7 trading days since the news, -5.9% since then. After comparable past events:
 - 5 trading days: in 19 comparable events, Henry Hub gas rose in 7 (37%, 95% CI 19-59%). Median -2.5%, range -12.0% to +32.1%. Baseline: 1506 non-overlapping 5-day windows, 737 rose (49%, 95% CI 46-51%), median +0.0%, range -82.2% to +380.0%.
 - 20 trading days: in 19 comparable events, Henry Hub gas rose in 5 (26%, 95% CI 12-49%). Median -4.0%, range -40.1% to +49.6%. Baseline: 376 non-overlapping 20-day windows, 187 rose (50%, 95% CI 45-55%), median +0.0%, range -82.4% to +408.6%.
 - 60 trading days: in 18 comparable events, Henry Hub gas rose in 10 (56%, 95% CI 34-75%). Median +0.3%, range -20.7% to +78.9%. Baseline: 125 non-overlapping 60-day windows, 60 rose (48%, 95% CI 39-57%), median -2.4%, range -53.8% to +80.0%.
 
-Track record: 5 days: no better than the baseline in the backtest (11 cases); 20 days: no better than the baseline in the backtest (11 cases); 60 days: no better than the baseline in the backtest (10 cases).
+Track record: 5 days: no better than the baseline in the backtest (12 cases); 20 days: no better than the baseline in the backtest (11 cases); 60 days: no better than the baseline in the backtest (10 cases).
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 12 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 4 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 No new conflict escalation found today.
+
+**Also noted** (not conflict escalations, so no base rates yet):
+
+- Trump announces no immediate strikes on Iran (de-escalation, iran, [source](https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran))
 
 ## CEO exits
 
@@ -128,15 +132,11 @@ Base rates for tech and security shocks are not published yet.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-24 14:11 UTC, covering the previous 36 hours.
+Fetched 2026-12-24 17:33 UTC, covering the previous 36 hours.
 
-- [Israeli strike kills two in Gaza as children’s hospital generator fails](https://www.aljazeera.com/news/2026/12/24/israeli-strike-kills-two-in-gaza-as-childrens-hospital-generator-fails?traffic_source=rss) (aljazeera.com)
+- [Three killed, seven injured in car explosion in Syria’s Damascus](https://www.aljazeera.com/news/2026/12/24/several-injured-in-car-explosion-in-the-syrias-damascus?traffic_source=rss) (aljazeera.com)
+- [Israeli strikes kill three in Gaza as children’s hospital generator fails](https://www.aljazeera.com/news/2026/12/24/israeli-strike-kills-two-in-gaza-as-childrens-hospital-generator-fails?traffic_source=rss) (aljazeera.com)
 - [Western oil firms’ profits likely to top $200bn this year amid Iran war](https://www.theguardian.com/business/2026/dec/24/western-oil-firms-profits-iran-war-oil-gas-prices) (theguardian.com)
-- [After Eisenkot Visit , Trump Strategy of Pressuring Iran Faces Growing Limits – NIAC](https://niacouncil.org/after-eisenkots-visit-trumps-strategy-of-pressuring-iran-faces-growing-limits/) (niacouncil.org)
-- [Qatar condemns Iranian attack on Al Shamal LNG carrier , reaffirms right to protect its security](https://www.emirates247.com/world/qatar-condemns-iranian-attack-on-al-shamal-lng-carrier-reaffirms-right-to-protect-its-security/9158) (emirates247.com)
-- [Asia fuel oil faces downside risk in early 2027 as supplies improve](https://www.hydrocarbonprocessing.com/news/2026/12/asia-fuel-oil-faces-downside-risk-in-early-2027-as-supplies-improve/) (hydrocarbonprocessing.com)
-- [Three Oil Tankers Struck By Drones Near Basra Port](https://www.marinelink.com/news/three-oil-tankers-struck-drones-near-545325) (marinelink.com)
-- [Russian Oil Revenue Set To Drop By 6 &#37;, Lowest Since](https://www.marinelink.com/news/russian-oil-revenue-set-drop-lowest-545326) (marinelink.com)
-- [Oil Prices Drop 3 &#37; After Trump Confirms No Military](https://www.marinelink.com/news/oil-prices-drop-trump-confirms-military-545327) (marinelink.com)
+- [Oil price falls after Trump says no immediate plans for strikes on Iran](https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran) (theguardian.com)
 
 Headlines from the same day are context. They do not prove why a price moved.

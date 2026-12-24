@@ -2,10 +2,18 @@
  "date": "2026-12-24",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 12,
+ "headlines": 4,
  "candidates": [],
- "notes": [],
- "rejected": 4,
+ "notes": [
+  {
+   "title": "Trump announces no immediate strikes on Iran",
+   "region": "iran",
+   "event_type": "de_escalation",
+   "url": "https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran",
+   "sites": 1
+  }
+ ],
+ "rejected": 2,
  "error": "",
  "provider": "groq"
 }
