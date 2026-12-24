@@ -125,6 +125,7 @@ class ClientContractTest(unittest.TestCase):
                 'www.bleepingcomputer.com',
                 'www.cisa.gov',
                 'decrypt.co',
+                'api.fund.storebrand.no',
             )),
         )
         for host in HOSTS:

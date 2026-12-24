@@ -34,6 +34,8 @@ ALLOWLIST = frozenset((
     'www.bleepingcomputer.com',
     'www.cisa.gov',
     'decrypt.co',
+    # Daily fund prices for the holdings page (item 14)
+    'api.fund.storebrand.no',
 ))
 
 RETRY_STATUSES = frozenset((429, 500, 502, 503, 504))

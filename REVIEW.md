@@ -1,5 +1,15 @@
 # Review log
 
+## 2026-12-24: review round 33 (Sonnet reviewer agent; fund values that update themselves, PLAN item 14; 741 tests ran, one expected allowlist failure; 744 after fixes, all OK, all four browser checks pass)
+
+Checked and held: payment days, the editor round trip, old four-column files, only the ISIN leaves the machine, escaping.
+1. New units typed with the old date counted payments twice. Now refused. Test: `test_new_units_need_a_new_date`.
+2. "The amount read off on (date)" could be untrue. Now "the amount last typed in". Check: `e2e/holdings_check.py`.
+3. A bond fund's year-end payout in new units looked like a loss. A sharp year-end fall is now pointed out. Test: `test_a_year_end_fall_is_pointed_out`.
+4. An absurd price crashed the page. Test: `test_an_absurd_price_is_a_problem_not_a_crash`.
+5. Two identical failing rows were counted as one. 6. The ISIN error now says how to turn a fund row back into a plain one.
+Also: a private figure in a test was replaced before the first commit.
+
 ## 2026-12-24: review round 32 (Sonnet reviewer agent; My goal with early stop and new job, PLAN items 13a and 13b; 721 tests ran, all OK; 723 after fixes, all four browser checks pass)
 
 Checked and held: wrong-typed starting values, ages 18 and 80, clamping, emptied pension fields, speed, no path or private figure on the page.

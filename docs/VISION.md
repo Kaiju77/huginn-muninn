@@ -59,6 +59,8 @@ Kai, for his own decisions. The public site is a portfolio piece framed as "hist
 
 - **2026-12-24:** Kai wants the app to be "competitive with whatever else is out there". Read as: for Kai's own use, as good a basis for the pension and savings choice as other tools give (PLAN item 13). Not decided: offering it to other people, which would raise questions about advice rules, the French data licence and storing other people's figures.
 
+- **2026-12-24:** Kai wants the app to always know what the holdings are worth, and stays with Kron. The app works the values out from units and daily fund prices (PLAN item 14). Kai also asked about buying through the app; the advice was not to, and nothing is built for it.
+
 ## Still open
 
 - Event types after tech shocks: M&A, central bank surprises, sanctions.

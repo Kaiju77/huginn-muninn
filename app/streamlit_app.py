@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.huginn_muninn import ceo_exit, goal, holdings, holdings_view as view, report, savings, savings_data  # noqa: E402
+from src.huginn_muninn import ceo_exit, fund_prices, goal, holdings, holdings_view as view, report, savings, savings_data  # noqa: E402
 from src.huginn_muninn.assets import ALL_ASSETS  # noqa: E402
 from src.huginn_muninn.mdsafe import md  # noqa: E402
 from src.huginn_muninn.catalog import first_per_episode, load_catalog  # noqa: E402
@@ -53,6 +53,34 @@ def stale_text(start):
     return f"{start} run `git pull` to get newer daily runs."
 
 
+def day_text(day):
+    return f'{day.day} {day:%B %Y}'
+
+
+def fund_values(rows):
+    """The holdings with fund values at the latest price; see `fund_prices.update`."""
+    if not any(row.isin for row in rows):
+        return rows, {}, {}
+    with st.spinner('Getting fund prices'):
+        return fund_prices.update(rows)
+
+
+def fund_note(row, worth, problem):
+    """How a fund's amount came about, for its card."""
+    if problem:
+        return f'Not updated: {problem} This is the amount last typed in.'
+    text = f'{worth.units:,.4f} units at {worth.price:,.2f} kr, the price from {day_text(worth.price_date)}.'
+    if (date.today() - worth.price_date).days > fund_prices.OLD_DAYS:
+        text += ' That price is old, so the value may be off.'
+    if worth.paid:
+        text += (f' Counts {worth.paid:,.0f} kr in monthly payments since '
+                 f'{day_text(date.fromisoformat(row.units_on))}, assumed, not checked with your account.')
+    if worth.payout:
+        text += (f' The price fell sharply on {day_text(worth.payout)}. Bond funds often pay out new units then, '
+                 'which are not counted here, so read off your units again.')
+    return text
+
+
 def holdings_editor(frame):
     """The editable table and Save button (local use only)."""
     if st.session_state.pop('holdings_saved', False):
@@ -65,28 +93,41 @@ def holdings_editor(frame):
                 'kind': st.column_config.SelectboxColumn('Kind', options=list(LABEL_KINDS), required=True),
                 'amount_nok': st.column_config.NumberColumn('Amount (NOK)', min_value=0, required=True),
                 'note': st.column_config.TextColumn('Note'),
+                'isin': st.column_config.TextColumn('Fund ISIN', help='Only for funds that should follow their daily price.'),
+                'units': st.column_config.NumberColumn('Units', min_value=0, format='%.4f'),
+                'units_on': st.column_config.TextColumn('Units read off on', help='Like 2026-12-31. Change it whenever you change the units.'),
+                'monthly_nok': st.column_config.NumberColumn('Monthly payment (NOK)', min_value=0),
+                'monthly_day': st.column_config.NumberColumn('Payment day', min_value=1, max_value=28, step=1),
             },
         )
         submitted = st.form_submit_button('Save holdings')
     return edited, submitted
 
 
-def edit_holdings(rows):
+def edit_holdings(rows, updated=None):
     """The list itself: read-only in the hosted app, an editor on Kai's PC."""
     st.subheader('Your list')
     if HOSTED:
         if rows:
-            st.html(view.table(rows, KIND_LABELS))
+            st.html(view.table(updated or rows, KIND_LABELS))
         st.caption(HOSTED_EDIT)
         return
-    frame = pd.DataFrame([(row.name, KIND_LABELS[row.kind], row.amount_nok, row.note)
-                          for row in rows], columns=holdings.FIELDS)
-    edited, submitted = holdings_editor(frame.astype({'amount_nok': 'float64'}))
+    columns = holdings.FIELDS + holdings.FUND_FIELDS
+    frame = pd.DataFrame([(row.name, KIND_LABELS[row.kind], row.amount_nok, row.note,
+                           *([getattr(row, field) for field in holdings.FUND_FIELDS] if row.isin
+                             else ('', None, '', None, None)))
+                          for row in rows], columns=columns)
+    edited, submitted = holdings_editor(frame.astype(
+        {field: 'float64' for field in ('amount_nok', 'units', 'monthly_nok', 'monthly_day')}))
     if submitted:
         updated = [holdings.Holding(row.name, LABEL_KINDS.get(row.kind), row.amount_nok,
-                                    '' if pd.isna(row.note) else row.note)
+                                    '' if pd.isna(row.note) else row.note,
+                                    *('' if pd.isna(cell) else cell
+                                      for cell in (getattr(row, field) for field in holdings.FUND_FIELDS)))
                    for row in edited.itertuples(index=False)]
         try:
+            updated = holdings.validate(updated)
+            holdings.check_readings(rows, updated)
             holdings.save(updated)
         except (OSError, ValueError) as error:
             st.error(f'Holdings could not be saved.\n\n{error}')
@@ -95,9 +136,9 @@ def edit_holdings(rows):
             st.rerun()
 
 
-def show_card(row, signals, radar_data):
+def show_card(row, signals, radar_data, fund=''):
     with st.container(border=True):
-        head = view.card_head(row.name, row.amount_nok)
+        head = view.card_head(row.name, row.amount_nok) + (view.note(fund) if fund else '')
         missing = holdings.missing_prices(row, radar_data) if radar_data else []
         if row.kind == 'other':
             head += view.note('Not covered: the tool has no history for this kind of asset.')
@@ -128,6 +169,8 @@ def show_holdings():
         st.info('No holdings yet.' if holdings.holdings_path().exists() else 'No holdings file found yet.')
         edit_holdings(rows)
         return
+    entered = rows
+    rows, worths, problems = fund_values(entered)
 
     radar_date = radar_data = None
     try:
@@ -142,6 +185,10 @@ def show_holdings():
     # The daily run is often hours late, so yesterday's radar is normal: only its date is shown.
     date_text = f'Radar from {radar_date.day} {radar_date:%B %Y}' if radar_data else 'No radar today'
     st.html(view.summary(total, view.colour_totals(matched) if radar_data else None, date_text))
+    if problems:
+        funds = [row for row in rows if row.isin]
+        st.warning(f'{sum(row in problems for row in funds)} of {len(funds)} fund values could not be updated; '
+                   'the amounts last typed in are used.')
     if not radar_data:
         st.warning(stale_text('Radar data unavailable.'))
     elif radar_date < date.today() - timedelta(days=1):
@@ -165,8 +212,9 @@ def show_holdings():
     for start in range(0, len(cards), 2):  # row by row, so the order holds on a phone
         for column, (row, signals) in zip(st.columns(2), cards[start:start + 2]):
             with column:
-                show_card(row, signals, radar_data)
-    edit_holdings(rows)
+                show_card(row, signals, radar_data,
+                          fund_note(row, worths.get(row), problems.get(row)) if row.isin else '')
+    edit_holdings(entered, rows)
     st.caption('History after similar events, not advice. You decide.')
 
 
@@ -377,9 +425,11 @@ def goal_input(widget, name, label, default, low, high, optional=False, **option
 def goal_inputs():
     start = goal.load()
     try:
-        rows = holdings.load()
+        rows, _, problems = fund_values(holdings.load())
     except (OSError, ValueError):
-        rows = []
+        rows, problems = [], {}
+    if problems:
+        st.caption('Some fund prices could not be fetched; the amounts last typed in are used for those.')
     work = sum(row.amount_nok for row in rows if row.name.startswith('Pension:'))
     own = sum(row.amount_nok for row in rows) - work
 
