@@ -1,5 +1,16 @@
 # Review log
 
+## 2026-12-25: review round 35 (Sonnet reviewer agent; the early-warning test, PLAN item 16)
+
+An independent reviewer recomputed the main figures with its own code; they matched. Findings and fixes:
+
+1. Leaving out shifts within 120 days was not in the written rules and let "credit" pass before market falls. Every shift now counts; it no longer passes.
+2. "Onsets with a warning" counted days with the state on. It now counts warnings: 24 of 78, not 37.
+3. "No better than usual after the first week" was too strong. The check now leaves out days whose conflict had already come: 8 of 102 against 5%, too few to say.
+4. UCDP counts are not available live. Said in the report.
+5. "None passed" is not "no effect exists". Said in the report.
+6. The oil rule loses on most days, not only after warnings (56% against 63%). Said in the report.
+
 ## 2026-12-24: review round 34 (Sonnet reviewer agent; the public front page and README, PLAN item 15; every claim checked against the code)
 
 Checked and held: the counts, the chart's direction, no look-ahead, escaping, no private figures or keys, the site build by inspection.
