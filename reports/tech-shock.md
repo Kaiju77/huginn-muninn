@@ -2,12 +2,12 @@
 
 _Historical base rates, not a forecast or advice. You make the decisions._
 
-Generated 2026-12-24; prices to 2026-12-24.
+Generated 2026-12-25; prices to 2026-12-25.
 
 50 cases in the study.
 Entry is the first close on or after the public date. "Higher" means the asset closed above its entry close after that many trading days. Below n = 8 there is no percentage. The baseline is the same asset on ordinary days (non-overlapping windows). A case before the asset's first close, or without enough days after it, is skipped for that asset and counted.
 
-## Bitcoin (prices to 2026-12-24)
+## Bitcoin (prices to 2026-12-25)
 
 | Horizon | n | Share higher (95% CI) | Median and range | Skipped | Baseline n | Baseline share (95% CI) |
 |---|---|---|---|---|---|---|
@@ -15,39 +15,39 @@ Entry is the first close on or after the public date. "Higher" means the asset c
 | 20 trading days | 49 | 47% (34% to 61%) | -3.6% (-40.0% to +83.8%) | 1 | 199 | 57% (50% to 63%) |
 | 60 trading days | 48 | 50% (36% to 64%) | -1.8% (-47.5% to +171.8%) | 2 | 66 | 56% (44% to 67%) |
 
-## Cybersecurity (CIBR) (prices to 2026-12-23)
+## Cybersecurity (CIBR) (prices to 2026-12-24)
 
 | Horizon | n | Share higher (95% CI) | Median and range | Skipped | Baseline n | Baseline share (95% CI) |
 |---|---|---|---|---|---|---|
-| 5 trading days | 47 | 55% (41% to 69%) | +0.5% (-13.3% to +9.6%) | 3 | 576 | 57% (53% to 61%) |
+| 5 trading days | 47 | 55% (41% to 69%) | +0.5% (-13.3% to +9.6%) | 3 | 577 | 57% (53% to 61%) |
 | 20 trading days | 46 | 70% (55% to 81%) | +2.5% (-7.3% to +19.0%) | 4 | 144 | 60% (52% to 68%) |
 | 60 trading days | 45 | 71% (57% to 82%) | +5.6% (-25.6% to +40.3%) | 5 | 48 | 65% (50% to 77%) |
 
-## Technology (XLK) (prices to 2026-12-23)
+## Technology (XLK) (prices to 2026-12-24)
 
 | Horizon | n | Share higher (95% CI) | Median and range | Skipped | Baseline n | Baseline share (95% CI) |
 |---|---|---|---|---|---|---|
-| 5 trading days | 50 | 52% (39% to 65%) | +0.1% (-14.0% to +10.8%) | 0 | 1356 | 57% (54% to 60%) |
+| 5 trading days | 50 | 52% (39% to 65%) | +0.1% (-14.0% to +10.8%) | 0 | 1357 | 57% (54% to 60%) |
 | 20 trading days | 49 | 63% (49% to 75%) | +0.8% (-15.1% to +24.8%) | 1 | 339 | 61% (55% to 66%) |
 | 60 trading days | 48 | 67% (53% to 78%) | +4.6% (-19.2% to +39.2%) | 2 | 113 | 64% (55% to 72%) |
 
-## Nasdaq 100 (prices to 2026-12-23)
+## Nasdaq 100 (prices to 2026-12-24)
 
 | Horizon | n | Share higher (95% CI) | Median and range | Skipped | Baseline n | Baseline share (95% CI) |
 |---|---|---|---|---|---|---|
-| 5 trading days | 50 | 48% (35% to 61%) | -0.3% (-10.4% to +9.1%) | 0 | 1356 | 57% (55% to 60%) |
+| 5 trading days | 50 | 48% (35% to 61%) | -0.3% (-10.4% to +9.1%) | 0 | 1357 | 57% (55% to 60%) |
 | 20 trading days | 49 | 61% (47% to 74%) | +1.5% (-10.9% to +20.5%) | 1 | 339 | 62% (57% to 67%) |
 | 60 trading days | 48 | 62% (48% to 75%) | +4.4% (-21.9% to +29.9%) | 2 | 113 | 65% (56% to 74%) |
 
-## S&amp;P 500 (prices to 2026-12-23)
+## S&amp;P 500 (prices to 2026-12-24)
 
 | Horizon | n | Share higher (95% CI) | Median and range | Skipped | Baseline n | Baseline share (95% CI) |
 |---|---|---|---|---|---|---|
-| 5 trading days | 50 | 54% (40% to 67%) | +0.1% (-8.9% to +7.2%) | 0 | 1356 | 59% (56% to 62%) |
+| 5 trading days | 50 | 54% (40% to 67%) | +0.1% (-8.9% to +7.2%) | 0 | 1357 | 59% (56% to 62%) |
 | 20 trading days | 49 | 65% (51% to 77%) | +1.9% (-7.5% to +15.8%) | 1 | 339 | 65% (60% to 70%) |
 | 60 trading days | 48 | 69% (55% to 80%) | +4.1% (-17.2% to +22.6%) | 2 | 113 | 64% (55% to 72%) |
 
-## Bitcoin: crypto-hack cases only (prices to 2026-12-24)
+## Bitcoin: crypto-hack cases only (prices to 2026-12-25)
 
 | Horizon | n | Share higher (95% CI) | Median and range | Skipped | Baseline n | Baseline share (95% CI) |
 |---|---|---|---|---|---|---|
@@ -55,7 +55,7 @@ Entry is the first close on or after the public date. "Higher" means the asset c
 | 20 trading days | 32 | 50% (34% to 66%) | -0.4% (-35.5% to +82.9%) | 0 | 199 | 57% (50% to 63%) |
 | 60 trading days | 31 | 52% (35% to 68%) | +1.4% (-47.5% to +119.6%) | 1 | 66 | 56% (44% to 67%) |
 
-## Bitcoin: cyberattack cases only (prices to 2026-12-24)
+## Bitcoin: cyberattack cases only (prices to 2026-12-25)
 
 | Horizon | n | Share higher (95% CI) | Median and range | Skipped | Baseline n | Baseline share (95% CI) |
 |---|---|---|---|---|---|---|
@@ -63,67 +63,67 @@ Entry is the first close on or after the public date. "Higher" means the asset c
 | 20 trading days | 8 | 75% (41% to 93%) | +15.5% (-40.0% to +83.8%) | 0 | 199 | 57% (50% to 63%) |
 | 60 trading days | 8 | 75% (41% to 93%) | +40.6% (-30.0% to +171.8%) | 0 | 66 | 56% (44% to 67%) |
 
-## Cybersecurity (CIBR): crypto-hack cases only (prices to 2026-12-23)
+## Cybersecurity (CIBR): crypto-hack cases only (prices to 2026-12-24)
 
 | Horizon | n | Share higher (95% CI) | Median and range | Skipped | Baseline n | Baseline share (95% CI) |
 |---|---|---|---|---|---|---|
-| 5 trading days | 31 | 58% (41% to 74%) | +0.8% (-13.3% to +8.8%) | 1 | 576 | 57% (53% to 61%) |
+| 5 trading days | 31 | 58% (41% to 74%) | +0.8% (-13.3% to +8.8%) | 1 | 577 | 57% (53% to 61%) |
 | 20 trading days | 31 | 71% (53% to 84%) | +2.8% (-7.0% to +19.0%) | 1 | 144 | 60% (52% to 68%) |
 | 60 trading days | 30 | 73% (56% to 86%) | +5.9% (-25.6% to +40.3%) | 2 | 48 | 65% (50% to 77%) |
 
-## Cybersecurity (CIBR): cyberattack cases only (prices to 2026-12-23)
+## Cybersecurity (CIBR): cyberattack cases only (prices to 2026-12-24)
 
 | Horizon | n | Share higher (95% CI) | Median and range | Skipped | Baseline n | Baseline share (95% CI) |
 |---|---|---|---|---|---|---|
-| 5 trading days | 8 | 50% (22% to 78%) | -0.1% (-2.1% to +9.6%) | 0 | 576 | 57% (53% to 61%) |
+| 5 trading days | 8 | 50% (22% to 78%) | -0.1% (-2.1% to +9.6%) | 0 | 577 | 57% (53% to 61%) |
 | 20 trading days | 8 | 88% (53% to 98%) | +3.5% (-3.7% to +11.4%) | 0 | 144 | 60% (52% to 68%) |
 | 60 trading days | 8 | 88% (53% to 98%) | +3.7% (-2.4% to +15.9%) | 0 | 48 | 65% (50% to 77%) |
 
-## Technology (XLK): crypto-hack cases only (prices to 2026-12-23)
+## Technology (XLK): crypto-hack cases only (prices to 2026-12-24)
 
 | Horizon | n | Share higher (95% CI) | Median and range | Skipped | Baseline n | Baseline share (95% CI) |
 |---|---|---|---|---|---|---|
-| 5 trading days | 32 | 62% (45% to 77%) | +0.6% (-14.0% to +10.8%) | 0 | 1356 | 57% (54% to 60%) |
+| 5 trading days | 32 | 62% (45% to 77%) | +0.6% (-14.0% to +10.8%) | 0 | 1357 | 57% (54% to 60%) |
 | 20 trading days | 32 | 62% (45% to 77%) | +3.1% (-15.1% to +24.8%) | 0 | 339 | 61% (55% to 66%) |
 | 60 trading days | 31 | 65% (47% to 79%) | +4.3% (-19.2% to +39.2%) | 1 | 113 | 64% (55% to 72%) |
 
-## Technology (XLK): cyberattack cases only (prices to 2026-12-23)
+## Technology (XLK): cyberattack cases only (prices to 2026-12-24)
 
 | Horizon | n | Share higher (95% CI) | Median and range | Skipped | Baseline n | Baseline share (95% CI) |
 |---|---|---|---|---|---|---|
-| 5 trading days | 8 | 38% (14% to 69%) | -0.3% (-2.0% to +2.9%) | 0 | 1356 | 57% (54% to 60%) |
+| 5 trading days | 8 | 38% (14% to 69%) | -0.3% (-2.0% to +2.9%) | 0 | 1357 | 57% (54% to 60%) |
 | 20 trading days | 8 | 75% (41% to 93%) | +2.8% (-1.3% to +4.8%) | 0 | 339 | 61% (55% to 66%) |
 | 60 trading days | 8 | 100% (68% to 100%) | +5.1% (+0.2% to +13.9%) | 0 | 113 | 64% (55% to 72%) |
 
-## Nasdaq 100: crypto-hack cases only (prices to 2026-12-23)
+## Nasdaq 100: crypto-hack cases only (prices to 2026-12-24)
 
 | Horizon | n | Share higher (95% CI) | Median and range | Skipped | Baseline n | Baseline share (95% CI) |
 |---|---|---|---|---|---|---|
-| 5 trading days | 32 | 56% (39% to 72%) | +0.5% (-10.4% to +9.1%) | 0 | 1356 | 57% (55% to 60%) |
+| 5 trading days | 32 | 56% (39% to 72%) | +0.5% (-10.4% to +9.1%) | 0 | 1357 | 57% (55% to 60%) |
 | 20 trading days | 32 | 66% (48% to 80%) | +1.9% (-9.0% to +20.5%) | 0 | 339 | 62% (57% to 67%) |
 | 60 trading days | 31 | 61% (44% to 76%) | +3.6% (-21.9% to +29.9%) | 1 | 113 | 65% (56% to 74%) |
 
-## Nasdaq 100: cyberattack cases only (prices to 2026-12-23)
+## Nasdaq 100: cyberattack cases only (prices to 2026-12-24)
 
 | Horizon | n | Share higher (95% CI) | Median and range | Skipped | Baseline n | Baseline share (95% CI) |
 |---|---|---|---|---|---|---|
-| 5 trading days | 8 | 38% (14% to 69%) | -0.4% (-2.1% to +1.8%) | 0 | 1356 | 57% (55% to 60%) |
+| 5 trading days | 8 | 38% (14% to 69%) | -0.4% (-2.1% to +1.8%) | 0 | 1357 | 57% (55% to 60%) |
 | 20 trading days | 8 | 75% (41% to 93%) | +2.2% (-1.2% to +5.0%) | 0 | 339 | 62% (57% to 67%) |
 | 60 trading days | 8 | 88% (53% to 98%) | +4.6% (-0.1% to +12.9%) | 0 | 113 | 65% (56% to 74%) |
 
-## S&amp;P 500: crypto-hack cases only (prices to 2026-12-23)
+## S&amp;P 500: crypto-hack cases only (prices to 2026-12-24)
 
 | Horizon | n | Share higher (95% CI) | Median and range | Skipped | Baseline n | Baseline share (95% CI) |
 |---|---|---|---|---|---|---|
-| 5 trading days | 32 | 62% (45% to 77%) | +0.4% (-8.9% to +7.2%) | 0 | 1356 | 59% (56% to 62%) |
+| 5 trading days | 32 | 62% (45% to 77%) | +0.4% (-8.9% to +7.2%) | 0 | 1357 | 59% (56% to 62%) |
 | 20 trading days | 32 | 66% (48% to 80%) | +1.9% (-6.5% to +15.8%) | 0 | 339 | 65% (60% to 70%) |
 | 60 trading days | 31 | 68% (50% to 81%) | +4.2% (-17.2% to +22.6%) | 1 | 113 | 64% (55% to 72%) |
 
-## S&amp;P 500: cyberattack cases only (prices to 2026-12-23)
+## S&amp;P 500: cyberattack cases only (prices to 2026-12-24)
 
 | Horizon | n | Share higher (95% CI) | Median and range | Skipped | Baseline n | Baseline share (95% CI) |
 |---|---|---|---|---|---|---|
-| 5 trading days | 8 | 62% (31% to 86%) | +0.4% (-0.7% to +1.6%) | 0 | 1356 | 59% (56% to 62%) |
+| 5 trading days | 8 | 62% (31% to 86%) | +0.4% (-0.7% to +1.6%) | 0 | 1357 | 59% (56% to 62%) |
 | 20 trading days | 8 | 100% (68% to 100%) | +2.3% (+1.0% to +4.6%) | 0 | 339 | 65% (60% to 70%) |
 | 60 trading days | 8 | 100% (68% to 100%) | +5.8% (+0.7% to +8.8%) | 0 | 113 | 64% (55% to 72%) |
 

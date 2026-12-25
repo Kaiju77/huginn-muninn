@@ -1,19 +1,36 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 4,
- "candidates": [],
- "notes": [
+ "headlines": 18,
+ "candidates": [
   {
-   "title": "Trump announces no immediate strikes on Iran",
-   "region": "iran",
-   "event_type": "de_escalation",
-   "url": "https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran",
-   "sites": 1
+   "candidate_id": "c-20261225-gaza",
+   "date_public": "2026-12-25",
+   "title": "Attacks strike Gaza",
+   "region": "gaza",
+   "episode_hint": "2026-gaza-1211",
+   "source_url": "https://www.manilatimes.net/2026/12/24/world/americas-emea/attacks-hit-gaza-and-saudi-arabia-beirut-christmas-tree-replaced/2497382",
+   "n_sites": 2,
+   "status": "pending",
+   "urls": "https://toronto.citynews.ca/2026/12/24/attacks-hit-gaza-and-saudi-arabia-beirut-christmas-tree-replaced-and-other-mideast-news/|https://www.manilatimes.net/2026/12/24/world/americas-emea/attacks-hit-gaza-and-saudi-arabia-beirut-christmas-tree-replaced/2497382",
+   "event_type": "attack"
+  },
+  {
+   "candidate_id": "c-20261225-saudi",
+   "date_public": "2026-12-25",
+   "title": "Attacks strike Saudi Arabia",
+   "region": "saudi",
+   "episode_hint": "",
+   "source_url": "https://www.manilatimes.net/2026/12/24/world/americas-emea/attacks-hit-gaza-and-saudi-arabia-beirut-christmas-tree-replaced/2497382",
+   "n_sites": 2,
+   "status": "pending",
+   "urls": "https://toronto.citynews.ca/2026/12/24/attacks-hit-gaza-and-saudi-arabia-beirut-christmas-tree-replaced-and-other-mideast-news/|https://www.manilatimes.net/2026/12/24/world/americas-emea/attacks-hit-gaza-and-saudi-arabia-beirut-christmas-tree-replaced/2497382",
+   "event_type": "attack"
   }
  ],
- "rejected": 2,
+ "notes": [],
+ "rejected": 1,
  "error": "",
  "provider": "groq"
 }
