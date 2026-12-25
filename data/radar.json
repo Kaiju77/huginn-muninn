@@ -1,6 +1,488 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "categories": [
+  {
+   "label": "Middle East conflict",
+   "category_id": "mideast-conflict",
+   "events": [
+    {
+     "title": "Attacks strike Gaza",
+     "link": "https://www.manilatimes.net/2026/12/24/world/americas-emea/attacks-hit-gaza-and-saudi-arabia-beirut-christmas-tree-replaced/2497382",
+     "note": "unconfirmed, needs your approval"
+    },
+    {
+     "title": "Attacks strike Saudi Arabia",
+     "link": "https://www.manilatimes.net/2026/12/24/world/americas-emea/attacks-hit-gaza-and-saudi-arabia-beirut-christmas-tree-replaced/2497382",
+     "note": "unconfirmed, needs your approval"
+    }
+   ],
+   "assets": [
+    {
+     "asset_id": "henry_hub",
+     "label": "Henry Hub gas",
+     "colour": "red",
+     "relative": false,
+     "line": "🔴 Henry Hub gas: after 20 days rose in 5 of 19 (26%, 95% CI 12%-49%), usually 50% (n=376, 95% CI 45%-55%, range -82.4% to +408.6%); median -4.0%, range -40.1% to +49.6%. 5 days: 40%, 95% CI 22%-61% (n=20), usually 49% (n=1506, 95% CI 46%-51%, range -82.2% to +380.0%); median -1.5%, range -12.0% to +32.1%. Track record: no better than the baseline in the backtest (11 cases).",
+     "horizons": {
+      "5": {
+       "events": {
+        "n": 20,
+        "rises": 8,
+        "share": 0.4,
+        "ci_low": 0.21880653237281705,
+        "ci_high": 0.6134184992377469,
+        "median": -0.015149830776452045,
+        "low": -0.11976047904191611,
+        "high": 0.3207547169811322
+       },
+       "baseline": {
+        "n": 1506,
+        "rises": 737,
+        "share": 0.4893758300132802,
+        "ci_low": 0.4641881141977173,
+        "ci_high": 0.5146176075467402,
+        "median": 0.0,
+        "low": -0.821969696969697,
+        "high": 3.8
+       }
+      },
+      "20": {
+       "events": {
+        "n": 19,
+        "rises": 5,
+        "share": 0.2631578947368421,
+        "ci_low": 0.11806412346782508,
+        "ci_high": 0.487915508978151,
+        "median": -0.04024767801857587,
+        "low": -0.4011976047904191,
+        "high": 0.4964539007092199
+       },
+       "baseline": {
+        "n": 376,
+        "rises": 187,
+        "share": 0.4973404255319149,
+        "ci_low": 0.4470855209621372,
+        "ci_high": 0.5476491243653911,
+        "median": 0.0,
+        "low": -0.8243164630599186,
+        "high": 4.085798816568047
+       }
+      }
+     },
+     "track": {
+      "status": "no better than the baseline",
+      "n": 11,
+      "live": false
+     }
+    },
+    {
+     "asset_id": "brent",
+     "label": "Brent",
+     "colour": "yellow",
+     "relative": false,
+     "line": "🟡 Brent: after 20 days rose in 8 of 22 (36%, 95% CI 20%-57%), usually 53% (n=502, 95% CI 49%-58%, range -61.8% to +82.1%); median -4.6%, range -16.4% to +57.8%. 5 days: 52%, 95% CI 33%-71% (n=23), usually 53% (n=2009, 95% CI 51%-55%, range -41.6% to +68.5%); median +1.0%, range -6.5% to +22.2%. No clear difference. Track record: no better than the baseline in the backtest (14 cases).",
+     "horizons": {
+      "5": {
+       "events": {
+        "n": 23,
+        "rises": 12,
+        "share": 0.5217391304347826,
+        "ci_low": 0.32962737336427406,
+        "ci_high": 0.7076284258335335,
+        "median": 0.010140117994100306,
+        "low": -0.06457399103139028,
+        "high": 0.2215173485240809
+       },
+       "baseline": {
+        "n": 2009,
+        "rises": 1059,
+        "share": 0.5271279243404678,
+        "ci_low": 0.505265211715127,
+        "ci_high": 0.548887091002178,
+        "median": 0.003039513677811634,
+        "low": -0.41569086651053866,
+        "high": 0.684702738810955
+       }
+      },
+      "20": {
+       "events": {
+        "n": 22,
+        "rises": 8,
+        "share": 0.36363636363636365,
+        "ci_low": 0.19733204670366125,
+        "ci_high": 0.5704829190986899,
+        "median": -0.046268919512467144,
+        "low": -0.16372321945570345,
+        "high": 0.5779388917659245
+       },
+       "baseline": {
+        "n": 502,
+        "rises": 267,
+        "share": 0.5318725099601593,
+        "ci_low": 0.4881460667910893,
+        "ci_high": 0.575114860999614,
+        "median": 0.009199190015533931,
+        "low": -0.6183858004018754,
+        "high": 0.82109479305741
+       }
+      }
+     },
+     "track": {
+      "status": "no better than the baseline",
+      "n": 14,
+      "live": false
+     }
+    },
+    {
+     "asset_id": "wti",
+     "label": "WTI",
+     "colour": "yellow",
+     "relative": false,
+     "line": "🟡 WTI: after 20 days rose in 10 of 22 (45%, 95% CI 27%-65%), usually 55% (n=515, 95% CI 50%-59%, range -32.4% to +80.2%); median -3.1%, range -20.5% to +47.2%. 5 days: 57%, 95% CI 37%-74% (n=23), usually 53% (n=2061, 95% CI 51%-55%, range -38.6% to +83.2%); median +0.9%, range -8.3% to +33.1%. No clear difference. Track record: no better than the baseline in the backtest (14 cases).",
+     "horizons": {
+      "5": {
+       "events": {
+        "n": 23,
+        "rises": 13,
+        "share": 0.5652173913043478,
+        "ci_low": 0.3681137508501646,
+        "ci_high": 0.743653646743258,
+        "median": 0.008964955175223999,
+        "low": -0.08319467554076543,
+        "high": 0.3306621678616619
+       },
+       "baseline": {
+        "n": 2061,
+        "rises": 1092,
+        "share": 0.529839883551674,
+        "ci_low": 0.5082564825263132,
+        "ci_high": 0.5513122555356638,
+        "median": 0.0034602076124565784,
+        "low": -0.3858764186633039,
+        "high": 0.8320413436692506
+       }
+      },
+      "20": {
+       "events": {
+        "n": 22,
+        "rises": 10,
+        "share": 0.45454545454545453,
+        "ci_low": 0.2692029418081331,
+        "ci_high": 0.6534020467926505,
+        "median": -0.03075718921502585,
+        "low": -0.20539682539682536,
+        "high": 0.47181217489104466
+       },
+       "baseline": {
+        "n": 515,
+        "rises": 282,
+        "share": 0.5475728155339806,
+        "ci_low": 0.5043913149138801,
+        "ci_high": 0.5900498658494595,
+        "median": 0.007261410788381717,
+        "low": -0.32431052093973434,
+        "high": 0.8016609672691746
+       }
+      }
+     },
+     "track": {
+      "status": "no better than the baseline",
+      "n": 14,
+      "live": false
+     }
+    },
+    {
+     "asset_id": "spy",
+     "label": "S&P 500",
+     "colour": "yellow",
+     "relative": false,
+     "line": "🟡 S&amp;P 500: after 20 days rose in 14 of 18 (78%, 95% CI 55%-91%), usually 65% (n=339, 95% CI 60%-70%, range -20.1% to +13.0%); median +1.9%, range -7.7% to +5.2%. 5 days: 42%, 95% CI 23%-64% (n=19), usually 59% (n=1357, 95% CI 56%-62%, range -18.9% to +19.4%); median -0.3%, range -5.4% to +4.6%. No clear difference. Track record: no better than the baseline in the backtest (10 cases).",
+     "horizons": {
+      "5": {
+       "events": {
+        "n": 19,
+        "rises": 8,
+        "share": 0.42105263157894735,
+        "ci_low": 0.23141891282454238,
+        "ci_high": 0.6372409646574496,
+        "median": -0.002676362916790298,
+        "low": -0.05448286462363661,
+        "high": 0.04647840093893363
+       },
+       "baseline": {
+        "n": 1357,
+        "rises": 800,
+        "share": 0.5895357406042742,
+        "ci_low": 0.5631458956302948,
+        "ci_high": 0.6154200926594682,
+        "median": 0.0038755690092073802,
+        "low": -0.18909226606959606,
+        "high": 0.19403502495855585
+       }
+      },
+      "20": {
+       "events": {
+        "n": 18,
+        "rises": 14,
+        "share": 0.7777777777777778,
+        "ci_low": 0.5478541568378739,
+        "ci_high": 0.9099907189139831,
+        "median": 0.01948634496491286,
+        "low": -0.07672115886011255,
+        "high": 0.05187726799123338
+       },
+       "baseline": {
+        "n": 339,
+        "rises": 221,
+        "share": 0.6519174041297935,
+        "ci_low": 0.5997622995302785,
+        "ci_high": 0.7006681103574268,
+        "median": 0.011448472723724068,
+        "low": -0.20097146525521437,
+        "high": 0.13019241209868126
+       }
+      }
+     },
+     "track": {
+      "status": "no better than the baseline",
+      "n": 10,
+      "live": false
+     }
+    },
+    {
+     "asset_id": "energy",
+     "label": "Energy (XLE)",
+     "colour": "yellow",
+     "relative": false,
+     "line": "🟡 Energy (XLE): after 20 days rose in 7 of 18 (39%, 95% CI 20%-61%), usually 56% (n=339, 95% CI 51%-61%, range -41.3% to +36.2%); median -1.6%, range -12.7% to +9.3%. 5 days: 53%, 95% CI 32%-73% (n=19), usually 55% (n=1357, 95% CI 52%-57%, range -24.3% to +25.8%); median +0.4%, range -5.5% to +3.1%. No clear difference. Track record: no better than the baseline in the backtest (10 cases).",
+     "horizons": {
+      "5": {
+       "events": {
+        "n": 19,
+        "rises": 10,
+        "share": 0.5263157894736842,
+        "ci_low": 0.3170780924511316,
+        "ci_high": 0.7267019483882042,
+        "median": 0.0037800020543488078,
+        "low": -0.05508650989765185,
+        "high": 0.030881690486916025
+       },
+       "baseline": {
+        "n": 1357,
+        "rises": 743,
+        "share": 0.5475313190862195,
+        "ci_low": 0.5209518351971048,
+        "ci_high": 0.573842454882646,
+        "median": 0.004158340603979571,
+        "low": -0.24258776903999302,
+        "high": 0.25826348534754384
+       }
+      },
+      "20": {
+       "events": {
+        "n": 18,
+        "rises": 7,
+        "share": 0.3888888888888889,
+        "ci_low": 0.2030524657216362,
+        "ci_high": 0.613809583977621,
+        "median": -0.01593896819476809,
+        "low": -0.1268179964659507,
+        "high": 0.09327231434258221
+       },
+       "baseline": {
+        "n": 339,
+        "rises": 190,
+        "share": 0.56047197640118,
+        "ci_low": 0.5072522597750487,
+        "ci_high": 0.612336544160834,
+        "median": 0.009500284485026933,
+        "low": -0.41333873910399344,
+        "high": 0.3623935080577805
+       }
+      }
+     },
+     "track": {
+      "status": "no better than the baseline",
+      "n": 10,
+      "live": false
+     }
+    },
+    {
+     "asset_id": "gold",
+     "label": "Gold, GLD fund",
+     "colour": "yellow",
+     "relative": false,
+     "line": "🟡 Gold, GLD fund: after 20 days rose in 6 of 16 (38%, 95% CI 18%-61%), usually 53% (n=277, 95% CI 48%-59%, range -15.8% to +18.1%); median -0.5%, range -15.4% to +6.1%. 5 days: 41%, 95% CI 22%-64% (n=17), usually 53% (n=1111, 95% CI 50%-56%, range -11.9% to +13.8%); median -1.3%, range -5.6% to +3.5%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).",
+     "horizons": {
+      "5": {
+       "events": {
+        "n": 17,
+        "rises": 7,
+        "share": 0.4117647058823529,
+        "ci_low": 0.2161105679021481,
+        "ci_high": 0.6399455735700021,
+        "median": -0.013191645291315557,
+        "low": -0.055538335822367446,
+        "high": 0.03513288407662607
+       },
+       "baseline": {
+        "n": 1111,
+        "rises": 593,
+        "share": 0.5337533753375338,
+        "ci_low": 0.5043535600074623,
+        "ci_high": 0.5629205796530207,
+        "median": 0.00285965684117917,
+        "low": -0.11860696517412928,
+        "high": 0.13805426869622783
+       }
+      },
+      "20": {
+       "events": {
+        "n": 16,
+        "rises": 6,
+        "share": 0.375,
+        "ci_low": 0.18481232558863633,
+        "ci_high": 0.6135895945449727,
+        "median": -0.00481630900554042,
+        "low": -0.15391836734693876,
+        "high": 0.060930447864830484
+       },
+       "baseline": {
+        "n": 277,
+        "rises": 148,
+        "share": 0.5342960288808665,
+        "ci_low": 0.4754854313919357,
+        "ci_high": 0.5921683974970915,
+        "median": 0.00644147682639451,
+        "low": -0.15782211844618987,
+        "high": 0.18124664799475587
+       }
+      }
+     },
+     "track": {
+      "status": "no better than the baseline",
+      "n": 8,
+      "live": false
+     }
+    },
+    {
+     "asset_id": "usd_nok",
+     "label": "USD/NOK",
+     "colour": "yellow",
+     "relative": false,
+     "line": "🟡 USD/NOK: after 20 days rose in 11 of 22 (50%, 95% CI 31%-69%), usually 52% (n=580, 95% CI 47%-56%, range -7.6% to +17.8%); median +0.3%, range -4.3% to +4.7%. 5 days: 78%, 95% CI 58%-90% (n=23), usually 50% (n=2320, 95% CI 48%-52%, range -6.7% to +10.1%); median +0.6%, range -2.7% to +2.7%. No clear difference. Track record: no better than the baseline in the backtest (14 cases).",
+     "horizons": {
+      "5": {
+       "events": {
+        "n": 23,
+        "rises": 18,
+        "share": 0.782608695652174,
+        "ci_low": 0.5809651698373599,
+        "ci_high": 0.9033602197341379,
+        "median": 0.006041899257897221,
+        "low": -0.027218281295845692,
+        "high": 0.026843925030939353
+       },
+       "baseline": {
+        "n": 2320,
+        "rises": 1151,
+        "share": 0.4961206896551724,
+        "ci_low": 0.4757987679500255,
+        "ci_high": 0.5164554368574166,
+        "median": -0.00014709164272985742,
+        "low": -0.06692344727973043,
+        "high": 0.10056722689075626
+       }
+      },
+      "20": {
+       "events": {
+        "n": 22,
+        "rises": 11,
+        "share": 0.5,
+        "ci_low": 0.3072210627372502,
+        "ci_high": 0.6927789372627497,
+        "median": 0.0034661598294585816,
+        "low": -0.043384644189747634,
+        "high": 0.047159230084958814
+       },
+       "baseline": {
+        "n": 580,
+        "rises": 299,
+        "share": 0.5155172413793103,
+        "ci_low": 0.47487710218331364,
+        "ci_high": 0.5559531852655399,
+        "median": 0.001137162134602021,
+        "low": -0.07649413648565917,
+        "high": 0.17826240037555885
+       }
+      }
+     },
+     "track": {
+      "status": "no better than the baseline",
+      "n": 14,
+      "live": false
+     }
+    },
+    {
+     "asset_id": "defence",
+     "label": "Defence (ITA)",
+     "colour": "yellow",
+     "relative": false,
+     "line": "🟡 Defence (ITA): after 20 days rose in 8 of 16 (50%, 95% CI 28%-72%), usually 63% (n=259, 95% CI 57%-69%, range -35.0% to +17.9%); median -0.2%, range -15.8% to +7.8%. 5 days: 53%, 95% CI 31%-74% (n=17), usually 58% (n=1038, 95% CI 55%-61%, range -26.0% to +17.8%); median +0.0%, range -4.9% to +1.9%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).",
+     "horizons": {
+      "5": {
+       "events": {
+        "n": 17,
+        "rises": 9,
+        "share": 0.5294117647058824,
+        "ci_low": 0.30963235060004424,
+        "ci_high": 0.7383489355759056,
+        "median": 0.00018706570375615073,
+        "low": -0.04921218619378298,
+        "high": 0.01906485054039453
+       },
+       "baseline": {
+        "n": 1038,
+        "rises": 603,
+        "share": 0.5809248554913294,
+        "ci_low": 0.5506641989321375,
+        "ci_high": 0.6105887427488035,
+        "median": 0.004476560550322084,
+        "low": -0.2595985471229211,
+        "high": 0.17783962985148616
+       }
+      },
+      "20": {
+       "events": {
+        "n": 16,
+        "rises": 8,
+        "share": 0.5,
+        "ci_low": 0.27999563610326017,
+        "ci_high": 0.7200043638967398,
+        "median": -0.0016843681018409717,
+        "low": -0.15824475117668846,
+        "high": 0.0780378080130415
+       },
+       "baseline": {
+        "n": 259,
+        "rises": 164,
+        "share": 0.6332046332046332,
+        "ci_low": 0.5729633512770468,
+        "ci_high": 0.6895523123841817,
+        "median": 0.013484363974374691,
+        "low": -0.3502555993457622,
+        "high": 0.17915974999721462
+       }
+      }
+     },
+     "track": {
+      "status": "no better than the baseline",
+      "n": 8,
+      "live": false
+     }
+    }
+   ]
+  },
   {
    "label": "CEO exits",
    "category_id": "ceo-exit",
@@ -17,7 +499,7 @@
      "label": "Stocks vs SPY",
      "colour": "yellow",
      "relative": true,
-     "line": "🟡 Stocks vs SPY: after 20 days beat SPY in 10 of 21 (48%, 95% CI 28%-68%), usually 52% (n=5699, 95% CI 50%-53%, range -58.7% to +87.0%); median -0.4%, range -16.3% to +14.5%. 5 days: 38%, 95% CI 21%-59% (n=21), usually 51% (n=22852, 95% CI 50%-51%, range -56.7% to +62.1%); median -0.6%, range -13.2% to +11.7%. No clear difference. Track record: no better than the baseline in the backtest (13 cases).",
+     "line": "🟡 Stocks vs SPY: after 20 days beat SPY in 10 of 21 (48%, 95% CI 28%-68%), usually 52% (n=5699, 95% CI 50%-53%, range -58.7% to +87.0%); median -0.4%, range -16.3% to +14.5%. 5 days: 38%, 95% CI 21%-59% (n=21), usually 51% (n=22867, 95% CI 50%-51%, range -56.7% to +62.1%); median -0.6%, range -13.2% to +11.7%. No clear difference. Track record: no better than the baseline in the backtest (13 cases).",
      "horizons": {
       "5": {
        "events": {
@@ -31,12 +513,12 @@
         "high": 0.1165241374482806
        },
        "baseline": {
-        "n": 22852,
-        "rises": 11567,
-        "share": 0.5061701382811132,
-        "ci_low": 0.4996874386007087,
-        "ci_high": 0.5126507638893671,
-        "median": 0.00043216587197625334,
+        "n": 22867,
+        "rises": 11575,
+        "share": 0.5061879564437837,
+        "ci_low": 0.4997073831746353,
+        "ci_high": 0.5126664510154861,
+        "median": 0.0004323486127355558,
         "low": -0.5669499011640895,
         "high": 0.620592952364514
        }

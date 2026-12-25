@@ -1,4 +1,4 @@
-# Daily market brief, 2026-12-24
+# Daily market brief, 2026-12-25
 
 _Historical base rates and headlines. Not a forecast or advice. You make the decisions._
 
@@ -6,13 +6,34 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 🟢 rose more often than usual after such events · 🔴 fell more often than usual · 🟡 no clear difference · ⚪ too few cases to compare. History, not advice; you decide.
 
+**Middle East conflict**
+
+- [Attacks strike Gaza](https://www.manilatimes.net/2026/12/24/world/americas-emea/attacks-hit-gaza-and-saudi-arabia-beirut-christmas-tree-replaced/2497382) (unconfirmed, needs your approval)
+- [Attacks strike Saudi Arabia](https://www.manilatimes.net/2026/12/24/world/americas-emea/attacks-hit-gaza-and-saudi-arabia-beirut-christmas-tree-replaced/2497382) (unconfirmed, needs your approval)
+
+🔴 Henry Hub gas: after 20 days rose in 5 of 19 (26%, 95% CI 12%-49%), usually 50% (n=376, 95% CI 45%-55%, range -82.4% to +408.6%); median -4.0%, range -40.1% to +49.6%. 5 days: 40%, 95% CI 22%-61% (n=20), usually 49% (n=1506, 95% CI 46%-51%, range -82.2% to +380.0%); median -1.5%, range -12.0% to +32.1%. Track record: no better than the baseline in the backtest (11 cases).
+
+🟡 Brent: after 20 days rose in 8 of 22 (36%, 95% CI 20%-57%), usually 53% (n=502, 95% CI 49%-58%, range -61.8% to +82.1%); median -4.6%, range -16.4% to +57.8%. 5 days: 52%, 95% CI 33%-71% (n=23), usually 53% (n=2009, 95% CI 51%-55%, range -41.6% to +68.5%); median +1.0%, range -6.5% to +22.2%. No clear difference. Track record: no better than the baseline in the backtest (14 cases).
+
+🟡 WTI: after 20 days rose in 10 of 22 (45%, 95% CI 27%-65%), usually 55% (n=515, 95% CI 50%-59%, range -32.4% to +80.2%); median -3.1%, range -20.5% to +47.2%. 5 days: 57%, 95% CI 37%-74% (n=23), usually 53% (n=2061, 95% CI 51%-55%, range -38.6% to +83.2%); median +0.9%, range -8.3% to +33.1%. No clear difference. Track record: no better than the baseline in the backtest (14 cases).
+
+🟡 S&amp;P 500: after 20 days rose in 14 of 18 (78%, 95% CI 55%-91%), usually 65% (n=339, 95% CI 60%-70%, range -20.1% to +13.0%); median +1.9%, range -7.7% to +5.2%. 5 days: 42%, 95% CI 23%-64% (n=19), usually 59% (n=1357, 95% CI 56%-62%, range -18.9% to +19.4%); median -0.3%, range -5.4% to +4.6%. No clear difference. Track record: no better than the baseline in the backtest (10 cases).
+
+🟡 Energy (XLE): after 20 days rose in 7 of 18 (39%, 95% CI 20%-61%), usually 56% (n=339, 95% CI 51%-61%, range -41.3% to +36.2%); median -1.6%, range -12.7% to +9.3%. 5 days: 53%, 95% CI 32%-73% (n=19), usually 55% (n=1357, 95% CI 52%-57%, range -24.3% to +25.8%); median +0.4%, range -5.5% to +3.1%. No clear difference. Track record: no better than the baseline in the backtest (10 cases).
+
+🟡 Gold, GLD fund: after 20 days rose in 6 of 16 (38%, 95% CI 18%-61%), usually 53% (n=277, 95% CI 48%-59%, range -15.8% to +18.1%); median -0.5%, range -15.4% to +6.1%. 5 days: 41%, 95% CI 22%-64% (n=17), usually 53% (n=1111, 95% CI 50%-56%, range -11.9% to +13.8%); median -1.3%, range -5.6% to +3.5%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
+
+🟡 USD/NOK: after 20 days rose in 11 of 22 (50%, 95% CI 31%-69%), usually 52% (n=580, 95% CI 47%-56%, range -7.6% to +17.8%); median +0.3%, range -4.3% to +4.7%. 5 days: 78%, 95% CI 58%-90% (n=23), usually 50% (n=2320, 95% CI 48%-52%, range -6.7% to +10.1%); median +0.6%, range -2.7% to +2.7%. No clear difference. Track record: no better than the baseline in the backtest (14 cases).
+
+🟡 Defence (ITA): after 20 days rose in 8 of 16 (50%, 95% CI 28%-72%), usually 63% (n=259, 95% CI 57%-69%, range -35.0% to +17.9%); median -0.2%, range -15.8% to +7.8%. 5 days: 53%, 95% CI 31%-74% (n=17), usually 58% (n=1038, 95% CI 55%-61%, range -26.0% to +17.8%); median +0.0%, range -4.9% to +1.9%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
+
 **CEO exits**
 
 - [WYNN RESORTS LTD, 8-K filed 2026-12-23](https://www.sec.gov/Archives/edgar/data/1174922/000117492226000083/wynn-20261223.htm) (WYNN: names the chief executive)
 
-🟡 Stocks vs SPY: after 20 days beat SPY in 10 of 21 (48%, 95% CI 28%-68%), usually 52% (n=5699, 95% CI 50%-53%, range -58.7% to +87.0%); median -0.4%, range -16.3% to +14.5%. 5 days: 38%, 95% CI 21%-59% (n=21), usually 51% (n=22852, 95% CI 50%-51%, range -56.7% to +62.1%); median -0.6%, range -13.2% to +11.7%. No clear difference. Track record: no better than the baseline in the backtest (13 cases).
+🟡 Stocks vs SPY: after 20 days beat SPY in 10 of 21 (48%, 95% CI 28%-68%), usually 52% (n=5699, 95% CI 50%-53%, range -58.7% to +87.0%); median -0.4%, range -16.3% to +14.5%. 5 days: 38%, 95% CI 21%-59% (n=21), usually 51% (n=22867, 95% CI 50%-51%, range -56.7% to +62.1%); median -0.6%, range -13.2% to +11.7%. No clear difference. Track record: no better than the baseline in the backtest (13 cases).
 
-21 tech and security headlines; figures stay off until you have tested the tech-shock report.
+8 tech and security headlines; figures are not shown until the tech-shock report has been checked.
 
 ## Moves
 
@@ -93,13 +114,14 @@ Track record: 5 days: no better than the baseline in the backtest (12 cases); 20
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 4 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 18 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
-No new conflict escalation found today.
+**Possible new events (need your approval):**
 
-**Also noted** (not conflict escalations, so no base rates yet):
+- `c-20261225-gaza`: [Attacks strike Gaza](https://www.manilatimes.net/2026/12/24/world/americas-emea/attacks-hit-gaza-and-saudi-arabia-beirut-christmas-tree-replaced/2497382) (attack,2 sites, may belong to episode 2026-gaza-1211)
+- `c-20261225-saudi`: [Attacks strike Saudi Arabia](https://www.manilatimes.net/2026/12/24/world/americas-emea/attacks-hit-gaza-and-saudi-arabia-beirut-christmas-tree-replaced/2497382) (attack,2 sites)
 
-- Trump announces no immediate strikes on Iran (de-escalation, iran, [source](https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran))
+To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
 
 ## CEO exits
 
@@ -117,26 +139,28 @@ Track record: 20 days: no better than the baseline in the backtest (13 cases).
 
 **Tech and security headlines (check the headline; a person decides):**
 
+- [From world-first teen social media ban to AI-fuelled cyber-attacks, Australia faces 2027 in tech turmoil](https://www.theguardian.com/australia-news/2026/dec/26/from-world-first-teen-social-media-ban-to-ai-fuelled-cyber-attacks-australia-faces-2027-in-tech-turmoil) (theguardian.com)
+- [AI is accelerating cyberattacks. The playbook looks familiar](https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html) (cnbc.com)
+- [Singapore healthcare data breach impacts 1.1 million people](https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/) (bleepingcomputer.com)
+- [Demand for cash jumps in Canada after cyber-attack warning](https://www.bbc.co.uk/news/articles/cm5yyxqy7nrwo?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
 - [KFC Japan warns of data breach affecting up to 17.45 million customers](https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/) (bleepingcomputer.com)
 - [PaperCut NG, MF servers targeted in AI-assisted zero-day attacks](https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/) (bleepingcomputer.com)
 - [MongoDB warns of critical flaw enabling admin password resets](https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/) (bleepingcomputer.com)
-- [‘Sixty litres of custard’: Woolworths’ ‘weird’ Christmas Eve bargains after weeks of cyber-attack drama](https://www.theguardian.com/business/2026/dec/24/sixty-litres-of-custard-woolworths-weird-christmas-eve-bargains-after-weeks-of-cyber-attack-drama) (theguardian.com)
 - [AI is accelerating cyberattacks — experts warn of even more damage in 2027](https://www.cnbc.com/2026/12/24/ai-cyberattacks-hackers-defense-2027-outlook.html) (cnbc.com)
-- [MoneyGram agrees to $5 million settlement after 2024 cyberattack](https://therecord.media/moneygram-new-york-state-5-million-settlement) (therecord.media)
-- [Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand](https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html) (cnbc.com)
-- [The Year in Ethereum 2026: A Smaller 'Ship of Theseus' Races Quantum and AI Threats](https://decrypt.co/385622/the-year-in-ethereum-2026-a-smaller-ship-of-theseus-races-quantum-and-ai-threats) (decrypt.co)
-- [Casio says Yotpo breach exposed 1.35 million customer records](https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/) (bleepingcomputer.com)
-- [Australian agencies pause online services over holidays to thwart hackers](https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/) (bleepingcomputer.com)
 
 Base rates for tech and security shocks are not published yet.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-24 17:33 UTC, covering the previous 36 hours.
+Fetched 2026-12-25 14:08 UTC, covering the previous 36 hours.
 
-- [Three killed, seven injured in car explosion in Syria’s Damascus](https://www.aljazeera.com/news/2026/12/24/several-injured-in-car-explosion-in-the-syrias-damascus?traffic_source=rss) (aljazeera.com)
-- [Israeli strikes kill three in Gaza as children’s hospital generator fails](https://www.aljazeera.com/news/2026/12/24/israeli-strike-kills-two-in-gaza-as-childrens-hospital-generator-fails?traffic_source=rss) (aljazeera.com)
-- [Western oil firms’ profits likely to top $200bn this year amid Iran war](https://www.theguardian.com/business/2026/dec/24/western-oil-firms-profits-iran-war-oil-gas-prices) (theguardian.com)
-- [Oil price falls after Trump says no immediate plans for strikes on Iran](https://www.theguardian.com/business/2026/dec/23/oil-price-falls-trump-no-plans-strikes-on-iran) (theguardian.com)
+- [US Debt Secretary : Iran Abbas Pazouki mocks Bessent over oil reserves , questions American superpower status](http://www.irishsun.com/news/279524327/us-debt-secretary-iran-abbas-pazouki-mocks-bessent-over-oil-reserves-questions-american-superpower-status) (irishsun.com)
+- [US and Israel shift to covert tactics against Iran as Senate summons Hegseth](https://www.bankingnews.gr/diethni/articles/919183/us-and-israel-shift-to-covert-tactics-against-iran-as-senate-summons-hegseth%20title=) (bankingnews.gr)
+- [Woodside Ships First LNG From $12 . 5B Project](https://www.rigzone.com/news/wire/woodside_ships_first_lng_from_125b_project-25-dec-2026-185387-article/) (rigzone.com)
+- [Trump warns Iran : If they dont behave , they wont be around very long &#124; JNS](https://www.clevelandjewishnews.com/jns/trump-warns-iran-if-they-don-t-behave-they-won-t-be-around-very-long/article_dbb4f35b-17f7-5407-8850-d2489955d545.html) (clevelandjewishnews.com)
+- [Yearender : A year of energy pressure : Asia - Pacific turns to renewables , EVs for resilience](http://www.beijingbulletin.com/news/279523847/yearender-a-year-of-energy-pressure-asia-pacific-turns-to-renewables-evs-for-resilience) (beijingbulletin.com)
+- [Iran says 3 tankers caught fire after hitting mines in Hormuz Strait](http://www.iranherald.com/news/279524394/iran-says-3-tankers-caught-fire-after-hitting-mines-in-hormuz-strait) (iranherald.com)
+- [Crumbling IRGC leadership is lying : US Treasury Secretary Bessent hits out over claims of oil tankers hitting mines](http://www.afghanistannews.net/news/279524235/crumbling-irgc-leadership-is-lying-us-treasury-secretary-bessent-hits-out-over-claims-of-oil-tankers-hitting-mines) (afghanistannews.net)
+- [Did Iran use smuggled Nvidia chips on its drones to target US bases?](https://www.aljazeera.com/news/2026/12/25/did-iran-use-smuggled-nvidia-chips-on-its-drones-to-target-us-bases?traffic_source=rss) (aljazeera.com)
 
 Headlines from the same day are context. They do not prove why a price moved.
