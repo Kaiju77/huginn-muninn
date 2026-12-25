@@ -1,13 +1,14 @@
-# Handoff (updated 24 December 2026)
+# Handoff (updated 25 December 2026)
 
 For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`. The way of working is in `~/.claude/CLAUDE.md`. Older history: `docs/archive/HANDOFF_2026-12-23.md`.
 
 ## Where things stand
 
 - The public site and the daily runs work; the daily run commits data and the brief to `main`.
-- Built and reviewed: PLAN items 4, 5a, 5b-1, 5c, 6a, 6b, 6c(i), 7a, 7b, 8, 9, 10, 11, 12, 13a, 13b, 14 and 15. Last review: round 34. 755 tests, four browser checks.
+- Built and reviewed: PLAN items 4, 5a, 5b-1, 5c, 6a, 6b, 6c(i), 7a, 7b, 8, 9, 10, 11, 12, 13a, 13b, 14, 15 and 16 (test only). Last review: round 35. 755 tests, four browser checks.
 - The public site (item 15) opens on a front page for employers (`front_page.py`, figures computed at build); the brief is at `brief.html`. Tiingo prices are never written to the log or a report; commits before 24 December still hold twelve cells with them (rewriting history needs Kai's yes).
 - The scorecard so far: 1 of 62 backtest cells beats the baseline (USD/NOK, 5 days). The event signals do not say where to put savings.
+- Early-warning test (item 16, `reports/early-warning.md`): warnings before conflicts and shocks do not say what to buy. Kai decides whether a page is wanted; the advice was no.
 - The private app (Streamlit Community Cloud, repo `Kaiju77/huginn-muninn-private`) is deployed and asks for sign-in. It fetches this repo's `main` within about an hour, so page changes reach it without a deploy. By hand, in the private repo only: the starter, `requirements.txt`, the theme, `private/holdings.csv` and `private/goal.json` (starting values for My goal; keys in PLAN item 12).
 - Mission of the private version (VISION, 23 December): long-term growth of Kai's pension and savings, with evidence, never fund picks.
 - Fund values (item 14): `private/holdings.csv` has units, the day they were read and an assumed monthly payment; the app gets daily prices from Storebrand's open fund data. Change units and `units_on` together. Ask Kai for new units in early January (bond funds pay out at year end).

@@ -369,6 +369,8 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *If something passes:* design a "What could happen next" page with Kai. If not: record it, and build no page.
 
+   *Run 25 December 2026* (`reports/early-warning.md`, review round 35). Two warnings passed, neither usable for buying: rising deaths come before a conflict (20% against 6% within 30 days, mostly in the first week, and the counts are published too late), and fear comes before big oil moves in both directions. No pair of a warning and an industry passed. Advice to Kai: build no prediction page. Kai decides. Test A spaces warnings 90 calm days apart; the rules did not name a spacing for it.
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).
