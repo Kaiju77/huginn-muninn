@@ -63,6 +63,7 @@ Kai, for his own decisions. The public site is a portfolio piece framed as "hist
 
 - **2026-12-24:** Kai wants the public site ready to show employers (PLAN item 15). The front page leads with the honest test result, not the daily brief. Kai chose to be named only as "Kai" there, with no full name or contact link.
 - **2026-12-25:** Kai asked for a serious test of early warnings: signs that build up to a conflict or anything else that may move stocks, and whether buying early and selling again pays (PLAN item 16). A page is built only if the test finds something.
+- **2026-12-25:** Kai wants information to work by. A "My plan" page is designed (PLAN item 17): what to do this month, on track or not, what would help most. No page that predicts what to buy.
 
 ## Still open
 
