@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-25T14:08:19+00:00",
+ "fetched_at": "2026-12-25T17:29:31+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -25,6 +25,13 @@
    "url": "https://www.theguardian.com/commentisfree/picture/2026/dec/23/ben-jennings-ai-hacks-christmas-cartoon",
    "domain": "theguardian.com",
    "seendate": "20261223T175611Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Suspected AI hack compromises data of 860,000 travellers to South Korea",
+   "url": "https://www.aljazeera.com/news/2026/12/25/suspected-ai-hack-compromises-data-of-860000-travellers-to-south-korea?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261225T160927Z",
    "sourcecountry": ""
   },
   {
@@ -60,13 +67,6 @@
    "url": "https://therecord.media/omaha-cyberattack-ransomware-nebraska",
    "domain": "therecord.media",
    "seendate": "20261223T200000Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Fidelity becomes latest UK investment platform to report data breach",
-   "url": "https://therecord.media/fidelity-uk-investment-platform-data-breach",
-   "domain": "therecord.media",
-   "seendate": "20261223T163000Z",
    "sourcecountry": ""
   },
   {
@@ -119,10 +119,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "InfraTrust warns of exploited network device flaws, AI-powered attacks",
-   "url": "https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261223T150010Z",
+   "title": "The Year in AI Security 2026: The Machines Start Hacking on Their Own",
+   "url": "https://decrypt.co/385399/year-ai-security-2026-machines-start-hacking",
+   "domain": "decrypt.co",
+   "seendate": "20261225T160104Z",
    "sourcecountry": ""
   },
   {

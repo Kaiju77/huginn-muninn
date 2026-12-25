@@ -33,7 +33,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 🟡 Stocks vs SPY: after 20 days beat SPY in 10 of 21 (48%, 95% CI 28%-68%), usually 52% (n=5699, 95% CI 50%-53%, range -58.7% to +87.0%); median -0.4%, range -16.3% to +14.5%. 5 days: 38%, 95% CI 21%-59% (n=21), usually 51% (n=22867, 95% CI 50%-51%, range -56.7% to +62.1%); median -0.6%, range -13.2% to +11.7%. No clear difference. Track record: no better than the baseline in the backtest (13 cases).
 
-8 tech and security headlines; figures are not shown until the tech-shock report has been checked.
+10 tech and security headlines; figures are not shown until the tech-shock report has been checked.
 
 ## Moves
 
@@ -114,7 +114,7 @@ Track record: 5 days: no better than the baseline in the backtest (12 cases); 20
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 18 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 1 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
@@ -139,6 +139,8 @@ Track record: 20 days: no better than the baseline in the backtest (13 cases).
 
 **Tech and security headlines (check the headline; a person decides):**
 
+- [Suspected AI hack compromises data of 860,000 travellers to South Korea](https://www.aljazeera.com/news/2026/12/25/suspected-ai-hack-compromises-data-of-860000-travellers-to-south-korea?traffic_source=rss) (aljazeera.com)
+- [The Year in AI Security 2026: The Machines Start Hacking on Their Own](https://decrypt.co/385399/year-ai-security-2026-machines-start-hacking) (decrypt.co)
 - [From world-first teen social media ban to AI-fuelled cyber-attacks, Australia faces 2027 in tech turmoil](https://www.theguardian.com/australia-news/2026/dec/26/from-world-first-teen-social-media-ban-to-ai-fuelled-cyber-attacks-australia-faces-2027-in-tech-turmoil) (theguardian.com)
 - [AI is accelerating cyberattacks. The playbook looks familiar](https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html) (cnbc.com)
 - [Singapore healthcare data breach impacts 1.1 million people](https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/) (bleepingcomputer.com)
@@ -152,15 +154,8 @@ Base rates for tech and security shocks are not published yet.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-25 14:08 UTC, covering the previous 36 hours.
+Fetched 2026-12-25 17:29 UTC, covering the previous 36 hours.
 
-- [US Debt Secretary : Iran Abbas Pazouki mocks Bessent over oil reserves , questions American superpower status](http://www.irishsun.com/news/279524327/us-debt-secretary-iran-abbas-pazouki-mocks-bessent-over-oil-reserves-questions-american-superpower-status) (irishsun.com)
-- [US and Israel shift to covert tactics against Iran as Senate summons Hegseth](https://www.bankingnews.gr/diethni/articles/919183/us-and-israel-shift-to-covert-tactics-against-iran-as-senate-summons-hegseth%20title=) (bankingnews.gr)
-- [Woodside Ships First LNG From $12 . 5B Project](https://www.rigzone.com/news/wire/woodside_ships_first_lng_from_125b_project-25-dec-2026-185387-article/) (rigzone.com)
-- [Trump warns Iran : If they dont behave , they wont be around very long &#124; JNS](https://www.clevelandjewishnews.com/jns/trump-warns-iran-if-they-don-t-behave-they-won-t-be-around-very-long/article_dbb4f35b-17f7-5407-8850-d2489955d545.html) (clevelandjewishnews.com)
-- [Yearender : A year of energy pressure : Asia - Pacific turns to renewables , EVs for resilience](http://www.beijingbulletin.com/news/279523847/yearender-a-year-of-energy-pressure-asia-pacific-turns-to-renewables-evs-for-resilience) (beijingbulletin.com)
-- [Iran says 3 tankers caught fire after hitting mines in Hormuz Strait](http://www.iranherald.com/news/279524394/iran-says-3-tankers-caught-fire-after-hitting-mines-in-hormuz-strait) (iranherald.com)
-- [Crumbling IRGC leadership is lying : US Treasury Secretary Bessent hits out over claims of oil tankers hitting mines](http://www.afghanistannews.net/news/279524235/crumbling-irgc-leadership-is-lying-us-treasury-secretary-bessent-hits-out-over-claims-of-oil-tankers-hitting-mines) (afghanistannews.net)
-- [Did Iran use smuggled Nvidia chips on its drones to target US bases?](https://www.aljazeera.com/news/2026/12/25/did-iran-use-smuggled-nvidia-chips-on-its-drones-to-target-us-bases?traffic_source=rss) (aljazeera.com)
+- [Western oil firms’ profits likely to top $200bn this year amid Iran war](https://www.theguardian.com/business/2026/dec/24/western-oil-firms-profits-iran-war-oil-gas-prices) (theguardian.com)
 
 Headlines from the same day are context. They do not prove why a price moved.
