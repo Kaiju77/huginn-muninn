@@ -371,6 +371,18 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Run 25 December 2026* (`reports/early-warning.md`, review round 35). Two warnings passed, neither usable for buying: rising deaths come before a conflict (20% against 6% within 30 days, mostly in the first week, and the counts are published too late), and fear comes before big oil moves in both directions. No pair of a warning and an industry passed. Advice to Kai: build no prediction page. Kai decides. Test A spaces warnings 90 calm days apart; the rules did not name a spacing for it.
 
+17. **My plan page** (Kai, 25 December 2026: "I need some sort of information that I can work by"; yes to a design the same day). Design 25 December; not built, waits for Kai's look at the picture.
+
+   *Why:* the pages hold the facts but none says what matters now. News does not say what to buy (items 7 and 16), so the page works from what does decide long-term savings: payments, years, costs, share of shares, and what one does in a fall. First page in the private app; opened once a month.
+
+   *Six cards, in this order.* (1) **This month:** the one thing to do, or "Nothing you need to do", and the next thing coming. Rules, first that applies: units read more than 6 months ago; January after a bond fund's year-end payout and units from before it; a fund without a price; a figure missing for My goal. (2) **Are you on track?** Income against the goal, to the chosen final age and to a later one, each with a colour: green when the worst start in history reaches the goal, yellow when the middle one does, red when it does not. It says what is left once the savings are used up. (3) **What would help most?** The same calculation with one change at a time: 500 and 1,000 kr more a month, one more year of work, the new job from My goal when it is filled in; sorted by extra income in the middle case; and the saving needed to reach the goal. (4) **Since last month:** total, split into payments and market, worked out from units and fund prices, so nothing has to be stored. (5) **If the market falls:** how far the largest fund is below its top, Kai's own rule for a fall, and the large falls in history. (6) **In the world:** the radar's one line for the crisis of the day against shares, with its n and the usual share, and that it gives no reason to change the plan.
+
+   *Rules:* history, not a forecast; no chance of reaching the goal is shown (too few separate periods); no fund or stock picks; one more year uses the same state pension figure unless another is filled in, and says so. *Files:* new pure `src/huginn_muninn/my_plan.py`, `goal.py` and `fund_prices.py` for the figures, a page in `app/streamlit_app.py`, two keys in `goal.json` (`fall_rule`, `later_age`). No new source.
+
+   *Checks:* `e2e/plan_check.py` (made-up figures): each colour, the changes sorted, payments plus market equal the change in value, the January reminder, no sideways scrolling on a phone. eye: does Kai know what to do after one minute?
+
+   *Asked of Kai:* until which age should the money last (sets the main colour); the rule for a fall.
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).
