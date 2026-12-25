@@ -349,6 +349,26 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Files:* `src/huginn_muninn/front_page.py`, `scripts/build_site.py`. *Checks:* `tests/test_build_site.py`. eye: would Kai be comfortable explaining every sentence in an interview?
 
+16. **Early-warning test** (Kai asked for it on 25 December 2026: "run serious test on past conflicts. But not only conflicts, anything that might effect stocks"). Rules written and committed before any result was seen.
+
+   *Question:* do warning signs come before conflicts and market shocks often enough to be useful, counting the times the signs came and nothing happened? And would buying early, and selling again if it does not rise, have paid?
+
+   *Data (research only, never committed):* UCDP deaths per day (in the repo, seven countries); the newspaper index of geopolitical risk, threats and acts apart (Caldara and Iacoviello, daily); US economic policy uncertainty (daily); VIX, yield curve, credit spread and jobless claims (FRED); Brent (in the repo); daily returns of the US market and 49 US industries (Kenneth R. French). Period 1990 to 30 October 2026. A signal uses only days up to its own day; purchases are at the next day's close.
+
+   *Signals (state is on when):* 1 `fear`: VIX above 30. 2 `curve`: 10-year minus 3-month rate below 0. 3 `credit`: Baa spread up 0.5 points in 60 trading days. 4 `downtrend`: market below its 200-day average. 5 `oil_jump`: Brent up 25% in 60 trading days. 6 `war_threats`: 7-day average of the threat index above the 95th percentile of the year before. 7 `war_acts`: the same for acts. 8 `policy`: 30-day average of policy uncertainty, same percentile rule. 9 `jobs`: 4-week average of claims 10% above its lowest in 26 weeks, known 7 days late. 10 `hot_market`: market up 30% in 250 trading days. 11 `deaths_rising`: in any of the seven countries that is not already in conflict, deaths in 28 days at least 10 and at least double the 28 days before. A warning is the first day the state is on, and at least 60 trading days after the last warning of that signal.
+
+   *Test A, conflicts:* per country, only on days when it is calm (no week with 25 deaths in the last 90 days). Warnings: `deaths_rising`; `some_deaths` (at least 10 in 28 days); `war_threats`. Outcome: a new onset by the catalog's own rule within 30 and 90 days. Shown: how often the warning came true, how often it was false, the usual chance for the same countries, and how many onsets had a warning.
+
+   *Test B, shocks:* within 60 trading days, the US market falls 10% or more below the warning day's close; Brent rises 20% or more above it.
+
+   *Test C, what to buy:* for each signal, each of the 49 industries and the market, the return over 20 and 60 trading days against the same asset's usual return. Then the ten best pairs of 1990-2007 are followed in 2008-2026.
+
+   *Test D, "buy early and sell if it does not rise":* buy oil, defence, gold miners and the whole market at each warning; sell after 20 trading days if not up, otherwise hold to 60. Also with a sale at the first close 5% down. Cost 0.5% for buying and selling together. Compared with the same rule started on every other day, and with simply holding the market.
+
+   *Judging:* chance level by shifting the warnings in time against the outcomes (keeps their spacing). A result counts only if it passes at 5% after allowing for every cell in its test (largest value over all cells), and points the same way in 1990-2007 and 2008-2026. Fewer than 8 warnings: "too few". No rule is changed after seeing results; anything added later is labelled as such.
+
+   *If something passes:* design a "What could happen next" page with Kai. If not: record it, and build no page.
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).
