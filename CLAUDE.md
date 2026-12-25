@@ -13,6 +13,7 @@ python e2e/hosted_check.py                   browser check for the private hoste
 python e2e/holdings_check.py                 browser check for the My holdings page (Playwright)
 python e2e/savings_check.py                  browser check for the Long-term savings page
 python e2e/goal_check.py                     browser check for the My goal page
+python e2e/plan_check.py                     browser check for the My plan page
 ```
 
 Python, standard library only for the core (Streamlit only for the page).
@@ -23,7 +24,7 @@ Python, standard library only for the core (Streamlit only for the page).
 | --- | --- | --- |
 | `src/huginn_muninn/study.py`, `calibration.py`, `compare.py`, `predictions.py` | Event study, backtest, catalog comparison, prediction log | Pure functions; every probability with n, 95% CI and range; no look-ahead |
 | `src/huginn_muninn/catalog.py`, `candidates.py`, `ai_screen.py`, `ucdp_events.py` | Event catalogs, headline screening, suggested events | Model output is validated before use; it never sets a probability |
-| `src/huginn_muninn/savings.py`, `savings_data.py`, `goal.py` | Long-term savings and My goal pages: history of a monthly plan | The French library's data may not be redistributed: never commit or publish it |
+| `src/huginn_muninn/savings.py`, `savings_data.py`, `goal.py`, `my_plan.py` | Long-term savings, My goal and My plan pages: history of a monthly plan | The French library's data may not be redistributed: never commit or publish it |
 | `src/huginn_muninn/holdings.py`, `fund_prices.py` | My holdings: the list, and fund values from units times a daily price | Only the ISIN may be sent; a failed price never hides a holding |
 | `src/huginn_muninn/prices.py`, `assets.py`, `ingest/` | Price series and the allowlisted fetch client | New hosts go on the allowlist; never print a URL with a key |
 | `src/huginn_muninn/ledger.py`, `onboarding.py`, `prototype.py`, `desk.py` (and accounting, snapshot, allocation, evidence) | The parked ledger prototype | Keep its tests passing; no new features |

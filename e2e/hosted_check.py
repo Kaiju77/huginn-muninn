@@ -17,6 +17,7 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from savings_check import write_sources  # noqa: E402
 from holdings_check import ROOT, asset, free_port, holdings, wait_for_server  # noqa: E402
 
 EDIT = ('To change holdings, edit private/holdings.csv in your private GitHub repo; '
@@ -36,7 +37,10 @@ def zip_checkout(target):
 
 def check_page(page, url, radar_file, radar_data):
     page.goto(url)
-    # My holdings is the first choice: no click needed.
+    # My plan is the first choice: no click needed.
+    expect(page.get_by_role('heading', name='My plan')).to_be_visible(timeout=90_000)
+    expect(page.get_by_text('Are you on track?')).to_be_visible(timeout=60_000)
+    page.get_by_text('My holdings', exact=True).click()
     expect(page.get_by_role('heading', name='My holdings')).to_be_visible(timeout=90_000)
     expect(page.get_by_text(EDIT, exact=True)).to_be_visible()
     expect(page.get_by_role('button', name='Save holdings')).to_have_count(0)
@@ -54,6 +58,7 @@ def check_page(page, url, radar_file, radar_data):
         radar_data['date'] = day.isoformat()
         radar_file.write_text(json.dumps(radar_data), encoding='utf-8')
         page.reload()
+        page.get_by_text('My holdings', exact=True).click(timeout=90_000)
         expect(page.get_by_text(f'Radar from {day.day} {day:%B %Y}', exact=True)).to_be_visible(timeout=90_000)
         expect(page.get_by_text(OLD, exact=False)).to_have_count(warnings)
     # The other pages still work from the downloaded copy.
@@ -72,6 +77,9 @@ LOOK = """() => {
 def check_dark_phone(browser, url):
     page = browser.new_context(color_scheme='dark', viewport={'width': 390, 'height': 800}).new_page()
     page.goto(url)
+    page.get_by_test_id('stExpandSidebarButton').click(timeout=90_000)
+    page.get_by_text('My holdings', exact=True).click()
+    page.get_by_test_id('stSidebarCollapseButton').click()
     expect(page.locator('.hm-table')).to_be_visible(timeout=90_000)
     dark = page.evaluate(LOOK)
     assert dark['back'] == 'rgb(17, 22, 30)' and dark['wide'] == 0, dark
@@ -90,6 +98,7 @@ def main():
         cache = path / 'tmp'
         cache.mkdir()
         source = path / 'public.zip'
+        write_sources(path)
         shutil.copytree(ROOT / '.streamlit', path / '.streamlit')  # as in the private repo
         zip_checkout(source)
         holdings_file = path / 'holdings.csv'
@@ -101,7 +110,8 @@ def main():
              'events': [{'title': 'A headline', 'link': '', 'note': ''}],
              'assets': [asset('brent', 'red', '🔴 Oil historical reasoning')]}]}
         radar_file.write_text(json.dumps(radar_data), encoding='utf-8')
-        env = dict(os.environ, HM_SOURCE_ZIP=str(source), HM_HOLDINGS_PATH=str(holdings_file),
+        env = dict(os.environ, HM_SOURCE_ZIP=str(source), HM_SAVINGS_DIR=str(path), HM_SAVINGS_OFFLINE='1',
+                   HM_GOAL_PATH=str(path / 'goal.json'), HM_HOLDINGS_PATH=str(holdings_file),
                    HM_RADAR_PATH=str(radar_file), TMP=str(cache), TEMP=str(cache), TMPDIR=str(cache))
         env.pop('HM_HOSTED', None)
         port = free_port()

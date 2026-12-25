@@ -1,0 +1,225 @@
+"""My plan (PLAN item 17), on made-up holdings, prices and returns."""
+
+import json
+import tempfile
+import unittest
+from datetime import date, timedelta
+from pathlib import Path
+
+from src.huginn_muninn import fund_prices, goal, my_plan, savings
+from src.huginn_muninn.holdings import Holding
+
+TODAY = date(2026, 6, 20)
+FUND, BOND = 'NO0000000001', 'NO0000000002'
+
+
+def nok(amount):
+    return f'{round(amount)} kr'
+
+
+def series(rates):
+    month, rows = '1991-01', []
+    for rate in rates:
+        rows.append(savings.Month(month, rate, 0.001))
+        month = savings.next_month(month)
+    return tuple(rows)
+
+
+def prices(start, end, price=lambda day: 100.0):
+    days = [start + timedelta(days=i) for i in range((end - start).days + 1)]
+    return [(day, price(day)) for day in days if day.weekday() < 5]
+
+
+def fund(**changes):
+    return Holding(**({'name': 'Fund', 'kind': 'spy', 'amount_nok': 1000, 'isin': FUND, 'units': 10.0,
+                       'units_on': '2026-06-01', 'monthly_nok': 200, 'monthly_day': 15} | changes))
+
+
+def inputs(**changes):
+    return goal.DEFAULTS | {'age': 50, 'stop_age': 60, 'monthly': 1000, 'wanted': 10000, 'state_pension': {67: 5000},
+                            'saved': 100000, 'workplace': 100000, 'until_age': 87} | changes
+
+
+class ToDoTest(unittest.TestCase):
+    def do(self, rows, today=TODAY, worths=None, problems=(), **changes):
+        return my_plan.to_do(rows, worths or {}, dict.fromkeys(problems, 'x'), inputs(**changes), today)
+
+    def test_nothing_to_do_and_what_comes_next(self):
+        self.assertEqual(self.do([fund()]), (None, 'Next: December 2026, read off your units again. '
+                                                   'The last reading is then six months old.'))
+        now, later = self.do([fund(kind='other', units_on='2026-11-01')], date(2026, 11, 20))
+        self.assertIsNone(now)
+        self.assertIn('early January 2027', later)
+        # Once January has passed without a payout it is not asked for again.
+        now, later = self.do([fund(kind='other', units_on='2026-11-01')], date(2027, 1, 20))
+        self.assertIsNone(now)
+        self.assertIn('May 2027', later)
+
+    def test_each_reason_in_order(self):
+        self.assertIn('Add your holdings', self.do([])[0])
+        old = fund(units_on='2025-12-01')
+        self.assertIn('over six months old', self.do([old], problems=[old])[0])
+        row = fund()
+        row = fund(kind='other')
+        worth = fund_prices.Value(1000, 10, 100, TODAY, 0, date(2025, 12, 31))
+        self.assertIn('fell sharply at year end', self.do([row], worths={row: worth})[0])
+        self.assertIn('Look again tomorrow', self.do([row], problems=[row])[0])
+        self.assertIn('what you want a month', self.do([row], wanted=0)[0])
+        self.assertIn('state pension estimate', self.do([row], state_pension={})[0])
+
+
+    def test_review_round_36(self):
+        # A share fund that falls in the first days of January has had no payout.
+        row = fund()
+        worth = fund_prices.Value(1000, 10, 100, TODAY, 0, date(2026, 1, 5))
+        self.assertIsNone(self.do([row], worths={row: worth})[0])
+        late = fund_prices.Value(1000, 10, 100, TODAY - timedelta(days=11), 0)
+        self.assertIn('newest price is old for Fund', self.do([row], worths={row: late})[0])
+        self.assertIn('start month has come', self.do([row], new_job={'months': 0})[0])
+
+
+class ChangeTest(unittest.TestCase):
+    def month(self, row, history, today=TODAY):
+        worth = fund_prices.value(row, history, today)
+        return my_plan.change([row], {row: worth}, {row.isin: history}, today), worth
+
+    def test_payments_and_market_make_up_the_change(self):
+        history = prices(date(2026, 1, 1), date(2026, 6, 19), lambda day: 110.0 if day >= date(2026, 6, 18) else 100.0)
+        found, worth = self.month(fund(), history)
+        self.assertEqual(found.since, date(2026, 5, 19))
+        self.assertEqual(found.paid, 200)  # 15 June; 15 May came before the month began
+        self.assertAlmostEqual(found.before, 1000)
+        self.assertAlmostEqual(worth.amount, 12 * 110)
+        self.assertAlmostEqual(found.market, 120)
+
+    def test_a_payment_already_in_the_units_read_is_still_counted(self):
+        history = prices(date(2026, 1, 1), date(2026, 6, 19))
+        found, _ = self.month(fund(units_on='2026-06-18'), history)
+        self.assertEqual((found.paid, round(found.before), round(found.market)), (200, 800, 0))
+
+    def test_a_weekend_payment_is_bought_at_the_next_price(self):
+        history = prices(date(2026, 1, 1), date(2026, 6, 19))
+        self.assertEqual(self.month(fund(monthly_day=14), history)[0].paid, 200)  # a Sunday
+        # The month starts on Friday 15 May; a payment on Saturday 16 is bought on Monday 18, inside it.
+        short = [point for point in history if point[0] <= date(2026, 6, 15)]
+        self.assertEqual(self.month(fund(monthly_day=16), short)[0].paid, 200)
+
+    def test_year_end_payouts_jumps_and_short_histories_are_left_out(self):
+        def fall(day):
+            return 93.0 if day >= date(2026, 12, 31) else 100.0
+        row = fund(units_on='2027-01-08', kind='other')
+        found, _ = self.month(row, prices(date(2026, 6, 1), date(2027, 1, 15), fall), date(2027, 1, 16))
+        self.assertIsNone(found)
+        self.assertIsNone(self.month(fund(), prices(date(2026, 6, 1), date(2026, 6, 19)))[0])
+        other = Holding('House', 'other', 5)
+        history = prices(date(2026, 1, 1), date(2026, 6, 19))
+        row = fund()
+        both = my_plan.change([row, other], {row: fund_prices.value(row, history, TODAY)}, {FUND: history}, TODAY)
+        self.assertEqual(both.left_out, ('House',))
+
+    def test_a_fund_with_old_prices_is_not_last_month(self):
+        history = prices(date(2026, 1, 1), date(2026, 3, 2))
+        self.assertIsNone(self.month(fund(units_on='2026-02-01'), history)[0])
+
+    def test_an_ordinary_january_fall_of_a_share_fund_counts(self):
+        history = prices(date(2026, 6, 1), date(2027, 1, 15), lambda day: 97.0 if day >= date(2027, 1, 5) else 100.0)
+        found, _ = self.month(fund(units_on='2026-12-01', monthly_nok=0), history, date(2027, 1, 16))
+        self.assertAlmostEqual(found.market, -30)
+
+    def test_splits_and_payouts_are_not_falls(self):
+        split = [(date(2026, 3, day), price) for day, price in ((2, 200.0), (3, 100.0), (4, 90.0))]
+        self.assertAlmostEqual(my_plan.below_top([fund()], {FUND: split})[1], 0.1)
+        payout = [(date(2025, 12, 30), 100.0), (date(2025, 12, 31), 93.0), (date(2026, 1, 2), 93.0)]
+        self.assertAlmostEqual(my_plan.below_top([fund(kind='other')], {FUND: payout})[1], 0)
+
+    def test_the_lines_shown_add_up(self):
+        found = my_plan.Change(TODAY, 1000.4, 1300.9, 200.0, ())
+        text = my_plan.change_card(1301, found, nok, str)
+        for amount in ('+301 kr', '+200 kr', '+101 kr'):
+            self.assertIn(amount, text)
+
+    def test_below_top_uses_the_largest_fund(self):
+        rows = [fund(), fund(name='Small', isin=BOND, amount_nok=1)]
+        history = {FUND: [(TODAY, 100.0), (TODAY, 200.0), (TODAY, 150.0)], BOND: [(TODAY, 1.0)]}
+        self.assertEqual(my_plan.below_top(rows, history), ('Fund', 0.25))
+        self.assertIsNone(my_plan.below_top([Holding('House', 'other', 5)], {}))
+
+
+class TrackTest(unittest.TestCase):
+    rates = series([0.004, -0.003, 0.006] * 80)
+
+    def test_colours_follow_worst_and_middle(self):
+        plan = goal.plan(self.rates, inputs(), 60)
+        worst, middle = my_plan.hundreds(plan.worst.income), my_plan.hundreds(plan.middle.income)
+        varied = series([0.02] * 60 + [-0.005] * 60 + [0.01] * 120)
+        plan = goal.plan(varied, inputs(), 60)
+        worst, middle = my_plan.hundreds(plan.worst.income), my_plan.hundreds(plan.middle.income)
+        self.assertLess(worst, middle)
+        for wanted, colour in ((worst, 'green'), (worst + 1, 'yellow'), (middle, 'yellow'), (middle + 1, 'red'), (0, None)):
+            self.assertEqual(my_plan.tracks(varied, inputs(wanted=wanted), 60)[0].colour, colour, wanted)
+
+    def test_the_shorter_payout_is_shown_only_when_it_is_shorter(self):
+        self.assertEqual([t.until for t in my_plan.tracks(self.rates, inputs(), 60)], [87, 77])
+        self.assertEqual([t.until for t in my_plan.tracks(self.rates, inputs(until_age=77), 60)], [77])
+        self.assertEqual([t.until for t in my_plan.tracks(self.rates, inputs(until_age=75), 60)], [75])
+
+    def test_levers_are_the_goal_page_figures_sorted(self):
+        given = inputs(new_job={'monthly': 5000, 'employer': 2000, 'months': 12})
+        found = my_plan.levers(self.rates, given, 60)
+        self.assertEqual([lever.extra for lever in found], sorted((lever.extra for lever in found), reverse=True))
+        self.assertEqual(len(found), 4)
+        now = goal.plan(self.rates, given, 60).middle.income
+        extra = goal.plan(self.rates, given | {'monthly': 1500}, 60).middle.income - now
+        self.assertIn(extra, [lever.extra for lever in found])
+        self.assertTrue(any(lever.label == 'A new job in 12 months: you save 5\u00a0000 kr, your employer pays 2\u00a0000 kr'
+                            for lever in found), found)
+        self.assertEqual(len(my_plan.levers(self.rates, inputs(new_job={}), 60)), 3)
+
+    def test_one_more_year_needs_the_history(self):
+        labels = [lever.label for lever in my_plan.levers(self.rates[:120], inputs(new_job={}), 60)]
+        self.assertNotIn('Work one more year', labels)
+
+    def test_cards_say_what_is_short_and_escape(self):
+        given = inputs(wanted=50000)
+        text = my_plan.track_card(my_plan.tracks(self.rates, given, 60), given, 60, nok)
+        self.assertIn('Not yet', text)
+        self.assertIn('short', text)
+        self.assertIn('used up at 77 or 87', text)
+        self.assertIn('&lt;b&gt;', my_plan.fall_card(('<b>', 0.3), '<i>', ''))
+        self.assertNotIn('<i>', my_plan.fall_card(None, '<i>', ''))
+
+    def test_what_is_left_afterwards(self):
+        def text(stop, **changes):
+            given = inputs(age=55, stop_age=stop, **changes)
+            return my_plan.track_card(my_plan.tracks(self.rates, given, stop), given, stop, nok)
+        early = text(62, until_age=71, state_age=75)
+        self.assertIn('used up at 71', early)
+        self.assertIn('a month from 75, and your workplace pension until 77', early)
+        self.assertIn('and your workplace pension until 80', text(70, until_age=77))
+        self.assertNotIn('and your workplace', text(62, until_age=87))
+
+    def test_a_job_cut_to_the_last_month_is_not_shown(self):
+        found = my_plan.levers(self.rates, inputs(new_job={'monthly': 5000, 'months': 119}), 60)
+        self.assertEqual(len(found), 3)
+
+    def test_fall_sentences(self):
+        fall = savings.Fall(0.58, '2000-08', '2003-01', '2014-06', 166)
+        self.assertIn('twice', my_plan.fall_history((0, (fall, fall))))
+        self.assertIn('58% and took 14 years', my_plan.fall_history((0, (fall,))))
+        self.assertIn('no fall', my_plan.fall_history((0, ())))
+        self.assertIn('Now your rule counts', my_plan.fall_card(('Fund', 0.2), 'Wait', ''))
+        self.assertNotIn('Now your rule', my_plan.fall_card(('Fund', 0.5), None, ''))
+        self.assertNotIn('Now your rule', my_plan.fall_card(('Fund', 0.199), 'Wait', ''))
+
+
+class RuleTest(unittest.TestCase):
+    def test_the_rule_is_read_and_bad_ones_ignored(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'goal.json'
+            for value, kept in (('  Wait  ', 'Wait'), ('x' * 300, 'x' * 200), ('', None), (5, None)):
+                path.write_text(json.dumps({'fall_rule': value}), encoding='utf-8')
+                self.assertEqual(goal.load(path).get('fall_rule'), kept)
+
+
+if __name__ == '__main__':
+    unittest.main()

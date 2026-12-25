@@ -371,7 +371,7 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Run 25 December 2026* (`reports/early-warning.md`, review round 35). Two warnings passed, neither usable for buying: rising deaths come before a conflict (20% against 6% within 30 days, mostly in the first week, and the counts are published too late), and fear comes before big oil moves in both directions. No pair of a warning and an industry passed. Advice to Kai: build no prediction page. Kai decides. Test A spaces warnings 90 calm days apart; the rules did not name a spacing for it.
 
-17. **My plan page** (Kai, 25 December 2026: "I need some sort of information that I can work by"; yes to a design the same day). Design 25 December; not built, waits for Kai's look at the picture.
+17. **My plan page** (Kai, 25 December 2026: "I need some sort of information that I can work by"; yes to a design the same day). Design and build 25 December.
 
    *Why:* the pages hold the facts but none says what matters now. News does not say what to buy (items 7 and 16), so the page works from what does decide long-term savings: payments, years, costs, share of shares, and what one does in a fall. First page in the private app; opened once a month.
 
@@ -381,7 +381,9 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Checks:* `e2e/plan_check.py` (made-up figures): each colour, the changes sorted, payments plus market equal the change in value, the January reminder, no sideways scrolling on a phone. eye: does Kai know what to do after one minute?
 
-   *Asked of Kai:* until which age should the money last (sets the main colour); the rule for a fall.
+   *Kai's answers (25 December 2026):* the money should last until 87.
+
+   *Built 25 December 2026:* `my_plan.py`, `show_plan` in `app/streamlit_app.py` (first page in the private app), `fall_rule` in `goal.json`, `e2e/plan_check.py`. Decisions: (1) no `later_age` key: the main age is `until_age`, and the shortest payout of the workplace pension is shown below it when that is earlier; (2) the page uses the saved figures, not numbers typed on My goal; (3) every payment in the month is assumed made; a fund with old prices, a split or a bond fund's year-end payout is left out of the month; (4) falls from the top do not count splits and year-end payouts; (5) a radar over a day old shows no figures. Review round 36.
 
 ## Later ideas (not scheduled)
 

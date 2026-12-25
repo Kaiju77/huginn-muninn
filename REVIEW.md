@@ -1,5 +1,18 @@
 # Review log
 
+## 2026-12-25: review round 36 (Sonnet reviewer agent; the My plan page, PLAN item 17; 776 tests)
+
+Eight findings, all fixed, with tests:
+
+1. Old radar and old fund prices were shown as today's. An old radar now shows no figures; old prices are said under This month.
+2. Splits and year-end payouts looked like large falls. They no longer count; "Now your rule counts" needs a rule.
+3. "Used up" was wrong when the workplace or state pension runs later. The sentence now says what is left and from when.
+4. A fund with old prices was mixed into the last month. It is left out.
+5. A share fund's fall in early January was read as a payout. Only holdings of the kind "other" can have one.
+6. The browser check would have failed on some dates (two payments in a month, 1 January).
+7. The world card called a small fund the largest holding. It now names the kind of asset.
+8. A new job in the past or cut to the last month was shown as if planned. The first asks for new numbers, the second is left out.
+
 ## 2026-12-25: review round 35 (Sonnet reviewer agent; the early-warning test, PLAN item 16)
 
 An independent reviewer recomputed the main figures with its own code; they matched. Findings and fixes:
