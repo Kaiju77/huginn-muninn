@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.huginn_muninn import ceo_exit, fund_prices, goal, holdings, holdings_view as view, report, savings, savings_data  # noqa: E402
+from src.huginn_muninn import ceo_exit, fund_prices, goal, holdings, holdings_view as view, my_plan, report, savings, savings_data  # noqa: E402
 from src.huginn_muninn.assets import ALL_ASSETS  # noqa: E402
 from src.huginn_muninn.mdsafe import md  # noqa: E402
 from src.huginn_muninn.catalog import first_per_episode, load_catalog  # noqa: E402
@@ -680,14 +680,105 @@ def show_goal():
     st.caption(safe(sources(loaded)))
 
 
+def load_radar():
+    """(date, radar), or (None, None) when the file cannot be used."""
+    try:
+        with holdings.radar_path().open(encoding='utf-8') as file:
+            return holdings.clean_radar(json.load(file))
+    except (OSError, ValueError, KeyError, TypeError):
+        return None, None
+
+
+def fund_histories(rows, worths):
+    """The daily prices behind the values, by ISIN; they come from the cache."""
+    found = {}
+    for isin in {row.isin for row in rows if row in worths}:
+        try:
+            found[isin] = fund_prices.prices(isin)
+        except ValueError:
+            pass
+    return found
+
+
+def plan_world(rows):
+    """One line on the crisis of the day, for the largest holding the tool has history for."""
+    day, radar_data = load_radar()
+    title, body = 'In the world', ''
+    if not radar_data:
+        return my_plan.card(title, my_plan.para('No radar today.'))
+    covered = sorted((row for row in rows if row.kind != 'other'), key=lambda row: -row.amount_nok)
+    if day < date.today() - timedelta(days=1):
+        return my_plan.card(title, my_plan.para(stale_text(f'The newest radar is from {day_text(day)};').replace('`', '')))
+    if not covered:
+        return my_plan.card(title, my_plan.para('None of your holdings is a kind the tool has history for.'))
+    signals = holdings.matching_signals(covered[0], radar_data)
+    if not signals:
+        body = my_plan.para(f"Nothing in today's news has history for {KIND_LABELS[covered[0].kind]}.")
+    for category, asset in signals:
+        body += (my_plan.para(f"{category['label'] or 'News'}, and what {KIND_LABELS[covered[0].kind]} did after such events") + my_plan.pill(asset['colour'], view.LABELS[asset['colour']])
+                 + my_plan.para(holdings.plain_reason(category, asset), True))
+    body += my_plan.para('Tests on past events found no signal strong enough to buy or sell on.')
+    return my_plan.card(title, body + my_plan.para(f'Radar from {day_text(day)}.', True))
+
+
+def show_plan():
+    st.html(f'{view.style()}<style>{my_plan.CSS}</style>')
+    st.title('My plan')
+    st.caption('Look here once a month. History, not a forecast or advice. You decide.')
+    inputs = goal.load()
+    stop = inputs['stop_age']
+    try:
+        rows, worths, problems = fund_values(holdings.load())
+    except (OSError, ValueError) as error:
+        st.error(f'Holdings file could not be loaded. Correct the file and reload.\n\n{error}')
+        return
+    work = sum(row.amount_nok for row in rows if row.name.startswith('Pension:'))
+    total = sum(row.amount_nok for row in rows)
+    inputs |= {'saved': total - work, 'workplace': work}
+    prices = fund_histories(rows, worths)
+    now, following = my_plan.to_do(rows, worths, problems, inputs, date.today())
+
+    # The history can be slow the first time, so the cards that do not need it come at once.
+    this_month, on_track, helps, month, falls, world = (st.container() for _ in range(6))
+    this_month.html(my_plan.card('This month', my_plan.para(now or 'Nothing you need to do.')
+                                 + (my_plan.para(following, True) if following else '')))
+    month.html(my_plan.change_card(total, my_plan.change(rows, worths, prices, date.today()), savings_nok, day_text))
+    world.html(plan_world(rows))
+    with on_track:
+        loaded = savings_history()
+    found = None
+    if loaded:
+        try:
+            found = my_plan.tracks(loaded.series, inputs, stop)
+        except ValueError as error:
+            on_track.info(safe(str(error)))
+    if found:
+        on_track.html(my_plan.track_card(found, inputs, stop, savings_nok))
+        helps.html(my_plan.levers_card(my_plan.levers(loaded.series, inputs, stop), found[0], inputs, savings_nok))
+    falls.html(my_plan.fall_card(my_plan.below_top(rows, prices), inputs.get('fall_rule'),
+                                 my_plan.fall_history(goal.falls(loaded.series)) if loaded else ''))
+    if found:
+        separate = len(loaded.series) // ((stop - inputs['age']) * 12)
+        st.caption(f'History holds {separate} separate {stop - inputs["age"]}-year period'
+                   f'{"" if separate == 1 else "s"}, so no chance of reaching the goal is shown. '
+                   "Amounts are in today's kroner. The My goal page shows how they are worked out.")
+    st.caption(STANDING)
+    if loaded:
+        st.caption(safe(sources(loaded)))
+
+
 st.set_page_config(page_title='Huginn & Muninn', layout='wide')
 st.sidebar.markdown('### Huginn & Muninn')
-CATEGORIES = ['Middle East conflicts', 'Sudden CEO exits (stocks)', 'My holdings', 'My goal', 'Long-term savings']
+CATEGORIES = ['Middle East conflicts', 'Sudden CEO exits (stocks)', 'My plan', 'My holdings', 'My goal', 'Long-term savings']
 if HOSTED:
-    CATEGORIES = CATEGORIES[-3:] + CATEGORIES[:-3]
+    CATEGORIES = CATEGORIES[-4:] + CATEGORIES[:-4]
     if os.environ.get('HM_HOSTED_NOTE'):
         st.sidebar.warning(os.environ['HM_HOSTED_NOTE'])
 category = st.sidebar.radio('View', CATEGORIES)
+
+if category == 'My plan':
+    show_plan()
+    st.stop()
 
 if category == 'My holdings':
     show_holdings()

@@ -99,6 +99,8 @@ def load(path=None, today=None):
     values.update(payments(found))
     if _within(found.get('wanted'), MONEY):
         values['wanted'] = round(found['wanted'])
+    if isinstance(found.get('fall_rule'), str) and found['fall_rule'].strip():
+        values['fall_rule'] = found['fall_rule'].strip()[:200]
     job = found.get('new_job')
     if isinstance(job, dict):
         new = payments(job)
