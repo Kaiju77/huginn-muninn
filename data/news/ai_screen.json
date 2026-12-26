@@ -2,10 +2,10 @@
  "date": "2026-12-26",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 1,
+ "headlines": 2,
  "candidates": [],
  "notes": [],
- "rejected": 1,
+ "rejected": 2,
  "error": "",
  "provider": "groq"
 }
