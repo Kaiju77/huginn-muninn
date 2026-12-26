@@ -1,11 +1,11 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "ok": true,
  "model": "openai/gpt-oss-120b",
  "headlines": 1,
  "candidates": [],
  "notes": [],
- "rejected": 0,
+ "rejected": 1,
  "error": "",
  "provider": "groq"
 }

@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "categories": [
   {
    "label": "Middle East conflict",
@@ -312,7 +312,7 @@
      "label": "Gold, GLD fund",
      "colour": "yellow",
      "relative": false,
-     "line": "🟡 Gold, GLD fund: after 20 days rose in 6 of 16 (38%, 95% CI 18%-61%), usually 53% (n=277, 95% CI 48%-59%, range -15.8% to +18.1%); median -0.5%, range -15.4% to +6.1%. 5 days: 41%, 95% CI 22%-64% (n=17), usually 53% (n=1111, 95% CI 50%-56%, range -11.9% to +13.8%); median -1.3%, range -5.6% to +3.5%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).",
+     "line": "🟡 Gold, GLD fund: after 20 days rose in 6 of 16 (38%, 95% CI 18%-61%), usually 53% (n=278, 95% CI 47%-59%, range -15.8% to +18.1%); median -0.5%, range -15.4% to +6.1%. 5 days: 41%, 95% CI 22%-64% (n=17), usually 53% (n=1112, 95% CI 50%-56%, range -11.9% to +13.8%); median -1.3%, range -5.6% to +3.5%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).",
      "horizons": {
       "5": {
        "events": {
@@ -326,12 +326,12 @@
         "high": 0.03513288407662607
        },
        "baseline": {
-        "n": 1111,
+        "n": 1112,
         "rises": 593,
-        "share": 0.5337533753375338,
-        "ci_low": 0.5043535600074623,
-        "ci_high": 0.5629205796530207,
-        "median": 0.00285965684117917,
+        "share": 0.533273381294964,
+        "ci_low": 0.5038865620970907,
+        "ci_high": 0.5624311028498712,
+        "median": 0.0028239407276834383,
         "low": -0.11860696517412928,
         "high": 0.13805426869622783
        }
@@ -348,12 +348,12 @@
         "high": 0.060930447864830484
        },
        "baseline": {
-        "n": 277,
+        "n": 278,
         "rises": 148,
-        "share": 0.5342960288808665,
-        "ci_low": 0.4754854313919357,
-        "ci_high": 0.5921683974970915,
-        "median": 0.00644147682639451,
+        "share": 0.5323741007194245,
+        "ci_low": 0.4736801745002244,
+        "ci_high": 0.5901855182027483,
+        "median": 0.006292572061590396,
         "low": -0.15782211844618987,
         "high": 0.18124664799475587
        }
@@ -478,77 +478,6 @@
      "track": {
       "status": "no better than the baseline",
       "n": 8,
-      "live": false
-     }
-    }
-   ]
-  },
-  {
-   "label": "CEO exits",
-   "category_id": "ceo-exit",
-   "events": [
-    {
-     "title": "WYNN RESORTS LTD, 8-K filed 2026-12-23",
-     "link": "https://www.sec.gov/Archives/edgar/data/1174922/000117492226000083/wynn-20261223.htm",
-     "note": "WYNN: names the chief executive"
-    }
-   ],
-   "assets": [
-    {
-     "asset_id": "vs-spy",
-     "label": "Stocks vs SPY",
-     "colour": "yellow",
-     "relative": true,
-     "line": "🟡 Stocks vs SPY: after 20 days beat SPY in 10 of 21 (48%, 95% CI 28%-68%), usually 52% (n=5699, 95% CI 50%-53%, range -58.7% to +87.0%); median -0.4%, range -16.3% to +14.5%. 5 days: 38%, 95% CI 21%-59% (n=21), usually 51% (n=22867, 95% CI 50%-51%, range -56.7% to +62.1%); median -0.6%, range -13.2% to +11.7%. No clear difference. Track record: no better than the baseline in the backtest (13 cases).",
-     "horizons": {
-      "5": {
-       "events": {
-        "n": 21,
-        "rises": 8,
-        "share": 0.38095238095238093,
-        "ci_low": 0.20751011368564493,
-        "ci_high": 0.5912134622488425,
-        "median": -0.0062579362835882835,
-        "low": -0.13211958956609093,
-        "high": 0.1165241374482806
-       },
-       "baseline": {
-        "n": 22867,
-        "rises": 11575,
-        "share": 0.5061879564437837,
-        "ci_low": 0.4997073831746353,
-        "ci_high": 0.5126664510154861,
-        "median": 0.0004323486127355558,
-        "low": -0.5669499011640895,
-        "high": 0.620592952364514
-       }
-      },
-      "20": {
-       "events": {
-        "n": 21,
-        "rises": 10,
-        "share": 0.47619047619047616,
-        "ci_low": 0.2834400610153417,
-        "ci_high": 0.6763046541715557,
-        "median": -0.004099228945524169,
-        "low": -0.16290596619010433,
-        "high": 0.14507783673116337
-       },
-       "baseline": {
-        "n": 5699,
-        "rises": 2935,
-        "share": 0.5150026320407088,
-        "ci_low": 0.5020214207851315,
-        "ci_high": 0.527963631619843,
-        "median": 0.0022700209022923357,
-        "low": -0.5874739106218135,
-        "high": 0.8703153049130303
-       }
-      }
-     },
-     "track": {
-      "status": "no better than the baseline",
-      "n": 13,
       "live": false
      }
     }

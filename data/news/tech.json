@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-25T17:29:31+00:00",
+ "fetched_at": "2026-12-26T13:36:14+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -21,52 +21,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "Ben Jennings on AI-enabled hacks at Christmas – cartoon",
-   "url": "https://www.theguardian.com/commentisfree/picture/2026/dec/23/ben-jennings-ai-hacks-christmas-cartoon",
-   "domain": "theguardian.com",
-   "seendate": "20261223T175611Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Suspected AI hack compromises data of 860,000 travellers to South Korea",
-   "url": "https://www.aljazeera.com/news/2026/12/25/suspected-ai-hack-compromises-data-of-860000-travellers-to-south-korea?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261225T160927Z",
-   "sourcecountry": ""
-  },
-  {
    "title": "AI is accelerating cyberattacks. The playbook looks familiar",
    "url": "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html",
    "domain": "cnbc.com",
    "seendate": "20261225T120001Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "AI is accelerating cyberattacks — experts warn of even more damage in 2027",
-   "url": "https://www.cnbc.com/2026/12/24/ai-cyberattacks-hackers-defense-2027-outlook.html",
-   "domain": "cnbc.com",
-   "seendate": "20261224T060002Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Bitcoin's four-year cycle faces a major test in 2027 as rate hikes, quantum concerns challenge institutional demand",
-   "url": "https://www.cnbc.com/2026/12/23/bitcoin-four-year-cycle-2027-outlook.html",
-   "domain": "cnbc.com",
-   "seendate": "20261223T210202Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "MoneyGram agrees to $5 million settlement after 2024 cyberattack",
-   "url": "https://therecord.media/moneygram-new-york-state-5-million-settlement",
-   "domain": "therecord.media",
-   "seendate": "20261223T212500Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "City of Omaha confirms ransomware attack as states declare cyber emergencies",
-   "url": "https://therecord.media/omaha-cyberattack-ransomware-nebraska",
-   "domain": "therecord.media",
-   "seendate": "20261223T200000Z",
    "sourcecountry": ""
   },
   {
@@ -84,52 +42,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "PaperCut NG, MF servers targeted in AI-assisted zero-day attacks",
-   "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261224T130250Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "MongoDB warns of critical flaw enabling admin password resets",
-   "url": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261224T094951Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Casio says Yotpo breach exposed 1.35 million customer records",
-   "url": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261223T205629Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Australian agencies pause online services over holidays to thwart hackers",
-   "url": "https://www.bleepingcomputer.com/news/security/australian-agencies-pause-online-services-over-holidays-to-thwart-hackers/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261223T201922Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "W3C resets all account passwords after hackers breach its systems",
-   "url": "https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261223T183314Z",
-   "sourcecountry": ""
-  },
-  {
    "title": "The Year in AI Security 2026: The Machines Start Hacking on Their Own",
    "url": "https://decrypt.co/385399/year-ai-security-2026-machines-start-hacking",
    "domain": "decrypt.co",
    "seendate": "20261225T160104Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "The Year in Ethereum 2026: A Smaller 'Ship of Theseus' Races Quantum and AI Threats",
-   "url": "https://decrypt.co/385622/the-year-in-ethereum-2026-a-smaller-ship-of-theseus-races-quantum-and-ai-threats",
-   "domain": "decrypt.co",
-   "seendate": "20261223T210103Z",
    "sourcecountry": ""
   }
  ]

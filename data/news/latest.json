@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-25T17:29:31+00:00",
+ "fetched_at": "2026-12-26T13:36:14+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
   "gdelt": "failed",
@@ -7,10 +7,10 @@
  },
  "articles": [
   {
-   "title": "Western oil firms’ profits likely to top $200bn this year amid Iran war",
-   "url": "https://www.theguardian.com/business/2026/dec/24/western-oil-firms-profits-iran-war-oil-gas-prices",
-   "domain": "theguardian.com",
-   "seendate": "20261224T070055Z",
+   "title": "Israeli attacks on Gaza kill at least four Palestinians, wound girl",
+   "url": "https://www.aljazeera.com/news/2026/12/26/israeli-attacks-on-gaza-kill-at-least-four-palestinians-wound-girl?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261226T131359Z",
    "sourcecountry": ""
   }
  ]
