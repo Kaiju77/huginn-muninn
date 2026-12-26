@@ -703,22 +703,23 @@ def fund_histories(rows, worths):
 def plan_world(rows):
     """One line on the crisis of the day, for the largest holding the tool has history for."""
     day, radar_data = load_radar()
-    title, body = 'In the world', ''
+    body = ''
     if not radar_data:
-        return my_plan.card(title, my_plan.para('No radar today.'))
+        return my_plan.inner(my_plan.para('No radar today.'))
     covered = sorted((row for row in rows if row.kind != 'other'), key=lambda row: -row.amount_nok)
     if day < date.today() - timedelta(days=1):
-        return my_plan.card(title, my_plan.para(stale_text(f'The newest radar is from {day_text(day)};').replace('`', '')))
+        return my_plan.inner(my_plan.para(stale_text(f'The newest radar is from {day_text(day)};').replace('`', '')))
     if not covered:
-        return my_plan.card(title, my_plan.para('None of your holdings is a kind the tool has history for.'))
+        return my_plan.inner(my_plan.para('None of your holdings is a kind the tool has history for.'))
     signals = holdings.matching_signals(covered[0], radar_data)
     if not signals:
         body = my_plan.para(f"Nothing in today's news has history for {KIND_LABELS[covered[0].kind]}.")
     for category, asset in signals:
         body += (my_plan.para(f"{category['label'] or 'News'}, and what {KIND_LABELS[covered[0].kind]} did after such events") + my_plan.pill(asset['colour'], view.LABELS[asset['colour']])
                  + my_plan.para(holdings.plain_reason(category, asset), True))
-    body += my_plan.para('Tests on past events found no signal strong enough to buy or sell on.')
-    return my_plan.card(title, body + my_plan.para(f'Radar from {day_text(day)}.', True))
+    body += my_plan.para('This is background, not something to act on: tests on past events found no signal strong '
+                         'enough to buy or sell on.')
+    return my_plan.inner(body + my_plan.para(f'Radar from {day_text(day)}.', True))
 
 
 def show_plan():
@@ -738,30 +739,37 @@ def show_plan():
     prices = fund_histories(rows, worths)
     now, following = my_plan.to_do(rows, worths, problems, inputs, date.today())
 
-    # The history can be slow the first time, so the cards that do not need it come at once.
-    this_month, on_track, helps, month, falls, world = (st.container() for _ in range(6))
+    # The history can be slow the first time, so what does not need it comes at once.
+    short, this_month, helps, falls, more = (st.container() for _ in range(5))
     this_month.html(my_plan.card('This month', my_plan.para(now or 'Nothing you need to do.')
                                  + (my_plan.para(following, True) if following else '')))
-    month.html(my_plan.change_card(total, my_plan.change(rows, worths, prices, date.today()), savings_nok, day_text))
-    world.html(plan_world(rows))
-    with on_track:
+    with more:
+        st.subheader('Show more')
+        shorter, meaning = st.container(), st.container()
+        with st.expander('Your money since last month'):
+            st.html(my_plan.change_body(total, my_plan.change(rows, worths, prices, date.today()), savings_nok, day_text))
+        with st.expander('News in the world'):
+            st.html(plan_world(rows))
+    with short:
         loaded = savings_history()
     found = None
     if loaded:
         try:
             found = my_plan.tracks(loaded.series, inputs, stop)
         except ValueError as error:
-            on_track.info(safe(str(error)))
+            short.info(safe(str(error)))
     if found:
-        on_track.html(my_plan.track_card(found, inputs, stop, savings_nok))
+        months = (stop - inputs['age']) * 12
+        short.html(my_plan.summary_card(found[0], inputs, stop, savings_nok))
         helps.html(my_plan.levers_card(my_plan.levers(loaded.series, inputs, stop), found[0], inputs, savings_nok))
+        with meaning.expander('What do the numbers mean?'):
+            st.html(my_plan.meaning_body(found[0], inputs, stop, len(loaded.series) - months + 1,
+                                         len(loaded.series) // months, savings_nok))
+        for track in found[1:]:
+            with shorter.expander(f'If the money only had to last until {track.until}'):
+                st.html(my_plan.shorter_body(track, inputs, stop, savings_nok, found[0]))
     falls.html(my_plan.fall_card(my_plan.below_top(rows, prices), inputs.get('fall_rule'),
-                                 my_plan.fall_history(goal.falls(loaded.series)) if loaded else ''))
-    if found:
-        separate = len(loaded.series) // ((stop - inputs['age']) * 12)
-        st.caption(f'History holds {separate} separate {stop - inputs["age"]}-year period'
-                   f'{"" if separate == 1 else "s"}, so no chance of reaching the goal is shown. '
-                   "Amounts are in today's kroner. The My goal page shows how they are worked out.")
+                                 my_plan.fall_history(goal.falls(loaded.series)) if loaded else '', total, savings_nok))
     st.caption(STANDING)
     if loaded:
         st.caption(safe(sources(loaded)))

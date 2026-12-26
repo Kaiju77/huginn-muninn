@@ -12,7 +12,7 @@ from src.huginn_muninn import goal
 from src.huginn_muninn.fund_prices import MAX_JUMP, OLD_DAYS, PAYOUT_DROP
 
 READ_AGAIN = 183  # days before units should be read off again
-STEPS = (500, 1000)  # extra saving per month that is tried, in kr
+STEPS = (500, 1000)  # extra saving per month that is tried, in kr, besides what closes the gap
 STATUS = {'green': 'On track', 'yellow': 'Nearly there', 'red': 'Not yet'}
 
 
@@ -75,7 +75,7 @@ def to_do(rows, worths, problems, inputs, today):
         names = ' and '.join(row.name for row in (old or paid_out))
         why = ('The last reading is over six months old.' if old else
                'The price fell sharply at year end. Bond funds often pay out new units then.')
-        return f'Read off your units again: {names}. {why}', None
+        return f'Read off your units (andeler) again: {names}. {why}', None
     if problems:
         return ('Look again tomorrow: some fund prices could not be fetched, so the amounts last typed in are '
                 'used for ' + ' and '.join(row.name for row in problems) + '.'), None
@@ -100,7 +100,7 @@ def to_do(rows, worths, problems, inputs, today):
         return None, None
     day, why = min(dates)
     when = f'early January {day.year}' if (day.month, day.day) == (1, 9) else f'{day:%B %Y}'
-    return None, f'Next: {when}, read off your units again. {why}'
+    return None, f'Next: {when}, read off your units (andeler) again. {why}'
 
 
 def workplace_end(stop):
@@ -115,18 +115,20 @@ def tracks(series, inputs, stop):
     found = []
     for until in ages:
         plan = goal.plan(series, inputs | {'until_age': until}, stop)
-        wanted = inputs['wanted']
-        colour = (None if not wanted else 'green' if hundreds(plan.worst.income) >= wanted
+        wanted = hundreds(inputs['wanted'])  # compared as shown, to the nearest 100 kr
+        colour = (None if not inputs['wanted'] else 'green' if hundreds(plan.worst.income) >= wanted
                   else 'yellow' if hundreds(plan.middle.income) >= wanted else 'red')
         found.append(Track(until, plan, colour))
     return found
 
 
 def levers(series, inputs, stop):
-    """One change at a time, the most extra income in the middle case first."""
-    now = goal.plan(series, inputs, stop).middle.income
+    """One change at a time, the most extra income in a typical period first."""
+    plan = goal.plan(series, inputs, stop)
+    now = plan.middle.income
+    gap = goal.round_up(plan.needed_middle) - inputs['monthly'] if hundreds(now) < hundreds(inputs['wanted']) else 0
     found = [Lever(f'Save {_spaced(step)} kr more a month', goal.plan(
-        series, inputs | {'monthly': inputs['monthly'] + step}, stop).middle.income - now) for step in STEPS]
+        series, inputs | {'monthly': inputs['monthly'] + step}, stop).middle.income - now) for step in sorted({*STEPS, *([gap] if gap > 0 else [])})]
     later = stop + 1
     if later <= goal.stop_range(inputs['age'])[1] and later < inputs['until_age'] \
             and (later - inputs['age']) * 12 <= len(series):
@@ -218,7 +220,9 @@ def below_top(rows, history):
 CSS = '''
 .hm-plan{max-width:44rem;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:.6rem;padding:1rem;line-height:1.5}
 .hm-plan h2{font-size:1.15rem;font-weight:600;margin:0 0 .5rem;padding:0}
-.hm-plan p{margin:.4rem 0 0}
+.hm-plan p,.hm-inner p{margin:.5rem 0 0}
+.hm-inner{max-width:42rem;line-height:1.5}
+.hm-inner p:first-child{margin-top:0}
 .hm-line{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;margin-top:.5rem}
 .hm-line>:last-child{white-space:nowrap;font-weight:600}
 .hm-plan .hm-pill{margin:0}
@@ -233,6 +237,11 @@ CSS = '''
 
 def card(title, body):
     return f'<section class="hm-plan"><h2>{escape(title)}</h2>{body}</section>'
+
+
+def inner(body):
+    """The content of a section that opens on a click."""
+    return f'<div class="hm-inner">{body}</div>'
 
 
 def para(text, muted=False):
@@ -264,51 +273,112 @@ def income_range(track, wanted, top, nok):
             f'{mark}<span class="hm-dot" style="left:{at(middle)}"></span></div>')
 
 
-def track_card(found, inputs, stop, nok):
-    wanted = inputs['wanted']
-    body = para(f'Your goal: {nok(wanted)} a month before tax, from {stop}.' if wanted
-                else f'Monthly income before tax, from {stop}. No goal is filled in.', True)
-    top = 1.15 * max([wanted, 1] + [track.plan.best.income for track in found])
-    for i, track in enumerate(found):
-        amounts = [hundreds(outcome.income) for outcome in (track.plan.middle, track.plan.worst)]
-        said = [f'{name}: {nok(amount)}' + (f', which is {nok(wanted - amount)} short' if amount < wanted else '')
-                for name, amount in zip(('Middle of history', 'Worst'), amounts)]
-        part = (f'<div class="hm-line"><b>Money until {track.until}</b>'
-                + (pill(track.colour, STATUS[track.colour]) if track.colour else '<span></span>') + '</div>'
-                + income_range(track, wanted, top, nok) + para('. '.join(said) + '.'))
-        body += f'<div class="hm-part">{part}</div>' if i else part
-    last = found[-1]
-    rest = f'the state pension, {nok(last.plan.state)} a month' if last.plan.state else 'no state pension, as none is filled in'
-    if last.plan.state and inputs['state_age'] > last.until:
+def _part_of_income(plan, inputs, stop, nok):
+    """Where the typical income comes from, when the state pension has started by the stop."""
+    income = hundreds(plan.middle.income)
+    if not plan.state or inputs['state_age'] > stop or income <= plan.state:
+        return ''
+    return (f'Of this, {nok(plan.state)} is your state pension. The other {nok(income - plan.state)} comes from '
+            'your savings and your workplace pension.')
+
+
+def summary_card(track, inputs, stop, nok):
+    """The answer in everyday words, first on the page."""
+    wanted, plan = inputs['wanted'], track.plan
+    middle, worst = hundreds(plan.middle.income), hundreds(plan.worst.income)
+    years = stop - inputs['age']
+    body = (para(f'If you go on like now, saving {nok(inputs["monthly"])} a month while your employer pays '
+                 f'{nok(inputs["employer"])}, and stop working at {stop}, you could have about')
+            + f'<div class="hm-sum">{escape(nok(middle))} a month</div>'
+            + para(f"until you are {track.until}, before tax and in today's money."))
+    if not wanted:
+        said = 'You have not filled in what you want a month (wanted in goal.json), so there is no goal to compare with.'
+    elif track.colour == 'green':
+        said = f'You want {nok(wanted)}. You would have reached that even in the worst period since 1991.'
+    elif track.colour == 'yellow':
+        said = (f'You want {nok(wanted)}, so a typical period is enough. In the worst period since 1991 you would have '
+                f'had {nok(worst)}, which is {nok(hundreds(wanted) - worst)} too little.')
+    else:
+        more = goal.round_up(plan.needed_middle) - inputs['monthly']
+        said = (f'You want {nok(wanted)}, so about {nok(hundreds(wanted) - middle)} a month is missing. Saving about {nok(more)} '
+                f'more a month from now on would have closed the gap in a typical period. You have {years} years to '
+                'change this.')
+    body += para(said) + income_range(track, wanted, 1.15 * max(wanted, plan.best.income, 1), nok)
+    body += para('Dot: a typical period since 1991. Band: from the worst to the best.' + (' Line: your goal.' if wanted else ''), True)
+    source = _part_of_income(plan, inputs, stop, nok)
+    if source:
+        body += para(source)
+    if not plan.state:
+        body += para('No state pension is counted, because none is filled in (state_pension in goal.json).')
+    if plan.source and plan.source > stop:
+        body += para(f'This counts the state pension for working until {plan.source}, so it is a best case.', True)
+    head = pill(track.colour, STATUS[track.colour]) if track.colour else ''
+    return card('In short', head + body)
+
+
+def after_text(track, inputs, stop, nok):
+    """What is left once the own savings are used up."""
+    state = track.plan.state
+    rest = f'the state pension, {nok(state)} a month' if state else 'no state pension, as none is filled in'
+    if state and inputs['state_age'] > track.until:
         rest += f' from {inputs["state_age"]}'
-    if workplace_end(stop) > last.until:
+    if workplace_end(stop) > track.until and track.plan.middle.workplace > 0:
         rest += f', and your workplace pension until {workplace_end(stop)}'
-    body += para(f'Your own savings are counted as used up at {last.until}'
-                 + (f' or {found[0].until}' if len(found) > 1 else '') + f'. After that you would have {rest}.', True)
-    if last.plan.source and last.plan.source > stop:
-        body += para(f'This counts the state pension for working until {last.plan.source}, so it is a best case.', True)
-    return card('Are you on track?', body)
+    return f'Your own savings are counted as used up at {track.until}. After that you would have {rest}.'
+
+
+def shorter_body(track, inputs, stop, nok, main):
+    """The same money over fewer years."""
+    wanted = inputs['wanted']
+    middle, worst = hundreds(track.plan.middle.income), hundreds(track.plan.worst.income)
+    more = middle > hundreds(main.plan.middle.income)
+    text = ('The same money over fewer years gives more each month: ' if more else
+            'Fewer years would not give more here, because the first years take most of the money: ')
+    text += f'typically {nok(middle)}, and {nok(worst)} in the worst period since 1991.'
+    if wanted:
+        text += {'green': f' Both reach the {nok(wanted)} you want.',
+                 'yellow': f' The typical one reaches the {nok(wanted)} you want, the worst does not.',
+                 'red': f' Neither reaches the {nok(wanted)} you want.'}[track.colour]
+    return inner(para(text) + para(after_text(track, inputs, stop, nok)))
+
+
+def meaning_body(track, inputs, stop, starts, separate, nok):
+    """What the words and numbers on the page mean."""
+    years = stop - inputs['age']
+    return inner(
+        para(f'Typical and worst: your plan was tried on {starts} periods of {years} years since 1991, one starting '
+             'each month. Half gave more than the typical amount and half gave less. The worst is the lowest of them all.')
+        + para(f'How sure is it? Not very. The periods overlap, and only {separate} of them '
+               f'{"fits" if separate == 1 else "fit"} without overlapping. So the page shows no chance of reaching the goal, '
+               'and the future can be worse than the worst period here.')
+        + para("Today's money: what the amount would buy today, with price rises taken out. Your payments are counted as "
+               'rising with prices.')
+        + para('Before tax: tax on the pension comes off. It is not worked out here.')
+        + para(after_text(track, inputs, stop, nok))
+        + para('To try other numbers, use the My goal page.'))
 
 
 def levers_card(found, track, inputs, nok):
+    now, wanted = track.plan.middle.income, inputs['wanted']
     most = max([lever.extra for lever in found] + [1])
-    body = para(f'Extra income each month until {track.until}, middle of history, one change at a time.', True)
+    body = para(f'What you could have a month until {track.until} in a typical period, if you change one thing. '
+                f'Now: {nok(hundreds(now))}.')
     for lever in found:
-        amount = hundreds(lever.extra)
-        body += (line(lever.label, ('+' if amount > 0 else '') + escape(nok(amount)))
+        then = hundreds(now + lever.extra)
+        amount = then - hundreds(now)  # so it adds up as shown
+        reached = ' Reaches your goal.' if wanted and then >= hundreds(wanted) > hundreds(now) else ''
+        body += (line(lever.label, escape(nok(then)))
                  + f'<div class="hm-help" style="width:{max(1, 100 * lever.extra / most):.0f}%"></div>'
-                 + (para(lever.note, True) if lever.note else ''))
-    if inputs['wanted']:
-        body += para(f'Reaching {nok(inputs["wanted"])} until {track.until} took '
-                     f'{nok(goal.round_up(track.plan.needed_middle))} a month of own saving in the middle of history. '
-                     f'You save {nok(inputs["monthly"])} now.', True)
+                 + para(f'{"+" if amount > 0 else ""}{nok(amount)} a month.{reached}'
+                        + (f' {lever.note}' if lever.note else ''), True))
     return card('What would help most?', body)
 
 
-def change_card(total, found, nok, day_text):
+def change_body(total, found, nok, day_text):
     body = f'<div class="hm-sum">{escape(nok(total))}</div>'
     if not found:
-        return card('Since last month', body + para('There is nothing to compare with a month ago: the daily prices are missing, too old, or changed by more than the market.', True))
+        return inner(body + para('There is nothing to compare with a month ago: the daily prices are missing, too old, '
+                                 'or changed by more than the market.', True))
 
     def signed(amount):
         return ('+' if round(amount) > 0 else '') + escape(nok(amount))
@@ -319,10 +389,10 @@ def change_card(total, found, nok, day_text):
                     'Payments are assumed made on their day, not checked with your account.', True))
     if found.left_out:
         body += para('Not in the change: ' + ', '.join(found.left_out) + '.', True)
-    return card('Since last month', body)
+    return inner(body)
 
 
-def fall_card(where, rule, history):
+def fall_card(where, rule, history, total=0, nok=str):
     body = ''
     if where:
         name, below = where
@@ -332,6 +402,9 @@ def fall_card(where, rule, history):
     body += (f'<p>Your rule: <b>{escape(rule)}</b></p>' if rule else
              para('You have not written a rule yet. It is easier to follow one you made on a calm day '
                   '(fall_rule in goal.json).'))
+    if total:
+        body += para(f'What it can look like: a 20% fall would turn {nok(total)} into {nok(total * 0.8)}, and a 50% fall '
+                     f'into {nok(total * 0.5)}, if all your funds fell as much.')
     return card('If the market falls', body + (para(history, True) if history else ''))
 
 

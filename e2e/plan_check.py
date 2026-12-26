@@ -41,6 +41,15 @@ def card(page, title):
     return page.locator('.hm-plan').filter(has=page.get_by_role('heading', name=title, exact=True))
 
 
+def more(page, title):
+    """Open a section under Show more and return it."""
+    section = page.get_by_test_id('stExpander').filter(has=page.get_by_text(title, exact=True))
+    if section.locator('details[open]').count() == 0:
+        section.locator('summary').click()
+    expect(section.locator('.hm-inner')).to_be_visible()
+    return section
+
+
 def open_page(page, url):
     page.goto(url)
     page.get_by_text('My plan', exact=True).click(timeout=60_000)
@@ -74,44 +83,44 @@ def main():
                     page = context.new_page()
                     open_page(page, url)  # nothing filled in
                     expect(card(page, 'This month')).to_contain_text('Add your holdings')
-                    expect(card(page, 'Are you on track?')).to_contain_text('No goal is filled in')
+                    expect(card(page, 'In short')).to_contain_text('no goal to compare with')
                     expect(card(page, 'If the market falls')).to_contain_text('not written a rule')
 
                     fill()
                     open_page(page, url)
                     expect(page.locator('.hm-plan h2')).to_have_text([
-                        'This month', 'Are you on track?', 'What would help most?', 'Since last month',
-                        'If the market falls', 'In the world'])
+                        'In short', 'This month', 'What would help most?', 'If the market falls'])
                     expect(card(page, 'This month')).to_contain_text('Nothing you need to do.')
-                    expect(card(page, 'Are you on track?')).to_contain_text('Money until 87')
-                    expect(card(page, 'Are you on track?')).to_contain_text('Money until 77')
+                    expect(card(page, 'In short')).to_contain_text('until you are 87')
+                    expect(more(page, 'If the money only had to last until 77')).to_contain_text('over fewer years')
+                    expect(more(page, 'What do the numbers mean?')).to_contain_text('periods of 15 years since 1991')
                     expect(card(page, 'If the market falls')).to_contain_text(RULE)  # as text, not as markup
-                    expect(card(page, 'In the world')).to_contain_text('5 of 19 cases')
+                    expect(more(page, 'News in the world')).to_contain_text('5 of 19 cases')
                     helps = [number(text) for text in
                              card(page, 'What would help most?').locator('.hm-line span:last-child').all_inner_texts()]
-                    assert len(helps) == 4 and helps == sorted(helps, reverse=True) and helps[0] > 0, helps
+                    assert len(helps) in (4, 5) and helps == sorted(helps, reverse=True) and helps[0] > 0, helps
                     total, paid, market = [number(text) for text in
-                                           card(page, 'Since last month').locator('.hm-line span:last-child').all_inner_texts()]
+                                           more(page, 'Your money since last month').locator('.hm-line span:last-child').all_inner_texts()]
                     assert total == paid + market and paid in (1000, 2000) and market > 0, (total, paid, market)
 
                     for wanted, label in ((9500, 'On track'), (900000, 'Not yet')):
                         fill(wanted=wanted)
                         open_page(page, url)
-                        expect(card(page, 'Are you on track?').locator('.hm-pill').first).to_have_text(label)
+                        expect(card(page, 'In short').locator('.hm-pill')).to_have_text(label)
 
                     # A year-end payout that the units do not hold yet.
                     if date(TODAY.year, 1, 5) <= TODAY <= date(TODAY.year, 6, 15):
                         write_prices(path / 'funds', payout=True)
                         fill(read=date(TODAY.year - 1, 12, 20))
                         open_page(page, url)
-                        expect(card(page, 'This month')).to_contain_text('Read off your units again: Pension: Bond fund')
+                        expect(card(page, 'This month')).to_contain_text('Read off your units (andeler) again: Pension: Bond fund')
                     # Old news is not shown as today's.
                     radar = json.loads(radar_file.read_text(encoding='utf-8'))
                     radar_file.write_text(json.dumps(radar | {'date': (TODAY - timedelta(days=5)).isoformat()}), encoding='utf-8')
                     write_prices(path / 'funds')
                     open_page(page, url)
-                    expect(card(page, 'In the world')).to_contain_text('The newest radar is from')
-                    expect(card(page, 'In the world')).not_to_contain_text('5 of 19')
+                    expect(more(page, 'News in the world')).to_contain_text('The newest radar is from')
+                    expect(more(page, 'News in the world')).not_to_contain_text('5 of 19')
                     fill(read=TODAY - timedelta(days=200))
                     open_page(page, url)
                     expect(card(page, 'This month')).to_contain_text('over six months old')
@@ -125,6 +134,9 @@ def main():
                     page.get_by_text('My plan', exact=True).click(timeout=60_000)
                     page.get_by_test_id('stSidebarCollapseButton').click(timeout=60_000)
                     expect(page.get_by_text(STANDING, exact=True)).to_be_visible(timeout=60_000)
+                    for title in ('If the money only had to last until 77', 'What do the numbers mean?',
+                                  'Your money since last month', 'News in the world'):
+                        more(page, title)
                     page.wait_for_function(FITS)
             finally:
                 browser.close()

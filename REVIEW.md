@@ -1,5 +1,15 @@
 # Review log
 
+## 2026-12-26: review round 37 (Sonnet reviewer agent; My plan in plain words, PLAN item 17; 781 tests)
+
+Kai could not tell what the first version said. The page now opens with a short answer in everyday words; the rest is under Show more. Five findings, all fixed, with a test:
+
+1. A goal that was not a whole 100 could give "Not yet" and "0 kr more a month" although it was reached. Amounts are now compared as they are shown.
+2. For the same reason the suggested saving could still leave the page red.
+3. "Fewer years gives more each month" was untrue when the first years take all the savings.
+4. The summary did not say when no state pension was counted.
+5. A workplace pension was promised to someone without one.
+
 ## 2026-12-25: review round 36 (Sonnet reviewer agent; the My plan page, PLAN item 17; 776 tests)
 
 Eight findings, all fixed, with tests:

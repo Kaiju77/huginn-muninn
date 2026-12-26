@@ -385,6 +385,8 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Built 25 December 2026:* `my_plan.py`, `show_plan` in `app/streamlit_app.py` (first page in the private app), `fall_rule` in `goal.json`, `e2e/plan_check.py`. Decisions: (1) no `later_age` key: the main age is `until_age`, and the shortest payout of the workplace pension is shown below it when that is earlier; (2) the page uses the saved figures, not numbers typed on My goal; (3) every payment in the month is assumed made; a fund with old prices, a split or a bond fund's year-end payout is left out of the month; (4) falls from the top do not count splits and year-end payouts; (5) a radar over a day old shows no figures. Review round 36.
 
+   *Changed 26 December 2026 after Kai's look* ("Not sure if I quite know how to understand this"; yes to simpler and more informative): the page opens with "In short" (typical income, what is missing, the extra saving that closes the gap, where the income comes from), then This month, What would help most (with the total for each change and whether it reaches the goal) and If the market falls (in kroner). The shorter payout, what the numbers mean, last month and world news are under Show more. "Middle of history" is now "typical". Review round 37.
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).

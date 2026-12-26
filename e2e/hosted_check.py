@@ -39,7 +39,7 @@ def check_page(page, url, radar_file, radar_data):
     page.goto(url)
     # My plan is the first choice: no click needed.
     expect(page.get_by_role('heading', name='My plan')).to_be_visible(timeout=90_000)
-    expect(page.get_by_text('Are you on track?')).to_be_visible(timeout=60_000)
+    expect(page.get_by_text('In short', exact=True)).to_be_visible(timeout=60_000)
     page.get_by_text('My holdings', exact=True).click()
     expect(page.get_by_role('heading', name='My holdings')).to_be_visible(timeout=90_000)
     expect(page.get_by_text(EDIT, exact=True)).to_be_visible()

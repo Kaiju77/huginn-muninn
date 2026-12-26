@@ -45,7 +45,7 @@ class ToDoTest(unittest.TestCase):
         return my_plan.to_do(rows, worths or {}, dict.fromkeys(problems, 'x'), inputs(**changes), today)
 
     def test_nothing_to_do_and_what_comes_next(self):
-        self.assertEqual(self.do([fund()]), (None, 'Next: December 2026, read off your units again. '
+        self.assertEqual(self.do([fund()]), (None, 'Next: December 2026, read off your units (andeler) again. '
                                                    'The last reading is then six months old.'))
         now, later = self.do([fund(kind='other', units_on='2026-11-01')], date(2026, 11, 20))
         self.assertIsNone(now)
@@ -134,7 +134,7 @@ class ChangeTest(unittest.TestCase):
 
     def test_the_lines_shown_add_up(self):
         found = my_plan.Change(TODAY, 1000.4, 1300.9, 200.0, ())
-        text = my_plan.change_card(1301, found, nok, str)
+        text = my_plan.change_body(1301, found, nok, str)
         for amount in ('+301 kr', '+200 kr', '+101 kr'):
             self.assertIn(amount, text)
 
@@ -155,7 +155,7 @@ class TrackTest(unittest.TestCase):
         plan = goal.plan(varied, inputs(), 60)
         worst, middle = my_plan.hundreds(plan.worst.income), my_plan.hundreds(plan.middle.income)
         self.assertLess(worst, middle)
-        for wanted, colour in ((worst, 'green'), (worst + 1, 'yellow'), (middle, 'yellow'), (middle + 1, 'red'), (0, None)):
+        for wanted, colour in ((worst, 'green'), (worst + 100, 'yellow'), (middle, 'yellow'), (middle + 100, 'red'), (0, None)):
             self.assertEqual(my_plan.tracks(varied, inputs(wanted=wanted), 60)[0].colour, colour, wanted)
 
     def test_the_shorter_payout_is_shown_only_when_it_is_shorter(self):
@@ -164,7 +164,7 @@ class TrackTest(unittest.TestCase):
         self.assertEqual([t.until for t in my_plan.tracks(self.rates, inputs(until_age=75), 60)], [75])
 
     def test_levers_are_the_goal_page_figures_sorted(self):
-        given = inputs(new_job={'monthly': 5000, 'employer': 2000, 'months': 12})
+        given = inputs(wanted=0, new_job={'monthly': 5000, 'employer': 2000, 'months': 12})
         found = my_plan.levers(self.rates, given, 60)
         self.assertEqual([lever.extra for lever in found], sorted((lever.extra for lever in found), reverse=True))
         self.assertEqual(len(found), 4)
@@ -173,7 +173,15 @@ class TrackTest(unittest.TestCase):
         self.assertIn(extra, [lever.extra for lever in found])
         self.assertTrue(any(lever.label == 'A new job in 12 months: you save 5\u00a0000 kr, your employer pays 2\u00a0000 kr'
                             for lever in found), found)
-        self.assertEqual(len(my_plan.levers(self.rates, inputs(new_job={}), 60)), 3)
+        self.assertEqual(len(my_plan.levers(self.rates, inputs(wanted=0, new_job={}), 60)), 3)
+
+    def test_the_extra_adds_up_with_the_totals_shown(self):
+        track = my_plan.tracks(self.rates, inputs(), 60)[0]
+        now = my_plan.hundreds(track.plan.middle.income)
+        lever = my_plan.Lever('x', now + 349 - track.plan.middle.income)
+        text = my_plan.levers_card([lever], track, inputs(), nok)
+        self.assertIn(f'<span>{now + 300} kr</span>', text)
+        self.assertIn('+300 kr a month', text)
 
     def test_one_more_year_needs_the_history(self):
         labels = [lever.label for lever in my_plan.levers(self.rates[:120], inputs(new_job={}), 60)]
@@ -181,17 +189,71 @@ class TrackTest(unittest.TestCase):
 
     def test_cards_say_what_is_short_and_escape(self):
         given = inputs(wanted=50000)
-        text = my_plan.track_card(my_plan.tracks(self.rates, given, 60), given, 60, nok)
+        found = my_plan.tracks(self.rates, given, 60)
+        text = my_plan.summary_card(found[0], given, 60, nok)
         self.assertIn('Not yet', text)
-        self.assertIn('short', text)
-        self.assertIn('used up at 77 or 87', text)
+        self.assertIn('a month is missing', text)
+        self.assertIn('You have 10 years', text)
+        self.assertIn('Neither reaches', my_plan.shorter_body(found[1], given, 60, nok, found[0]))
         self.assertIn('&lt;b&gt;', my_plan.fall_card(('<b>', 0.3), '<i>', ''))
         self.assertNotIn('<i>', my_plan.fall_card(None, '<i>', ''))
+
+    def test_the_saving_said_to_close_the_gap_does(self):
+        varied = series([0.02] * 60 + [-0.005] * 60 + [0.01] * 120)
+        given = inputs(wanted=12000)
+        track = my_plan.tracks(varied, given, 60)[0]
+        self.assertEqual(track.colour, 'red')
+        more = goal.round_up(track.plan.needed_middle) - given['monthly']
+        self.assertIn(f'Saving about {more} kr', my_plan.summary_card(track, given, 60, nok))
+        after = my_plan.tracks(varied, given | {'monthly': given['monthly'] + more}, 60)[0]
+        self.assertEqual(after.colour, 'yellow')
+        found = my_plan.levers(varied, given, 60)
+        self.assertEqual(len(found), 4)
+        lever, = [lever for lever in found if lever.label == f'Save {my_plan._spaced(more)} kr more a month']
+        self.assertIn('Reaches your goal', my_plan.levers_card([lever], track, given, nok))
+
+    def test_the_summary_for_each_colour(self):
+        varied = series([0.02] * 60 + [-0.005] * 60 + [0.01] * 120)
+        for wanted, said in ((1000, 'even in the worst period'), (0, 'no goal to compare with')):
+            given = inputs(wanted=wanted)
+            self.assertIn(said, my_plan.summary_card(my_plan.tracks(varied, given, 60)[0], given, 60, nok))
+        plan = goal.plan(varied, inputs(), 60)
+        given = inputs(wanted=my_plan.hundreds(plan.middle.income))
+        self.assertIn('too little', my_plan.summary_card(my_plan.tracks(varied, given, 60)[0], given, 60, nok))
+
+    def test_where_the_income_comes_from(self):
+        given = inputs(age=55, stop_age=67)
+        text = my_plan.summary_card(my_plan.tracks(self.rates, given, 67)[0], given, 67, nok)
+        self.assertIn('Of this, 5000 kr is your state pension', text)
+        given = inputs()  # stops before the state pension starts
+        self.assertNotIn('Of this', my_plan.summary_card(my_plan.tracks(self.rates, given, 60)[0], given, 60, nok))
+
+    def test_review_round_37(self):
+        # A goal that is not a whole hundred: the advice still clears red, and is never "0 kr more".
+        varied = series([0.02] * 60 + [-0.005] * 60 + [0.01] * 120)
+        for wanted in range(9000, 13000, 37):
+            given = inputs(wanted=wanted)
+            track = my_plan.tracks(varied, given, 60)[0]
+            text = my_plan.summary_card(track, given, 60, nok)
+            if track.colour != 'red':
+                self.assertNotIn('is missing', text)
+                continue
+            more = goal.round_up(track.plan.needed_middle) - given['monthly']
+            self.assertGreater(more, 0, wanted)
+            after = my_plan.tracks(varied, given | {'monthly': given['monthly'] + more}, 60)[0]
+            self.assertNotEqual(after.colour, 'red', wanted)
+        given = inputs(state_pension={})
+        self.assertIn('No state pension is counted', my_plan.summary_card(my_plan.tracks(varied, given, 60)[0], given, 60, nok))
+        given = inputs(age=55, stop_age=62, until_age=71, workplace=0, employer=0)
+        self.assertNotIn('workplace pension until', my_plan.after_text(my_plan.tracks(varied, given, 62)[0], given, 62, nok))
+        given = inputs(stop_age=65, saved=50000, workplace=0, state_pension={67: 20000})
+        found = my_plan.tracks(varied, given, 65)
+        self.assertIn('would not give more', my_plan.shorter_body(found[1], given, 65, nok, found[0]))
 
     def test_what_is_left_afterwards(self):
         def text(stop, **changes):
             given = inputs(age=55, stop_age=stop, **changes)
-            return my_plan.track_card(my_plan.tracks(self.rates, given, stop), given, stop, nok)
+            return my_plan.after_text(my_plan.tracks(self.rates, given, stop)[-1], given, stop, nok)
         early = text(62, until_age=71, state_age=75)
         self.assertIn('used up at 71', early)
         self.assertIn('a month from 75, and your workplace pension until 77', early)
@@ -199,7 +261,7 @@ class TrackTest(unittest.TestCase):
         self.assertNotIn('and your workplace', text(62, until_age=87))
 
     def test_a_job_cut_to_the_last_month_is_not_shown(self):
-        found = my_plan.levers(self.rates, inputs(new_job={'monthly': 5000, 'months': 119}), 60)
+        found = my_plan.levers(self.rates, inputs(wanted=0, new_job={'monthly': 5000, 'months': 119}), 60)
         self.assertEqual(len(found), 3)
 
     def test_fall_sentences(self):
