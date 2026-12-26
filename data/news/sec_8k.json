@@ -1,20 +1,8 @@
 {
- "fetched_at": "2026-12-25T17:35:12+00:00",
+ "fetched_at": "2026-12-26T13:41:13+00:00",
  "source": "data.sec.gov submissions",
  "companies_checked": 59,
  "companies_failed": [],
  "mismatches": [],
- "filings": [
-  {
-   "ticker": "WYNN",
-   "company": "WYNN RESORTS LTD",
-   "cik": 1174922,
-   "filing_date": "2026-12-23",
-   "accepted": "2026-12-23T21:41:54.000Z",
-   "accession": "0001174922-26-000083",
-   "items": "5.02",
-   "url": "https://www.sec.gov/Archives/edgar/data/1174922/000117492226000083/wynn-20261223.htm",
-   "mentions_ceo": true
-  }
- ]
+ "filings": []
 }

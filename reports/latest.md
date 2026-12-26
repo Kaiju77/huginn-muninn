@@ -1,4 +1,4 @@
-# Daily market brief, 2026-12-25
+# Daily market brief, 2026-12-26
 
 _Historical base rates and headlines. Not a forecast or advice. You make the decisions._
 
@@ -21,19 +21,13 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 🟡 Energy (XLE): after 20 days rose in 7 of 18 (39%, 95% CI 20%-61%), usually 56% (n=339, 95% CI 51%-61%, range -41.3% to +36.2%); median -1.6%, range -12.7% to +9.3%. 5 days: 53%, 95% CI 32%-73% (n=19), usually 55% (n=1357, 95% CI 52%-57%, range -24.3% to +25.8%); median +0.4%, range -5.5% to +3.1%. No clear difference. Track record: no better than the baseline in the backtest (10 cases).
 
-🟡 Gold, GLD fund: after 20 days rose in 6 of 16 (38%, 95% CI 18%-61%), usually 53% (n=277, 95% CI 48%-59%, range -15.8% to +18.1%); median -0.5%, range -15.4% to +6.1%. 5 days: 41%, 95% CI 22%-64% (n=17), usually 53% (n=1111, 95% CI 50%-56%, range -11.9% to +13.8%); median -1.3%, range -5.6% to +3.5%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
+🟡 Gold, GLD fund: after 20 days rose in 6 of 16 (38%, 95% CI 18%-61%), usually 53% (n=278, 95% CI 47%-59%, range -15.8% to +18.1%); median -0.5%, range -15.4% to +6.1%. 5 days: 41%, 95% CI 22%-64% (n=17), usually 53% (n=1112, 95% CI 50%-56%, range -11.9% to +13.8%); median -1.3%, range -5.6% to +3.5%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
 
 🟡 USD/NOK: after 20 days rose in 11 of 22 (50%, 95% CI 31%-69%), usually 52% (n=580, 95% CI 47%-56%, range -7.6% to +17.8%); median +0.3%, range -4.3% to +4.7%. 5 days: 78%, 95% CI 58%-90% (n=23), usually 50% (n=2320, 95% CI 48%-52%, range -6.7% to +10.1%); median +0.6%, range -2.7% to +2.7%. No clear difference. Track record: no better than the baseline in the backtest (14 cases).
 
 🟡 Defence (ITA): after 20 days rose in 8 of 16 (50%, 95% CI 28%-72%), usually 63% (n=259, 95% CI 57%-69%, range -35.0% to +17.9%); median -0.2%, range -15.8% to +7.8%. 5 days: 53%, 95% CI 31%-74% (n=17), usually 58% (n=1038, 95% CI 55%-61%, range -26.0% to +17.8%); median +0.0%, range -4.9% to +1.9%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
 
-**CEO exits**
-
-- [WYNN RESORTS LTD, 8-K filed 2026-12-23](https://www.sec.gov/Archives/edgar/data/1174922/000117492226000083/wynn-20261223.htm) (WYNN: names the chief executive)
-
-🟡 Stocks vs SPY: after 20 days beat SPY in 10 of 21 (48%, 95% CI 28%-68%), usually 52% (n=5699, 95% CI 50%-53%, range -58.7% to +87.0%); median -0.4%, range -16.3% to +14.5%. 5 days: 38%, 95% CI 21%-59% (n=21), usually 51% (n=22867, 95% CI 50%-51%, range -56.7% to +62.1%); median -0.6%, range -13.2% to +11.7%. No clear difference. Track record: no better than the baseline in the backtest (13 cases).
-
-10 tech and security headlines; figures are not shown until the tech-shock report has been checked.
+3 tech and security headlines; figures are not shown until the tech-shock report has been checked.
 
 ## Moves
 
@@ -127,35 +121,22 @@ To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and
 
 No headline today about a CEO leaving a large listed company.
 
-**Filed with the SEC (8-K item 5.02: an officer or director leaves or joins; a person reads the filing):**
-
-- [WYNN RESORTS LTD, 8-K filed 2026-12-23](https://www.sec.gov/Archives/edgar/data/1174922/000117492226000083/wynn-20261223.htm) (WYNN): names the chief executive
-
-After comparable sudden CEO exits: higher than SPY after 20 days: 10 of 21 (48%, 95% CI 28-68%); first day median +0.6%, range -4.2% to +22.9%; back at the pre-news price within 60 days: 7 of 9 (78%, 95% CI 45-94%). Historical, not a forecast.
-
-Track record: 20 days: no better than the baseline in the backtest (13 cases).
+No 8-K item 5.02 filing from these companies in the last 3 days.
 
 ## Tech and security
 
 **Tech and security headlines (check the headline; a person decides):**
 
-- [Suspected AI hack compromises data of 860,000 travellers to South Korea](https://www.aljazeera.com/news/2026/12/25/suspected-ai-hack-compromises-data-of-860000-travellers-to-south-korea?traffic_source=rss) (aljazeera.com)
 - [The Year in AI Security 2026: The Machines Start Hacking on Their Own](https://decrypt.co/385399/year-ai-security-2026-machines-start-hacking) (decrypt.co)
 - [From world-first teen social media ban to AI-fuelled cyber-attacks, Australia faces 2027 in tech turmoil](https://www.theguardian.com/australia-news/2026/dec/26/from-world-first-teen-social-media-ban-to-ai-fuelled-cyber-attacks-australia-faces-2027-in-tech-turmoil) (theguardian.com)
 - [AI is accelerating cyberattacks. The playbook looks familiar](https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html) (cnbc.com)
-- [Singapore healthcare data breach impacts 1.1 million people](https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/) (bleepingcomputer.com)
-- [Demand for cash jumps in Canada after cyber-attack warning](https://www.bbc.co.uk/news/articles/cm5yyxqy7nrwo?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
-- [KFC Japan warns of data breach affecting up to 17.45 million customers](https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/) (bleepingcomputer.com)
-- [PaperCut NG, MF servers targeted in AI-assisted zero-day attacks](https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/) (bleepingcomputer.com)
-- [MongoDB warns of critical flaw enabling admin password resets](https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/) (bleepingcomputer.com)
-- [AI is accelerating cyberattacks — experts warn of even more damage in 2027](https://www.cnbc.com/2026/12/24/ai-cyberattacks-hackers-defense-2027-outlook.html) (cnbc.com)
 
 Base rates for tech and security shocks are not published yet.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-25 17:29 UTC, covering the previous 36 hours.
+Fetched 2026-12-26 13:36 UTC, covering the previous 36 hours.
 
-- [Western oil firms’ profits likely to top $200bn this year amid Iran war](https://www.theguardian.com/business/2026/dec/24/western-oil-firms-profits-iran-war-oil-gas-prices) (theguardian.com)
+- [Israeli attacks on Gaza kill at least four Palestinians, wound girl](https://www.aljazeera.com/news/2026/12/26/israeli-attacks-on-gaza-kill-at-least-four-palestinians-wound-girl?traffic_source=rss) (aljazeera.com)
 
 Headlines from the same day are context. They do not prove why a price moved.
