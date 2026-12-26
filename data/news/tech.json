@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-26T13:36:14+00:00",
+ "fetched_at": "2026-12-26T16:45:54+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -28,17 +28,17 @@
    "sourcecountry": ""
   },
   {
+   "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
+   "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261226T153234Z",
+   "sourcecountry": ""
+  },
+  {
    "title": "Singapore healthcare data breach impacts 1.1 million people",
    "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
    "domain": "bleepingcomputer.com",
    "seendate": "20261224T203545Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
-   "url": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261224T140043Z",
    "sourcecountry": ""
   },
   {

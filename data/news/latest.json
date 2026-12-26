@@ -1,11 +1,18 @@
 {
- "fetched_at": "2026-12-26T13:36:14+00:00",
+ "fetched_at": "2026-12-26T16:45:54+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
   "gdelt": "failed",
   "feeds": 15
  },
  "articles": [
+  {
+   "title": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
+   "url": "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz",
+   "domain": "theguardian.com",
+   "seendate": "20261226T162308Z",
+   "sourcecountry": ""
+  },
   {
    "title": "Israeli attacks on Gaza kill at least four Palestinians, wound girl",
    "url": "https://www.aljazeera.com/news/2026/12/26/israeli-attacks-on-gaza-kill-at-least-four-palestinians-wound-girl?traffic_source=rss",
