@@ -18,7 +18,7 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 
 1. Kai tries the goal slider on My plan and may choose a new goal (`wanted` in the private `goal.json`).
    Kai looks at My goal with the new job switch. Kai's figures are in the private `goal.json`; still missing: NAV's state pension from 67 if work stops at 62 or 65 (Norsk Pensjon could not start it at 62). Kai opened the live app on 23 December and it works; the eye: lines in TESTING-NOTES are open.
-2. After a daily run: `python scripts/check_outputs.py` should print "0 failed" (it did on 24 December); then tick 5b-1, 6b and 6c and check the 7a-7d and 5c lines. Two fixes waited on this: Bitcoin prices stopped at 2023-09-08, and JPM and MS failed the SEC check.
+2. The daily run of 27 December passed `python scripts/check_outputs.py`; items 4, 5b-1, 6b and 6c are ticked, and the Bitcoin and JPM/MS fixes work. Kai reads `reports/tech-shock.md` and says whether its base rates go in the public brief (`TECH_FIGURES_IN_BRIEF`). Open: eye: parts of 5c, 7a and 7c; 7d needs a day with a CEO headline.
 3. Later, with Kai: 5d analyst notes (paid API, only when ready); US history since 1871 (PLAN 13c, new source, ask first).
 
 ## Known loose ends
@@ -26,6 +26,7 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 - The tax rates in `tax.py` are for 2027: renew them every January (source in the file).
 - A slow source can hold the first load of the savings pages for up to about 3 minutes.
 - GitHub starts scheduled runs hours late; GDELT often refuses fetches (HTTP 429).
+- Tiingo had a row for Christmas Day on 26 December and removed it the next day; a holiday row can shift a count by one for a day.
 - `HUMAN_TASKS.md` lists ledger-era decisions; they matter only if the parked ledger returns.
 - 6c(iii) and the browser check for 5a are open.
 
