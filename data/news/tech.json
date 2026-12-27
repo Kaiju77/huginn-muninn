@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-26T16:45:54+00:00",
+ "fetched_at": "2026-12-27T13:49:50+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -7,24 +7,17 @@
  },
  "articles": [
   {
-   "title": "Demand for cash jumps in Canada after cyber-attack warning",
-   "url": "https://www.bbc.co.uk/news/articles/cm5yyxqy7nrwo?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261224T191627Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "From world-first teen social media ban to AI-fuelled cyber-attacks, Australia faces 2027 in tech turmoil",
-   "url": "https://www.theguardian.com/australia-news/2026/dec/26/from-world-first-teen-social-media-ban-to-ai-fuelled-cyber-attacks-australia-faces-2027-in-tech-turmoil",
+   "title": "Bunnings warns all online customers they may have been affected in cyber-attack",
+   "url": "https://www.theguardian.com/australia-news/2026/dec/27/electrolux-online-payments-restored-on-australian-websites-after-malicious-script-discovered-in-cyber-attack",
    "domain": "theguardian.com",
-   "seendate": "20261225T140054Z",
+   "seendate": "20261227T042639Z",
    "sourcecountry": ""
   },
   {
-   "title": "AI is accelerating cyberattacks. The playbook looks familiar",
-   "url": "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html",
-   "domain": "cnbc.com",
-   "seendate": "20261225T120001Z",
+   "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+   "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261226T164938Z",
    "sourcecountry": ""
   },
   {
@@ -32,13 +25,6 @@
    "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
    "domain": "bleepingcomputer.com",
    "seendate": "20261226T153234Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Singapore healthcare data breach impacts 1.1 million people",
-   "url": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261224T203545Z",
    "sourcecountry": ""
   },
   {

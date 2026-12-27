@@ -1,4 +1,4 @@
-# Daily market brief, 2026-12-26
+# Daily market brief, 2026-12-27
 
 _Historical base rates and headlines. Not a forecast or advice. You make the decisions._
 
@@ -8,8 +8,9 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 **Middle East conflict**
 
-- [Attacks strike Gaza](https://www.manilatimes.net/2026/12/24/world/americas-emea/attacks-hit-gaza-and-saudi-arabia-beirut-christmas-tree-replaced/2497382) (unconfirmed, needs your approval)
-- [Attacks strike Saudi Arabia](https://www.manilatimes.net/2026/12/24/world/americas-emea/attacks-hit-gaza-and-saudi-arabia-beirut-christmas-tree-replaced/2497382) (unconfirmed, needs your approval)
+- [Israeli airstrike kills Hezbollah commander near Beirut](https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire) (unconfirmed, needs your approval)
+- [Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC](https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss) (unconfirmed, needs your approval)
+- [Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz](https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz) (unconfirmed, needs your approval)
 
 🔴 Henry Hub gas: after 20 days rose in 5 of 19 (26%, 95% CI 12%-49%), usually 50% (n=376, 95% CI 45%-55%, range -82.4% to +408.6%); median -4.0%, range -40.1% to +49.6%. 5 days: 40%, 95% CI 22%-61% (n=20), usually 49% (n=1506, 95% CI 46%-51%, range -82.2% to +380.0%); median -1.5%, range -12.0% to +32.1%. Track record: no better than the baseline in the backtest (11 cases).
 
@@ -21,13 +22,13 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 🟡 Energy (XLE): after 20 days rose in 7 of 18 (39%, 95% CI 20%-61%), usually 56% (n=339, 95% CI 51%-61%, range -41.3% to +36.2%); median -1.6%, range -12.7% to +9.3%. 5 days: 53%, 95% CI 32%-73% (n=19), usually 55% (n=1357, 95% CI 52%-57%, range -24.3% to +25.8%); median +0.4%, range -5.5% to +3.1%. No clear difference. Track record: no better than the baseline in the backtest (10 cases).
 
-🟡 Gold, GLD fund: after 20 days rose in 6 of 16 (38%, 95% CI 18%-61%), usually 53% (n=278, 95% CI 47%-59%, range -15.8% to +18.1%); median -0.5%, range -15.4% to +6.1%. 5 days: 41%, 95% CI 22%-64% (n=17), usually 53% (n=1112, 95% CI 50%-56%, range -11.9% to +13.8%); median -1.3%, range -5.6% to +3.5%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
+🟡 Gold, GLD fund: after 20 days rose in 6 of 16 (38%, 95% CI 18%-61%), usually 53% (n=277, 95% CI 48%-59%, range -15.8% to +18.1%); median -0.5%, range -15.4% to +6.1%. 5 days: 41%, 95% CI 22%-64% (n=17), usually 53% (n=1111, 95% CI 50%-56%, range -11.9% to +13.8%); median -1.3%, range -5.6% to +3.5%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
 
 🟡 USD/NOK: after 20 days rose in 11 of 22 (50%, 95% CI 31%-69%), usually 52% (n=580, 95% CI 47%-56%, range -7.6% to +17.8%); median +0.3%, range -4.3% to +4.7%. 5 days: 78%, 95% CI 58%-90% (n=23), usually 50% (n=2320, 95% CI 48%-52%, range -6.7% to +10.1%); median +0.6%, range -2.7% to +2.7%. No clear difference. Track record: no better than the baseline in the backtest (14 cases).
 
 🟡 Defence (ITA): after 20 days rose in 8 of 16 (50%, 95% CI 28%-72%), usually 63% (n=259, 95% CI 57%-69%, range -35.0% to +17.9%); median -0.2%, range -15.8% to +7.8%. 5 days: 53%, 95% CI 31%-74% (n=17), usually 58% (n=1038, 95% CI 55%-61%, range -26.0% to +17.8%); median +0.0%, range -4.9% to +1.9%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
 
-4 tech and security headlines; figures are not shown until the tech-shock report has been checked.
+3 tech and security headlines; figures are not shown until the tech-shock report has been checked.
 
 ## Moves
 
@@ -108,12 +109,13 @@ Track record: 5 days: no better than the baseline in the backtest (12 cases); 20
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 2 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 7 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
-- `c-20261225-gaza`: [Attacks strike Gaza](https://www.manilatimes.net/2026/12/24/world/americas-emea/attacks-hit-gaza-and-saudi-arabia-beirut-christmas-tree-replaced/2497382) (attack,2 sites, may belong to episode 2026-gaza-1211)
-- `c-20261225-saudi`: [Attacks strike Saudi Arabia](https://www.manilatimes.net/2026/12/24/world/americas-emea/attacks-hit-gaza-and-saudi-arabia-beirut-christmas-tree-replaced/2497382) (attack,2 sites)
+- `c-20261227-lebanon`: [Israeli airstrike kills Hezbollah commander near Beirut](https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire) (airstrike,2 sites)
+- `c-20261227-israel`: [Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC](https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss) (3 sites, may belong to episode 2026-gaza-1211)
+- `c-20261227-yemen-red-sea`: [Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz](https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz) (3 sites)
 
 To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
 
@@ -127,18 +129,22 @@ No 8-K item 5.02 filing from these companies in the last 3 days.
 
 **Tech and security headlines (check the headline; a person decides):**
 
+- [Bunnings warns all online customers they may have been affected in cyber-attack](https://www.theguardian.com/australia-news/2026/dec/27/electrolux-online-payments-restored-on-australian-websites-after-malicious-script-discovered-in-cyber-attack) (theguardian.com)
+- [Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack](https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/) (bleepingcomputer.com)
 - [Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals](https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/) (bleepingcomputer.com)
-- [The Year in AI Security 2026: The Machines Start Hacking on Their Own](https://decrypt.co/385399/year-ai-security-2026-machines-start-hacking) (decrypt.co)
-- [From world-first teen social media ban to AI-fuelled cyber-attacks, Australia faces 2027 in tech turmoil](https://www.theguardian.com/australia-news/2026/dec/26/from-world-first-teen-social-media-ban-to-ai-fuelled-cyber-attacks-australia-faces-2027-in-tech-turmoil) (theguardian.com)
-- [AI is accelerating cyberattacks. The playbook looks familiar](https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html) (cnbc.com)
 
 Base rates for tech and security shocks are not published yet.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-26 16:45 UTC, covering the previous 36 hours.
+Fetched 2026-12-27 13:49 UTC, covering the previous 36 hours.
 
+- [Funeral taking place for Hezbollah commander killed in Israeli strike](https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
+- [Two women killed by intercepted Houthi missile debris in Riyadh, officials say](https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
+- [Israel launches wave of attacks on eastern Lebanon’s Bekaa Valley](https://www.aljazeera.com/video/newsfeed/2026/12/27/israel-launches-wave-of-attacks-on-eastern-lebanons-bekaa-valley?traffic_source=rss) (aljazeera.com)
+- [Yemen gov’t forces launch air raids on Houthi targets in several provinces](https://www.aljazeera.com/news/2026/12/27/yemen-govt-forces-launch-air-raids-on-houthi-targets-in-several-provinces?traffic_source=rss) (aljazeera.com)
+- [Hezbollah says top commander killed in Israeli strike near Beirut](https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire) (theguardian.com)
+- [Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC](https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
 - [Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz](https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz) (theguardian.com)
-- [Israeli attacks on Gaza kill at least four Palestinians, wound girl](https://www.aljazeera.com/news/2026/12/26/israeli-attacks-on-gaza-kill-at-least-four-palestinians-wound-girl?traffic_source=rss) (aljazeera.com)
 
 Headlines from the same day are context. They do not prove why a price moved.

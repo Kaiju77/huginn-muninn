@@ -1,18 +1,23 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "categories": [
   {
    "label": "Middle East conflict",
    "category_id": "mideast-conflict",
    "events": [
     {
-     "title": "Attacks strike Gaza",
-     "link": "https://www.manilatimes.net/2026/12/24/world/americas-emea/attacks-hit-gaza-and-saudi-arabia-beirut-christmas-tree-replaced/2497382",
+     "title": "Israeli airstrike kills Hezbollah commander near Beirut",
+     "link": "https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire",
      "note": "unconfirmed, needs your approval"
     },
     {
-     "title": "Attacks strike Saudi Arabia",
-     "link": "https://www.manilatimes.net/2026/12/24/world/americas-emea/attacks-hit-gaza-and-saudi-arabia-beirut-christmas-tree-replaced/2497382",
+     "title": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
+     "link": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss",
+     "note": "unconfirmed, needs your approval"
+    },
+    {
+     "title": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
+     "link": "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz",
      "note": "unconfirmed, needs your approval"
     }
    ],
@@ -312,7 +317,7 @@
      "label": "Gold, GLD fund",
      "colour": "yellow",
      "relative": false,
-     "line": "🟡 Gold, GLD fund: after 20 days rose in 6 of 16 (38%, 95% CI 18%-61%), usually 53% (n=278, 95% CI 47%-59%, range -15.8% to +18.1%); median -0.5%, range -15.4% to +6.1%. 5 days: 41%, 95% CI 22%-64% (n=17), usually 53% (n=1112, 95% CI 50%-56%, range -11.9% to +13.8%); median -1.3%, range -5.6% to +3.5%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).",
+     "line": "🟡 Gold, GLD fund: after 20 days rose in 6 of 16 (38%, 95% CI 18%-61%), usually 53% (n=277, 95% CI 48%-59%, range -15.8% to +18.1%); median -0.5%, range -15.4% to +6.1%. 5 days: 41%, 95% CI 22%-64% (n=17), usually 53% (n=1111, 95% CI 50%-56%, range -11.9% to +13.8%); median -1.3%, range -5.6% to +3.5%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).",
      "horizons": {
       "5": {
        "events": {
@@ -326,12 +331,12 @@
         "high": 0.03513288407662607
        },
        "baseline": {
-        "n": 1112,
+        "n": 1111,
         "rises": 593,
-        "share": 0.533273381294964,
-        "ci_low": 0.5038865620970907,
-        "ci_high": 0.5624311028498712,
-        "median": 0.0028239407276834383,
+        "share": 0.5337533753375338,
+        "ci_low": 0.5043535600074623,
+        "ci_high": 0.5629205796530207,
+        "median": 0.00285965684117917,
         "low": -0.11860696517412928,
         "high": 0.13805426869622783
        }
@@ -348,12 +353,12 @@
         "high": 0.060930447864830484
        },
        "baseline": {
-        "n": 278,
+        "n": 277,
         "rises": 148,
-        "share": 0.5323741007194245,
-        "ci_low": 0.4736801745002244,
-        "ci_high": 0.5901855182027483,
-        "median": 0.006292572061590396,
+        "share": 0.5342960288808665,
+        "ci_low": 0.4754854313919357,
+        "ci_high": 0.5921683974970915,
+        "median": 0.00644147682639451,
         "low": -0.15782211844618987,
         "high": 0.18124664799475587
        }

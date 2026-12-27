@@ -1,11 +1,39 @@
 {
- "fetched_at": "2026-12-26T16:45:54+00:00",
+ "fetched_at": "2026-12-27T13:49:50+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
   "gdelt": "failed",
   "feeds": 15
  },
  "articles": [
+  {
+   "title": "Funeral taking place for Hezbollah commander killed in Israeli strike",
+   "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261227T125359Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Two women killed by intercepted Houthi missile debris in Riyadh, officials say",
+   "url": "https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261227T120112Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
+   "url": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261226T190359Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Hezbollah says top commander killed in Israeli strike near Beirut",
+   "url": "https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire",
+   "domain": "theguardian.com",
+   "seendate": "20261227T054000Z",
+   "sourcecountry": ""
+  },
   {
    "title": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
    "url": "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz",
@@ -14,10 +42,17 @@
    "sourcecountry": ""
   },
   {
-   "title": "Israeli attacks on Gaza kill at least four Palestinians, wound girl",
-   "url": "https://www.aljazeera.com/news/2026/12/26/israeli-attacks-on-gaza-kill-at-least-four-palestinians-wound-girl?traffic_source=rss",
+   "title": "Israel launches wave of attacks on eastern Lebanon’s Bekaa Valley",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/israel-launches-wave-of-attacks-on-eastern-lebanons-bekaa-valley?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261226T131359Z",
+   "seendate": "20261227T111644Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Yemen gov’t forces launch air raids on Houthi targets in several provinces",
+   "url": "https://www.aljazeera.com/news/2026/12/27/yemen-govt-forces-launch-air-raids-on-houthi-targets-in-several-provinces?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261227T094108Z",
    "sourcecountry": ""
   }
  ]
