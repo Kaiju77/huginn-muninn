@@ -1,5 +1,14 @@
 # Review log
 
+## 2026-12-27: review round 40 (Sonnet reviewer agent; after-tax amounts on My plan, PLAN item 17; 794 tests)
+
+Four findings, all fixed, with a test:
+
+1. "Little or no tax" was said when only the later years were untaxed; the first ten years, with a workplace pension, were not.
+2. More saving could show less in hand, because another period became the typical one. Tax is now worked out for every period first.
+3. The tax credit for pensions was given as the reason also without a pension.
+4. The amount after tax stood next to the worst period, but belonged to the typical one.
+
 ## 2026-12-27: review round 39 (Sonnet reviewer agent; goal slider on My plan, PLAN item 17; 785 tests)
 
 Three findings, all fixed, with a test:

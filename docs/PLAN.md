@@ -395,6 +395,10 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Built 27 December 2026:* `goal_choices`, `ways` and `ways_card` in `my_plan.py`, `goal_slider` (a fragment) in `app/streamlit_app.py`; the three fixed goals are gone. Review round 39.
 
+   *After tax, design 27 December 2026* (Kai: "add after-tax amounts to My plan"): the goal stays before tax, as Kai chose it; next to it, and next to the income in "In short", each change in What would help most, the shorter payout and the slider, stands what is left after tax. New pure module `src/huginn_muninn/tax.py` with the Ministry of Finance's rates for 2027 (after the budget agreement, 8 December 2026; renew every January). Pension from the state and the workplace: general tax with the pension and personal deductions, step tax, 5.1% health contribution, and the pension credit only in years with a state pension. Own savings: only the gain is taxed, 1.72 x 22% on the share part and 22% on the rest; the gain is what is above the payments, which lose 2% a year to price rises; what is saved today counts as paid in. Year by year from the stop to the last age; the page says what is left "at least", in the year that leaves the least (a range looked as if tax gave money back). It is worked out for every period in history, and then the middle is taken. A full state pension is assumed for the credit. Left out and said on the page: wealth tax, debt and other deductions, rule changes; also the shielding deduction (a little too much tax). *Checks:* `tests/test_tax.py` against published worked examples; `e2e/plan_check.py`: less than before tax, and it follows the slider. eye: is it clear which amounts are before and after tax?
+
+   *Built 27 December 2026:* `tax.py`, `in_hand`, `hand_text` and `goal_in_hand` in `my_plan.py`; `goal.Plan` keeps every outcome. Review round 40.
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).

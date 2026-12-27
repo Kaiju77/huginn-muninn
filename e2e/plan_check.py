@@ -112,6 +112,9 @@ def main():
                     said = re.search(r'Saving about (.+?) kr more', card(page, 'In short').inner_text())
                     takes = ways(page, 12000)
                     assert len(takes) == 3 and (takes[0] == 1000 + number(said.group(1)) if said else takes[0] <= 1000), (takes, said)
+                    hand = re.search(r'After tax, at least about (.+?) kr', card(page, 'In short').inner_text())
+                    before_tax = number(card(page, 'In short').locator('.hm-sum').inner_text())
+                    assert before_tax * 0.55 < number(hand.group(1)) < before_tax, (hand, before_tax)
                     slider = page.get_by_role('slider')
                     slider.focus()
                     for _ in range(5):

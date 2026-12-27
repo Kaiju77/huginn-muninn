@@ -727,7 +727,9 @@ def goal_slider(series, inputs, stop, track):
     """Pull the goal up or down; only this part of the page is worked out again."""
     wanted = st.select_slider('Try another goal: pull it up or down (kr a month, your own choice)',
                               my_plan.goal_choices(inputs['wanted']), inputs['wanted'], savings_nok)
-    st.html(my_plan.ways_card(my_plan.ways(series, inputs, wanted, stop), inputs, wanted, track, savings_nok))
+    found = my_plan.ways(series, inputs, wanted, stop)
+    hand = my_plan.goal_in_hand(series, inputs, wanted, found[0].typical, stop)
+    st.html(my_plan.ways_card(found, inputs, wanted, track, savings_nok, hand))
 
 
 def show_plan():

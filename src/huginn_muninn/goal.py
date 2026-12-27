@@ -41,6 +41,7 @@ class Plan(NamedTuple):
     state: float
     source: int | None
     borrowed: bool = False  # a new job counted with the current job's state pension
+    outcomes: tuple = ()  # every start, the lowest income first
 
 
 def goal_path():
@@ -201,7 +202,7 @@ def plan(series, inputs, stop, job=None):
     needed.sort(reverse=True)
     mid = (len(outcomes) - 1) // 2
     return Plan(outcomes[0], outcomes[mid], outcomes[-1], needed[mid], needed[0], state, source,
-                bool(job) and source is not None and source not in job['state_pension'])
+                bool(job) and source is not None and source not in job['state_pension'], tuple(outcomes))
 
 
 def round_up(amount):

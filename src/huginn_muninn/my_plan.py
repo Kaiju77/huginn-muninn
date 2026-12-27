@@ -8,7 +8,7 @@ from datetime import date, timedelta
 from html import escape
 from typing import NamedTuple
 
-from src.huginn_muninn import goal
+from src.huginn_muninn import goal, tax
 from src.huginn_muninn.fund_prices import MAX_JUMP, OLD_DAYS, PAYOUT_DROP
 
 READ_AGAIN = 183  # days before units should be read off again
@@ -23,10 +23,16 @@ class Track(NamedTuple):
     colour: str | None  # None without a goal
 
 
+class Hand(NamedTuple):
+    least: float  # left a month after tax, in the year that leaves the least
+    tax: float  # a month, in the year with the most
+
+
 class Lever(NamedTuple):
     label: str
     extra: float  # income a month in the middle case, against today's plan
     note: str = ''
+    hand: Hand | None = None  # after tax, all in all
 
 
 class Way(NamedTuple):
@@ -131,6 +137,44 @@ def tracks(series, inputs, stop):
     return found
 
 
+def in_hand(plan, inputs, stop, until, income=None, job=None):
+    """What is left after tax in a typical period, for ``income`` a month or for what the plan gives.
+    None when the pensions alone give more than ``income`` every year. Worked out for every period before the
+    middle is taken, so more saving never seems to leave less because another period became the middle one."""
+    def pensions(outcome):
+        return goal.pensions(stop, until, inputs['state_age'], plan.state, outcome.workplace)
+
+    if income is not None and min(sum(pair) for pair in pensions(plan.middle)) > income:
+        return None
+    months = (stop - inputs['age']) * 12
+    change = job['months'] if job else 0
+    payments = [inputs['monthly']] * change + [(job or inputs)['monthly']] * (months - change)
+    shares = inputs['share'] / 100
+    least, most = [], []
+    for outcome in plan.outcomes:
+        gain = tax.gain_share(outcome.own, inputs['saved'], payments, until - stop)
+        left, taxes = [], []
+        for state, work in pensions(outcome):
+            pension = 12 * (state + work)
+            top_up = max(0, 12 * (outcome.income if income is None else income) - pension)
+            due = tax.yearly(pension, top_up * gain * shares, top_up * gain * (1 - shares), state > 0)
+            taxes.append(due / 12)
+            left.append((pension + top_up - due) / 12)
+        least.append(min(left))
+        most.append(max(taxes))
+    middle = (len(least) - 1) // 2
+    return Hand(sorted(least)[middle], sorted(most)[middle])
+
+
+def hand_text(hand, income, nok):
+    if hand.tax < 100:
+        return 'Almost no tax would come off this.'
+    if hundreds(hand.least) >= hundreds(income):
+        return ('After tax, at least as much is left in your hand: in the years when tax comes off, your pensions '
+                'also give more.')
+    return f'After tax, at least about {nok(hundreds(hand.least))} is left in your hand.'
+
+
 BORROWED = 'Counts your current state pension. A higher salary normally gives more.'
 
 
@@ -158,20 +202,25 @@ def levers(series, inputs, stop):
     plan = goal.plan(series, inputs, stop)
     now = plan.middle.income
     gap = goal.round_up(plan.needed_middle) - inputs['monthly'] if hundreds(now) < hundreds(inputs['wanted']) else 0
-    found = [Lever(f'Save {_spaced(step)} kr more a month', goal.plan(
-        series, inputs | {'monthly': inputs['monthly'] + step}, stop).middle.income - now) for step in sorted({*STEPS, *([gap] if gap > 0 else [])})]
+    until, found = inputs['until_age'], []
+    for step in sorted({*STEPS, *([gap] if gap > 0 else [])}):
+        given = inputs | {'monthly': inputs['monthly'] + step}
+        plan = goal.plan(series, given, stop)
+        found.append(Lever(f'Save {_spaced(step)} kr more a month', plan.middle.income - now,
+                           hand=in_hand(plan, given, stop, until)))
     later = _one_more_year(series, inputs, stop)
     if later:
         plan = goal.plan(series, inputs, later)
         note = (f'Counts the same state pension as for working until {plan.source}.'
                 if plan.source and plan.source != later else '')
-        found.append(Lever('Work one more year', plan.middle.income - now, note))
+        found.append(Lever('Work one more year', plan.middle.income - now, note, in_hand(plan, inputs, later, until)))
     job, start = _new_job(inputs, stop)
     if job:
         plan = goal.plan(series, inputs, stop, job)
         text = (f'A new job {start}: you save {_spaced(job["monthly"])} kr, '
                 f'your employer pays {_spaced(job["employer"])} kr')
-        found.append(Lever(text, plan.middle.income - now, BORROWED if plan.borrowed else ''))
+        found.append(Lever(text, plan.middle.income - now, BORROWED if plan.borrowed else '',
+                           in_hand(plan, inputs, stop, until, job=job)))
     return sorted(found, key=lambda lever: -lever.extra)
 
 
@@ -208,6 +257,12 @@ def ways(series, inputs, wanted, stop):
                              f'You save {_spaced(inputs["monthly"])} kr until then.' if job['months'] else '',
                              BORROWED if plan.borrowed else '', best_case)))))
     return found
+
+
+def goal_in_hand(series, inputs, wanted, saving, stop):
+    """The goal after tax, when ``saving`` a month is what reaches it."""
+    given = inputs | {'wanted': wanted, 'monthly': saving}
+    return in_hand(goal.plan(series, given, stop), given, stop, inputs['until_age'], wanted)
 
 
 def _month_before(day):
@@ -350,17 +405,18 @@ def summary_card(track, inputs, stop, nok):
     body = (para(f'If you go on like now, saving {nok(inputs["monthly"])} a month while your employer pays '
                  f'{nok(inputs["employer"])}, and stop working at {stop}, you could have about')
             + f'<div class="hm-sum">{escape(nok(middle))} a month</div>'
-            + para(f"until you are {track.until}, before tax and in today's money."))
+            + para(f"until you are {track.until}, before tax and in today's money. "
+                   + hand_text(in_hand(plan, inputs, stop, track.until), plan.middle.income, nok)))
     if not wanted:
         said = 'You have not filled in what you want a month (wanted in goal.json), so there is no goal to compare with.'
     elif track.colour == 'green':
-        said = f'The goal you chose is {nok(wanted)} a month. You would have reached that even in the worst period since 1991.'
+        said = f'The goal you chose is {nok(wanted)} a month before tax. You would have reached that even in the worst period since 1991.'
     elif track.colour == 'yellow':
-        said = (f'The goal you chose is {nok(wanted)} a month, so a typical period is enough. In the worst period since 1991 you would have '
+        said = (f'The goal you chose is {nok(wanted)} a month before tax, so a typical period is enough. In the worst period since 1991 you would have '
                 f'had {nok(worst)}, which is {nok(hundreds(wanted) - worst)} too little.')
     else:
         more = goal.round_up(plan.needed_middle) - inputs['monthly']
-        said = (f'The goal you chose is {nok(wanted)} a month, so about {nok(hundreds(wanted) - middle)} a month is missing. Saving about {nok(more)} '
+        said = (f'The goal you chose is {nok(wanted)} a month before tax, so about {nok(hundreds(wanted) - middle)} a month is missing. Saving about {nok(more)} '
                 f'more a month from now on would have closed the gap in a typical period. You have {years} years to '
                 'change this.')
     body += para(said) + income_range(track, wanted, 1.15 * max(wanted, plan.best.income, 1), nok)
@@ -394,7 +450,9 @@ def shorter_body(track, inputs, stop, nok, main):
     more = middle > hundreds(main.plan.middle.income)
     text = ('The same money over fewer years gives more each month: ' if more else
             'Fewer years would not give more here, because the first years take most of the money: ')
-    text += f'typically {nok(middle)}, and {nok(worst)} in the worst period since 1991.'
+    text += (f'typically {nok(middle)} before tax. '
+             + hand_text(in_hand(track.plan, inputs, stop, track.until), track.plan.middle.income, nok)
+             + f' In the worst period since 1991 it would have been {nok(worst)} before tax.')
     if wanted:
         text += {'green': f' Both reach the {nok(wanted)} you want.',
                  'yellow': f' The typical one reaches the {nok(wanted)} you want, the worst does not.',
@@ -413,7 +471,10 @@ def meaning_body(track, inputs, stop, starts, separate, nok):
                'and the future can be worse than the worst period here.')
         + para("Today's money: what the amount would buy today, with price rises taken out. Your payments are counted as "
                'rising with prices.')
-        + para('Before tax: tax on the pension comes off. It is not worked out here.')
+        + para(f'After tax is an estimate with the tax rates for {tax.RATES.year}, and assumes that the limits rise with '
+               'prices. At least means the year that leaves the least; other years can leave more. A low pension is taxed little. Pensions are taxed as pension. Of your own savings only the gain is taxed, 37.84% on shares and '
+               '22% on the rest. Prices are assumed to rise 2% a year. Not counted: tax on wealth, debt or other '
+               'deductions, and later changes in the rules. The calculator at skatteetaten.no is more exact.')
         + para(after_text(track, inputs, stop, nok))
         + para('To try other numbers, use the My goal page.'))
 
@@ -421,7 +482,7 @@ def meaning_body(track, inputs, stop, starts, separate, nok):
 def levers_card(found, track, inputs, nok):
     now, wanted = track.plan.middle.income, inputs['wanted']
     most = max([lever.extra for lever in found] + [1])
-    body = para(f'What you could have a month until {track.until} in a typical period, if you change one thing. '
+    body = para(f'What you could have a month until {track.until} in a typical period, before tax, if you change one thing. '
                 f'Now: {nok(hundreds(now))}.')
     for lever in found:
         then = hundreds(now + lever.extra)
@@ -430,15 +491,18 @@ def levers_card(found, track, inputs, nok):
         body += (line(lever.label, escape(nok(then)))
                  + f'<div class="hm-help" style="width:{max(1, 100 * lever.extra / most):.0f}%"></div>'
                  + para(f'{"+" if amount > 0 else ""}{nok(amount)} a month.{reached}'
+                        + (f' {hand_text(lever.hand, now + lever.extra, nok)}' if lever.hand else '')
                         + (f' {lever.note}' if lever.note else ''), True))
     return card('What would help most?', body)
 
 
-def ways_card(found, inputs, wanted, track, nok):
+def ways_card(found, inputs, wanted, track, nok, hand=None):
     """What the goal on the slider would take."""
     now = inputs['monthly']
     body = para(f'What you would have to save yourself each month to have this until {track.until}, before tax and in '
                 f"today's money. You save {nok(now)} now.")
+    body += para(hand_text(hand, wanted, nok) if hand else
+                 'Your pensions alone would give more than this.')
     for number, way in enumerate(found):
         job = number and way.label.startswith('A new job')
         body += line(way.label, escape(f'{nok(way.typical)} a month'))
