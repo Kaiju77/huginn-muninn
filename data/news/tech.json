@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-27T13:49:50+00:00",
+ "fetched_at": "2026-12-27T17:13:18+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -14,6 +14,27 @@
    "sourcecountry": ""
   },
   {
+   "title": "Vodafone says ‘limited information about some customers’ accessed in cyber-attack",
+   "url": "https://www.theguardian.com/business/2026/dec/27/vodafone-says-limited-information-about-some-customers-affected-by-cyber-attack",
+   "domain": "theguardian.com",
+   "seendate": "20261227T151824Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Vodafone data breach exposes banking details of some UK customers",
+   "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261227T164059Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Rogers warns of data breach impacting internet and TV customers",
+   "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261227T153746Z",
+   "sourcecountry": ""
+  },
+  {
    "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
    "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
    "domain": "bleepingcomputer.com",
@@ -25,13 +46,6 @@
    "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
    "domain": "bleepingcomputer.com",
    "seendate": "20261226T153234Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "The Year in AI Security 2026: The Machines Start Hacking on Their Own",
-   "url": "https://decrypt.co/385399/year-ai-security-2026-machines-start-hacking",
-   "domain": "decrypt.co",
-   "seendate": "20261225T160104Z",
    "sourcecountry": ""
   }
  ]
