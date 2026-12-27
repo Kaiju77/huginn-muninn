@@ -1,5 +1,13 @@
 # Review log
 
+## 2026-12-27: review round 39 (Sonnet reviewer agent; goal slider on My plan, PLAN item 17; 785 tests)
+
+Three findings, all fixed, with a test:
+
+1. A lower goal showed today's saving as what it takes, not the smaller amount that is enough.
+2. "Half the periods needed more" was shown when none did (as in round 38).
+3. The new job did not say that it counts a state pension for working longer than the planned stop.
+
 ## 2026-12-27: review round 38 (Sonnet reviewer agent; goal comparison on My plan, PLAN item 17; 784 tests)
 
 Two findings, both fixed, with a test:

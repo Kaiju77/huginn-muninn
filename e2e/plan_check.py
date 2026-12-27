@@ -41,6 +41,14 @@ def card(page, title):
     return page.locator('.hm-plan').filter(has=page.get_by_role('heading', name=title, exact=True))
 
 
+def ways(page, wanted):
+    """The own saving each way takes, once the card shows this goal."""
+    name = re.compile(rf'^What {wanted // 1000}\s000 kr a month would take')
+    expect(page.get_by_role('heading', name=name)).to_be_visible()
+    shown = page.locator('.hm-plan').filter(has=page.get_by_role('heading', name=name))
+    return [number(text) for text in shown.locator('.hm-line span:last-child').all_inner_texts()]
+
+
 def more(page, title):
     """Open a section under Show more and return it."""
     section = page.get_by_test_id('stExpander').filter(has=page.get_by_text(title, exact=True))
@@ -86,12 +94,12 @@ def main():
                     expect(card(page, 'In short')).to_contain_text('no goal to compare with')
                     expect(card(page, 'If the market falls')).to_contain_text('not written a rule')
 
-                    expect(page.get_by_role('heading', name='What would a higher goal take?')).to_have_count(0)
+                    expect(page.get_by_role('slider')).to_have_count(0)
 
                     fill()
                     open_page(page, url)
                     expect(page.locator('.hm-plan h2')).to_have_text([
-                        'In short', 'This month', 'What would help most?', 'What would a higher goal take?', 'If the market falls'])
+                        'In short', 'This month', 'What would help most?', re.compile(r'^What 12\s000 kr a month would take'), 'If the market falls'])
                     expect(card(page, 'This month')).to_contain_text('Nothing you need to do.')
                     expect(card(page, 'In short')).to_contain_text('until you are 87')
                     expect(more(page, 'If the money only had to last until 77')).to_contain_text('over fewer years')
@@ -101,12 +109,16 @@ def main():
                     helps = [number(text) for text in
                              card(page, 'What would help most?').locator('.hm-line span:last-child').all_inner_texts()]
                     assert len(helps) in (4, 5) and helps == sorted(helps, reverse=True) and helps[0] > 0, helps
-                    takes = card(page, 'What would a higher goal take?').locator('.hm-line span:last-child').all_inner_texts()
-                    assert len(takes) == 3, takes
-                    takes = [0 if text == 'Nothing more' else number(text) for text in takes]
-                    assert takes == sorted(takes) and takes[2] > takes[1] > 0, takes
                     said = re.search(r'Saving about (.+?) kr more', card(page, 'In short').inner_text())
-                    assert takes[0] == (number(said.group(1)) if said else 0), (takes, said)
+                    takes = ways(page, 12000)
+                    assert len(takes) == 3 and (takes[0] == 1000 + number(said.group(1)) if said else takes[0] <= 1000), (takes, said)
+                    slider = page.get_by_role('slider')
+                    slider.focus()
+                    for _ in range(5):
+                        slider.press('ArrowRight')
+                    higher = ways(page, 17000)
+                    assert higher[0] > takes[0] and all(a <= b for a, b in zip(takes, higher)), (takes, higher)
+                    expect(card(page, 'In short')).to_contain_text(re.compile(r'goal you chose is 12\s000'))
                     total, paid, market = [number(text) for text in
                                            more(page, 'Your money since last month').locator('.hm-line span:last-child').all_inner_texts()]
                     assert total == paid + market and paid in (1000, 2000) and market > 0, (total, paid, market)

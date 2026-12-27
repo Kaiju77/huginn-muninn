@@ -391,6 +391,10 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Built 27 December 2026:* `goals` and `goals_card` in `my_plan.py`. Decision: the goals compared follow the goal in `goal.json` (now, +5,000, +10,000), so they move when it is changed. Review round 38.
 
+   *Goal slider, design 27 December 2026* (Kai the same day: "if I can pull it to higher or lower and see what it will take"): a slider replaces the three fixed goals: from 10,000 kr below the goal now to 30,000 above, in steps of 1,000. The card under it follows the slider and shows the own saving a month that each way takes, in a typical and in the worst period: stopping as planned, one more year of work, and the new job from `goal.json`. At the goal now it agrees with "In short". The slider changes nothing else and is not kept. *Checks:* `tests/test_my_plan.py` (each saving reaches the goal, 200 kr less does not) and `e2e/plan_check.py` (five steps up never lowers a way and raises the first; "In short" stays). eye: is the slider easy to pull on the phone?
+
+   *Built 27 December 2026:* `goal_choices`, `ways` and `ways_card` in `my_plan.py`, `goal_slider` (a fragment) in `app/streamlit_app.py`; the three fixed goals are gone. Review round 39.
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).

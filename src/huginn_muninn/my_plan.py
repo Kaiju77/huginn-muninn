@@ -13,7 +13,7 @@ from src.huginn_muninn.fund_prices import MAX_JUMP, OLD_DAYS, PAYOUT_DROP
 
 READ_AGAIN = 183  # days before units should be read off again
 STEPS = (500, 1000)  # extra saving per month that is tried, in kr, besides what closes the gap
-HIGHER = (0, 5000, 10000)  # goals compared, in kr a month above the goal now
+GOAL_STEP, BELOW, ABOVE = 1000, 10, 30  # the goal slider: kr a step, steps below and above the goal now
 STATUS = {'green': 'On track', 'yellow': 'Nearly there', 'red': 'Not yet'}
 
 
@@ -29,9 +29,12 @@ class Lever(NamedTuple):
     note: str = ''
 
 
-class Goal(NamedTuple):
-    wanted: int
-    extra: int  # own saving a month on top of today's that reaches it in a typical period
+class Way(NamedTuple):
+    """One way to a goal: the own saving a month it takes, rounded up as shown."""
+    label: str
+    typical: int
+    worst: int
+    note: str = ''
 
 
 class Change(NamedTuple):
@@ -128,6 +131,28 @@ def tracks(series, inputs, stop):
     return found
 
 
+BORROWED = 'Counts your current state pension. A higher salary normally gives more.'
+
+
+def _one_more_year(series, inputs, stop):
+    """The age one year later, or None when the plan or the history cannot carry it."""
+    later = stop + 1
+    fits = (later <= goal.stop_range(inputs['age'])[1] and later < inputs['until_age']
+            and (later - inputs['age']) * 12 <= len(series))
+    return later if fits else None
+
+
+def _new_job(inputs, stop):
+    """The new job from goal.json with its gaps filled, and when it starts; (None, '') without one."""
+    if not inputs['new_job']:
+        return None, ''
+    job = {name: inputs[name] for name in ('monthly', 'employer')} | {'state_pension': {}, 'months': 6}
+    job |= inputs['new_job']
+    if job['months'] >= (stop - inputs['age']) * 12 - 1:  # a later start is cut to the month before
+        return None, ''
+    return job, 'now' if not job['months'] else f'in {job["months"]} month' + 's' * (job['months'] != 1)
+
+
 def levers(series, inputs, stop):
     """One change at a time, the most extra income in a typical period first."""
     plan = goal.plan(series, inputs, stop)
@@ -135,34 +160,53 @@ def levers(series, inputs, stop):
     gap = goal.round_up(plan.needed_middle) - inputs['monthly'] if hundreds(now) < hundreds(inputs['wanted']) else 0
     found = [Lever(f'Save {_spaced(step)} kr more a month', goal.plan(
         series, inputs | {'monthly': inputs['monthly'] + step}, stop).middle.income - now) for step in sorted({*STEPS, *([gap] if gap > 0 else [])})]
-    later = stop + 1
-    if later <= goal.stop_range(inputs['age'])[1] and later < inputs['until_age'] \
-            and (later - inputs['age']) * 12 <= len(series):
+    later = _one_more_year(series, inputs, stop)
+    if later:
         plan = goal.plan(series, inputs, later)
         note = (f'Counts the same state pension as for working until {plan.source}.'
                 if plan.source and plan.source != later else '')
         found.append(Lever('Work one more year', plan.middle.income - now, note))
-    if inputs['new_job']:
-        job = {name: inputs[name] for name in ('monthly', 'employer')} | {'state_pension': {}, 'months': 6}
-        job |= inputs['new_job']
-        if job['months'] < (stop - inputs['age']) * 12 - 1:  # a later start is cut to the month before
-            plan = goal.plan(series, inputs, stop, job)
-            start = 'now' if not job['months'] else f'in {job["months"]} month' + 's' * (job['months'] != 1)
-            text = (f'A new job {start}: you save {_spaced(job["monthly"])} kr, '
-                    f'your employer pays {_spaced(job["employer"])} kr')
-            found.append(Lever(text, plan.middle.income - now,
-                               'Counts your current state pension. A higher salary normally gives more.'
-                               if plan.borrowed else ''))
+    job, start = _new_job(inputs, stop)
+    if job:
+        plan = goal.plan(series, inputs, stop, job)
+        text = (f'A new job {start}: you save {_spaced(job["monthly"])} kr, '
+                f'your employer pays {_spaced(job["employer"])} kr')
+        found.append(Lever(text, plan.middle.income - now, BORROWED if plan.borrowed else ''))
     return sorted(found, key=lambda lever: -lever.extra)
 
 
-def goals(series, inputs, stop):
-    """What the goal now and higher ones would take; nothing without a goal."""
-    found = []
-    for wanted in [inputs['wanted'] + step for step in HIGHER if inputs['wanted']]:
-        plan = goal.plan(series, inputs | {'wanted': wanted}, stop)
-        short = hundreds(plan.middle.income) < hundreds(wanted)
-        found.append(Goal(wanted, goal.round_up(plan.needed_middle) - inputs['monthly'] if short else 0))
+def goal_choices(wanted):
+    """The amounts on the slider: whole steps from the goal now, never below one step or so."""
+    below = min(BELOW, max(0, (wanted - 1) // GOAL_STEP))
+    return [wanted + step * GOAL_STEP for step in range(-below, ABOVE + 1)]
+
+
+def ways(series, inputs, wanted, stop):
+    """What each way to the goal takes in own saving a month; never above today's when that is enough."""
+    given = inputs | {'wanted': wanted}
+
+    def saving(plan, now):
+        return [min(now, goal.round_up(needed)) if now is not None and hundreds(start.income) >= hundreds(wanted)
+                else goal.round_up(needed)
+                for start, needed in ((plan.middle, plan.needed_middle), (plan.worst, plan.needed_worst))]
+
+    plan = goal.plan(series, given, stop)
+    best_case = (f'Counts the state pension for working until {plan.source}. Stopping at {stop} normally gives less.'
+                 if plan.source and plan.source > stop else '')
+    found = [Way(f'Stop at {stop}, as planned', *saving(plan, inputs['monthly']), best_case)]
+    later = _one_more_year(series, inputs, stop)
+    if later:
+        plan = goal.plan(series, given, later)
+        note = (f'Counts the same state pension as for working until {plan.source}.'
+                if plan.source and plan.source != later else '')
+        found.append(Way(f'Work one more year, to {later}', *saving(plan, inputs['monthly']), note))
+    job, start = _new_job(inputs, stop)
+    if job:
+        plan = goal.plan(series, given, stop, job)
+        found.append(Way(f'A new job {start}, where your employer pays {_spaced(job["employer"])} kr',
+                         *saving(plan, None), ' '.join(filter(None, (
+                             f'You save {_spaced(inputs["monthly"])} kr until then.' if job['months'] else '',
+                             BORROWED if plan.borrowed else '', best_case)))))
     return found
 
 
@@ -390,28 +434,28 @@ def levers_card(found, track, inputs, nok):
     return card('What would help most?', body)
 
 
-def goals_card(found, inputs, track, stop, nok):
-    """The goal is a choice: what the one now and higher ones would take."""
-    if not found:
-        return ''
-    most = max([row.extra for row in found] + [1])
-    body = para(f'The goal is your own choice, not something the app worked out. This is how much more you would have to '
-                f'save a month from now on to have each amount until {track.until}, in a typical period.')
-    for row in found:
-        body += line(f'{nok(row.wanted)} a month' + (' (your goal now)' if row.wanted == inputs['wanted'] else ''),
-                     escape(f'+{nok(row.extra)}' if row.extra else 'Nothing more'))
-        body += f'<div class="hm-help" style="width:{max(1, 100 * row.extra / most):.0f}%"></div>'
-        body += para(f'You would save {nok(inputs["monthly"] + row.extra)} a month in all.' if row.extra else
-                     'What you save now is enough in a typical period.', True)
-    if any(row.extra for row in found):
-        body += para('About half the periods needed more than the amounts with a plus. A higher salary normally also gives a '
-                     'higher payment from your employer and a higher state pension. That is not counted here, and would '
-                     'lower the amounts.', True)
-    if track.plan.source and track.plan.source > stop:
-        body += para(f'This counts the state pension for working until {track.plan.source}. Stopping at {stop} normally '
-                     'gives less, so you may have to save more than this.', True)
-    return card('What would a higher goal take?', body + para(
-        'To try another amount, use the My goal page. To keep it, change wanted in goal.json.', True))
+def ways_card(found, inputs, wanted, track, nok):
+    """What the goal on the slider would take."""
+    now = inputs['monthly']
+    body = para(f'What you would have to save yourself each month to have this until {track.until}, before tax and in '
+                f"today's money. You save {nok(now)} now.")
+    for number, way in enumerate(found):
+        job = number and way.label.startswith('A new job')
+        body += line(way.label, escape(f'{nok(way.typical)} a month'))
+        if not job and way.typical == now:
+            text = 'What you save now is enough in a typical period.'
+        else:
+            text = f'That is {nok(abs(way.typical - now))} {"more" if way.typical > now else "less"} than now.' \
+                if way.typical != now else 'The same as now.'
+        text += (f' In the worst period since 1991: {nok(way.worst)}.' if way.worst != way.typical else
+                 ' It was enough in the worst period since 1991 too.')
+        body += para(text + (f' {way.note}' if way.note else ''), True)
+    if any(way.worst > way.typical for way in found):
+        body += para('Typical means enough in at least half the periods, and too little in the others.', True)
+    body += para('History, not a promise.', True)
+    chosen = ' (your goal now)' if wanted == inputs['wanted'] else ''
+    return card(f'What {nok(wanted)} a month would take{chosen}', body + para(
+        'The slider only changes this card. To keep a new goal, change wanted in goal.json.', True))
 
 
 def change_body(total, found, nok, day_text):

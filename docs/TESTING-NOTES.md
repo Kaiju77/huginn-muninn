@@ -41,6 +41,7 @@ For the tester (Codex or a person). Run `python -m unittest discover -s tests` f
 - [ ] My plan (item 17, built 25 December 2026). Check script: `e2e/plan_check.py` (run through brief), `tests/test_my_plan.py`. eye: does Kai know what to do after one minute on the phone?
   - 26 December 2026, Kai: hard to understand. Rewritten in plain words the same day; recheck: does Kai understand it now?
   - 27 December 2026, Kai: understood the message, but not where the goal came from or why it is not higher. "What would a higher goal take?" added the same day (`e2e/plan_check.py`); eye: can Kai choose a goal from it?
+  - 27 December 2026, Kai: wants to pull the goal up and down. The fixed goals became a slider the same day (`e2e/plan_check.py`); eye: is the slider easy to pull on the phone?
 - [ ] Fund values that update themselves (item 14, built 24 December 2026). Check script: `e2e/holdings_check.py` (run through brief), `tests/test_fund_prices.py`. eye: do the amounts on My holdings match Kron, a week later and after the first monthly payment?
   - 25 December 2026: the first two funds match Kron to the krone in the live app (Kai's screenshots). Still to check: the third fund, and after the first monthly payment.
 - [ ] My goal page (items 12, 13a and 13b, built 23-24 December 2026). Check script: `e2e/goal_check.py` (run through brief), `tests/test_goal.py`, `tests/test_goal_page.py`. eye: do you see within a minute what stopping earlier would take?

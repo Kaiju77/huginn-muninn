@@ -722,6 +722,14 @@ def plan_world(rows):
     return my_plan.inner(body + my_plan.para(f'Radar from {day_text(day)}.', True))
 
 
+@st.fragment
+def goal_slider(series, inputs, stop, track):
+    """Pull the goal up or down; only this part of the page is worked out again."""
+    wanted = st.select_slider('Try another goal: pull it up or down (kr a month, your own choice)',
+                              my_plan.goal_choices(inputs['wanted']), inputs['wanted'], savings_nok)
+    st.html(my_plan.ways_card(my_plan.ways(series, inputs, wanted, stop), inputs, wanted, track, savings_nok))
+
+
 def show_plan():
     st.html(f'{view.style()}<style>{my_plan.CSS}</style>')
     st.title('My plan')
@@ -762,8 +770,9 @@ def show_plan():
         months = (stop - inputs['age']) * 12
         short.html(my_plan.summary_card(found[0], inputs, stop, savings_nok))
         helps.html(my_plan.levers_card(my_plan.levers(loaded.series, inputs, stop), found[0], inputs, savings_nok))
-        higher.html(my_plan.goals_card(my_plan.goals(loaded.series, inputs, stop), inputs, found[0], stop, savings_nok)
-                    or '<span></span>')
+        if inputs['wanted']:
+            with higher:
+                goal_slider(loaded.series, inputs, stop, found[0])
         with meaning.expander('What do the numbers mean?'):
             st.html(my_plan.meaning_body(found[0], inputs, stop, len(loaded.series) - months + 1,
                                          len(loaded.series) // months, savings_nok))
