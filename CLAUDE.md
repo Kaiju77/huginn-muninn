@@ -6,7 +6,9 @@ Read `docs/VISION.md` (what it is and what Kai has decided), `docs/PLAN.md` (wha
 
 ```
 git pull                                     the daily workflow commits to main every day
-python -m unittest discover -s tests         all tests pass before and after every change
+python -m unittest discover -s tests         all tests pass before and after every change (about 55 s)
+    faster (17 s): the same with -p "test_[a-c]*.py", "test_[d-h]*.py", "test_[i-q]*.py", "test_[r-z]*.py",
+    as four commands for `brief.mjs --parallel`; add up the four test counts
 python scripts/event_study.py --category mideast-conflict --asset brent
 streamlit run app/streamlit_app.py           the results page (requirements-app.txt)
 python e2e/hosted_check.py                   browser check for the private hosted app (runs hosted/streamlit_app.py)

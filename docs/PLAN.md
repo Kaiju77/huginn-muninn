@@ -387,6 +387,10 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Changed 26 December 2026 after Kai's look* ("Not sure if I quite know how to understand this"; yes to simpler and more informative): the page opens with "In short" (typical income, what is missing, the extra saving that closes the gap, where the income comes from), then This month, What would help most (with the total for each change and whether it reaches the goal) and If the market falls (in kroner). The shorter payout, what the numbers mean, last month and world news are under Show more. "Middle of history" is now "typical". Review round 37.
 
+   *Goal comparison, design 27 December 2026* (Kai did not know where the goal came from; yes to the comparison the same day): "In short" says the goal is the one Kai chose. A new card after What would help most, "What would a higher goal take?", shows the goal now, 5,000 and 10,000 kr more a month, each with the extra own saving a month that reaches it in a typical period, and the saving in all. The row for the goal now is the same figure as in "In short". It says that the app did not work the goal out, that half the periods needed more, and that a higher salary normally also raises the employer's payment and the state pension, which is not counted. No card without a goal. *Checks:* `tests/test_my_plan.py` (the saving shown reaches each goal, a goal already reached needs nothing more) and `e2e/plan_check.py` (three rows, rising, first equal to "In short"). eye: can Kai choose a goal from it?
+
+   *Built 27 December 2026:* `goals` and `goals_card` in `my_plan.py`. Decision: the goals compared follow the goal in `goal.json` (now, +5,000, +10,000), so they move when it is changed. Review round 38.
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).

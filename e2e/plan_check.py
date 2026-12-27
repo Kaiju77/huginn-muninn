@@ -86,10 +86,12 @@ def main():
                     expect(card(page, 'In short')).to_contain_text('no goal to compare with')
                     expect(card(page, 'If the market falls')).to_contain_text('not written a rule')
 
+                    expect(page.get_by_role('heading', name='What would a higher goal take?')).to_have_count(0)
+
                     fill()
                     open_page(page, url)
                     expect(page.locator('.hm-plan h2')).to_have_text([
-                        'In short', 'This month', 'What would help most?', 'If the market falls'])
+                        'In short', 'This month', 'What would help most?', 'What would a higher goal take?', 'If the market falls'])
                     expect(card(page, 'This month')).to_contain_text('Nothing you need to do.')
                     expect(card(page, 'In short')).to_contain_text('until you are 87')
                     expect(more(page, 'If the money only had to last until 77')).to_contain_text('over fewer years')
@@ -99,6 +101,12 @@ def main():
                     helps = [number(text) for text in
                              card(page, 'What would help most?').locator('.hm-line span:last-child').all_inner_texts()]
                     assert len(helps) in (4, 5) and helps == sorted(helps, reverse=True) and helps[0] > 0, helps
+                    takes = card(page, 'What would a higher goal take?').locator('.hm-line span:last-child').all_inner_texts()
+                    assert len(takes) == 3, takes
+                    takes = [0 if text == 'Nothing more' else number(text) for text in takes]
+                    assert takes == sorted(takes) and takes[2] > takes[1] > 0, takes
+                    said = re.search(r'Saving about (.+?) kr more', card(page, 'In short').inner_text())
+                    assert takes[0] == (number(said.group(1)) if said else 0), (takes, said)
                     total, paid, market = [number(text) for text in
                                            more(page, 'Your money since last month').locator('.hm-line span:last-child').all_inner_texts()]
                     assert total == paid + market and paid in (1000, 2000) and market > 0, (total, paid, market)

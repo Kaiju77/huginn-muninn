@@ -122,6 +122,8 @@ def check_filled(page, url, directory):
     enter(page, 'Own saving per month (kr)', 7700)
     expect(field(page, 'New job: Own saving per month (kr)')).to_have_value('7700')
     enter(page, 'Own saving per month (kr)', before)
+    # Wait for the follow-on change, or it can replace what is typed next.
+    expect(field(page, 'New job: Own saving per month (kr)')).to_have_value(before)
     enter(page, 'New job: Own saving per month (kr)', 12000)
     enter(page, 'New job: If working until 62 (kr)', 7000)
     expect(page.get_by_text('This is a best case', exact=False)).to_be_visible()

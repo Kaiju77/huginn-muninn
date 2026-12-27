@@ -1,11 +1,11 @@
-# Handoff (updated 26 December 2026)
+# Handoff (updated 27 December 2026)
 
 For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`. The way of working is in `~/.claude/CLAUDE.md`. Older history: `docs/archive/HANDOFF_2026-12-23.md`.
 
 ## Where things stand
 
 - The public site and the daily runs work; the daily run commits data and the brief to `main`.
-- Built and reviewed: PLAN items 4, 5a, 5b-1, 5c, 6a, 6b, 6c(i), 7a, 7b, 8, 9, 10, 11, 12, 13a, 13b, 14, 15, 16 (test only) and 17. Last review: round 37. 781 tests, five browser checks.
+- Built and reviewed: PLAN items 4, 5a, 5b-1, 5c, 6a, 6b, 6c(i), 7a, 7b, 8, 9, 10, 11, 12, 13a, 13b, 14, 15, 16 (test only) and 17. Last review: round 38. 784 tests, five browser checks.
 - The public site (item 15) opens on a front page for employers (`front_page.py`, figures computed at build); the brief is at `brief.html`. Tiingo prices are never written to the log or a report; commits before 24 December still hold twelve cells with them (rewriting history needs Kai's yes).
 - The scorecard so far: 1 of 62 backtest cells beats the baseline (USD/NOK, 5 days). The event signals do not say where to put savings.
 - Early-warning test (item 16, `reports/early-warning.md`): warnings before conflicts and shocks do not say what to buy. No page for it; instead My plan (item 17) is the private app's first page. Its new job figures and fall rule in the private `goal.json` are suggestions Kai has not confirmed.
@@ -16,7 +16,8 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 
 ## Next
 
-1. Kai looks at My goal with the new job switch. Kai's figures are in the private `goal.json`; still missing: NAV's state pension from 67 if work stops at 62 or 65 (Norsk Pensjon could not start it at 62). Kai opened the live app on 23 December and it works; the eye: lines in TESTING-NOTES are open.
+1. Kai looks at "What would a higher goal take?" on My plan and may choose a new goal (`wanted` in the private `goal.json`).
+   Kai looks at My goal with the new job switch. Kai's figures are in the private `goal.json`; still missing: NAV's state pension from 67 if work stops at 62 or 65 (Norsk Pensjon could not start it at 62). Kai opened the live app on 23 December and it works; the eye: lines in TESTING-NOTES are open.
 2. After a daily run: `python scripts/check_outputs.py` should print "0 failed" (it did on 24 December); then tick 5b-1, 6b and 6c and check the 7a-7d and 5c lines. Two fixes waited on this: Bitcoin prices stopped at 2023-09-08, and JPM and MS failed the SEC check.
 3. Later, with Kai: 5d analyst notes (paid API, only when ready); US history since 1871 (PLAN 13c, new source, ask first).
 

@@ -1,5 +1,14 @@
 # Review log
 
+## 2026-12-27: review round 38 (Sonnet reviewer agent; goal comparison on My plan, PLAN item 17; 784 tests)
+
+Two findings, both fixed, with a test:
+
+1. "Half the periods needed more than this" was shown also when no goal needed more saving.
+2. When the state pension counted is for working longer than the planned stop, the card did not say that the saving can be too low.
+
+`e2e/goal_check.py` failed once when run in parallel: it typed in a field before the page had finished a change to it. It now waits.
+
 ## 2026-12-26: review round 37 (Sonnet reviewer agent; My plan in plain words, PLAN item 17; 781 tests)
 
 Kai could not tell what the first version said. The page now opens with a short answer in everyday words; the rest is under Show more. Five findings, all fixed, with a test:

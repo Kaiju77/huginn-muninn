@@ -13,6 +13,7 @@ from src.huginn_muninn.fund_prices import MAX_JUMP, OLD_DAYS, PAYOUT_DROP
 
 READ_AGAIN = 183  # days before units should be read off again
 STEPS = (500, 1000)  # extra saving per month that is tried, in kr, besides what closes the gap
+HIGHER = (0, 5000, 10000)  # goals compared, in kr a month above the goal now
 STATUS = {'green': 'On track', 'yellow': 'Nearly there', 'red': 'Not yet'}
 
 
@@ -26,6 +27,11 @@ class Lever(NamedTuple):
     label: str
     extra: float  # income a month in the middle case, against today's plan
     note: str = ''
+
+
+class Goal(NamedTuple):
+    wanted: int
+    extra: int  # own saving a month on top of today's that reaches it in a typical period
 
 
 class Change(NamedTuple):
@@ -148,6 +154,16 @@ def levers(series, inputs, stop):
                                'Counts your current state pension. A higher salary normally gives more.'
                                if plan.borrowed else ''))
     return sorted(found, key=lambda lever: -lever.extra)
+
+
+def goals(series, inputs, stop):
+    """What the goal now and higher ones would take; nothing without a goal."""
+    found = []
+    for wanted in [inputs['wanted'] + step for step in HIGHER if inputs['wanted']]:
+        plan = goal.plan(series, inputs | {'wanted': wanted}, stop)
+        short = hundreds(plan.middle.income) < hundreds(wanted)
+        found.append(Goal(wanted, goal.round_up(plan.needed_middle) - inputs['monthly'] if short else 0))
+    return found
 
 
 def _month_before(day):
@@ -294,13 +310,13 @@ def summary_card(track, inputs, stop, nok):
     if not wanted:
         said = 'You have not filled in what you want a month (wanted in goal.json), so there is no goal to compare with.'
     elif track.colour == 'green':
-        said = f'You want {nok(wanted)}. You would have reached that even in the worst period since 1991.'
+        said = f'The goal you chose is {nok(wanted)} a month. You would have reached that even in the worst period since 1991.'
     elif track.colour == 'yellow':
-        said = (f'You want {nok(wanted)}, so a typical period is enough. In the worst period since 1991 you would have '
+        said = (f'The goal you chose is {nok(wanted)} a month, so a typical period is enough. In the worst period since 1991 you would have '
                 f'had {nok(worst)}, which is {nok(hundreds(wanted) - worst)} too little.')
     else:
         more = goal.round_up(plan.needed_middle) - inputs['monthly']
-        said = (f'You want {nok(wanted)}, so about {nok(hundreds(wanted) - middle)} a month is missing. Saving about {nok(more)} '
+        said = (f'The goal you chose is {nok(wanted)} a month, so about {nok(hundreds(wanted) - middle)} a month is missing. Saving about {nok(more)} '
                 f'more a month from now on would have closed the gap in a typical period. You have {years} years to '
                 'change this.')
     body += para(said) + income_range(track, wanted, 1.15 * max(wanted, plan.best.income, 1), nok)
@@ -372,6 +388,30 @@ def levers_card(found, track, inputs, nok):
                  + para(f'{"+" if amount > 0 else ""}{nok(amount)} a month.{reached}'
                         + (f' {lever.note}' if lever.note else ''), True))
     return card('What would help most?', body)
+
+
+def goals_card(found, inputs, track, stop, nok):
+    """The goal is a choice: what the one now and higher ones would take."""
+    if not found:
+        return ''
+    most = max([row.extra for row in found] + [1])
+    body = para(f'The goal is your own choice, not something the app worked out. This is how much more you would have to '
+                f'save a month from now on to have each amount until {track.until}, in a typical period.')
+    for row in found:
+        body += line(f'{nok(row.wanted)} a month' + (' (your goal now)' if row.wanted == inputs['wanted'] else ''),
+                     escape(f'+{nok(row.extra)}' if row.extra else 'Nothing more'))
+        body += f'<div class="hm-help" style="width:{max(1, 100 * row.extra / most):.0f}%"></div>'
+        body += para(f'You would save {nok(inputs["monthly"] + row.extra)} a month in all.' if row.extra else
+                     'What you save now is enough in a typical period.', True)
+    if any(row.extra for row in found):
+        body += para('About half the periods needed more than the amounts with a plus. A higher salary normally also gives a '
+                     'higher payment from your employer and a higher state pension. That is not counted here, and would '
+                     'lower the amounts.', True)
+    if track.plan.source and track.plan.source > stop:
+        body += para(f'This counts the state pension for working until {track.plan.source}. Stopping at {stop} normally '
+                     'gives less, so you may have to save more than this.', True)
+    return card('What would a higher goal take?', body + para(
+        'To try another amount, use the My goal page. To keep it, change wanted in goal.json.', True))
 
 
 def change_body(total, found, nok, day_text):

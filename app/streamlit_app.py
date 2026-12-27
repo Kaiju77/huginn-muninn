@@ -740,7 +740,7 @@ def show_plan():
     now, following = my_plan.to_do(rows, worths, problems, inputs, date.today())
 
     # The history can be slow the first time, so what does not need it comes at once.
-    short, this_month, helps, falls, more = (st.container() for _ in range(5))
+    short, this_month, helps, higher, falls, more = (st.container() for _ in range(6))
     this_month.html(my_plan.card('This month', my_plan.para(now or 'Nothing you need to do.')
                                  + (my_plan.para(following, True) if following else '')))
     with more:
@@ -762,6 +762,8 @@ def show_plan():
         months = (stop - inputs['age']) * 12
         short.html(my_plan.summary_card(found[0], inputs, stop, savings_nok))
         helps.html(my_plan.levers_card(my_plan.levers(loaded.series, inputs, stop), found[0], inputs, savings_nok))
+        higher.html(my_plan.goals_card(my_plan.goals(loaded.series, inputs, stop), inputs, found[0], stop, savings_nok)
+                    or '<span></span>')
         with meaning.expander('What do the numbers mean?'):
             st.html(my_plan.meaning_body(found[0], inputs, stop, len(loaded.series) - months + 1,
                                          len(loaded.series) // months, savings_nok))

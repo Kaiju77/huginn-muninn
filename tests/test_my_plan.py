@@ -212,6 +212,48 @@ class TrackTest(unittest.TestCase):
         lever, = [lever for lever in found if lever.label == f'Save {my_plan._spaced(more)} kr more a month']
         self.assertIn('Reaches your goal', my_plan.levers_card([lever], track, given, nok))
 
+    def test_what_each_goal_takes(self):
+        varied = series([0.02] * 60 + [-0.005] * 60 + [0.01] * 120)
+        given = inputs(wanted=12000)
+        found = my_plan.goals(varied, given, 60)
+        self.assertEqual([row.wanted for row in found], [12000, 17000, 22000])
+        self.assertTrue(0 < found[0].extra < found[1].extra < found[2].extra)
+        for row in found:  # the saving shown reaches the goal, and 200 kr less does not
+            def middle(extra):
+                return goal.plan(varied, given | {'monthly': given['monthly'] + extra}, 60).middle.income
+            self.assertGreaterEqual(middle(row.extra), row.wanted - 0.01)
+            self.assertLess(middle(row.extra - 200), row.wanted)
+        track = my_plan.tracks(varied, given, 60)[0]
+        self.assertIn(f'Saving about {found[0].extra} kr', my_plan.summary_card(track, given, 60, nok))
+        text = my_plan.goals_card(found, given, track, 60, nok)
+        self.assertEqual(text.count('your goal now'), 1)
+        self.assertIn('your own choice', text)
+        self.assertIn(f'You would save {1000 + found[2].extra} kr a month in all', text)
+
+    def test_a_goal_already_reached_takes_nothing_more(self):
+        given = inputs(wanted=1000)
+        found = my_plan.goals(self.rates, given, 60)
+        self.assertEqual(found[0].extra, 0)
+        track = my_plan.tracks(self.rates, given, 60)[0]
+        self.assertIn('Nothing more', my_plan.goals_card(found, given, track, 60, nok))
+        self.assertEqual(my_plan.goals(self.rates, inputs(wanted=0), 60), [])
+        self.assertEqual(my_plan.goals_card([], inputs(wanted=0), track, 60, nok), '')
+
+    def test_review_round_38(self):
+        def text(stop=60, **changes):
+            given = inputs(stop_age=stop, **changes)
+            return my_plan.goals_card(my_plan.goals(self.rates, given, stop), given,
+                                      my_plan.tracks(self.rates, given, stop)[0], stop, nok)
+        # Nothing more is needed for any goal: no word about periods that needed more.
+        enough = text(monthly=50000, wanted=9000)
+        self.assertEqual(enough.count('Nothing more'), 3)
+        self.assertNotIn('needed more', enough)
+        self.assertNotIn('lower the amounts', enough)
+        self.assertIn('needed more', text(wanted=50000))
+        # A state pension for working longer than planned makes the saving a best case.
+        self.assertIn('you may have to save more than this', text(wanted=50000))
+        self.assertNotIn('you may have to save', text(67, age=55, wanted=50000))
+
     def test_the_summary_for_each_colour(self):
         varied = series([0.02] * 60 + [-0.005] * 60 + [0.01] * 120)
         for wanted, said in ((1000, 'even in the worst period'), (0, 'no goal to compare with')):
