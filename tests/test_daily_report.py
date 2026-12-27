@@ -202,7 +202,7 @@ class TechLinesTest(unittest.TestCase):
         self.write([])
         text = self.text()
         self.assertIn('No tech or security headline today', text)
-        self.assertIn('not published yet', text)
+        self.assertIn('not shown in this brief', text)
 
     def test_hits_newest_first_capped_at_ten_with_domain(self):
         self.write([self.art(f'Ransomware hit {i}', i % 7 + 1, f'https://x.example/{i}') for i in range(12)])
@@ -233,7 +233,7 @@ class TechLinesTest(unittest.TestCase):
                 mock.patch.object(daily_report, 'load_closes', side_effect=AssertionError('prices read')):
             text = self.text(stock_dir=self.dir)
         self.assertIn('Zero-day', text)
-        self.assertIn('Base rates for tech and security shocks are not published yet', text)
+        self.assertIn('Base rates for tech and security shocks are not shown in this brief', text)
         self.assertNotIn('95% CI', text)
 
     def test_switch_on_shows_figure_lines(self):
@@ -250,7 +250,7 @@ class TechLinesTest(unittest.TestCase):
         write_csv([(d, 100 + i * 0.1) for i, d in enumerate(days[:80])], self.dir / BY_ID['qqq'].csv_path.name, 'USD')
         with mock.patch.object(daily_report, 'TECH_FIGURES_IN_BRIEF', True):
             text = self.text(stock_dir=self.dir, events_path=events)
-        self.assertNotIn('not published yet', text)
+        self.assertNotIn('not shown in this brief', text)
         self.assertIn('historical, not a forecast', text)
         btc = [l for l in text.splitlines() if l.startswith('- Bitcoin')][0]
         self.assertIn('5 days: 100% (n=10', btc)
@@ -289,7 +289,7 @@ class TechLinesTest(unittest.TestCase):
         with mock.patch.object(daily_report, 'TECH_FIGURES_IN_BRIEF', False), \
                 mock.patch.object(daily_report, 'load_closes', side_effect=AssertionError('prices read')):
             hidden = '\n'.join(daily_report.radar_lines(*args, stock_dir=self.dir, tech_events_path=events))
-        self.assertIn('1 tech and security headlines; figures are not shown', hidden)
+        self.assertIn('1 tech and security headlines; base rates are not shown', hidden)
         self.assertNotIn('Zero-day', hidden)
         with mock.patch.object(daily_report, 'TECH_FIGURES_IN_BRIEF', True):
             visible = '\n'.join(daily_report.radar_lines(*args, stock_dir=self.dir, tech_events_path=events))

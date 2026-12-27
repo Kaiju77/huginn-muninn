@@ -18,7 +18,7 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 
 1. Kai tries the goal slider on My plan and may choose a new goal (`wanted` in the private `goal.json`).
    Kai looks at My goal with the new job switch. Kai's figures are in the private `goal.json`; still missing: NAV's state pension from 67 if work stops at 62 or 65 (Norsk Pensjon could not start it at 62). Kai opened the live app on 23 December and it works; the eye: lines in TESTING-NOTES are open.
-2. The daily run of 27 December passed `python scripts/check_outputs.py`; items 4, 5b-1, 6b and 6c are ticked, and the Bitcoin and JPM/MS fixes work. Kai reads `reports/tech-shock.md` and says whether its base rates go in the public brief (`TECH_FIGURES_IN_BRIEF`). Open: eye: parts of 5c, 7a and 7c; 7d needs a day with a CEO headline.
+2. The daily run of 27 December passed `python scripts/check_outputs.py`; items 4, 5b-1, 6b and 6c are ticked, and the Bitcoin and JPM/MS fixes work. The tech-shock base rates stay out of the public brief (VISION, 27 December). Open: eye: parts of 5c, 7a and 7c; 7d needs a day with a CEO headline.
 3. Later, with Kai: 5d analyst notes (paid API, only when ready); US history since 1871 (PLAN 13c, new source, ask first).
 
 ## Known loose ends

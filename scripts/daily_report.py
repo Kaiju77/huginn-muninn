@@ -261,7 +261,7 @@ def tech_lines(today, tech_news_path, stock_dir=None, events_path=None):
             out.append(f'- [{md(a.get("title", ""))}]({url(a.get("url", ""))}) ({md(a.get("domain", ""))})')
         out.append('')
     if not TECH_FIGURES_IN_BRIEF:
-        return out + ['Base rates for tech and security shocks are not published yet.', '']
+        return out + ['Base rates for tech and security shocks are not shown in this brief.', '']
     out += ['After comparable past tech and security shocks (historical, not a forecast):', '']
     out += tech_figure_lines(today, stock_dir, events_path)
     return out + ['']
