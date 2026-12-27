@@ -296,7 +296,7 @@ class TechLinesTest(unittest.TestCase):
         self.assertIn('Zero-day &lt;b&gt;', visible)
         self.assertIn('Technology (XLK)', visible)
         self.assertNotIn('Future ransomware', visible)
-        self.assertNotIn('figures are not shown', visible)
+        self.assertNotIn('base rates are not shown', visible)
 
     def test_radar_ceo_headlines_and_filings(self):
         ceo_news = self.dir / 'ceo.json'
