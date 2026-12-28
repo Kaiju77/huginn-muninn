@@ -1,5 +1,5 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "categories": [
   {
    "label": "Middle East conflict",
@@ -18,6 +18,16 @@
     {
      "title": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
      "link": "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz",
+     "note": "unconfirmed, needs your approval"
+    },
+    {
+     "title": "Israeli airstrikes kill Hezbollah commander in Lebanon",
+     "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
+     "note": "unconfirmed, needs your approval"
+    },
+    {
+     "title": "Funeral held for Hezbollah commander killed in Israeli strike",
+     "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
      "note": "unconfirmed, needs your approval"
     }
    ],

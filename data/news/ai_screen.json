@@ -1,24 +1,32 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 8,
+ "headlines": 9,
  "candidates": [
   {
-   "candidate_id": "c-20261227-lebanon",
-   "date_public": "2026-12-27",
-   "title": "Israeli strike kills Hezbollah commander near Beirut",
+   "candidate_id": "c-20261228-lebanon",
+   "date_public": "2026-12-28",
+   "title": "Israeli airstrikes kill Hezbollah commander in Lebanon",
    "region": "lebanon",
    "episode_hint": "",
-   "source_url": "https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire",
+   "source_url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
    "n_sites": 3,
    "status": "pending",
-   "urls": "https://www.aljazeera.com/video/newsfeed/2026/12/27/hezbollah-holds-funeral-for-commander-killed-in-israeli-strike?traffic_source=rss|https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss|https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire",
+   "urls": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss|https://www.cnbc.com/2026/12/27/israeli-military-kills-hezbollah-commander-group-says.html|https://www.theguardian.com/world/2026/dec/27/israel-escalates-military-action-in-lebanon-with-airstrikes-aimed-at-hezbollah",
    "event_type": "airstrike"
   }
  ],
- "notes": [],
- "rejected": 5,
+ "notes": [
+  {
+   "title": "US‑Iran diplomatic talks and conditions discussed",
+   "region": "iran",
+   "event_type": "talks",
+   "url": "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks",
+   "sites": 2
+  }
+ ],
+ "rejected": 2,
  "error": "",
  "provider": "groq"
 }

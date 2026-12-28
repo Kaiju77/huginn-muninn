@@ -1,4 +1,4 @@
-# Daily market brief, 2026-12-27
+# Daily market brief, 2026-12-28
 
 _Historical base rates and headlines. Not a forecast or advice. You make the decisions._
 
@@ -11,6 +11,8 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 - [Israeli airstrike kills Hezbollah commander near Beirut](https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire) (unconfirmed, needs your approval)
 - [Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC](https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss) (unconfirmed, needs your approval)
 - [Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz](https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz) (unconfirmed, needs your approval)
+- [Israeli airstrikes kill Hezbollah commander in Lebanon](https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss) (unconfirmed, needs your approval)
+- [Funeral held for Hezbollah commander killed in Israeli strike](https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss) (unconfirmed, needs your approval)
 
 🔴 Henry Hub gas: after 20 days rose in 5 of 19 (26%, 95% CI 12%-49%), usually 50% (n=376, 95% CI 45%-55%, range -82.4% to +408.6%); median -4.0%, range -40.1% to +49.6%. 5 days: 40%, 95% CI 22%-61% (n=20), usually 49% (n=1506, 95% CI 46%-51%, range -82.2% to +380.0%); median -1.5%, range -12.0% to +32.1%. Track record: no better than the baseline in the backtest (11 cases).
 
@@ -28,7 +30,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 🟡 Defence (ITA): after 20 days rose in 8 of 16 (50%, 95% CI 28%-72%), usually 63% (n=259, 95% CI 57%-69%, range -35.0% to +17.9%); median -0.2%, range -15.8% to +7.8%. 5 days: 53%, 95% CI 31%-74% (n=17), usually 58% (n=1038, 95% CI 55%-61%, range -26.0% to +17.8%); median +0.0%, range -4.9% to +1.9%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
 
-6 tech and security headlines; figures are not shown until the tech-shock report has been checked.
+7 tech and security headlines; base rates are not shown in this brief.
 
 ## Moves
 
@@ -37,7 +39,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 | Brent | 2026-12-22 | 93.05 USD/barrel | +1.1% | +11.7% | normal |
 | WTI | 2026-12-22 | 86.64 USD/barrel | +2.6% | +11.5% | normal |
 | Henry Hub gas | 2026-12-22 | 2.7 USD/MMBtu | -9.7% | -17.9% | **larger than 95% of days** |
-| USD/NOK | 2026-12-23 | 9.9504 NOK per USD | +0.3% | -1.7% | normal |
+| USD/NOK | 2026-12-28 | 9.9549 NOK per USD | +0.0% | -0.9% | normal |
 
 EIA publishes a few days late, so the latest close can be several days old.
 
@@ -47,7 +49,7 @@ EIA publishes a few days late, so the latest close can be several days old.
 
 Source: https://www.ibtimes.com.au/iran-strait-hormuz-prewar-status-shipping-concerns-1878465
 
-**USD/NOK**: 29 trading days since the news, +4.4% since then. After comparable past events:
+**USD/NOK**: 30 trading days since the news, +4.4% since then. After comparable past events:
 - 5 trading days: in 21 comparable events, USD/NOK rose in 16 (76%, 95% CI 55-89%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2320 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
 - 20 trading days: in 21 comparable events, USD/NOK rose in 10 (48%, 95% CI 28-68%). Median -0.1%, range -4.3% to +4.7%. Baseline: 580 non-overlapping 20-day windows, 299 rose (52%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
 - 60 trading days: in 21 comparable events, USD/NOK rose in 11 (52%, 95% CI 32-72%). Median +1.1%, range -6.4% to +20.4%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
@@ -79,7 +81,7 @@ Track record: 5 days: no better than the baseline in the backtest (12 cases); 20
 
 Source: https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in-gaza-on-eisenkots-first-day-as-pm
 
-**USD/NOK**: 8 trading days since the news, +0.4% since then. After comparable past events:
+**USD/NOK**: 9 trading days since the news, +0.4% since then. After comparable past events:
 - 5 trading days: in 22 comparable events, USD/NOK rose in 17 (77%, 95% CI 57-90%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2320 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
 - 20 trading days: in 22 comparable events, USD/NOK rose in 11 (50%, 95% CI 31-69%). Median +0.3%, range -4.3% to +4.7%. Baseline: 580 non-overlapping 20-day windows, 299 rose (52%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
 - 60 trading days: in 21 comparable events, USD/NOK rose in 11 (52%, 95% CI 32-72%). Median +1.1%, range -6.4% to +20.4%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
@@ -109,15 +111,21 @@ Track record: 5 days: no better than the baseline in the backtest (12 cases); 20
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 8 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 9 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
 - `c-20261227-lebanon`: [Israeli airstrike kills Hezbollah commander near Beirut](https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire) (airstrike,2 sites)
 - `c-20261227-israel`: [Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC](https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss) (3 sites, may belong to episode 2026-gaza-1211)
 - `c-20261227-yemen-red-sea`: [Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz](https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz) (3 sites)
+- `c-20261228-lebanon`: [Israeli airstrikes kill Hezbollah commander in Lebanon](https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss) (airstrike,3 sites)
+- `c-20261228-israel`: [Funeral held for Hezbollah commander killed in Israeli strike](https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss) (3 sites, may belong to episode 2026-gaza-1211)
 
 To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
+
+**Also noted** (not conflict escalations, so no base rates yet):
+
+- US‑Iran diplomatic talks and conditions discussed (talks, iran, [source](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks))
 
 ## CEO exits
 
@@ -129,26 +137,27 @@ No 8-K item 5.02 filing from these companies in the last 3 days.
 
 **Tech and security headlines (check the headline; a person decides):**
 
+- [The Year in Quantum Computing 2026: Forcing Crypto's Hand](https://decrypt.co/385036/the-year-in-quantum-computing-2026-forcing-cryptos-hand) (decrypt.co)
+- [French law firm whose clients include Telegram’s Durov confirms cyberattack](https://therecord.media/france-cyberattack-ransomware-anubis) (therecord.media)
+- [Christmas cyberattack on Krakow disrupts parking payments, municipal services](https://therecord.media/krakow-poland-cyberattack-outages) (therecord.media)
+- [Academic publishing giant Springer Nature hit by cyberattack](https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/) (bleepingcomputer.com)
 - [Vodafone data breach exposes banking details of some UK customers](https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/) (bleepingcomputer.com)
 - [Rogers warns of data breach impacting internet and TV customers](https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/) (bleepingcomputer.com)
 - [Vodafone says ‘limited information about some customers’ accessed in cyber-attack](https://www.theguardian.com/business/2026/dec/27/vodafone-says-limited-information-about-some-customers-affected-by-cyber-attack) (theguardian.com)
-- [Bunnings warns all online customers they may have been affected in cyber-attack](https://www.theguardian.com/australia-news/2026/dec/27/electrolux-online-payments-restored-on-australian-websites-after-malicious-script-discovered-in-cyber-attack) (theguardian.com)
-- [Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack](https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/) (bleepingcomputer.com)
-- [Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals](https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/) (bleepingcomputer.com)
 
-Base rates for tech and security shocks are not published yet.
+Base rates for tech and security shocks are not shown in this brief.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-27 17:13 UTC, covering the previous 36 hours.
+Fetched 2026-12-28 17:03 UTC, covering the previous 36 hours.
 
-- [Funeral taking place for Hezbollah commander killed in Israeli strike](https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
-- [Hezbollah holds funeral for commander killed in Israeli strike](https://www.aljazeera.com/video/newsfeed/2026/12/27/hezbollah-holds-funeral-for-commander-killed-in-israeli-strike?traffic_source=rss) (aljazeera.com)
-- [Sailors killed and oil spills mount as Iran war engulfs Hormuz](https://www.aljazeera.com/video/newsfeed/2026/12/27/sailors-killed-and-oil-spills-mount-as-iran-war-engulfs-hormuz?traffic_source=rss) (aljazeera.com)
-- [Two women killed by intercepted Houthi missile debris in Riyadh, officials say](https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
-- [Israel launches wave of attacks on eastern Lebanon’s Bekaa Valley](https://www.aljazeera.com/video/newsfeed/2026/12/27/israel-launches-wave-of-attacks-on-eastern-lebanons-bekaa-valley?traffic_source=rss) (aljazeera.com)
-- [Hezbollah says top commander killed in Israeli strike near Beirut](https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire) (theguardian.com)
-- [Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC](https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
-- [Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz](https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz) (theguardian.com)
+- [Brent futures edge lower as hopes of US - Iran talks offset tanker attacks](https://thefrontierpost.com/brent-futures-edge-lower-as-hopes-of-us-iran-talks-offset-tanker-attacks/) (thefrontierpost.com)
+- [China India Russia Crude Oil Share hits 80 &#37; in 2026](https://el-balad.com/17080479) (el-balad.com)
+- [Iran says no talks with US unless sanctions lifted , naval blockade ended](https://thefrontierpost.com/iran-says-no-talks-with-us-unless-sanctions-lifted-naval-blockade-ended/) (thefrontierpost.com)
+- [America Economic Offensive Is Crushing Iran , and Bessent Has a Brutal Message for Tehran](https://redstate.com/ben-smith/2026/12/28/americas-economic-offensive-is-crushing-iran-and-bessent-has-a-brutal-message-for-tehran-n2210971) (redstate.com)
+- [Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks) (theguardian.com)
+- [Israel launches wave of strikes on eastern Lebanon, after killing Hezbollah military commander](https://www.cnbc.com/2026/12/27/israeli-military-kills-hezbollah-commander-group-says.html) (cnbc.com)
+- [Israel escalates military action in Lebanon with airstrikes aimed at Hezbollah](https://www.theguardian.com/world/2026/dec/27/israel-escalates-military-action-in-lebanon-with-airstrikes-aimed-at-hezbollah) (theguardian.com)
+- [Funeral held for Hezbollah commander killed in Israeli strike](https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
 
 Headlines from the same day are context. They do not prove why a price moved.

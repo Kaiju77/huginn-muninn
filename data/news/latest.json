@@ -1,16 +1,219 @@
 {
- "fetched_at": "2026-12-27T17:13:18+00:00",
+ "fetched_at": "2026-12-28T17:03:13+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
-  "gdelt": "failed",
+  "gdelt": "ok",
   "feeds": 15
  },
  "articles": [
   {
-   "title": "Funeral taking place for Hezbollah commander killed in Israeli strike",
+   "title": "Experts see US attack on Cuba as a violation of international law",
+   "url": "https://www.niagarafallsreview.ca/news/world/europe/experts-see-us-attack-on-cuba-as-a-violation-of-international-law/article_1bcbd302-2ba8-50ac-95de-b00401f94358.html",
+   "domain": "niagarafallsreview.ca",
+   "seendate": "20261228T163000Z",
+   "sourcecountry": "Canada"
+  },
+  {
+   "title": "US airstrikes on Cuba draw condemnation and legal questions",
+   "url": "https://www.ktre.com/2026/12/28/experts-see-us-attack-cuba-violation-international-law/",
+   "domain": "ktre.com",
+   "seendate": "20261228T163000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Why has Trump attacked Cuba and what happens next ? ",
+   "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-strikes-us-cuba-port-havana-b3109037.html",
+   "domain": "independent.co.uk",
+   "seendate": "20261228T163000Z",
+   "sourcecountry": "United Kingdom"
+  },
+  {
+   "title": "What you need to know about US military strikes on Cuba",
+   "url": "https://www.hampshirechronicle.co.uk/news/national/26849963.need-know-us-military-strikes-cuba/",
+   "domain": "hampshirechronicle.co.uk",
+   "seendate": "20261228T163000Z",
+   "sourcecountry": "United Kingdom"
+  },
+  {
+   "title": "U . S . Strike on Cuba : What We Know",
+   "url": "https://foreignpolicy.com/2026/12/28/us-strike-cuba-trump-drones-missiles-what-we-know/",
+   "domain": "foreignpolicy.com",
+   "seendate": "20261228T161500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "UK  concerned  after Donald Trump launches strike against Cuba",
+   "url": "https://www.eastlondonadvertiser.co.uk/news/national/26849718.uk-concerned-donald-trump-launches-strike-cuba/",
+   "domain": "eastlondonadvertiser.co.uk",
+   "seendate": "20261228T161500Z",
+   "sourcecountry": "United Kingdom"
+  },
+  {
+   "title": "Trump seeks to justify strike on Cuba , claiming drones could reach US in  minute in  direct threat  to homeland | U . S . ",
+   "url": "https://www.gjsentinel.com/news/us/trump-seeks-to-justify-strike-on-cuba-claiming-drones-could-reach-us-in-minutes-in/article_9ae734a4-9a21-5f5e-9254-c130437a41d3.html",
+   "domain": "gjsentinel.com",
+   "seendate": "20261228T161500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Why has the U . S . launched strikes against Cuba ? – NBC 5 Dallas - Fort Worth",
+   "url": "https://www.nbcdfw.com/news/national-international/why-has-the-us-launched-strikes-against-cuba/4122322/",
+   "domain": "nbcdfw.com",
+   "seendate": "20261228T161500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Brent futures edge lower as hopes of US - Iran talks offset tanker attacks",
+   "url": "https://thefrontierpost.com/brent-futures-edge-lower-as-hopes-of-us-iran-talks-offset-tanker-attacks/",
+   "domain": "thefrontierpost.com",
+   "seendate": "20261228T161500Z",
+   "sourcecountry": "Pakistan"
+  },
+  {
+   "title": "China India Russia Crude Oil Share hits 80 % in 2026",
+   "url": "https://el-balad.com/17080479",
+   "domain": "el-balad.com",
+   "seendate": "20261228T161500Z",
+   "sourcecountry": "Egypt"
+  },
+  {
+   "title": "US stocks fall following strikes on Cuba , pullback in big tech stocks",
+   "url": "https://www.orovillemr.com/2026/12/28/financial-markets-cuba-strikes/",
+   "domain": "orovillemr.com",
+   "seendate": "20261228T161500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "US strikes Cuba in a major escalation leading to a diplomatic rupture",
+   "url": "https://www.mcall.com/2026/12/28/us-strikes-cuba-in-a-major-escalation-leading-to-a-diplomatic-rupture/",
+   "domain": "mcall.com",
+   "seendate": "20261228T161500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Iran says no talks with US unless sanctions lifted , naval blockade ended",
+   "url": "https://thefrontierpost.com/iran-says-no-talks-with-us-unless-sanctions-lifted-naval-blockade-ended/",
+   "domain": "thefrontierpost.com",
+   "seendate": "20261228T161500Z",
+   "sourcecountry": "Pakistan"
+  },
+  {
+   "title": "US strikes Cuba in a major escalation leading to a diplomatic rupture - Las Vegas Sun News",
+   "url": "https://lasvegassun.com/news/2026/dec/28/us-strikes-cuba-in-a-major-escalation-leading-to-a/",
+   "domain": "lasvegassun.com",
+   "seendate": "20261228T161500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "US stocks fall following U . S . strikes on Cuba , pullback in big tech stocks",
+   "url": "https://www.news-gazette.com/news/nation-world/us-stocks-fall-following-u-s-strikes-on-cuba-pullback-in-big-tech-stocks/article_09c4db77-5bf1-59d8-a6f4-9a3bbccedf7e.html",
+   "domain": "news-gazette.com",
+   "seendate": "20261228T161500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "America Economic Offensive Is Crushing Iran , and Bessent Has a Brutal Message for Tehran",
+   "url": "https://redstate.com/ben-smith/2026/12/28/americas-economic-offensive-is-crushing-iran-and-bessent-has-a-brutal-message-for-tehran-n2210971",
+   "domain": "redstate.com",
+   "seendate": "20261228T161500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "How Trump Engaged in Foreign Corruption in 2026",
+   "url": "https://foreignpolicy.com/2026/12/28/trump-corruption-foreign-policy-qatar-saudi-arabia-nvidia/?tpcc=recirc_trending062921",
+   "domain": "foreignpolicy.com",
+   "seendate": "20261228T161500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Donald Trump hails attack on Cuba and issues dire warning to regime",
+   "url": "https://www.manchestereveningnews.co.uk/news/world-news/donald-trump-hails-attack-cuba-35111716",
+   "domain": "manchestereveningnews.co.uk",
+   "seendate": "20261228T161500Z",
+   "sourcecountry": "United Kingdom"
+  },
+  {
+   "title": "US strikes Cuba military shipyard as Trump cites alleged drone program",
+   "url": "https://www.wctv.tv/2026/12/28/heres-what-know-about-us-military-strikes-cuba/",
+   "domain": "wctv.tv",
+   "seendate": "20261228T161500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "US launches airstrikes on Cuba , a major escalation after threatening the island for months",
+   "url": "https://www.springfieldnewssun.com/local/us-launches-airstrikes-on-cuba-a-major-escalation-after-threatening-the-island-for-months/article_20105387-f082-5b60-afab-dd2db9a4dc87.html",
+   "domain": "springfieldnewssun.com",
+   "seendate": "20261228T160000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "US launches strikes on Cuba , major escalation after months of threats",
+   "url": "https://www.twincities.com/2026/12/28/us-airstrikes-cuba/",
+   "domain": "twincities.com",
+   "seendate": "20261228T160000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Why has the U . S . launched strikes against Cuba ? – NBC 7 San Diego",
+   "url": "https://www.nbcsandiego.com/news/national-international/why-has-the-us-launched-strikes-against-cuba/4118649/",
+   "domain": "nbcsandiego.com",
+   "seendate": "20261228T160000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "U . S . launched strike on Cuba . And , Megaspeed charged for alleged illegal chip transfers – Ghanamma . com",
+   "url": "https://www.ghanamma.com/2026/12/28/u-s-launched-strike-on-cuba-and-megaspeed-charged-for-alleged-illegal-chip-transfers-7/",
+   "domain": "ghanamma.com",
+   "seendate": "20261228T160000Z",
+   "sourcecountry": "Ghana"
+  },
+  {
+   "title": "Stocks slide on Wall Street following US military strikes on Cuba",
+   "url": "https://www.koaa.com/us-news/us-stocks-fall-following-u-s-strikes-on-cuba-pullback-in-big-tech-stocks",
+   "domain": "koaa.com",
+   "seendate": "20261228T160000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "LPG under - recovery at ₹339 per cylinder ; OMC accumulated losses top ₹74 , 000 crore",
+   "url": "https://www.thehindu.com/business/Economy/lpg-under-recovery-at-339-per-cylinder-omcs-accumulated-losses-top-74000-crore/article71865270.ece",
+   "domain": "thehindu.com",
+   "seendate": "20261228T160000Z",
+   "sourcecountry": "India"
+  },
+  {
+   "title": "U . S . launched strike on Cuba . And , Megaspeed charged for alleged illegal chip transfers",
+   "url": "https://www.delawarepublic.org/npr-headlines/2026-12-28/u-s-launched-strike-on-cuba-and-megaspeed-charged-for-alleged-illegal-chip-transfers",
+   "domain": "delawarepublic.org",
+   "seendate": "20261228T160000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Who are the greatest drummers of all time ? Here are some of our picks",
+   "url": "https://www.recorderonline.com/features/entertainment_news/who-are-the-greatest-drummers-of-all-time-here-are-some-of-our-picks/article_4dbae771-f996-510a-a225-47bbffce4576.html",
+   "domain": "recorderonline.com",
+   "seendate": "20261228T160000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "US launches long - threatened attack on Cuban military targets",
+   "url": "https://whbl.com/2026/12/28/trump-says-us-military-launched-precision-strike-against-cuba/",
+   "domain": "whbl.com",
+   "seendate": "20261228T160000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Trump says Rubio has spoken to Cuba leaders and given the US view on how to achieve a  free future  for its people",
+   "url": "https://www.14news.com/2026/12/28/trump-says-us-has-launched-strikes-cubas-drone-missile-program/",
+   "domain": "14news.com",
+   "seendate": "20261228T154500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Funeral held for Hezbollah commander killed in Israeli strike",
    "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
    "domain": "bbc.co.uk",
-   "seendate": "20261227T162824Z",
+   "seendate": "20261227T175110Z",
    "sourcecountry": ""
   },
   {
@@ -21,45 +224,24 @@
    "sourcecountry": ""
   },
   {
-   "title": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
-   "url": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261226T190359Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Hezbollah says top commander killed in Israeli strike near Beirut",
-   "url": "https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire",
+   "title": "Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’",
+   "url": "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks",
    "domain": "theguardian.com",
-   "seendate": "20261227T054000Z",
+   "seendate": "20261228T120648Z",
    "sourcecountry": ""
   },
   {
-   "title": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
-   "url": "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz",
+   "title": "Israel escalates military action in Lebanon with airstrikes aimed at Hezbollah",
+   "url": "https://www.theguardian.com/world/2026/dec/27/israel-escalates-military-action-in-lebanon-with-airstrikes-aimed-at-hezbollah",
    "domain": "theguardian.com",
-   "seendate": "20261226T162308Z",
+   "seendate": "20261227T181858Z",
    "sourcecountry": ""
   },
   {
-   "title": "Hezbollah holds funeral for commander killed in Israeli strike",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/hezbollah-holds-funeral-for-commander-killed-in-israeli-strike?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261227T161730Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Sailors killed and oil spills mount as Iran war engulfs Hormuz",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/sailors-killed-and-oil-spills-mount-as-iran-war-engulfs-hormuz?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261227T150602Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Israel launches wave of attacks on eastern Lebanon’s Bekaa Valley",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/27/israel-launches-wave-of-attacks-on-eastern-lebanons-bekaa-valley?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261227T111644Z",
+   "title": "Israel launches wave of strikes on eastern Lebanon, after killing Hezbollah military commander",
+   "url": "https://www.cnbc.com/2026/12/27/israeli-military-kills-hezbollah-commander-group-says.html",
+   "domain": "cnbc.com",
+   "seendate": "20261227T193303Z",
    "sourcecountry": ""
   }
  ]

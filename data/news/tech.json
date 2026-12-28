@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-27T17:13:18+00:00",
+ "fetched_at": "2026-12-28T17:03:13+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -7,17 +7,31 @@
  },
  "articles": [
   {
-   "title": "Bunnings warns all online customers they may have been affected in cyber-attack",
-   "url": "https://www.theguardian.com/australia-news/2026/dec/27/electrolux-online-payments-restored-on-australian-websites-after-malicious-script-discovered-in-cyber-attack",
-   "domain": "theguardian.com",
-   "seendate": "20261227T042639Z",
-   "sourcecountry": ""
-  },
-  {
    "title": "Vodafone says ‘limited information about some customers’ accessed in cyber-attack",
    "url": "https://www.theguardian.com/business/2026/dec/27/vodafone-says-limited-information-about-some-customers-affected-by-cyber-attack",
    "domain": "theguardian.com",
    "seendate": "20261227T151824Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "French law firm whose clients include Telegram’s Durov confirms cyberattack",
+   "url": "https://therecord.media/france-cyberattack-ransomware-anubis",
+   "domain": "therecord.media",
+   "seendate": "20261228T144500Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Christmas cyberattack on Krakow disrupts parking payments, municipal services",
+   "url": "https://therecord.media/krakow-poland-cyberattack-outages",
+   "domain": "therecord.media",
+   "seendate": "20261228T130000Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Academic publishing giant Springer Nature hit by cyberattack",
+   "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261228T122341Z",
    "sourcecountry": ""
   },
   {
@@ -35,17 +49,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
-   "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261226T164938Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals",
-   "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261226T153234Z",
+   "title": "The Year in Quantum Computing 2026: Forcing Crypto's Hand",
+   "url": "https://decrypt.co/385036/the-year-in-quantum-computing-2026-forcing-cryptos-hand",
+   "domain": "decrypt.co",
+   "seendate": "20261228T150103Z",
    "sourcecountry": ""
   }
  ]
