@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-28T17:03:13+00:00",
+ "fetched_at": "2026-12-28T21:12:16+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
   "gdelt": "ok",
@@ -7,206 +7,311 @@
  },
  "articles": [
   {
-   "title": "Experts see US attack on Cuba as a violation of international law",
-   "url": "https://www.niagarafallsreview.ca/news/world/europe/experts-see-us-attack-on-cuba-as-a-violation-of-international-law/article_1bcbd302-2ba8-50ac-95de-b00401f94358.html",
-   "domain": "niagarafallsreview.ca",
-   "seendate": "20261228T163000Z",
+   "title": "US strike on Cuba was likely a violation of international law , experts say",
+   "url": "https://www.kktv.com/world/us-strike-on-cuba-was-almost-certainly-a-violation-of-international-law-experts-say",
+   "domain": "kktv.com",
+   "seendate": "20261228T203000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Stocks are hit with a double - whammy plus , our Anthropic investment case",
+   "url": "https://www.cnbc.com/investingclub/2026/12/28/stocks-are-hit-with-a-double-whammy-plus-our-anthropic-investment-case.html",
+   "domain": "cnbc.com",
+   "seendate": "20261228T203000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Donald Trump says  were not finished  after US attack on Cuba | Harwich and Manningtree Standard",
+   "url": "https://www.harwichandmanningtreestandard.co.uk/news/national/26850173.donald-trump-says-were-not-finished-us-attack-cuba/",
+   "domain": "harwichandmanningtreestandard.co.uk",
+   "seendate": "20261228T203000Z",
+   "sourcecountry": "United Kingdom"
+  },
+  {
+   "title": "Cuba posed  direct threat  to US , says Trump",
+   "url": "https://www.portstephensexaminer.com.au/story/9414731/cuba-posed-direct-threat-to-us-says-trump/",
+   "domain": "portstephensexaminer.com.au",
+   "seendate": "20261228T203000Z",
+   "sourcecountry": "Australia"
+  },
+  {
+   "title": "  Unlike Emmanuel , I take care of business : Trump targets Macron over condemnation of US strike on Cuba",
+   "url": "http://www.floridastatesman.com/news/279530418/unlike-emmanuel-i-take-care-of-business-trump-targets-macron-over-condemnation-of-us-strike-on-cuba",
+   "domain": "floridastatesman.com",
+   "seendate": "20261228T203000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Donald Trump says  were not finished  after US attack on Cuba",
+   "url": "https://www.denbighshirefreepress.co.uk/news/national/26850173.donald-trump-says-were-not-finished-us-attack-cuba/",
+   "domain": "denbighshirefreepress.co.uk",
+   "seendate": "20261228T203000Z",
+   "sourcecountry": "United Kingdom"
+  },
+  {
+   "title": "Why Did the US Attack Cuba ? Trump Justifies Strike",
+   "url": "https://www.newsweek.com/why-us-attack-cuba-trump-rubio-tensions-communist-12882254",
+   "domain": "newsweek.com",
+   "seendate": "20261228T203000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "U . S . diplomats ordered out of Havana in response to U . S . airstrike",
+   "url": "https://jcpost.com/posts/059ddff5-4ea2-486a-ac5d-8539c659db52",
+   "domain": "jcpost.com",
+   "seendate": "20261228T203000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "  Pretext by American administration : Foreign affairs expert Waiel Awwad on US strike against Cuba",
+   "url": "http://www.iraqsun.com/news/279530176/pretext-by-american-administration-foreign-affairs-expert-waiel-awwad-on-us-strike-against-cuba",
+   "domain": "iraqsun.com",
+   "seendate": "20261228T203000Z",
+   "sourcecountry": "Iraq"
+  },
+  {
+   "title": "U . S . Strike on Cuba : What Trump Really Wants",
+   "url": "https://foreignpolicy.com/2026/12/28/united-states-trump-cuba-military-strike-protectorate-drones-havana/?tpcc=recirc_trending062921",
+   "domain": "foreignpolicy.com",
+   "seendate": "20261228T203000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Canada urges citizens in Cuba to shelter in place after U . S . airstrikes",
+   "url": "https://www.ckom.com/2026/12/28/canada-urges-citizens-in-cuba-to-shelter-in-place-after-u-s-airstrikes/",
+   "domain": "ckom.com",
+   "seendate": "20261228T203000Z",
    "sourcecountry": "Canada"
   },
   {
-   "title": "US airstrikes on Cuba draw condemnation and legal questions",
-   "url": "https://www.ktre.com/2026/12/28/experts-see-us-attack-cuba-violation-international-law/",
-   "domain": "ktre.com",
-   "seendate": "20261228T163000Z",
+   "title": "U . S . hits Cuba with  precision strike  in dramatic escalation",
+   "url": "https://www.columbian.com/news/2026/dec/28/u-s-hits-cuba-with-precision-strike-in-dramatic-escalation/",
+   "domain": "columbian.com",
+   "seendate": "20261228T203000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "Why has Trump attacked Cuba and what happens next ? ",
-   "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-strikes-us-cuba-port-havana-b3109037.html",
-   "domain": "independent.co.uk",
-   "seendate": "20261228T163000Z",
-   "sourcecountry": "United Kingdom"
+   "title": "Legal experts say U . S . strike on Cuba violates international law",
+   "url": "https://www.ckom.com/2026/12/28/legal-experts-say-u-s-strike-on-cuba-violates-international-law/",
+   "domain": "ckom.com",
+   "seendate": "20261228T203000Z",
+   "sourcecountry": "Canada"
   },
   {
-   "title": "What you need to know about US military strikes on Cuba",
-   "url": "https://www.hampshirechronicle.co.uk/news/national/26849963.need-know-us-military-strikes-cuba/",
-   "domain": "hampshirechronicle.co.uk",
-   "seendate": "20261228T163000Z",
-   "sourcecountry": "United Kingdom"
-  },
-  {
-   "title": "U . S . Strike on Cuba : What We Know",
-   "url": "https://foreignpolicy.com/2026/12/28/us-strike-cuba-trump-drones-missiles-what-we-know/",
-   "domain": "foreignpolicy.com",
-   "seendate": "20261228T161500Z",
+   "title": "Does Cuba pose a threat to the US ? Experts arent convinced . ",
+   "url": "https://www.bostonglobe.com/2026/12/28/nation/trump-cuba-drone-threats-analysis/",
+   "domain": "bostonglobe.com",
+   "seendate": "20261228T203000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "UK  concerned  after Donald Trump launches strike against Cuba",
-   "url": "https://www.eastlondonadvertiser.co.uk/news/national/26849718.uk-concerned-donald-trump-launches-strike-cuba/",
-   "domain": "eastlondonadvertiser.co.uk",
-   "seendate": "20261228T161500Z",
-   "sourcecountry": "United Kingdom"
-  },
-  {
-   "title": "Trump seeks to justify strike on Cuba , claiming drones could reach US in  minute in  direct threat  to homeland | U . S . ",
-   "url": "https://www.gjsentinel.com/news/us/trump-seeks-to-justify-strike-on-cuba-claiming-drones-could-reach-us-in-minutes-in/article_9ae734a4-9a21-5f5e-9254-c130437a41d3.html",
-   "domain": "gjsentinel.com",
-   "seendate": "20261228T161500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Why has the U . S . launched strikes against Cuba ? – NBC 5 Dallas - Fort Worth",
-   "url": "https://www.nbcdfw.com/news/national-international/why-has-the-us-launched-strikes-against-cuba/4122322/",
-   "domain": "nbcdfw.com",
-   "seendate": "20261228T161500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Brent futures edge lower as hopes of US - Iran talks offset tanker attacks",
-   "url": "https://thefrontierpost.com/brent-futures-edge-lower-as-hopes-of-us-iran-talks-offset-tanker-attacks/",
-   "domain": "thefrontierpost.com",
-   "seendate": "20261228T161500Z",
-   "sourcecountry": "Pakistan"
-  },
-  {
-   "title": "China India Russia Crude Oil Share hits 80 % in 2026",
-   "url": "https://el-balad.com/17080479",
-   "domain": "el-balad.com",
-   "seendate": "20261228T161500Z",
-   "sourcecountry": "Egypt"
-  },
-  {
-   "title": "US stocks fall following strikes on Cuba , pullback in big tech stocks",
-   "url": "https://www.orovillemr.com/2026/12/28/financial-markets-cuba-strikes/",
-   "domain": "orovillemr.com",
-   "seendate": "20261228T161500Z",
-   "sourcecountry": "United States"
+   "title": "Crude oil , gold prices fall in early US trade amid geopolitical tensions following US strike on Cuba",
+   "url": "http://www.iraqsun.com/news/279530087/crude-oil-gold-prices-fall-in-early-us-trade-amid-geopolitical-tensions-following-us-strike-on-cuba",
+   "domain": "iraqsun.com",
+   "seendate": "20261228T203000Z",
+   "sourcecountry": "Iraq"
   },
   {
    "title": "US strikes Cuba in a major escalation leading to a diplomatic rupture",
-   "url": "https://www.mcall.com/2026/12/28/us-strikes-cuba-in-a-major-escalation-leading-to-a-diplomatic-rupture/",
-   "domain": "mcall.com",
-   "seendate": "20261228T161500Z",
+   "url": "https://gazettenet.com/2026/12/28/us-strikes-cuba-in-a-major-escalation-leading-to-a-diplomatic-rupture/",
+   "domain": "gazettenet.com",
+   "seendate": "20261228T203000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "Iran says no talks with US unless sanctions lifted , naval blockade ended",
-   "url": "https://thefrontierpost.com/iran-says-no-talks-with-us-unless-sanctions-lifted-naval-blockade-ended/",
-   "domain": "thefrontierpost.com",
-   "seendate": "20261228T161500Z",
-   "sourcecountry": "Pakistan"
-  },
-  {
-   "title": "US strikes Cuba in a major escalation leading to a diplomatic rupture - Las Vegas Sun News",
-   "url": "https://lasvegassun.com/news/2026/dec/28/us-strikes-cuba-in-a-major-escalation-leading-to-a/",
-   "domain": "lasvegassun.com",
-   "seendate": "20261228T161500Z",
+   "title": "First the Strait of Hormuz , now Straits of Florida : Cuba strike highlights another energy chokepoint",
+   "url": "https://fortune.com/2026/12/28/us-airstrike-cuba-straits-of-florida-yucatan-channel-shipping-routes-oil-lng-energy-exports/",
+   "domain": "fortune.com",
+   "seendate": "20261228T203000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "US stocks fall following U . S . strikes on Cuba , pullback in big tech stocks",
-   "url": "https://www.news-gazette.com/news/nation-world/us-stocks-fall-following-u-s-strikes-on-cuba-pullback-in-big-tech-stocks/article_09c4db77-5bf1-59d8-a6f4-9a3bbccedf7e.html",
-   "domain": "news-gazette.com",
-   "seendate": "20261228T161500Z",
+   "title": "Trump defends Cuba attack , says drone program posed threat",
+   "url": "https://www.columbian.com/news/2026/dec/28/trump-defends-cuba-attack-says-drone-program-posed-threat/",
+   "domain": "columbian.com",
+   "seendate": "20261228T203000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "America Economic Offensive Is Crushing Iran , and Bessent Has a Brutal Message for Tehran",
-   "url": "https://redstate.com/ben-smith/2026/12/28/americas-economic-offensive-is-crushing-iran-and-bessent-has-a-brutal-message-for-tehran-n2210971",
-   "domain": "redstate.com",
-   "seendate": "20261228T161500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "How Trump Engaged in Foreign Corruption in 2026",
-   "url": "https://foreignpolicy.com/2026/12/28/trump-corruption-foreign-policy-qatar-saudi-arabia-nvidia/?tpcc=recirc_trending062921",
-   "domain": "foreignpolicy.com",
-   "seendate": "20261228T161500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Donald Trump hails attack on Cuba and issues dire warning to regime",
-   "url": "https://www.manchestereveningnews.co.uk/news/world-news/donald-trump-hails-attack-cuba-35111716",
-   "domain": "manchestereveningnews.co.uk",
-   "seendate": "20261228T161500Z",
+   "title": "What you need to know about US military strikes on Cuba",
+   "url": "https://www.denbighshirefreepress.co.uk/news/national/26849963.need-know-us-military-strikes-cuba/",
+   "domain": "denbighshirefreepress.co.uk",
+   "seendate": "20261228T203000Z",
    "sourcecountry": "United Kingdom"
   },
   {
-   "title": "US strikes Cuba military shipyard as Trump cites alleged drone program",
-   "url": "https://www.wctv.tv/2026/12/28/heres-what-know-about-us-military-strikes-cuba/",
-   "domain": "wctv.tv",
-   "seendate": "20261228T161500Z",
+   "title": "Trump Mexico : Sheinbaum warns against military action in Cuba",
+   "url": "https://el-balad.com/17080577",
+   "domain": "el-balad.com",
+   "seendate": "20261228T203000Z",
+   "sourcecountry": "Egypt"
+  },
+  {
+   "title": "Cuba regime is indefensible . That doesnt make the US strike right . ",
+   "url": "https://www.bostonglobe.com/2026/12/28/opinion/cuba-rubio-trump-airstrikes/",
+   "domain": "bostonglobe.com",
+   "seendate": "20261228T203000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "US launches airstrikes on Cuba , a major escalation after threatening the island for months",
-   "url": "https://www.springfieldnewssun.com/local/us-launches-airstrikes-on-cuba-a-major-escalation-after-threatening-the-island-for-months/article_20105387-f082-5b60-afab-dd2db9a4dc87.html",
-   "domain": "springfieldnewssun.com",
-   "seendate": "20261228T160000Z",
+   "title": "US Shipping Was Threatened Says Trump Justifying Attack on Cuba",
+   "url": "https://maritime-executive.com/article/us-shipping-was-threatened-says-trump-justifying-attack-on-cuba",
+   "domain": "maritime-executive.com",
+   "seendate": "20261228T203000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "US launches strikes on Cuba , major escalation after months of threats",
-   "url": "https://www.twincities.com/2026/12/28/us-airstrikes-cuba/",
-   "domain": "twincities.com",
-   "seendate": "20261228T160000Z",
+   "title": "Thousands of Cubans gather in Havana for pro - government rally after US attacks",
+   "url": "https://www.thetimes-tribune.com/2026/12/28/thousands-of-cubans-gather-in-havana-for-pro-government-rally-after-us-attacks/",
+   "domain": "thetimes-tribune.com",
+   "seendate": "20261228T200000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "Why has the U . S . launched strikes against Cuba ? – NBC 7 San Diego",
-   "url": "https://www.nbcsandiego.com/news/national-international/why-has-the-us-launched-strikes-against-cuba/4118649/",
-   "domain": "nbcsandiego.com",
-   "seendate": "20261228T160000Z",
+   "title": "Strategists see Cuba strikes as a prelude to a broader campaign",
+   "url": "https://www.latimes.com/politics/story/2026-12-28/strategists-see-cuba-strikes-as-prelude-to-broader-campaign",
+   "domain": "latimes.com",
+   "seendate": "20261228T200000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "No Deal In Sight : Iran Rejects  Meaningles US Outreach As Trump Concedes War Was  Unpopular  ",
+   "url": "https://www.zerohedge.com/geopolitical/no-deal-sight-iran-rejects-meaningless-us-outreach-trump-concedes-war-was-unpopular",
+   "domain": "zerohedge.com",
+   "seendate": "20261228T200000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Syria , Egypt translate diplomatic rapprochement into new cooperation steps",
+   "url": "https://sana.sy/en/politics/2372250/",
+   "domain": "sana.sy",
+   "seendate": "20261228T200000Z",
+   "sourcecountry": "Syria"
+  },
+  {
+   "title": "Floating Storage and Regasification Unit Market to Reach USD",
+   "url": "https://www.openpr.com/news/4725011/floating-storage-and-regasification-unit-market-to-reach-usd",
+   "domain": "openpr.com",
+   "seendate": "20261228T200000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Donald Trump hints at his next targets despite condemnation of Cuba attack",
+   "url": "https://www.mirror.co.uk/news/world-news/donald-trump-next-targets-iran-38018630",
+   "domain": "mirror.co.uk",
+   "seendate": "20261228T200000Z",
+   "sourcecountry": "United Kingdom"
+  },
+  {
+   "title": "The Latest : Trump justifies strikes on Cuba , claiming its drones could reach the US in  minute :: WRAL . com",
+   "url": "https://www.wral.com/news/ap/b5540-the-latest-trump-justifies-strikes-on-cuba-claiming-its-drones-could-reach-the-us-in-minutes/",
+   "domain": "wral.com",
+   "seendate": "20261228T200000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Underground Hydrogen Storage Market Size to Reach USD 3 . 21",
+   "url": "https://www.openpr.com/news/4725081/underground-hydrogen-storage-market-size-to-reach-usd-3-21",
+   "domain": "openpr.com",
+   "seendate": "20261228T200000Z",
    "sourcecountry": "United States"
   },
   {
    "title": "U . S . launched strike on Cuba . And , Megaspeed charged for alleged illegal chip transfers – Ghanamma . com",
-   "url": "https://www.ghanamma.com/2026/12/28/u-s-launched-strike-on-cuba-and-megaspeed-charged-for-alleged-illegal-chip-transfers-7/",
+   "url": "https://www.ghanamma.com/2026/12/28/u-s-launched-strike-on-cuba-and-megaspeed-charged-for-alleged-illegal-chip-transfers-15/",
    "domain": "ghanamma.com",
-   "seendate": "20261228T160000Z",
+   "seendate": "20261228T200000Z",
    "sourcecountry": "Ghana"
   },
   {
-   "title": "Stocks slide on Wall Street following US military strikes on Cuba",
-   "url": "https://www.koaa.com/us-news/us-stocks-fall-following-u-s-strikes-on-cuba-pullback-in-big-tech-stocks",
-   "domain": "koaa.com",
-   "seendate": "20261228T160000Z",
+   "title": "US launches airstrikes on Cuba , a major escalation after threatening the island for months",
+   "url": "https://www.romesentinel.com/ap/world/us-launches-airstrikes-on-cuba-a-major-escalation-after-threatening-the-island-for-months/article_99bd4e11-a154-51f3-9ccd-c5284e7c7e33.html",
+   "domain": "romesentinel.com",
+   "seendate": "20261228T200000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "LPG under - recovery at ₹339 per cylinder ; OMC accumulated losses top ₹74 , 000 crore",
-   "url": "https://www.thehindu.com/business/Economy/lpg-under-recovery-at-339-per-cylinder-omcs-accumulated-losses-top-74000-crore/article71865270.ece",
-   "domain": "thehindu.com",
-   "seendate": "20261228T160000Z",
-   "sourcecountry": "India"
-  },
-  {
-   "title": "U . S . launched strike on Cuba . And , Megaspeed charged for alleged illegal chip transfers",
-   "url": "https://www.delawarepublic.org/npr-headlines/2026-12-28/u-s-launched-strike-on-cuba-and-megaspeed-charged-for-alleged-illegal-chip-transfers",
-   "domain": "delawarepublic.org",
-   "seendate": "20261228T160000Z",
+   "title": "War and Sanctions Are Driving Iran Into the Arms of the Taliban",
+   "url": "https://oilprice.com/Geopolitics/Asia/War-and-Sanctions-Are-Driving-Iran-Into-the-Arms-of-the-Taliban.html",
+   "domain": "oilprice.com",
+   "seendate": "20261228T200000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "Who are the greatest drummers of all time ? Here are some of our picks",
-   "url": "https://www.recorderonline.com/features/entertainment_news/who-are-the-greatest-drummers-of-all-time-here-are-some-of-our-picks/article_4dbae771-f996-510a-a225-47bbffce4576.html",
-   "domain": "recorderonline.com",
-   "seendate": "20261228T160000Z",
+   "title": "  Targeted  shooting at California Sikh temple sends 6 to hospital , authorities say | National",
+   "url": "https://www.kitv.com/news/national/targeted-shooting-at-california-sikh-temple-sends-6-to-hospital-authorities-say/article_cf71dcc2-7706-53ac-b8b9-076fd4508a61.html",
+   "domain": "kitv.com",
+   "seendate": "20261228T200000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "US launches long - threatened attack on Cuban military targets",
-   "url": "https://whbl.com/2026/12/28/trump-says-us-military-launched-precision-strike-against-cuba/",
-   "domain": "whbl.com",
-   "seendate": "20261228T160000Z",
+   "title": "U . S . Goods Trade Deficit Hits Record as Gulf Coast Crude Exports Slump",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/US-Goods-Trade-Deficit-Hits-Record-as-Gulf-Coast-Crude-Exports-Slump.html",
+   "domain": "oilprice.com",
+   "seendate": "20261228T200000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "Trump says Rubio has spoken to Cuba leaders and given the US view on how to achieve a  free future  for its people",
-   "url": "https://www.14news.com/2026/12/28/trump-says-us-has-launched-strikes-cubas-drone-missile-program/",
-   "domain": "14news.com",
-   "seendate": "20261228T154500Z",
+   "title": "U . S . Confrontation With Cuba | Global Conflict Tracker",
+   "url": "https://www.cfr.org/global-conflict-tracker/conflict/u-s-confrontation-with-cuba",
+   "domain": "cfr.org",
+   "seendate": "20261228T200000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Why Has The US Struck Cuba ? – Ghanamma . com",
+   "url": "https://www.ghanamma.com/2026/12/28/why-has-the-us-struck-cuba-13/",
+   "domain": "ghanamma.com",
+   "seendate": "20261228T200000Z",
+   "sourcecountry": "Ghana"
+  },
+  {
+   "title": "Trump LNG Play to Pull Iraq Out of Iran Orbit",
+   "url": "https://oilprice.com/Energy/Natural-Gas/Trumps-LNG-Play-to-Pull-Iraq-Out-of-Irans-Orbit.html",
+   "domain": "oilprice.com",
+   "seendate": "20261228T200000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "US airstrikes on Cuba draw condemnation and legal questions",
+   "url": "https://www.wwnytv.com/2026/12/28/experts-see-us-attack-cuba-violation-international-law/",
+   "domain": "wwnytv.com",
+   "seendate": "20261228T200000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Gold prices on track for worst year in over a decade -- here where they could go in 2027",
+   "url": "https://nypost.com/2026/12/28/business/gold-prices-on-track-for-worst-year-in-over-a-decade-heres-where-they-could-go-in-2027/",
+   "domain": "nypost.com",
+   "seendate": "20261228T200000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Industrial Permit - to - Work Orchestration Software Market",
+   "url": "https://www.openpr.com/news/4725071/industrial-permit-to-work-orchestration-software-market",
+   "domain": "openpr.com",
+   "seendate": "20261228T200000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "US airstrikes destroy Cuban base , shipyard",
+   "url": "https://www.manilatimes.net/2026/12/29/news/us-airstrikes-destroy-cuban-base-shipyard/2498261",
+   "domain": "manilatimes.net",
+   "seendate": "20261228T200000Z",
+   "sourcecountry": "Philippines"
+  },
+  {
+   "title": "Trump issues ominous ultimatum after overnight attack :  Then were going to act  ",
+   "url": "https://www.rawstory.com/trump-cuba-2678872042/",
+   "domain": "rawstory.com",
+   "seendate": "20261228T194500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Trump says Cuban drones could reach US in  matter of minute following airstrikes in Cuba",
+   "url": "https://www.wbrz.com/news/trump-says-cuban-drones-could-reach-us-in-matter-of-minutes-following-airstrikes-in-cuba",
+   "domain": "wbrz.com",
+   "seendate": "20261228T194500Z",
    "sourcecountry": "United States"
   },
   {
@@ -224,10 +329,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’",
+   "title": "Iran dismisses leaked US talks proposal as spin before ‘another attack’",
    "url": "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks",
    "domain": "theguardian.com",
-   "seendate": "20261228T120648Z",
+   "seendate": "20261228T171646Z",
    "sourcecountry": ""
   },
   {

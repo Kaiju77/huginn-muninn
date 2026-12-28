@@ -2,12 +2,12 @@
  "date": "2026-12-28",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 9,
+ "headlines": 12,
  "candidates": [
   {
    "candidate_id": "c-20261228-lebanon",
    "date_public": "2026-12-28",
-   "title": "Israeli airstrikes kill Hezbollah commander in Lebanon",
+   "title": "Israel conducts airstrikes in Lebanon killing Hezbollah commander",
    "region": "lebanon",
    "episode_hint": "",
    "source_url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
@@ -19,14 +19,14 @@
  ],
  "notes": [
   {
-   "title": "US‑Iran diplomatic talks and conditions discussed",
+   "title": "Iran rejects US diplomatic outreach",
    "region": "iran",
    "event_type": "talks",
    "url": "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks",
    "sites": 2
   }
  ],
- "rejected": 2,
+ "rejected": 1,
  "error": "",
  "provider": "groq"
 }

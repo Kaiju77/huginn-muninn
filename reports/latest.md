@@ -30,7 +30,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 🟡 Defence (ITA): after 20 days rose in 8 of 16 (50%, 95% CI 28%-72%), usually 63% (n=259, 95% CI 57%-69%, range -35.0% to +17.9%); median -0.2%, range -15.8% to +7.8%. 5 days: 53%, 95% CI 31%-74% (n=17), usually 58% (n=1038, 95% CI 55%-61%, range -26.0% to +17.8%); median +0.0%, range -4.9% to +1.9%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
 
-7 tech and security headlines; base rates are not shown in this brief.
+10 tech and security headlines; base rates are not shown in this brief.
 
 ## Moves
 
@@ -111,7 +111,7 @@ Track record: 5 days: no better than the baseline in the backtest (12 cases); 20
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 9 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 12 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
@@ -125,7 +125,7 @@ To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and
 
 **Also noted** (not conflict escalations, so no base rates yet):
 
-- US‑Iran diplomatic talks and conditions discussed (talks, iran, [source](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks))
+- Iran rejects US diplomatic outreach (talks, iran, [source](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks))
 
 ## CEO exits
 
@@ -137,9 +137,12 @@ No 8-K item 5.02 filing from these companies in the last 3 days.
 
 **Tech and security headlines (check the headline; a person decides):**
 
+- [HaloPSA urges self-hosted users to go offline amid zero-day attacks](https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/) (bleepingcomputer.com)
+- [University of Arizona delays classes after cyberattack](https://therecord.media/arizona-cyberattack-university-ai) (therecord.media)
+- [Cyberattack disrupts access to hundreds of scientific journals](https://therecord.media/cyberattack-disrupts-access-to-science-journals) (therecord.media)
+- [Cyberattack targets Hamburg hacker conference, sends fake security warnings to attendees](https://therecord.media/cyberattack-targets-hamburg-hacker-conference) (therecord.media)
 - [The Year in Quantum Computing 2026: Forcing Crypto's Hand](https://decrypt.co/385036/the-year-in-quantum-computing-2026-forcing-cryptos-hand) (decrypt.co)
 - [French law firm whose clients include Telegram’s Durov confirms cyberattack](https://therecord.media/france-cyberattack-ransomware-anubis) (therecord.media)
-- [Christmas cyberattack on Krakow disrupts parking payments, municipal services](https://therecord.media/krakow-poland-cyberattack-outages) (therecord.media)
 - [Academic publishing giant Springer Nature hit by cyberattack](https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/) (bleepingcomputer.com)
 - [Vodafone data breach exposes banking details of some UK customers](https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/) (bleepingcomputer.com)
 - [Rogers warns of data breach impacting internet and TV customers](https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/) (bleepingcomputer.com)
@@ -149,15 +152,15 @@ Base rates for tech and security shocks are not shown in this brief.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-28 17:03 UTC, covering the previous 36 hours.
+Fetched 2026-12-28 21:12 UTC, covering the previous 36 hours.
 
-- [Brent futures edge lower as hopes of US - Iran talks offset tanker attacks](https://thefrontierpost.com/brent-futures-edge-lower-as-hopes-of-us-iran-talks-offset-tanker-attacks/) (thefrontierpost.com)
-- [China India Russia Crude Oil Share hits 80 &#37; in 2026](https://el-balad.com/17080479) (el-balad.com)
-- [Iran says no talks with US unless sanctions lifted , naval blockade ended](https://thefrontierpost.com/iran-says-no-talks-with-us-unless-sanctions-lifted-naval-blockade-ended/) (thefrontierpost.com)
-- [America Economic Offensive Is Crushing Iran , and Bessent Has a Brutal Message for Tehran](https://redstate.com/ben-smith/2026/12/28/americas-economic-offensive-is-crushing-iran-and-bessent-has-a-brutal-message-for-tehran-n2210971) (redstate.com)
-- [Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks) (theguardian.com)
-- [Israel launches wave of strikes on eastern Lebanon, after killing Hezbollah military commander](https://www.cnbc.com/2026/12/27/israeli-military-kills-hezbollah-commander-group-says.html) (cnbc.com)
-- [Israel escalates military action in Lebanon with airstrikes aimed at Hezbollah](https://www.theguardian.com/world/2026/dec/27/israel-escalates-military-action-in-lebanon-with-airstrikes-aimed-at-hezbollah) (theguardian.com)
-- [Funeral held for Hezbollah commander killed in Israeli strike](https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
+- [Crude oil , gold prices fall in early US trade amid geopolitical tensions following US strike on Cuba](http://www.iraqsun.com/news/279530087/crude-oil-gold-prices-fall-in-early-us-trade-amid-geopolitical-tensions-following-us-strike-on-cuba) (iraqsun.com)
+- [First the Strait of Hormuz , now Straits of Florida : Cuba strike highlights another energy chokepoint](https://fortune.com/2026/12/28/us-airstrike-cuba-straits-of-florida-yucatan-channel-shipping-routes-oil-lng-energy-exports/) (fortune.com)
+- [No Deal In Sight : Iran Rejects Meaningles US Outreach As Trump Concedes War Was Unpopular](https://www.zerohedge.com/geopolitical/no-deal-sight-iran-rejects-meaningless-us-outreach-trump-concedes-war-was-unpopular) (zerohedge.com)
+- [Syria , Egypt translate diplomatic rapprochement into new cooperation steps](https://sana.sy/en/politics/2372250/) (sana.sy)
+- [War and Sanctions Are Driving Iran Into the Arms of the Taliban](https://oilprice.com/Geopolitics/Asia/War-and-Sanctions-Are-Driving-Iran-Into-the-Arms-of-the-Taliban.html) (oilprice.com)
+- [U . S . Goods Trade Deficit Hits Record as Gulf Coast Crude Exports Slump](https://oilprice.com/Latest-Energy-News/World-News/US-Goods-Trade-Deficit-Hits-Record-as-Gulf-Coast-Crude-Exports-Slump.html) (oilprice.com)
+- [Trump LNG Play to Pull Iraq Out of Iran Orbit](https://oilprice.com/Energy/Natural-Gas/Trumps-LNG-Play-to-Pull-Iraq-Out-of-Irans-Orbit.html) (oilprice.com)
+- [Iran dismisses leaked US talks proposal as spin before ‘another attack’](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks) (theguardian.com)
 
 Headlines from the same day are context. They do not prove why a price moved.

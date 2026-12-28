@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-28T17:03:13+00:00",
+ "fetched_at": "2026-12-28T21:12:16+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -14,6 +14,27 @@
    "sourcecountry": ""
   },
   {
+   "title": "University of Arizona delays classes after cyberattack",
+   "url": "https://therecord.media/arizona-cyberattack-university-ai",
+   "domain": "therecord.media",
+   "seendate": "20261228T191500Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Cyberattack disrupts access to hundreds of scientific journals",
+   "url": "https://therecord.media/cyberattack-disrupts-access-to-science-journals",
+   "domain": "therecord.media",
+   "seendate": "20261228T185900Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Cyberattack targets Hamburg hacker conference, sends fake security warnings to attendees",
+   "url": "https://therecord.media/cyberattack-targets-hamburg-hacker-conference",
+   "domain": "therecord.media",
+   "seendate": "20261228T171500Z",
+   "sourcecountry": ""
+  },
+  {
    "title": "French law firm whose clients include Telegram’s Durov confirms cyberattack",
    "url": "https://therecord.media/france-cyberattack-ransomware-anubis",
    "domain": "therecord.media",
@@ -21,10 +42,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "Christmas cyberattack on Krakow disrupts parking payments, municipal services",
-   "url": "https://therecord.media/krakow-poland-cyberattack-outages",
-   "domain": "therecord.media",
-   "seendate": "20261228T130000Z",
+   "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+   "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261228T195935Z",
    "sourcecountry": ""
   },
   {
