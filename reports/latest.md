@@ -1,4 +1,4 @@
-# Daily market brief, 2026-12-28
+# Daily market brief, 2026-12-29
 
 _Historical base rates and headlines. Not a forecast or advice. You make the decisions._
 
@@ -8,11 +8,9 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 **Middle East conflict**
 
-- [Israeli airstrike kills Hezbollah commander near Beirut](https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire) (unconfirmed, needs your approval)
-- [Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC](https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss) (unconfirmed, needs your approval)
-- [Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz](https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz) (unconfirmed, needs your approval)
 - [Israeli airstrikes kill Hezbollah commander in Lebanon](https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss) (unconfirmed, needs your approval)
 - [Funeral held for Hezbollah commander killed in Israeli strike](https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss) (unconfirmed, needs your approval)
+- [Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks) (unconfirmed, needs your approval)
 
 🔴 Henry Hub gas: after 20 days rose in 5 of 19 (26%, 95% CI 12%-49%), usually 50% (n=376, 95% CI 45%-55%, range -82.4% to +408.6%); median -4.0%, range -40.1% to +49.6%. 5 days: 40%, 95% CI 22%-61% (n=20), usually 49% (n=1506, 95% CI 46%-51%, range -82.2% to +380.0%); median -1.5%, range -12.0% to +32.1%. Track record: no better than the baseline in the backtest (11 cases).
 
@@ -24,13 +22,13 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 🟡 Energy (XLE): after 20 days rose in 7 of 18 (39%, 95% CI 20%-61%), usually 56% (n=339, 95% CI 51%-61%, range -41.3% to +36.2%); median -1.6%, range -12.7% to +9.3%. 5 days: 53%, 95% CI 32%-73% (n=19), usually 55% (n=1357, 95% CI 52%-57%, range -24.3% to +25.8%); median +0.4%, range -5.5% to +3.1%. No clear difference. Track record: no better than the baseline in the backtest (10 cases).
 
-🟡 Gold, GLD fund: after 20 days rose in 6 of 16 (38%, 95% CI 18%-61%), usually 53% (n=277, 95% CI 48%-59%, range -15.8% to +18.1%); median -0.5%, range -15.4% to +6.1%. 5 days: 41%, 95% CI 22%-64% (n=17), usually 53% (n=1111, 95% CI 50%-56%, range -11.9% to +13.8%); median -1.3%, range -5.6% to +3.5%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
+🟡 Gold, GLD fund: after 20 days rose in 6 of 16 (38%, 95% CI 18%-61%), usually 53% (n=278, 95% CI 47%-59%, range -15.8% to +18.1%); median -0.5%, range -15.4% to +6.1%. 5 days: 41%, 95% CI 22%-64% (n=17), usually 53% (n=1112, 95% CI 50%-56%, range -11.9% to +13.8%); median -1.3%, range -5.6% to +3.5%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
 
 🟡 USD/NOK: after 20 days rose in 11 of 22 (50%, 95% CI 31%-69%), usually 52% (n=580, 95% CI 47%-56%, range -7.6% to +17.8%); median +0.3%, range -4.3% to +4.7%. 5 days: 78%, 95% CI 58%-90% (n=23), usually 50% (n=2320, 95% CI 48%-52%, range -6.7% to +10.1%); median +0.6%, range -2.7% to +2.7%. No clear difference. Track record: no better than the baseline in the backtest (14 cases).
 
 🟡 Defence (ITA): after 20 days rose in 8 of 16 (50%, 95% CI 28%-72%), usually 63% (n=259, 95% CI 57%-69%, range -35.0% to +17.9%); median -0.2%, range -15.8% to +7.8%. 5 days: 53%, 95% CI 31%-74% (n=17), usually 58% (n=1038, 95% CI 55%-61%, range -26.0% to +17.8%); median +0.0%, range -4.9% to +1.9%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
 
-10 tech and security headlines; base rates are not shown in this brief.
+14 tech and security headlines; base rates are not shown in this brief.
 
 ## Moves
 
@@ -39,7 +37,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 | Brent | 2026-12-22 | 93.05 USD/barrel | +1.1% | +11.7% | normal |
 | WTI | 2026-12-22 | 86.64 USD/barrel | +2.6% | +11.5% | normal |
 | Henry Hub gas | 2026-12-22 | 2.7 USD/MMBtu | -9.7% | -17.9% | **larger than 95% of days** |
-| USD/NOK | 2026-12-28 | 9.9549 NOK per USD | +0.0% | -0.9% | normal |
+| USD/NOK | 2026-12-29 | 9.9826 NOK per USD | +0.3% | -0.1% | normal |
 
 EIA publishes a few days late, so the latest close can be several days old.
 
@@ -49,7 +47,7 @@ EIA publishes a few days late, so the latest close can be several days old.
 
 Source: https://www.ibtimes.com.au/iran-strait-hormuz-prewar-status-shipping-concerns-1878465
 
-**USD/NOK**: 30 trading days since the news, +4.4% since then. After comparable past events:
+**USD/NOK**: 31 trading days since the news, +4.7% since then. After comparable past events:
 - 5 trading days: in 21 comparable events, USD/NOK rose in 16 (76%, 95% CI 55-89%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2320 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
 - 20 trading days: in 21 comparable events, USD/NOK rose in 10 (48%, 95% CI 28-68%). Median -0.1%, range -4.3% to +4.7%. Baseline: 580 non-overlapping 20-day windows, 299 rose (52%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
 - 60 trading days: in 21 comparable events, USD/NOK rose in 11 (52%, 95% CI 32-72%). Median +1.1%, range -6.4% to +20.4%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
@@ -81,7 +79,7 @@ Track record: 5 days: no better than the baseline in the backtest (12 cases); 20
 
 Source: https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in-gaza-on-eisenkots-first-day-as-pm
 
-**USD/NOK**: 9 trading days since the news, +0.4% since then. After comparable past events:
+**USD/NOK**: 10 trading days since the news, +0.7% since then. After comparable past events:
 - 5 trading days: in 22 comparable events, USD/NOK rose in 17 (77%, 95% CI 57-90%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2320 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
 - 20 trading days: in 22 comparable events, USD/NOK rose in 11 (50%, 95% CI 31-69%). Median +0.3%, range -4.3% to +4.7%. Baseline: 580 non-overlapping 20-day windows, 299 rose (52%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
 - 60 trading days: in 21 comparable events, USD/NOK rose in 11 (52%, 95% CI 32-72%). Median +1.1%, range -6.4% to +20.4%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
@@ -111,21 +109,19 @@ Track record: 5 days: no better than the baseline in the backtest (12 cases); 20
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 12 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 2 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
-- `c-20261227-lebanon`: [Israeli airstrike kills Hezbollah commander near Beirut](https://www.theguardian.com/world/2026/dec/26/israel-hits-military-target-near-beirut-in-worst-breach-of-june-ceasefire) (airstrike,2 sites)
-- `c-20261227-israel`: [Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC](https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss) (3 sites, may belong to episode 2026-gaza-1211)
-- `c-20261227-yemen-red-sea`: [Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz](https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz) (3 sites)
 - `c-20261228-lebanon`: [Israeli airstrikes kill Hezbollah commander in Lebanon](https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss) (airstrike,3 sites)
 - `c-20261228-israel`: [Funeral held for Hezbollah commander killed in Israeli strike](https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss) (3 sites, may belong to episode 2026-gaza-1211)
+- `c-20261229-iran`: [Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks) (3 sites, may belong to episode 2026-hormuz-gulf-1112)
 
 To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
 
 **Also noted** (not conflict escalations, so no base rates yet):
 
-- Iran rejects US diplomatic outreach (talks, iran, [source](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks))
+- Iran dismisses leaked US talks proposal (talks, iran, [source](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks))
 
 ## CEO exits
 
@@ -137,30 +133,24 @@ No 8-K item 5.02 filing from these companies in the last 3 days.
 
 **Tech and security headlines (check the headline; a person decides):**
 
+- [Google says hackers stole code linked to Gemini AI models over Christmas](https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas) (theguardian.com)
+- [Google confirms hackers stole Gemini 4 AI model code in breach](https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/) (bleepingcomputer.com)
+- [Citrix says breach exposed customers’ device management credentials](https://therecord.media/citrix-cyberattack-breach-cloud) (therecord.media)
+- [Red Hat takes Ansible Galaxy offline following security breach](https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/) (bleepingcomputer.com)
+- [Who Are Lazarus Group and TraderTraitor? Inside North Korea's Hacking Groups](https://decrypt.co/resources/who-are-lazarus-group-and-tradertraitor-inside-north-koreas-hacking-groups) (decrypt.co)
+- [CISA confirms SonicWall auth bypass now exploited in attacks](https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/) (bleepingcomputer.com)
+- [Citrix discloses breach, urges customers to rotate credentials](https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/) (bleepingcomputer.com)
+- [Google Moves to Stop Gemini From Helping Users Break Encryption](https://decrypt.co/385712/google-stop-gemini-helping-users-break-encryption) (decrypt.co)
+- [Blackboard confirms security breach behind global LMS outage](https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/) (bleepingcomputer.com)
 - [HaloPSA urges self-hosted users to go offline amid zero-day attacks](https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/) (bleepingcomputer.com)
-- [University of Arizona delays classes after cyberattack](https://therecord.media/arizona-cyberattack-university-ai) (therecord.media)
-- [Cyberattack disrupts access to hundreds of scientific journals](https://therecord.media/cyberattack-disrupts-access-to-science-journals) (therecord.media)
-- [Cyberattack targets Hamburg hacker conference, sends fake security warnings to attendees](https://therecord.media/cyberattack-targets-hamburg-hacker-conference) (therecord.media)
-- [The Year in Quantum Computing 2026: Forcing Crypto's Hand](https://decrypt.co/385036/the-year-in-quantum-computing-2026-forcing-cryptos-hand) (decrypt.co)
-- [French law firm whose clients include Telegram’s Durov confirms cyberattack](https://therecord.media/france-cyberattack-ransomware-anubis) (therecord.media)
-- [Academic publishing giant Springer Nature hit by cyberattack](https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/) (bleepingcomputer.com)
-- [Vodafone data breach exposes banking details of some UK customers](https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/) (bleepingcomputer.com)
-- [Rogers warns of data breach impacting internet and TV customers](https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/) (bleepingcomputer.com)
-- [Vodafone says ‘limited information about some customers’ accessed in cyber-attack](https://www.theguardian.com/business/2026/dec/27/vodafone-says-limited-information-about-some-customers-affected-by-cyber-attack) (theguardian.com)
 
 Base rates for tech and security shocks are not shown in this brief.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-28 21:12 UTC, covering the previous 36 hours.
+Fetched 2026-12-29 15:21 UTC, covering the previous 36 hours.
 
-- [Crude oil , gold prices fall in early US trade amid geopolitical tensions following US strike on Cuba](http://www.iraqsun.com/news/279530087/crude-oil-gold-prices-fall-in-early-us-trade-amid-geopolitical-tensions-following-us-strike-on-cuba) (iraqsun.com)
-- [First the Strait of Hormuz , now Straits of Florida : Cuba strike highlights another energy chokepoint](https://fortune.com/2026/12/28/us-airstrike-cuba-straits-of-florida-yucatan-channel-shipping-routes-oil-lng-energy-exports/) (fortune.com)
-- [No Deal In Sight : Iran Rejects Meaningles US Outreach As Trump Concedes War Was Unpopular](https://www.zerohedge.com/geopolitical/no-deal-sight-iran-rejects-meaningless-us-outreach-trump-concedes-war-was-unpopular) (zerohedge.com)
-- [Syria , Egypt translate diplomatic rapprochement into new cooperation steps](https://sana.sy/en/politics/2372250/) (sana.sy)
-- [War and Sanctions Are Driving Iran Into the Arms of the Taliban](https://oilprice.com/Geopolitics/Asia/War-and-Sanctions-Are-Driving-Iran-Into-the-Arms-of-the-Taliban.html) (oilprice.com)
-- [U . S . Goods Trade Deficit Hits Record as Gulf Coast Crude Exports Slump](https://oilprice.com/Latest-Energy-News/World-News/US-Goods-Trade-Deficit-Hits-Record-as-Gulf-Coast-Crude-Exports-Slump.html) (oilprice.com)
-- [Trump LNG Play to Pull Iraq Out of Iran Orbit](https://oilprice.com/Energy/Natural-Gas/Trumps-LNG-Play-to-Pull-Iraq-Out-of-Irans-Orbit.html) (oilprice.com)
+- [Iran officials denounce US attack on Cuba, warn of ‘urgent threat’ to peace](https://www.aljazeera.com/news/2026/12/29/iran-officials-denounce-us-attack-on-cuba-warn-of-urgent-threat-to-peace?traffic_source=rss) (aljazeera.com)
 - [Iran dismisses leaked US talks proposal as spin before ‘another attack’](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks) (theguardian.com)
 
 Headlines from the same day are context. They do not prove why a price moved.
