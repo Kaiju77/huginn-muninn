@@ -399,6 +399,22 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Built 27 December 2026:* `tax.py`, `in_hand`, `hand_text` and `goal_in_hand` in `my_plan.py`; `goal.Plan` keeps every outcome. Review round 40.
 
+18. **Must-fix faults from the outside review** (`docs/archive/ASTRA-REVIEW-2026-12-29.md`, sections B and E; Kai asked for the fixes on 29 December 2026). Design 29 December. Left out: the radar's colour rule, exact kroner against the goal, a shorter brief, rewriting history.
+
+   *(1) The stop age is never moved.* `goal.load` keeps any whole stop age from 19 to 99. Only a missing or broken one gives the default. `goal.not_covered` says in words why a stop age cannot be calculated (less than 3 or more than 20 years ahead, or not before the last age). My plan and My goal show that sentence and no income; the stop field on My goal accepts every age, so changing the age now does not move it either.
+
+   *(2) A provisional status says so.* When the state pension counted is for working longer than the planned stop, the coloured pill reads "On track, provisional" and the reason stands beside it.
+
+   *(3) Order and checks of the daily run.* In the commit step: event suggestions, studies, backtest, scorecard, then the brief and the radar (they read `data/scorecard.json`), then the prediction log. If the scorecard fails, the brief says that it has no track record instead of showing the old verdict. New `scripts/check_run.py` runs before the commit: no brief dated today means nothing is committed; anything else that is missing or old (a price fetch, a price series far behind the day, scorecard, backtest, live log, CEO report, radar) is written to `data/run_status.json` and as a "Partial update" line in the brief, and the site shows it on every page. A labelled run is still committed and then ends as failed. `pages.yml` publishes after a failed run only when `run_status.json` on main comes from that run and has a label. `check_outputs.py` measures the tech prices against today, not against each other.
+
+   *(4) Overlapping outcomes.* Windows that share a trading day's return, directly or through a chain, are one group. The share, median and range still use every event; the Wilson interval uses the number of groups as its n; the bootstrap draws whole groups. Fewer than 8 groups counts as "too few". The number is shown when it is lower than n ("in 51 separate periods"). The same for the CEO exits, where all are compared with SPY. Bonferroni stays, over the cells with 8 or more groups. A cell without overlap gives exactly the same figures as before.
+
+   *(5) Gains so far.* `goal.json` can have `paid_in`: what was paid in for the own savings held today, in kroner. Without it, today's savings still count as paid in, and My plan says so next to the after-tax amount.
+
+   *(6) Tax rates* checked against the Ministry of Finance's table for 2027 and skatteetaten.no; source and date in `tax.py`.
+
+   *Checks:* `tests/test_outside_review.py` for each fix; `e2e/plan_check.py` (a provisional pill, a stop age that is too close, the sentence about gains) and `e2e/goal_check.py` (the stop age stays). eye: does Kai see at once that the status is provisional?
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).
