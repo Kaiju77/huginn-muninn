@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-29T18:21:20+00:00",
+ "fetched_at": "2026-12-29T23:17:47+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -7,10 +7,10 @@
  },
  "articles": [
   {
-   "title": "Google says hackers stole code linked to Gemini AI models over Christmas",
-   "url": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas",
-   "domain": "theguardian.com",
-   "seendate": "20261229T175011Z",
+   "title": "Google says attacker stole code of Gemini AI models in cyber breach",
+   "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
+   "domain": "cnbc.com",
+   "seendate": "20261229T210846Z",
    "sourcecountry": ""
   },
   {
@@ -25,6 +25,20 @@
    "url": "https://therecord.media/citrix-cyberattack-breach-cloud",
    "domain": "therecord.media",
    "seendate": "20261229T133000Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "PaperCut patches seven flaws exploited in zero-day attacks",
+   "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261229T203645Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
+   "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261229T191732Z",
    "sourcecountry": ""
   },
   {
@@ -77,10 +91,17 @@
    "sourcecountry": ""
   },
   {
-   "title": "Academic publishing giant Springer Nature hit by cyberattack",
-   "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261228T122341Z",
+   "title": "Coinbase Hacker Prepped for 19 Months, Stole $87 Million, Analysts Say",
+   "url": "https://decrypt.co/385765/coinbase-hacker-19-months-preparations-estimates-loss",
+   "domain": "decrypt.co",
+   "seendate": "20261229T213603Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "FBI Investigates Hack That Stole Code From Google’s Most Powerful AI Model",
+   "url": "https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model",
+   "domain": "decrypt.co",
+   "seendate": "20261229T203457Z",
    "sourcecountry": ""
   },
   {

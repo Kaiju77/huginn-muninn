@@ -2,31 +2,45 @@
  "date": "2026-12-29",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 15,
+ "headlines": 28,
  "candidates": [
   {
-   "candidate_id": "c-20261230-hormuz-gulf",
+   "candidate_id": "c-20261230-yemen-red-sea",
    "date_public": "2026-12-30",
-   "title": "Attacks on vessels in Strait of Hormuz",
-   "region": "hormuz-gulf",
-   "episode_hint": "2026-hormuz-gulf-1112",
-   "source_url": "https://english.aawsat.com/world/5358062-iran-says-3-oil-tankers-struck-mines-strait-hormuz",
-   "n_sites": 2,
+   "title": "Saudi airstrike on Yemen Red Sea port city",
+   "region": "yemen-red-sea",
+   "episode_hint": "",
+   "source_url": "https://www.wgauradio.com/news/world/10-year-old/6AO7OVT4EQ457P2WUWLMHSCW2I/",
+   "n_sites": 3,
    "status": "pending",
-   "urls": "https://english.aawsat.com/world/5358062-iran-says-3-oil-tankers-struck-mines-strait-hormuz|https://gcaptain.com/qatars-lng-fleet-comes-under-mounting-attack-as-hormuz-shipping-crisis-deepens/",
-   "event_type": "attack"
+   "urls": "https://english.news.cn/20261230/f8e60dd2b5e24fcfa79aa50090633f8e/c.html|https://lasvegassun.com/news/2026/dec/29/yemen-strike-kills-28-people-palestinian-10-year-o/|https://www.wgauradio.com/news/world/10-year-old/6AO7OVT4EQ457P2WUWLMHSCW2I/",
+   "event_type": "airstrike"
   }
  ],
  "notes": [
   {
-   "title": "Libya unity talks stall",
-   "region": "libya",
+   "title": "Egypt and Bahrain discuss containing Iran crisis",
+   "region": "iran",
    "event_type": "talks",
-   "url": "https://www.aljazeera.com/news-analysis/2026/12/29/rival-leaders-manoeuvre-for-power-as-libya-unity-talks-falter",
+   "url": "https://middle-east-online.com/en/sisi-and-bahrain%e2%80%99s-king-discuss-ways-contain-iran-crisis",
+   "sites": 1
+  },
+  {
+   "title": "US envoy Vance to meet Israeli security advisor",
+   "region": "israel",
+   "event_type": "talks",
+   "url": "https://www.theamericanconservative.com/iran-war-day-305-vance-to-meet-israeli-national-security-advisor/",
+   "sites": 1
+  },
+  {
+   "title": "Iran rejects leaked US talks proposal",
+   "region": "iran",
+   "event_type": "talks",
+   "url": "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks",
    "sites": 1
   }
  ],
- "rejected": 1,
+ "rejected": 2,
  "error": "",
  "provider": "groq"
 }

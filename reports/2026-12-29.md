@@ -11,6 +11,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 - [Israeli airstrikes kill Hezbollah commander in Lebanon](https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss) (unconfirmed, needs your approval)
 - [Funeral held for Hezbollah commander killed in Israeli strike](https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss) (unconfirmed, needs your approval)
 - [Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks) (unconfirmed, needs your approval)
+- [Iran dismisses leaked US talks proposal as spin before ‘another attack’](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks) (unconfirmed, needs your approval)
 
 🔴 Henry Hub gas: after 20 days rose in 5 of 19 (26%, 95% CI 12%-49%), usually 50% (n=376, 95% CI 45%-55%, range -82.4% to +408.6%); median -4.0%, range -40.1% to +49.6%. 5 days: 40%, 95% CI 22%-61% (n=20), usually 49% (n=1506, 95% CI 46%-51%, range -82.2% to +380.0%); median -1.5%, range -12.0% to +32.1%. Track record: no better than the baseline in the backtest (11 cases).
 
@@ -28,7 +29,7 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 🟡 Defence (ITA): after 20 days rose in 8 of 16 (50%, 95% CI 28%-72%), usually 63% (n=259, 95% CI 57%-69%, range -35.0% to +17.9%); median -0.2%, range -15.8% to +7.8%. 5 days: 53%, 95% CI 31%-74% (n=17), usually 58% (n=1038, 95% CI 55%-61%, range -26.0% to +17.8%); median +0.0%, range -4.9% to +1.9%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
 
-14 tech and security headlines; base rates are not shown in this brief.
+17 tech and security headlines; base rates are not shown in this brief.
 
 ## Moves
 
@@ -109,19 +110,22 @@ Track record: 5 days: no better than the baseline in the backtest (12 cases); 20
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 15 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 28 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
 - `c-20261228-lebanon`: [Israeli airstrikes kill Hezbollah commander in Lebanon](https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss) (airstrike,3 sites)
 - `c-20261228-israel`: [Funeral held for Hezbollah commander killed in Israeli strike](https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss) (3 sites, may belong to episode 2026-gaza-1211)
 - `c-20261229-iran`: [Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks) (3 sites, may belong to episode 2026-hormuz-gulf-1112)
+- `c-20261229-iran-2`: [Iran dismisses leaked US talks proposal as spin before ‘another attack’](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks) (4 sites, may belong to episode 2026-hormuz-gulf-1112)
 
 To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
 
 **Also noted** (not conflict escalations, so no base rates yet):
 
-- Libya unity talks stall (talks, libya, [source](https://www.aljazeera.com/news-analysis/2026/12/29/rival-leaders-manoeuvre-for-power-as-libya-unity-talks-falter))
+- Egypt and Bahrain discuss containing Iran crisis (talks, iran, [source](https://middle-east-online.com/en/sisi-and-bahrain%e2%80%99s-king-discuss-ways-contain-iran-crisis))
+- US envoy Vance to meet Israeli security advisor (talks, israel, [source](https://www.theamericanconservative.com/iran-war-day-305-vance-to-meet-israeli-national-security-advisor/))
+- Iran rejects leaked US talks proposal (talks, iran, [source](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks))
 
 ## CEO exits
 
@@ -133,30 +137,30 @@ No 8-K item 5.02 filing from these companies in the last 3 days.
 
 **Tech and security headlines (check the headline; a person decides):**
 
-- [Google says hackers stole code linked to Gemini AI models over Christmas](https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas) (theguardian.com)
+- [Coinbase Hacker Prepped for 19 Months, Stole $87 Million, Analysts Say](https://decrypt.co/385765/coinbase-hacker-19-months-preparations-estimates-loss) (decrypt.co)
+- [Google says attacker stole code of Gemini AI models in cyber breach](https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html) (cnbc.com)
+- [PaperCut patches seven flaws exploited in zero-day attacks](https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/) (bleepingcomputer.com)
+- [FBI Investigates Hack That Stole Code From Google’s Most Powerful AI Model](https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model) (decrypt.co)
+- [Hackers exploit critical RCE flaw in ByteDance AI agent](https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/) (bleepingcomputer.com)
 - [Two Vienna students hacked a Starlink dish, netting $100,000 SpaceX bounty](https://therecord.media/starlink-hack-vienna-students) (therecord.media)
 - [Wyoming declares state of emergency after flood of cyberattacks](https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/) (bleepingcomputer.com)
 - [Google confirms hackers stole Gemini 4 AI model code in breach](https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/) (bleepingcomputer.com)
 - [Citrix says breach exposed customers’ device management credentials](https://therecord.media/citrix-cyberattack-breach-cloud) (therecord.media)
 - [Red Hat takes Ansible Galaxy offline following security breach](https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/) (bleepingcomputer.com)
-- [Who Are Lazarus Group and TraderTraitor? Inside North Korea's Hacking Groups](https://decrypt.co/resources/who-are-lazarus-group-and-tradertraitor-inside-north-koreas-hacking-groups) (decrypt.co)
-- [CISA confirms SonicWall auth bypass now exploited in attacks](https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/) (bleepingcomputer.com)
-- [Citrix discloses breach, urges customers to rotate credentials](https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/) (bleepingcomputer.com)
-- [Google Moves to Stop Gemini From Helping Users Break Encryption](https://decrypt.co/385712/google-stop-gemini-helping-users-break-encryption) (decrypt.co)
 
 Base rates for tech and security shocks are not shown in this brief.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-29 18:21 UTC, covering the previous 36 hours.
+Fetched 2026-12-29 23:17 UTC, covering the previous 36 hours.
 
-- [Iran Data Center Threat Renewed : Spreading AWS Data Across Bahrain Zones Did Not Save It](https://www.techtimes.com/articles/333020/20261228/iran-data-center-threat-renewed-spreading-aws-data-across-bahrain-zones-did-not-save-it.htm) (techtimes.com)
-- [Is Greece Europe Last Great Gas Exploration Frontier ? &#124; Peak Oil News and Message Boards](https://peakoil.com/geology/is-greece-europes-last-great-gas-exploration-frontier) (peakoil.com)
-- [Trump Claims Iran is Desperate to Make a Deal But is Holding Out Due to Democrat Lack of Unity](https://www.ibtimes.com/trump-blames-democrats-lack-iran-deal-3811383) (ibtimes.com)
-- [Qatar LNG Fleet Comes Under Mounting Attack as Hormuz Shipping Crisis Deepens](https://gcaptain.com/qatars-lng-fleet-comes-under-mounting-attack-as-hormuz-shipping-crisis-deepens/) (gcaptain.com)
-- [BREAKING : Trump calls for UNITY to end the war with Iran](https://therightscoop.com/breaking-trump-calls-for-unity-to-end-the-war-with-iran/) (therightscoop.com)
-- [Gulf Markets Rise Despite Increased Tensions , Tanker](https://www.marinelink.com/news/gulf-markets-rise-despite-increased-545392) (marinelink.com)
-- [UK fuel bills up £13bn since start of Iran war](https://bmmagazine.co.uk/news/uk-fuel-bills-iran-war-13bn/) (bmmagazine.co.uk)
-- [Hormuz Tensions Keep Brent Above $90 Into Year - End](https://oilprice.com/Energy/Crude-Oil/Hormuz-Tensions-Keep-Brent-Above-90-Into-Year-End.html) (oilprice.com)
+- [Obey Tehran : The collapse of the Islamic Republic military doctrine in Iraq](https://www.jpost.com:443/opinion/article-919564) (jpost.com)
+- [Death toll rises to 35 following Saudi airstrikes on Yemen Red Sea port city : Houthis - Xinhua](https://english.news.cn/20261230/f8e60dd2b5e24fcfa79aa50090633f8e/c.html) (english.news.cn)
+- [Yemen Houthis say they attacked energy facilities across Saudi Arabia](https://www.middleeasteye.net/live-blog/live-blog-update/yemens-houthis-say-they-attacked-energy-facilities-across-saudi-arabia) (middleeasteye.net)
+- [Cuba drone strike : US fears Houthi - style shipping threat , expert says](https://www.foxbusiness.com/economy/vital-energy-corridor-runs-just-off-cubas-coast-heres-whats-riding-it) (foxbusiness.com)
+- [Oil Dips Below $90 in Quiet Holiday Trading With Focus on Hormuz](https://www.livemint.com/market/oil-dips-below-90-in-quiet-holiday-trading-with-focus-on-hormuz-11798579331271.html) (livemint.com)
+- [Trump Says U . S . on One Yard Line With Iran Blames Democrats for Delaying Deal](https://www.breitbart.com/politics/2026/12/29/trump-says-u-s-on-one-yard-line-with-iran-blames-democrats-for-delaying-deal/) (breitbart.com)
+- [Wars Cost Energy Importers $680 Billion in Extra Fuel Costs](https://oilprice.com/Energy/Energy-General/Wars-Cost-Energy-Importers-680-Billion-in-Extra-Fuel-Costs.html) (oilprice.com)
+- [UAE Economy to Surge 9 . 4 &#37; in 2027 as Oil Output Jumps &#124; Peak Oil News and Message Boards](https://peakoil.com/production/uaes-economy-to-surge-9-4-in-2027-as-oil-output-jumps) (peakoil.com)
 
 Headlines from the same day are context. They do not prove why a price moved.
