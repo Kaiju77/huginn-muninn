@@ -51,7 +51,8 @@ jobs:
             git reset -q --hard origin/main
             python scripts/approve_event.py "${args[@]}"
             python -m unittest discover -s tests
-            python scripts/daily_report.py > /dev/null
+            # The last daily run may have been partial: its label stays until a whole run.
+            python scripts/daily_report.py --keep-status > /dev/null
             git add -A data/events reports
             if [[ -f data/radar.json ]]; then git add data/radar.json; fi
             git commit -q -m "Approve event ${CANDIDATE_ID}"

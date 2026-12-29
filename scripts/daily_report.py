@@ -23,6 +23,7 @@ from src.huginn_muninn.assets import ASSETS, BY_ID, CATEGORY_ASSETS  # noqa: E40
 from src.huginn_muninn.catalog import first_per_episode, load_catalog  # noqa: E402
 from src.huginn_muninn.prices import load_closes  # noqa: E402
 from src.huginn_muninn.study import format_result, run_study  # noqa: E402
+from scripts import check_run  # noqa: E402
 from scripts.suggest_events import AI, CANDIDATES, ai_status, read_candidates  # noqa: E402
 
 EVENTS = ROOT / 'data' / 'events' / 'mideast-conflict.csv'
@@ -501,9 +502,13 @@ def main(argv=None):
     p.add_argument('--today', type=date.fromisoformat, default=date.today())
     p.add_argument('--no-track-record', action='store_true',
                    help='the scorecard failed today: say so instead of showing its old verdict')
+    p.add_argument('--keep-status', action='store_true',
+                   help='outside the daily run: keep the label of a partial last run')
     a = p.parse_args(argv)
-    scores = REPORTS / 'no-scorecard-today' if a.no_track_record else SCORECARD
-    text = build(a.today, scorecard_path=scores)
+    kept = check_run.load_status()['problems'] if a.keep_status else []
+    old_scores = a.no_track_record or check_run.FAILED['scorecard'] in kept
+    scores = REPORTS / 'no-scorecard-today' if old_scores else SCORECARD
+    text = check_run.label(build(a.today, scorecard_path=scores), kept)
     REPORTS.mkdir(exist_ok=True)
     (REPORTS / 'latest.md').write_text(text, encoding='utf-8')
     (REPORTS / f'{a.today.isoformat()}.md').write_text(text, encoding='utf-8')

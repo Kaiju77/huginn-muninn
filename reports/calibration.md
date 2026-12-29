@@ -17,7 +17,7 @@ Entry rule: `after_news`. Each event is "predicted" from earlier events whose ou
 | USD/NOK | 20 days | 14 | 5 / 9 | 0.306 | 0.246 | +0.061 (-0.038 to +0.157) |
 | USD/NOK | 60 days | 13 | 5 / 7 | 0.279 | 0.250 | +0.029 (+0.005 to +0.055) |
 
-**How to read it.** Difference = event Brier minus baseline Brier; negative means the event base rate did better. Only an interval entirely below 0 is evidence of skill, and even then: there are 12 comparisons here, so one or two will look good by luck alone.
+**How to read it.** Difference = event Brier minus baseline Brier; negative means the event base rate did better. Predictions whose outcome periods overlap share price moves, so the interval counts them together ("separate"). Only an interval entirely below 0 is evidence of skill, and even then: there are 12 comparisons here, so one or two will look good by luck alone.
 
 **Limits.** 10 to 15 predictions per row is very few. The event list was picked by hand with hindsight (see `data/events/README.md`), which can make event base rates look better than they would be live. The live prediction log is the real test.
 

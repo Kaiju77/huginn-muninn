@@ -14,6 +14,7 @@ one ends the daily run as failed when it was partial.
 
 import argparse
 import json
+import re
 import sys
 from datetime import date, timedelta
 from pathlib import Path
@@ -27,11 +28,13 @@ from src.huginn_muninn.assets import ASSETS  # noqa: E402
 STATUS = Path('data/run_status.json')
 LABEL = '**Partial update.**'
 MAX_AGE = {'eia': 14, 'norges-bank': 7}  # days; EIA publishes a week late, the krone's rate rests over Easter
+SHARES_AGE = 7
 FAILED = {
     'prices': 'At least one price series could not be fetched.',
     'stocks': 'At least one share price could not be fetched.',
     'scorecard': 'The scorecard could not be rebuilt: the front page shows an older one.',
     'backtest': 'The Backtest page could not be rebuilt and is from an earlier run.',
+    'ceo': 'The CEO exits page could not be rebuilt and is from an earlier run.',
     'log': 'The Live log could not be updated and is from an earlier run.',
 }
 
@@ -69,11 +72,13 @@ def problems(today, failed=(), root=ROOT):
         return bool(lines) and lines[0][len(start):][:10] in days
 
     for name, path, start in (('scorecard', 'reports/scorecard.md', 'Generated '),
+                              ('ceo', 'reports/ceo-exit.md', 'Generated '),
                               ('log', 'reports/prediction-log.md', '# Prediction log, ')):
         if name not in failed and not dated(path, start):
             found.append(FAILED[name])
-    if not dated('reports/ceo-exit.md', 'Generated '):
-        found.append('The CEO exits page could not be rebuilt and is from an earlier run.')
+    prices = re.search(r'; prices to (\d{4}-\d\d-\d\d)', _text(root / 'reports/ceo-exit.md'))
+    if prices and (today - date.fromisoformat(prices.group(1))).days > SHARES_AGE:
+        found.append(f'The share prices behind the CEO exits page stop on {prices.group(1)}.')
     try:
         radar = json.loads(_text(root / 'data/radar.json'))['date']
     except (ValueError, KeyError, TypeError):

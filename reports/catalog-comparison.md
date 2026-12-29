@@ -157,16 +157,16 @@ Entry rule: `after_news`. Each event is "predicted" from earlier events whose ou
 |---|---|---|---|---|---|---|
 | Brent | 5 days | 57 | 27 / 31 | 0.262 | 0.250 | +0.012 (-0.006 to +0.031) |
 | Brent | 20 days | 57 | 26 / 28 | 0.262 | 0.251 | +0.010 (+0.001 to +0.020) |
-| Brent | 60 days | 56 (44 separate) | 28 / 33 | 0.263 | 0.244 | +0.019 (+0.003 to +0.044) |
+| Brent | 60 days | 54 (44 separate) | 28 / 31 | 0.257 | 0.245 | +0.012 (+0.002 to +0.022) |
 | WTI | 5 days | 57 | 25 / 27 | 0.262 | 0.252 | +0.010 (-0.005 to +0.025) |
 | WTI | 20 days | 57 | 24 / 28 | 0.259 | 0.253 | +0.006 (-0.006 to +0.018) |
-| WTI | 60 days | 56 (44 separate) | 30 / 33 | 0.260 | 0.243 | +0.016 (-0.001 to +0.033) |
+| WTI | 60 days | 54 (44 separate) | 29 / 32 | 0.259 | 0.243 | +0.016 (-0.002 to +0.034) |
 | Henry Hub gas | 5 days | 44 | 20 / 26 | 0.257 | 0.249 | +0.008 (-0.008 to +0.023) |
 | Henry Hub gas | 20 days | 44 | 19 / 24 | 0.264 | 0.253 | +0.011 (-0.002 to +0.023) |
 | Henry Hub gas | 60 days | 44 (34 separate) | 27 / 23 | 0.238 | 0.250 | -0.012 (-0.039 to +0.018) |
 | USD/NOK | 5 days | 57 | 32 / 24 | 0.253 | 0.251 | +0.002 (-0.024 to +0.028) |
 | USD/NOK | 20 days | 57 | 27 / 30 | 0.280 | 0.250 | +0.030 (-0.007 to +0.067) |
-| USD/NOK | 60 days | 57 (45 separate) | 30 / 29 | 0.265 | 0.251 | +0.014 (-0.022 to +0.052) |
+| USD/NOK | 60 days | 54 (44 separate) | 29 / 28 | 0.259 | 0.250 | +0.009 (-0.030 to +0.047) |
 
 **How to read it.** Difference = event Brier minus baseline Brier; negative means the event base rate did better. Predictions whose outcome periods overlap share price moves, so the interval counts them together ("separate"). Only an interval entirely below 0 is evidence of skill, and even then: there are 12 comparisons here, so one or two will look good by luck alone.
 

@@ -1,5 +1,7 @@
 """The must-fix faults from the outside review of 29 December 2026 (PLAN item 18). Invented numbers only."""
 
+import contextlib
+import io
 import json
 import re
 import tempfile
@@ -7,7 +9,9 @@ import unittest
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from scripts import build_site, check_outputs, check_run, daily_report
+from unittest.mock import patch
+
+from scripts import backtest, build_site, check_outputs, check_run, daily_report
 from src.huginn_muninn import calibration, goal, my_plan, predictions, savings, scorecard, tax
 from src.huginn_muninn.study import (
     Close, Event, format_result, overlap_groups, run_study, summarize, wilson_interval)
@@ -166,6 +170,8 @@ class OverlapTest(unittest.TestCase):
         alone, paired = self.preds(10), self.preds(2)
         bare = [p._replace(window=None) for p in alone]
         self.assertEqual(calibration.bootstrap_diff(alone), calibration.bootstrap_diff(bare))
+        # Also when they arrive in another order (review round 41).
+        self.assertEqual(calibration.bootstrap_diff(alone[::-1]), calibration.bootstrap_diff(bare[::-1]))
         self.assertEqual((len(calibration.separate(alone)), len(calibration.separate(paired))), (40, 20))
         diff, low, high = calibration.bootstrap_diff(paired)
         same, narrow_low, narrow_high = calibration.bootstrap_diff(alone)
@@ -183,6 +189,21 @@ class OverlapTest(unittest.TestCase):
         events = [Event(f'e{i}', closes[30 * i].on) for i in range(20)]
         for pred in calibration.walk_forward(events, closes, 60):
             self.assertEqual((pred.window[1] - pred.window[0]).days, 60)
+
+    def test_round_41_eight_overlapping_outcomes_are_not_eight_examples(self):
+        closes = daily(700)
+        crowded = [Event(f'e{i}', closes[i].on) for i in range(10)] + [Event('late', closes[300].on)]
+        self.assertEqual(calibration.walk_forward(crowded, closes, 20), [])
+        spread = [Event(f'e{i}', closes[20 * i].on) for i in range(10)] + [Event('late', closes[300].on)]
+        self.assertEqual(calibration.walk_forward(spread, closes, 20)[-1].n, 10)
+
+    def test_round_41_the_backtest_page_does_not_judge_one_group(self):
+        crowded = [p._replace(window=(0, 5)) for p in self.preds(10)]
+        with patch.object(backtest, 'walk_forward', return_value=crowded):
+            text = backtest.build()
+        self.assertIn('| 40 (1 separate) |', text)
+        self.assertIn('too few to compare', text)
+        self.assertIn('there are 0 comparisons', text)
 
     def test_an_older_prediction_log_still_loads(self):
         columns = predictions.COLUMNS
@@ -240,6 +261,24 @@ class RunCheckTest(unittest.TestCase):
             self.assertEqual(len(found), 1, found)
             self.assertIn(said, found[0])
             self.write(name, before)
+
+    def test_round_41_old_share_prices_in_a_new_report_are_named(self):
+        self.write('reports/ceo-exit.md', f'# Exits\n\nGenerated {TODAY}; prices to {TODAY - timedelta(days=30)}.\n')
+        self.assertIn('share prices behind the CEO exits page stop on 2026-05-21', self.run_check()[1][0])
+
+    def test_round_41_an_approval_keeps_the_label_and_hides_the_old_verdict(self):
+        status = {'date': '2026-06-20', 'run_id': '1-1', 'problems': [check_run.FAILED['scorecard']]}
+        for given, scores in ((['--keep-status'], 'no-scorecard-today'), ([], 'scorecard.json')):
+            with patch.object(check_run, 'load_status', return_value=status), \
+                    patch.object(daily_report, 'REPORTS', self.root / 'reports'), \
+                    patch.object(daily_report, 'write_radar_data') as radar, \
+                    patch.object(daily_report, 'build', return_value='# Daily market brief, 2026-06-20\n') as made, \
+                    contextlib.redirect_stdout(io.StringIO()):
+                daily_report.main(['--today', '2026-06-20', *given])
+            for call in (made, radar):
+                self.assertEqual(call.call_args.kwargs['scorecard_path'].name, scores)
+            text = (self.root / 'reports/latest.md').read_text(encoding='utf-8')
+            self.assertEqual(check_run.LABEL in text, bool(given))
 
     def test_all_prices_equally_old_is_still_old(self):
         for asset, age in (('brent', 15), ('wti', 15), ('henry_hub', 15), ('usd_nok', 8)):
@@ -307,6 +346,8 @@ class WorkflowTest(unittest.TestCase):
         self.assertIn('--publish-after "$RUN_ID"', self.pages)
         self.assertIn("workflow_run.conclusion != 'success'", self.pages)
         build = self.pages.split('\n  build:')[1]
+        self.assertIn('ref: ${{ needs.gate.outputs.commit }}', build)
+        self.assertIn('workflow_run.run_attempt', self.pages)
         self.assertIn("needs: gate\n    if: needs.gate.outputs.publish == 'true'", build.replace('\r', ''))
 
     def test_a_failed_scorecard_leaves_no_old_verdict(self):

@@ -33,7 +33,8 @@ class Prediction(NamedTuple):
 
 def walk_forward(events, closes, horizon, entry=AFTER_NEWS, min_n=DEFAULT_MIN_N):
     """Predictions for every event that has at least ``min_n`` earlier events
-    with known outcomes and its own outcome available. ``events`` should be
+    with known outcomes and its own outcome available. Overlapping outcomes
+    count once towards ``min_n``, as in the study. ``events`` should be
     one per episode (independent)."""
     outcomes = []
     for e in sorted(events, key=lambda e: e.date_public):
@@ -46,7 +47,7 @@ def walk_forward(events, closes, horizon, entry=AFTER_NEWS, min_n=DEFAULT_MIN_N)
             continue
         known = [o for _, o in outcomes
                  if o is not None and o.event_id != e.event_id and o.exit_date < e.date_public]
-        if len(known) < min_n:
+        if len(overlap_groups([(o.entry_date, o.exit_date) for o in known])) < min_n:
             continue
         cut = bisect_left(dates, e.date_public)  # closes strictly before the news
         base = baseline_changes(closes[:cut], horizon)
@@ -88,10 +89,12 @@ def score(preds, horizon):
 
 
 def separate(preds):
-    """The predictions in groups whose outcome windows overlap. One without a window stands alone."""
-    dated = [p for p in preds if p.window is not None]
-    return ([[dated[i] for i in group] for group in overlap_groups([p.window for p in dated])]
-            + [[p] for p in preds if p.window is None])
+    """The predictions in groups whose outcome windows overlap, in the order given.
+    One without a window stands alone."""
+    dated = [i for i, p in enumerate(preds) if p.window is not None]
+    groups = [sorted(dated[i] for i in group) for group in overlap_groups([preds[i].window for i in dated])]
+    groups += [[i] for i, p in enumerate(preds) if p.window is None]
+    return [[preds[i] for i in group] for group in sorted(groups)]
 
 
 def bootstrap_diff(preds, resamples=2000, seed=0, confidence=0.95):

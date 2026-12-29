@@ -144,6 +144,11 @@ def check_filled(page, url, directory):
     expect(field(page, 'Age to stop working')).to_have_value('60')
     expect(page.get_by_text('You chose to stop working at 60, and that choice is kept.')).to_be_visible()
     expect(heading(page, 'If you stop at 60')).to_have_count(0)
+    # A far stop age for a moment does not move how long the money must last.
+    until = field(page, 'Money needed until age').input_value()
+    enter(page, 'Age to stop working', 99)
+    expect(page.get_by_text('You chose to stop working at 99, and that choice is kept.')).to_be_visible()
+    expect(field(page, 'Money needed until age')).to_have_value(until)
     enter(page, 'Age to stop working', 63)
     expect(heading(page, 'If you stop at 63')).to_be_visible()
     enter(page, 'Age to stop working', 66)

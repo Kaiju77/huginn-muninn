@@ -465,7 +465,7 @@ def goal_inputs():
                         help="Before tax, in today's kroner. Enter zero to see the level income.")
     with right:
         workplace = number('workplace', 'Workplace pension now (kr)', round(work), (0, goal.SAVED_MAX))
-        until = number('until_age', 'Money needed until age', start['until_age'], (max(71, stop + 1), 100), 1)
+        until = number('until_age', 'Money needed until age', start['until_age'], goal.LIMITS['until_age'], 1)
     state_age = number('state_age', 'State pension starts at age', start['state_age'], goal.LIMITS['state_age'], 1)
     current = payments(start)
     share = goal_input(st.slider, 'share', 'Global shares (%), the rest in safe interest',

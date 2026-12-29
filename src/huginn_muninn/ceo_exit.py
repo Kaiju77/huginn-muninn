@@ -59,7 +59,7 @@ class Case(NamedTuple):
     days_to_low: Optional[int]
     recovered: tuple                  # ((days, True/False/None), ...); None = no dip or no data
     note: str                         # why a figure is missing, '' if none
-    windows: tuple = ()               # ((days, (entry date, date that many closes later)), ...); 0 = the first day
+    windows: tuple = ()               # ((what, (start, end)), ...): a horizon, 0 for the first day, ('back', days)
 
 
 class Aggregates(NamedTuple):
@@ -147,12 +147,13 @@ def walk_forward_vs_spy(events, prices, horizon=TRACK_HORIZON, min_n=DEFAULT_MIN
         if benchmark is None:
             continue
         change = r.change - benchmark
-        known = [won for end, won in outcomes if end < event.date_public]
-        if len(known) >= min_n:
+        done = [(window, won) for window, won in outcomes if window[1] < event.date_public]
+        known = [won for _, won in done]
+        if len(overlap_groups([window for window, _ in done])) >= min_n:
             base = _baseline_vs_spy(stock, spy, event.date_public, horizon, min_n)
             preds.append(Prediction(event.event_id, horizon, len(known),
                                     sum(known) / len(known), base, change > 0, change, (r.entry_date, r.exit_date)))
-        outcomes.append((r.exit_date, change > 0))
+        outcomes.append(((r.entry_date, r.exit_date), change > 0))
     return preds
 
 
@@ -215,10 +216,11 @@ def case_figures(event, stock, spy, ticker, reason, max_gap=DEFAULT_MAX_GAP_DAYS
             if spy_change is not None:
                 rel = r.change - spy_change
         relative.append((h, rel))
-    windows = [(d, (entry_date, dates[entry_index + d])) for d in sorted({*HORIZONS, *RECOVERY_DAYS})
-               if entry_index + d < len(dates)]
-    if first_day is not None:
-        windows.append((0, (dates[pre_index], entry_date)))
+    windows = [(h, (entry_date, dates[entry_index + h])) for h in HORIZONS if entry_index + h < len(dates)]
+    if not note:  # these are measured from the close before the news
+        windows += [(0, (dates[pre_index], entry_date))]
+        windows += [(('back', d), (dates[pre_index], dates[entry_index + d])) for d in RECOVERY_DAYS
+                    if entry_index + d < len(dates)]
     return Case(event.event_id, ticker, event.title, event.date_public, reason, entry_date,
                 first_day, tuple(relative), drop, days, tuple(recovered.items()), note, tuple(windows))
 
@@ -322,7 +324,7 @@ def run_ceo_study(events, prices, min_n=DEFAULT_MIN_N):
     for d in RECOVERY_DAYS:
         found = [c for c in cases if dict(c.recovered)[d] is not None]
         recovery[d] = (summarize_flags([dict(c.recovered)[d] for c in found], min_n,
-                                       [dict(c.windows)[d] for c in found]), summarize_flags(rec_base[d], min_n))
+                                       [dict(c.windows)['back', d] for c in found]), summarize_flags(rec_base[d], min_n))
     last = max((c.on for closes in prices.values() for c in closes[-1:]), default=None)
     return CeoStudy(tuple(cases), Aggregates(horizons, first, drop, days, recovery),
                     tuple(missing), last)
@@ -415,7 +417,8 @@ def render_markdown(study, events=None, today=None):
               'Entry is the first close on or after the public date. "Higher" means the stock beat SPY over '
               'the same days (adjusted closes). Cases whose periods overlap share market days and count as one separate period in the interval; '
               'below 8 there is no percentage. The baseline is the '
-              'same stocks on ordinary days (non-overlapping windows that avoid the event windows). '
+              'same stocks on ordinary days (windows that avoid the event windows and do not overlap within one stock; '
+              'different stocks share days, so the baseline interval is a little too narrow). '
               'The case list was picked by hand and may overstate effects; see `data/events/README.md`.', '',
               '## Shares', '',
               '| Figure | n | Share (95% CI) | Median and range | Baseline n | Baseline share (95% CI) |',

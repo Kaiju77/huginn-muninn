@@ -36,8 +36,9 @@ jobs:
       - id: check
         env:
           FAILED: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success' }}
-          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_ID: ${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
         run: |
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           if [[ "$FAILED" != true ]] || python scripts/check_run.py --publish-after "$RUN_ID"; then
             echo 'publish=true' >> "$GITHUB_OUTPUT"
           else
@@ -45,6 +46,7 @@ jobs:
           fi
     outputs:
       publish: ${{ steps.check.outputs.publish }}
+      commit: ${{ steps.check.outputs.commit }}
   build:
     needs: gate
     if: needs.gate.outputs.publish == 'true'
@@ -55,7 +57,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ needs.gate.outputs.commit }}   # exactly what the gate looked at
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

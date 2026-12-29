@@ -117,13 +117,13 @@ jobs:
               if [[ -f "/tmp/fetched/$file" ]]; then cp "/tmp/fetched/$file" "$file"; fi
             done
             python scripts/suggest_events.py --today "$RUN_DATE" || true
-            python scripts/event_study.py --category ceo-exit --write-report > /dev/null || true
-            python scripts/event_study.py --category tech-shock --write-report > /dev/null || true
             # An earlier run today may have left these; what is checked below must be new.
             rm -f reports/latest.md "reports/$RUN_DATE.md" data/radar.json
             failed=()
             if [[ "$FETCH" == failure ]]; then failed+=(--failed prices); fi
             if [[ "$STOCKS" == failure ]]; then failed+=(--failed stocks); fi
+            python scripts/event_study.py --category ceo-exit --write-report > /dev/null || failed+=(--failed ceo)
+            python scripts/event_study.py --category tech-shock --write-report > /dev/null || true
             python scripts/backtest.py > /dev/null || failed+=(--failed backtest)
             rm -f /tmp/scorecard_failed
             track=()
@@ -137,7 +137,7 @@ jobs:
               echo '::error::prediction log failed'; touch /tmp/predlog_failed; failed+=(--failed log); }
             # Stops here, with nothing committed, when the brief is missing or old.
             # Everything else that is old is labelled in the brief and on the site.
-            python scripts/check_run.py --today "$RUN_DATE" --run-id "$GITHUB_RUN_ID" "${failed[@]}"
+            python scripts/check_run.py --today "$RUN_DATE" --run-id "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "${failed[@]}"
             git add -A data/prices data/news data/events/candidates.csv data/predictions data/run_status.json reports
             if [[ -f data/scorecard.json ]]; then git add data/scorecard.json; fi
             if [[ -f data/radar.json ]]; then git add data/radar.json; fi

@@ -40,16 +40,17 @@ def event(day, ticker='AAA', n=1, reason='fired', title='Test exit'):
 
 class WalkForwardTest(unittest.TestCase):
     def setUp(self):
-        self.spy = closes([100] * 102)
+        # Eight earlier exits, one after the other (review round 41: overlapping ones count once).
+        self.spy = closes([100] * 242)
         self.prices = {'SPY': self.spy}
         self.events = []
-        for ticker in 'ABCDEFGH':
-            self.events.append(event(self.spy[0].on, ticker))
-            self.prices[ticker] = closes([100] * 20 + [110])
+        for k, ticker in enumerate('ABCDEFGH'):
+            self.events.append(event(self.spy[20 * k].on, ticker))
+            self.prices[ticker] = closes([100] * (20 * k + 20) + [110])
         # Two completed windows (+10%, then down). The next ends on the news.
         self.prices['AAA'] = closes([100] * 20 + [110] * 20 + [100] * 20
-                                    + [120] * 20 + [132, 130] + [140] * 20)
-        self.events += [event(self.spy[60].on), event(self.spy[81].on, n=2)]
+                                    + [120] * 20 + [132, 130] + [140] * 20, self.spy[140].on)
+        self.events += [event(self.spy[200].on), event(self.spy[221].on, n=2)]
 
     def test_cross_stock_history_and_pre_news_baseline(self):
         self.events.append(self.events[0]._replace(event_id='followup'))
@@ -65,12 +66,18 @@ class WalkForwardTest(unittest.TestCase):
         early = self.events[:8]
         target = self.events[8]
         self.assertEqual(ceo_exit.walk_forward_vs_spy(early[:7] + [target], self.prices), [])
-        same_day = target._replace(date_public=self.spy[20].on)
+        same_day = target._replace(date_public=self.spy[160].on)
         self.assertEqual(ceo_exit.walk_forward_vs_spy(early + [same_day], self.prices), [])
+
+    def test_overlapping_exits_are_not_eight_examples(self):
+        for ticker in 'ABCDEFGH':
+            self.prices[ticker] = self.prices['A']
+        crowded = [e._replace(date_public=self.spy[0].on) for e in self.events[:8]] + self.events[8:]
+        self.assertEqual(ceo_exit.walk_forward_vs_spy(crowded, self.prices), [])
 
     def test_future_spy_move_changes_only_the_outcome(self):
         before = ceo_exit.walk_forward_vs_spy(self.events, self.prices)
-        self.spy[101] = self.spy[101]._replace(value=150)
+        self.spy[241] = self.spy[241]._replace(value=150)
         after = ceo_exit.walk_forward_vs_spy(self.events, self.prices)
         self.assertEqual(before[0], after[0])
         self.assertEqual(before[1][:5], after[1][:5])
@@ -79,7 +86,7 @@ class WalkForwardTest(unittest.TestCase):
     def test_baseline_counts_whole_pre_news_windows_and_needs_eight(self):
         spy = {c.on: c.value for c in self.spy}
         aaa = self.prices['AAA']
-        news = self.spy[60].on
+        news = self.spy[200].on
         self.assertEqual(ceo_exit._baseline_vs_spy(aaa, spy, news, 20, min_n=2), .5)
         self.assertIsNone(ceo_exit._baseline_vs_spy(aaa, spy, news, 20))
         long = closes([100 + (i // 20) % 2 * 10 for i in range(200)])
@@ -88,7 +95,7 @@ class WalkForwardTest(unittest.TestCase):
 
     def test_invalid_baseline_windows_leave_prediction_unpaired(self):
         self.prices['AAA'][0] = self.prices['AAA'][0]._replace(value=0)
-        self.spy.pop(40)
+        self.spy.pop(180)
         first, _ = ceo_exit.walk_forward_vs_spy(self.events, self.prices)
         self.assertIsNone(first.p_baseline)
 

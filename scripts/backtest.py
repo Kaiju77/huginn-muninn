@@ -17,7 +17,7 @@ from src.huginn_muninn.calibration import (  # noqa: E402
     baseline_side_hits, bootstrap_diff, score, separate, walk_forward)
 from src.huginn_muninn.catalog import first_per_episode, load_catalog  # noqa: E402
 from src.huginn_muninn.prices import load_closes  # noqa: E402
-from src.huginn_muninn.study import DEFAULT_HORIZONS, ENTRY_RULES  # noqa: E402
+from src.huginn_muninn.study import DEFAULT_HORIZONS, DEFAULT_MIN_N, ENTRY_RULES  # noqa: E402
 
 EVENTS = ROOT / 'data' / 'events' / 'mideast-conflict.csv'
 OUT = ROOT / 'reports' / 'calibration.md'
@@ -63,19 +63,20 @@ def build(entry='after_news', prices_dir=None, events_path=EVENTS):
         for h in DEFAULT_HORIZONS:
             preds = walk_forward(events, closes, h, entry)
             s = score(preds, h)
+            groups = len(separate(preds))
+            judged = len(separate([p for p in preds if p.p_baseline is not None])) >= DEFAULT_MIN_N
             if s.n:
                 rows_n.append(s.n)
-                comparisons += 1
+                comparisons += judged
             if not s.n:
                 lines.append(f'| {asset.label} | {h} days | 0 | | | | |')
                 continue
-            d = bootstrap_diff(preds)
-            diff = 'n/a' if d is None else f'{d[0]:+.3f} ({d[1]:+.3f} to {d[2]:+.3f})'
-            groups = len(separate(preds))
+            d = bootstrap_diff(preds) if judged else None
+            diff = 'too few to compare' if d is None else f'{d[0]:+.3f} ({d[1]:+.3f} to {d[2]:+.3f})'
             count = f'{s.n} ({groups} separate)' if groups < s.n else s.n
             lines.append(f'| {asset.label} | {h} days | {count} | {s.hits} / {baseline_side_hits(preds)} | '
                          f'{fmt(s.brier_event)} | {fmt(s.brier_baseline)} | {diff} |')
-    if not comparisons:
+    if not rows_n:
         return '\n'.join(lines + ['', 'Too few events (or no price files) to backtest: each '
                                    'prediction needs at least 8 earlier events with known outcomes.',
                                    '', '_Historical backtest, not a forecast or advice._', ''])
