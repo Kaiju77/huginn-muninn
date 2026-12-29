@@ -1,5 +1,21 @@
 # Review log
 
+## 2026-12-30: review round 41 (Codex Sol; must-fix faults from the outside review, PLAN item 18; 827 tests)
+
+Nine findings. Seven fixed, with tests:
+
+1. Old share prices in a CEO report written today were not noticed. They are now named, and so is a failed rebuild of that report.
+2. Approving an event rewrote the brief without the "Partial update" label and with the old verdict. It now keeps both safeguards.
+3. The site could be built from a newer commit than the one that was checked, and a second attempt of a run shared the first one's number. The checked commit is built, and the attempt is part of the number.
+4. The backtest accepted eight overlapping outcomes as eight examples to learn from.
+5. The Backtest page gave an interval for a single group. Below eight groups it now says "too few to compare".
+6. The windows for "back at the pre-news price" started a day late.
+7. A stop age of 99 typed for a moment moved "Money needed until age" for good. Also the seeded intervals no longer depend on how groups are ordered.
+
+Not fixed: the CEO baseline counts days shared by different shares more than once (grouping would leave almost one group; the report says the interval is a little too narrow), and headlines fetched after midnight UTC in a run that began before it are called missing (as before; rare).
+
+Before the review, a trial of the commit step on a copy of the repo showed that a brief left by an earlier run the same day passed the check. It is now deleted first.
+
 ## 2026-12-27: review round 40 (Sonnet reviewer agent; after-tax amounts on My plan, PLAN item 17; 794 tests)
 
 Four findings, all fixed, with a test:

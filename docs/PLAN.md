@@ -415,6 +415,8 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Checks:* `tests/test_outside_review.py` for each fix; `e2e/plan_check.py` (a provisional pill, a stop age that is too close, the sentence about gains) and `e2e/goal_check.py` (the stop age stays). eye: does Kai see at once that the status is provisional?
 
+   *Built 30 December 2026:* as designed. Decisions: (1) fewer than 8 separate groups is "too few" everywhere, also for the examples the backtest learns from; (2) the same grouping for CEO exits, although they are different shares; (3) the baseline of ordinary days is not grouped across shares, and the CEO report says its interval is a little too narrow; (4) rows already in the live log keep their old intervals, new ones store the group count; (5) a partial run ends as failed even when only a share price is missing; (6) an approval by hand keeps the label of a partial run. *Effect:* 60-day rows for the rule-based conflict list have 51 separate periods for 65 events (gas 42 for 52), and their intervals are 2 to 4 points wider in all. No colour or status changed among the oil, gas and krone cells, and USD/NOK after 5 days still beats the baseline with the same interval. Left: a fetch that crosses midnight UTC is still called missing in the brief. Review round 41.
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).
