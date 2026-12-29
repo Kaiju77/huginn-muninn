@@ -280,6 +280,8 @@ def load_track_record(path=SCORECARD, event_list=TRACK_LIST):
             # A live "too few" (no interval despite 8 rows) does not replace the backtest.
             live = c['live_paired_n'] >= 8 and c['live_status'] != 'too few'
             status, n = (c['live_status'], c['live_paired_n']) if live else (c['status'], c['n'])
+            if status == 'too few':
+                n = c.get('groups', n)  # overlapping cases count once
             horizon = c['horizon']
             if (status not in STATUS_RANK or not isinstance(n, int) or isinstance(n, bool)
                     or not isinstance(horizon, int) or isinstance(horizon, bool)):
@@ -497,13 +499,16 @@ def write_radar_data(today, path=RADAR_DATA, **paths):
 def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument('--today', type=date.fromisoformat, default=date.today())
+    p.add_argument('--no-track-record', action='store_true',
+                   help='the scorecard failed today: say so instead of showing its old verdict')
     a = p.parse_args(argv)
-    text = build(a.today)
+    scores = REPORTS / 'no-scorecard-today' if a.no_track_record else SCORECARD
+    text = build(a.today, scorecard_path=scores)
     REPORTS.mkdir(exist_ok=True)
     (REPORTS / 'latest.md').write_text(text, encoding='utf-8')
     (REPORTS / f'{a.today.isoformat()}.md').write_text(text, encoding='utf-8')
     try:
-        write_radar_data(a.today)
+        write_radar_data(a.today, scorecard_path=scores)
     except RADAR_ERRORS as e:
         print(f'radar.json not written: {type(e).__name__}', file=sys.stderr)
     if hasattr(sys.stdout, 'reconfigure'):

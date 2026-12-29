@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 STALE = timedelta(days=4)  # GitHub starts runs late and skips weekends for prices
+PRICES = timedelta(days=7)  # share prices rest over weekends and holidays
 
 
 def fresh(stamp, now):
@@ -35,13 +36,11 @@ def check(now=None, root=ROOT):
         need(f'## {asset} (prices to ' in report, f'tech-shock: no table for {asset}')
     need('cyberattack cases only' in report, 'tech-shock: no cyberattack-only tables')
     need('DeFiLlama' in report and 'episodes' in report, 'tech-shock: no DeFiLlama episode count')
-    newest = max(date.fromisoformat(part.split(')')[0])
-                 for part in report.split('(prices to ')[1:])
     for part in report.split('## ')[1:]:
         if '(prices to ' in part.split('\n')[0]:
             end = date.fromisoformat(part.split('(prices to ')[1].split(')')[0])
-            need(newest - end <= timedelta(days=7),
-                 f'tech-shock: "{part.splitlines()[0]}" stops long before {newest}')
+            need(now.date() - end <= PRICES,
+                 f'tech-shock: "{part.splitlines()[0]}" stops long before {now.date()}')
     need('adj_close' not in report, 'tech-shock: raw price column in report')
 
     # 6a: tech headlines

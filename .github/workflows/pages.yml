@@ -20,7 +20,34 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # After a failed run: publish only a partial result that this very run committed
+  # with a label (scripts/check_run.py). Otherwise the site stays as it is.
+  gate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: check
+        env:
+          FAILED: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success' }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          if [[ "$FAILED" != true ]] || python scripts/check_run.py --publish-after "$RUN_ID"; then
+            echo 'publish=true' >> "$GITHUB_OUTPUT"
+          else
+            echo '::notice::The run failed without a labelled result. The site stays as it is.'
+          fi
+    outputs:
+      publish: ${{ steps.check.outputs.publish }}
   build:
+    needs: gate
+    if: needs.gate.outputs.publish == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read

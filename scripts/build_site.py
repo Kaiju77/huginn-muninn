@@ -18,6 +18,7 @@ REPORTS = ROOT / 'reports'
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from scripts import check_run  # noqa: E402
 from src.huginn_muninn import front_page  # noqa: E402
 
 # (source report, page file, menu label)
@@ -59,21 +60,23 @@ def facts(root=ROOT):
             (briefs, 'dated briefs in the archive')]
 
 
-def build(out, reports=REPORTS, scores=ROOT / 'data' / 'scorecard.json'):
+def build(out, reports=REPORTS, scores=ROOT / 'data' / 'scorecard.json', root=ROOT):
     out = Path(out)
+    banner = front_page.partial(check_run.load_status(root))
     (out / '_layouts').mkdir(parents=True, exist_ok=True)
     (out / '_config.yml').write_text('title: Huginn & Muninn\n', encoding='utf-8')
     (out / 'style.css').write_text(front_page.CSS, encoding='utf-8')
-    (out / 'index.html').write_text(front_page.index(scorecard(scores), MENU, facts()), encoding='utf-8')
+    (out / 'index.html').write_text(front_page.index(scorecard(scores), MENU, facts(), banner), encoding='utf-8')
     written = ['index.html']
     for src, page, label in PAGES:
         href = page[:-3] + '.html'
+        path = Path(reports) / src
+        body = path.read_text(encoding='utf-8') if path.exists() else '# Not generated yet\n'
         # One layout per page, so the menu can mark the page without template logic.
         (out / '_layouts' / href).write_text(front_page.shell(
             f'{label} | Huginn &amp; Muninn', 'Historical base rates, with their uncertainty. Not advice.',
-            '<main class="wrap report">{{ content }}</main>', MENU, href), encoding='utf-8')
-        path = Path(reports) / src
-        body = path.read_text(encoding='utf-8') if path.exists() else '# Not generated yet\n'
+            ('' if check_run.LABEL in body else banner)  # the brief carries its own label
+            + '<main class="wrap report">{{ content }}</main>', MENU, href), encoding='utf-8')
         (out / page).write_text(f'---\nlayout: {page[:-3]}\n---\n\n{no_liquid(body.rstrip())}\n', encoding='utf-8')
         written.append(page)
     return written

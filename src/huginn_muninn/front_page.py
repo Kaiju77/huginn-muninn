@@ -32,6 +32,7 @@ header a:hover{text-decoration:underline}
 header .name{font-weight:700;margin-right:auto}
 header [aria-current]{color:var(--mark);font-weight:600}
 nav{display:flex;flex-wrap:wrap;gap:0 20px;font-size:15px}
+.partial{border-left:4px solid var(--mark);background:var(--panel);margin-block:16px 0;padding-block:10px}
 footer{border-top:1px solid var(--line);margin-top:56px;padding-block:20px 40px;color:var(--soft);font-size:14px}
 main.report{max-width:860px;padding-block:20px}
 .report h1{font-size:clamp(1.7rem,5vw,2.3rem)}
@@ -86,6 +87,14 @@ def shell(title, description, body, menu, current):
             f'<meta name="description" content="{description}"><meta property="og:title" content="{title}">'
             f'<meta property="og:description" content="{description}"><link rel="stylesheet" href="style.css">'
             f'</head><body>{header(menu, current)}{body}{FOOTER}</body></html>\n')
+
+
+def partial(status):
+    """A line on every page when the last daily run was incomplete, otherwise ''."""
+    if not status['problems']:
+        return ''
+    text = f"Partial update {status['date']}. {' '.join(status['problems'])}"
+    return f'<p class="wrap partial" role="note">{escape(text)}</p>'
 
 
 def tested(cells):
@@ -152,7 +161,7 @@ def review_rounds(text):
     return max((int(n) for n in re.findall(r'^## .*review round (\d+)', text, re.M)), default=0)
 
 
-def index(cells, menu, facts):
+def index(cells, menu, facts, banner=''):
     """The front page. `facts` is [(number, label)]."""
     cells = tested(cells)
     title = 'Huginn &amp; Muninn: market signals, tested honestly'
@@ -163,11 +172,11 @@ def index(cells, menu, facts):
         picture = (f'<h1>{escape(headline(cells))}</h1>', f'''<figure><h2>How each signal did against simply using ordinary periods</h2>
 {chart(cells)}
 <ul class="key"><li><i class="win"></i>Interval clearly above the line</li><li><i></i>Not clearly better</li></ul>
-<figcaption>Each dot is one kind of event, one asset and one time span, tested only on events that came after the ones it learned from. The line through it is its uncertainty, widened because {len(cells)} signals were tested at once. {escape(winners(cells))}With so few cases the intervals are approximate.{' Some signals come from event lists whose reports are not on this site yet.' if hidden else ''} The Backtest page shows a smaller set with ordinary, unwidened intervals. <a href="{REPO}/blob/main/reports/scorecard.md">All the figures</a></figcaption></figure>''')
+<figcaption>Each dot is one kind of event, one asset and one time span, tested only on events that came after the ones it learned from. The line through it is its uncertainty, widened because {len(cells)} signals were tested at once. Cases whose periods overlap are counted together. {escape(winners(cells))}With so few cases the intervals are approximate.{' Some signals come from event lists whose reports are not on this site yet.' if hidden else ''} The Backtest page shows a smaller set with ordinary, unwidened intervals. <a href="{REPO}/blob/main/reports/scorecard.md">All the figures</a></figcaption></figure>''')
     else:
         picture = ('<h1>Market signals, tested honestly</h1>', '')
     numbers = ''.join(f'<div><dt>{escape(label)}</dt><dd>{number:,}</dd></div>' for number, label in facts if number)
-    return shell(title, description, f'''<main class="wrap front">
+    return shell(title, description, f'''{banner}<main class="wrap front">
 {picture[0]}
 <p class="lede">When news breaks, what did prices do after similar events in the past? Huginn &amp; Muninn answers that every day from public data, then checks whether the answer was any use. Mostly it was not, and the tool says so.</p>
 <p class="go"><a href="{REPO}">See the source code</a><a href="brief.html">Read today's brief</a></p>
