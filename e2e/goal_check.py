@@ -137,13 +137,15 @@ def check_filled(page, url, directory):
     expect(field(page, 'Age now')).to_have_value('45')
     expect(page.get_by_text(re.compile(r'Own savings at 60: \d[\d\u00a0]*\u00a0kr')).first).to_be_visible()
 
-    # The stop age stays 3 to 20 years ahead when the age changes.
+    # The stop age stays as chosen when the age changes; the page says why it cannot be calculated.
     enter(page, 'Age now', 50)
     expect(ages(page)).to_have_text(['60 (chosen)', '62', '65', '67'])
     enter(page, 'Age now', 60)
-    expect(field(page, 'Age to stop working')).to_have_value('63')
+    expect(field(page, 'Age to stop working')).to_have_value('60')
+    expect(page.get_by_text('You chose to stop working at 60, and that choice is kept.')).to_be_visible()
+    expect(heading(page, 'If you stop at 60')).to_have_count(0)
+    enter(page, 'Age to stop working', 63)
     expect(heading(page, 'If you stop at 63')).to_be_visible()
-    expect(field(page, 'New job starts in how many months?')).to_have_value('35')
     enter(page, 'Age to stop working', 66)
     expect(heading(page, 'If you stop at 66')).to_be_visible()
     expect(ages(page)).to_have_text(['65', '66 (chosen)', '67'])

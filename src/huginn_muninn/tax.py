@@ -20,7 +20,9 @@ SHARE_FACTOR = 1.72  # gains on shares count 1.72 times
 HEALTH, HEALTH_FROM, HEALTH_RISE = 0.051, 99650, 0.25  # trygdeavgift on pensions, 2026 and 2027
 PRICE_RISE = 0.02  # a year; the central bank's target. Tax is also paid on the part of a gain that is price rise.
 
-# The Ministry of Finance's table for 2027 after the budget agreement, 8 December 2026. Renew every January:
+# The Ministry of Finance's table for 2027 after the budget agreement, 8 December 2026. Renew every January.
+# All rates and limits here, the 1.72 included, were checked against that table on 29 December 2026; the step tax and
+# the health contribution also against skatteetaten.no/satser (its personfradrag page still showed 2026 that day):
 # https://www.regjeringen.no/no/tema/okonomi-og-budsjett/skatter-og-avgifter/skatte-og-avgiftssatser/skattesatser-2027/id3173438/
 RATES = Rates(2027, 121155, 77950,
               ((235150, 0.017), (331050, 0.040), (754050, 0.137), (1019300, 0.169), (1525900, 0.179)),
@@ -45,13 +47,14 @@ def yearly(pension, share_gain=0, other_gain=0, old_age=True, rates=RATES):
     return max(0, tax - (credit(pension, rates) if old_age else 0))
 
 
-def gain_share(own, saved, payments, payout_years):
+def gain_share(own, saved, payments, payout_years, paid_in=None):
     """The part of the savings at the stop that is gain. ``payments`` holds one amount a month until the stop,
     in today's money. What was paid in loses value to price rises, also while the savings are paid out;
-    what is saved today is counted as paid in, with no gain yet."""
+    ``paid_in`` is what was paid in for the savings held today. Without it, all of them count as paid in, with no
+    gain yet."""
     if own <= 0:
         return 0.0
     keep = (1 + PRICE_RISE) ** (-1 / 12)
-    paid = saved * keep ** len(payments) + sum(
+    paid = (saved if paid_in is None else paid_in) * keep ** len(payments) + sum(
         amount * keep ** (len(payments) - i) for i, amount in enumerate(payments))
     return max(0.0, 1 - paid * (1 + PRICE_RISE) ** (-payout_years / 2) / own)

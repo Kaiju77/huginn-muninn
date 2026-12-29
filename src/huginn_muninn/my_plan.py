@@ -152,7 +152,7 @@ def in_hand(plan, inputs, stop, until, income=None, job=None):
     shares = inputs['share'] / 100
     least, most = [], []
     for outcome in plan.outcomes:
-        gain = tax.gain_share(outcome.own, inputs['saved'], payments, until - stop)
+        gain = tax.gain_share(outcome.own, inputs['saved'], payments, until - stop, inputs.get('paid_in'))
         left, taxes = [], []
         for state, work in pensions(outcome):
             pension = 12 * (state + work)
@@ -173,6 +173,23 @@ def hand_text(hand, income, nok):
         return ('After tax, at least as much is left in your hand: in the years when tax comes off, your pensions '
                 'also give more.')
     return f'After tax, at least about {nok(hundreds(hand.least))} is left in your hand.'
+
+
+def gain_text(inputs, nok):
+    """What the tax on own savings takes as paid in, in words; '' without savings."""
+    if not inputs['saved']:
+        return ''
+    if inputs.get('paid_in') is None:
+        return (f'The tax counts all of the {nok(inputs["saved"])} you have saved yourself today as paid in, with no gain '
+                'yet. If part of it is gain, the tax will be higher. To count it, fill in what you paid in '
+                '(paid_in in goal.json).')
+    return (f'The tax counts {nok(inputs["paid_in"])} as paid in for the {nok(inputs["saved"])} you have saved yourself '
+            'today.')
+
+
+def provisional(plan, stop):
+    """The state pension counted is for working longer than planned, so the result can be too good."""
+    return bool(plan.source and plan.source > stop)
 
 
 BORROWED = 'Counts your current state pension. A higher salary normally gives more.'
@@ -341,6 +358,8 @@ CSS = '''
 .hm-line{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;margin-top:.5rem}
 .hm-line>:last-child{white-space:nowrap;font-weight:600}
 .hm-plan .hm-pill{margin:0}
+.hm-status{display:flex;flex-wrap:wrap;gap:.35rem .8rem;align-items:center;margin-bottom:.5rem}
+.hm-status>:last-child{flex:1 1 16rem}
 .hm-part{border-top:1px solid color-mix(in srgb,currentColor 14%,transparent);margin-top:1rem;padding-top:.5rem}
 .hm-help{height:8px;border-radius:4px;background:#3f85e0;margin:.3rem 0 .2rem}
 .hm-range{position:relative;height:20px;margin:1.9rem 7px .35rem}
@@ -407,6 +426,8 @@ def summary_card(track, inputs, stop, nok):
             + f'<div class="hm-sum">{escape(nok(middle))} a month</div>'
             + para(f"until you are {track.until}, before tax and in today's money. "
                    + hand_text(in_hand(plan, inputs, stop, track.until), plan.middle.income, nok)))
+    if gain_text(inputs, nok):
+        body += para(gain_text(inputs, nok), True)
     if not wanted:
         said = 'You have not filled in what you want a month (wanted in goal.json), so there is no goal to compare with.'
     elif track.colour == 'green':
@@ -426,9 +447,12 @@ def summary_card(track, inputs, stop, nok):
         body += para(source)
     if not plan.state:
         body += para('No state pension is counted, because none is filled in (state_pension in goal.json).')
-    if plan.source and plan.source > stop:
-        body += para(f'This counts the state pension for working until {plan.source}, so it is a best case.', True)
-    head = pill(track.colour, STATUS[track.colour]) if track.colour else ''
+    unsure = provisional(plan, stop)
+    reason = (f'This counts the state pension for working until {plan.source}, not {stop}. Stopping at {stop} normally '
+              'gives less, so this is a best case.') if unsure else ''
+    head = pill(track.colour, STATUS[track.colour] + (', provisional' if unsure else '')) if track.colour else ''
+    if unsure:
+        head = f'<div class="hm-status">{head}<span>{escape(reason)}</span></div>'
     return card('In short', head + body)
 
 
@@ -457,6 +481,8 @@ def shorter_body(track, inputs, stop, nok, main):
         text += {'green': f' Both reach the {nok(wanted)} you want.',
                  'yellow': f' The typical one reaches the {nok(wanted)} you want, the worst does not.',
                  'red': f' Neither reaches the {nok(wanted)} you want.'}[track.colour]
+        if provisional(track.plan, stop) and track.colour != 'red':
+            text += f' This is provisional: it counts the state pension for working until {track.plan.source}.'
     return inner(para(text) + para(after_text(track, inputs, stop, nok)))
 
 

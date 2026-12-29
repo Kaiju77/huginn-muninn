@@ -456,8 +456,8 @@ def goal_inputs():
     with left:
         age = number('age', 'Age now', start['age'], goal.LIMITS['age'], 1)
     with right:
-        stop = number('stop_age', 'Age to stop working', start['stop_age'], goal.stop_range(age), 1,
-                      help='From 3 to 20 years ahead, before age 100.')
+        stop = number('stop_age', 'Age to stop working', start['stop_age'], goal.STOP, 1,
+                      help='The history can calculate 3 to 20 years ahead.')
     left, right = st.columns(2)
     with left:
         saved = number('saved', 'Own savings now (kr)', round(own), (0, goal.SAVED_MAX))
@@ -477,7 +477,7 @@ def goal_inputs():
                  on_change=lambda: typed.update(compare=st.session_state.goal_compare)):
         defaults = dict(current, state_pension={}) | start['new_job']
         months = number('months', 'New job starts in how many months?', defaults.get('months', 6),
-                        (0, (stop - age) * 12 - 1), 1)
+                        (0, max(0, (stop - age) * 12 - 1)), 1)
         job = dict(payments(defaults, 'new_', 'New job: '), months=months)
         st.caption('Empty estimates keep the figures above. A higher salary normally gives more state pension.')
     st.caption('Numbers you type here last until the page is closed. They are not saved.')
@@ -630,6 +630,10 @@ def show_goal():
     st.title('My goal')
     inputs, stop, job = goal_inputs()
     age, until = inputs['age'], inputs['until_age']
+    reason = goal.not_covered(age, stop, until)
+    if reason:
+        st.info(safe(reason))
+        return
     loaded = savings_history()
     if loaded is None:
         return
@@ -763,7 +767,10 @@ def show_plan():
     with short:
         loaded = savings_history()
     found = None
-    if loaded:
+    reason = goal.not_covered(inputs['age'], stop, inputs['until_age'])
+    if reason:
+        short.info(safe(reason))
+    elif loaded:
         try:
             found = my_plan.tracks(loaded.series, inputs, stop)
         except ValueError as error:

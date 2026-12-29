@@ -13,6 +13,7 @@ from src.huginn_muninn import holdings, savings
 
 
 AHEAD = (3, 20)  # years from now to the stop age, as far as the history carries
+STOP = (19, 99)  # stop ages that are kept as chosen, also when the history cannot calculate them
 SAVED_MAX = 1_000_000_000
 MONEY = (0, 10_000_000)
 LIMITS = {'age': (18, 80), 'until_age': (71, 100), 'state_age': (62, 75),
@@ -85,9 +86,10 @@ def load(path=None, today=None):
                 values[name] = float(value)
             elif value == int(value) and (name != 'share' or value % 10 == 0):
                 values[name] = int(value)
-    low, high = stop_range(values['age'])
     stop = found.get('stop_age')
-    if not _within(stop, (low, high)) or stop != int(stop):
+    if not _within(stop, STOP) or stop != int(stop):
+        # No choice to keep: the default, as near as the history allows.
+        low, high = stop_range(values['age'])
         stop = min(high, max(low, values['stop_age']))
     values['stop_age'] = int(stop)
     years = found.get('payout_years')
@@ -98,6 +100,8 @@ def load(path=None, today=None):
         values['until_age'] = min(100, max(71, int(stop + years)))
     values['until_age'] = max(int(stop) + 1, values['until_age'])
     values.update(payments(found))
+    if _within(found.get('paid_in'), (0, SAVED_MAX)):
+        values['paid_in'] = round(found['paid_in'])
     if _within(found.get('wanted'), MONEY):
         values['wanted'] = round(found['wanted'])
     if isinstance(found.get('fall_rule'), str) and found['fall_rule'].strip():
@@ -109,7 +113,7 @@ def load(path=None, today=None):
             first = date.fromisoformat(job.get('from') + '-01')
             now = today or date.today()
             months = (first.year - now.year) * 12 + first.month - now.month
-            new['months'] = min(12 * (int(stop) - values['age']) - 1, max(0, months))
+            new['months'] = max(0, min(12 * (int(stop) - values['age']) - 1, months))
         except (ValueError, TypeError):
             pass
         values['new_job'] = new
@@ -128,6 +132,23 @@ def payments(data):
 
 def stop_range(age):
     return age + AHEAD[0], min(99, age + AHEAD[1])
+
+
+def not_covered(age, stop, until):
+    """Why the history cannot calculate this stop age, in words, or None. The age is never changed."""
+    low, high = stop_range(age)
+    kept = f'You chose to stop working at {stop}, and that choice is kept. '
+    if stop <= age:
+        return kept + f'You are {age} now, so there is no saving period left to calculate.'
+    if stop < low:
+        return kept + (f'It is less than {AHEAD[0]} years ahead. The history here is only used for {AHEAD[0]} to '
+                       f'{AHEAD[1]} years of saving, so no income is shown.')
+    if stop > high:
+        return kept + (f'It is more than {AHEAD[1]} years ahead. The history since 1991 is too short for that, '
+                       'so no income is shown.')
+    if stop >= until:
+        return kept + f'The money is only meant to last until {until}, so there is nothing to calculate.'
+    return None
 
 
 def table_ages(age, stop):

@@ -126,10 +126,27 @@ def main():
                                            more(page, 'Your money since last month').locator('.hm-line span:last-child').all_inner_texts()]
                     assert total == paid + market and paid in (1000, 2000) and market > 0, (total, paid, market)
 
-                    for wanted, label in ((9500, 'On track'), (900000, 'Not yet')):
+                    for wanted, label in ((9500, 'On track, provisional'), (900000, 'Not yet, provisional')):
                         fill(wanted=wanted)
                         open_page(page, url)
                         expect(card(page, 'In short').locator('.hm-pill')).to_have_text(label)
+
+                    expect(card(page, 'In short')).to_contain_text('today as paid in, with no gain yet')
+                    # A pension estimate for a later stop makes the status itself provisional.
+                    fill(wanted=9500, stop_age=62)
+                    open_page(page, url)
+                    status = card(page, 'In short').locator('.hm-status')
+                    expect(status.locator('.hm-pill')).to_have_text(re.compile('provisional$'))
+                    expect(status).to_contain_text('for working until 67, not 62')
+                    assert page.evaluate(FITS)
+                    # A stop age that has come too close is kept, and the page says why there is no income.
+                    fill(stop_age=52, paid_in=1000)
+                    open_page(page, url)
+                    expect(page.get_by_text('You chose to stop working at 52, and that choice is kept.')).to_be_visible()
+                    expect(card(page, 'In short')).to_have_count(0)
+                    fill(paid_in=1000)
+                    open_page(page, url)
+                    expect(card(page, 'In short')).to_contain_text(re.compile(r'counts 1\s000 kr as paid in'))
 
                     # A year-end payout that the units do not hold yet.
                     if date(TODAY.year, 1, 5) <= TODAY <= date(TODAY.year, 6, 15):

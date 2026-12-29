@@ -191,7 +191,7 @@ class StartingValuesTest(unittest.TestCase):
                 other = 'wanted' if name != 'wanted' else 'monthly'
                 values = self.load(f'{{"{name}": {bad}, "{other}": 700}}')
                 self.assertEqual(values, dict(goal.DEFAULTS, **{other: 700}), (name, bad))
-        for name, bad in (('age', 17), ('age', 40.5), ('stop_age', 47), ('stop_age', 66), ('payout_years', 4),
+        for name, bad in (('age', 17), ('age', 40.5), ('stop_age', 18), ('stop_age', 100), ('stop_age', 60.5), ('payout_years', 4),
                           ('payout_years', 31), ('share', 85), ('share', 110), ('fee', 5.1)):
             self.assertEqual(self.load({name: bad}), goal.DEFAULTS, (name, bad))
 
@@ -201,8 +201,9 @@ class StartingValuesTest(unittest.TestCase):
             self.assertEqual(self.load({'age': 40, 'age_on': age_on})['age'], age, age_on)
         self.assertEqual(self.load({'age': 80, 'age_on': '2000-01-01'})['age'], goal.DEFAULTS['age'])
 
-    def test_stop_age_is_judged_against_the_age_now(self):
-        self.assertEqual(self.load({'age': 40, 'age_on': '2016-01-01', 'stop_age': 52})['stop_age'], 65)
+    def test_a_chosen_stop_age_is_kept_when_the_history_cannot_carry_it(self):
+        # It became 65 until 29 December 2026: three more years of work, without a word.
+        self.assertEqual(self.load({'age': 40, 'age_on': '2016-01-01', 'stop_age': 52})['stop_age'], 52)
         self.assertEqual(self.load({'age': 40, 'age_on': '2016-01-01', 'stop_age': 53})['stop_age'], 53)
 
     def test_path_is_next_to_the_holdings_file_unless_set(self):
