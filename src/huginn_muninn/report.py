@@ -15,6 +15,7 @@ def base_rate_rows(results):
         rows.append({
             'horizon (trading days)': r.horizon,
             'events n': s.n,
+            'separate periods': s.n if s.groups is None else s.groups,
             'rose': s.rises,
             'share rose %': None if s.too_few else _pct(s.share),
             '95% CI %': None if s.too_few else f'{_pct(s.ci_low)}-{_pct(s.ci_high)}',
@@ -60,6 +61,7 @@ def study(catalog_events, closes, entry, era=None):
 def _share_cells(s):
     return {
         'n': s.n,
+        'separate periods': s.n if s.groups is None else s.groups,
         'share %': None if s.too_few else _pct(s.share),
         '95% CI %': None if s.too_few else f'{_pct(s.ci_low)}-{_pct(s.ci_high)}',
         'range %': None if s.n == 0 or s.median is None else f'{_pct(s.low)} to {_pct(s.high)}',
@@ -89,7 +91,7 @@ def ceo_aggregate_rows(study):
     if rng and not s.too_few and s.median is not None:
         rng = f'median {_pct(s.median)}; {rng}'
     rows.append({'figure': f'drop to the low within {LOW_DAYS} days (median and range; baseline: median)',
-                 'n': s.n, 'share %': None, '95% CI %': None, 'range %': rng,
+                 'n': s.n, 'separate periods': None, 'share %': None, '95% CI %': None, 'range %': rng,
                  'baseline n': b.n,
                  'baseline share %': None if b.too_few or b.median is None else _pct(b.median)})
     return rows

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Build the unpublished historical and live scorecard."""
 
+import argparse
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -38,9 +39,11 @@ def run(today, root=ROOT):
     cells = scorecard.build(lists, prices, predictions.score(known, prices, today),
                             ceo=ceo_predictions(data, today))
     write_atomic(data / 'scorecard.json', json.dumps(cells, indent=2, allow_nan=False) + '\n')
-    write_atomic(root / 'reports' / 'scorecard.md', scorecard.markdown(cells))
+    write_atomic(root / 'reports' / 'scorecard.md', scorecard.markdown(cells, today))
     return cells
 
 
 if __name__ == '__main__':
-    run(datetime.now(timezone.utc).date())
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--today', type=date.fromisoformat, default=datetime.now(timezone.utc).date())
+    run(parser.parse_args().today)

@@ -19,6 +19,7 @@ NOTES = {
 
 
 def status(n, interval):
+    """``n``: the cases, with overlapping ones counted once."""
     if n < DEFAULT_MIN_N or interval is None:
         return 'too few'
     _, low, high = interval
@@ -33,19 +34,21 @@ def comparison(sample, confidence):
     interval = calibration.bootstrap_diff(sample, resamples=RESAMPLES, seed=0,
                                           confidence=confidence)
     diff, low, high = interval or (None, None, None)
-    return dict(n=len(sample), diff=diff, low=low, high=high, confidence=confidence,
-                status=status(len(sample), interval))
+    groups = len(calibration.separate(sample))
+    return dict(n=len(sample), groups=groups, diff=diff, low=low, high=high, confidence=confidence,
+                status=status(groups, interval))
 
 
 def confidence_for(samples):
-    count = sum(len(s) >= DEFAULT_MIN_N for s in samples)
+    count = sum(len(calibration.separate(s)) >= DEFAULT_MIN_N for s in samples)
     return 1 - ALPHA / max(1, count)
 
 
 def _cell(category, name, asset, horizon, preds, scored=()):
     paired = [p for p in preds if p.p_baseline is not None]
     actual = [calibration.Prediction(r.event_id, horizon, r.n, r.p_rose,
-                                     r.baseline_p, r.rose, r.change)
+                                     r.baseline_p, r.rose, r.change,
+                                     (r.entry_date, r.exit_date) if r.entry_date and r.exit_date else None)
               for r in scored if r.p_rose is not None and r.baseline_p is not None
               and r.rose is not None]
     score = calibration.score(paired, horizon)
@@ -92,15 +95,21 @@ def number(value):
     return '—' if value is None else f'{value:.5g}'
 
 
-def markdown(cells):
-    lines = ['# Scorecard', '',
+def cases(n, groups):
+    return f'{n} ({groups} separate)' if groups < n else str(n)
+
+
+def markdown(cells, today=None):
+    lines = ['# Scorecard', '', *([f'Generated {today.isoformat()}.', ''] if today else []),
              'One opener per episode. Lower Brier scores are better. The difference is tool minus baseline.',
              'Each family uses 20,000 bootstrap draws per cell and Bonferroni intervals '
              '(1 − 0.05 / eligible cells). At least eight paired outcomes are required.',
+             'Cases whose outcome periods overlap share price moves. They are drawn together and count as one '
+             'towards the eight; "separate" shows how many that leaves.',
              'Live counts show all scored outcomes and those with both probabilities.', '']
-    for label, field in [('Backtest', 'n'), ('Live', 'live_paired_n')]:
+    for label, field in [('Backtest', 'groups'), ('Live', 'live_groups')]:
         count = sum(c[field] >= DEFAULT_MIN_N for c in cells)
-        lines.append(f'{label}: {count} cells with at least eight cases. If the tool had no edge '
+        lines.append(f'{label}: {count} cells with at least eight separate cases. If the tool had no edge '
                      f'anywhere, the chance that any of them shows "beat the baseline" by luck '
                      f'alone would be at most {ALPHA / 2:g} with exact intervals; with this few cases '
                      f'they are approximate and the real chance is higher. With the plain 95% test about '
@@ -117,9 +126,10 @@ def markdown(cells):
         for c in group:
             interval = (f"{number(c['low'])} to {number(c['high'])}"
                         if c['low'] is not None else '—')
-            values = [c['event_list'], c['asset_id'], c['horizon'], c['n'], c['hits'],
+            values = [c['event_list'], c['asset_id'], c['horizon'], cases(c['n'], c['groups']), c['hits'],
                       c['baseline_hits'], number(c['brier_event']), number(c['brier_baseline']),
-                      number(c['diff']), interval, c['status'], c['live_n'], c['live_paired_n'],
+                      number(c['diff']), interval, c['status'], c['live_n'],
+                      cases(c['live_paired_n'], c['live_groups']),
                       number(c['live_diff']), c['live_status']]
             lines.append('| ' + ' | '.join(map(str, values)) + ' |')
         lines.append('')

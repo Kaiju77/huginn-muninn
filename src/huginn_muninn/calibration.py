@@ -16,7 +16,7 @@ from bisect import bisect_left
 from typing import NamedTuple, Optional
 
 from src.huginn_muninn.study import (
-    AFTER_NEWS, DEFAULT_MIN_N, baseline_changes, event_return, wilson_interval,
+    AFTER_NEWS, DEFAULT_MIN_N, baseline_changes, event_return, overlap_groups, wilson_interval,
 )
 
 
@@ -28,6 +28,7 @@ class Prediction(NamedTuple):
     p_baseline: Optional[float]
     rose: bool             # what actually happened
     change: float
+    window: Optional[tuple] = None  # (entry date, exit date) of the outcome
 
 
 def walk_forward(events, closes, horizon, entry=AFTER_NEWS, min_n=DEFAULT_MIN_N):
@@ -52,7 +53,7 @@ def walk_forward(events, closes, horizon, entry=AFTER_NEWS, min_n=DEFAULT_MIN_N)
         p_base = sum(1 for c in base if c > 0) / len(base) if base else None
         preds.append(Prediction(e.event_id, horizon, len(known),
                                 sum(1 for o in known if o.change > 0) / len(known),
-                                p_base, r.change > 0, r.change))
+                                p_base, r.change > 0, r.change, (r.entry_date, r.exit_date)))
     return preds
 
 
@@ -86,8 +87,16 @@ def score(preds, horizon):
                  rose, wilson_interval(rose, len(preds)))
 
 
+def separate(preds):
+    """The predictions in groups whose outcome windows overlap. One without a window stands alone."""
+    dated = [p for p in preds if p.window is not None]
+    return ([[dated[i] for i in group] for group in overlap_groups([p.window for p in dated])]
+            + [[p] for p in preds if p.window is None])
+
+
 def bootstrap_diff(preds, resamples=2000, seed=0, confidence=0.95):
     """Brier(event base rate) - Brier(baseline), with a bootstrap interval (95% by default).
+    Whole groups of overlapping outcomes are drawn, since they share price moves.
     Negative means the event base rate did better. Returns (diff, low, high) or
     None when there are no predictions with a baseline."""
     pairs = [p for p in preds if p.p_baseline is not None]
@@ -98,8 +107,10 @@ def bootstrap_diff(preds, resamples=2000, seed=0, confidence=0.95):
         return (brier([(p.p_event, p.rose) for p in sample])
                 - brier([(p.p_baseline, p.rose) for p in sample]))
 
+    groups = separate(pairs)
     rng = random.Random(seed)
-    draws = sorted(diff([rng.choice(pairs) for _ in pairs]) for _ in range(resamples))
+    draws = sorted(diff([p for group in [rng.choice(groups) for _ in groups] for p in group])
+                   for _ in range(resamples))
     if confidence == 0.95:
         return diff(pairs), draws[int(0.025 * resamples)], draws[int(0.975 * resamples) - 1]
     if not 0 < confidence < 1:

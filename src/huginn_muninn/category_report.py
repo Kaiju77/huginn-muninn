@@ -5,6 +5,7 @@ only computed figures appear, never raw prices."""
 from collections import Counter
 
 from src.huginn_muninn.mdsafe import md, url
+from src.huginn_muninn.study import separate_text
 
 
 def _pct(x):
@@ -42,7 +43,8 @@ def render_markdown(title, catalog, asset_results, rule, today=None, prices_to=N
     lines += [f'{len(catalog)} cases in the study'
               + (f'; no price file for {md(", ".join(missing))}.' if missing else '.'),
               'Entry is the first close on or after the public date. "Higher" means the asset closed above '
-              'its entry close after that many trading days. Below n = 8 there is no percentage. The baseline '
+              'its entry close after that many trading days. Cases whose periods overlap share price moves and count as one separate period in the interval. '
+              'Below 8 there is no percentage. The baseline '
               'is the same asset on ordinary days (non-overlapping windows). A case before the asset\'s first '
               'close, or without enough days after it, is skipped for that asset and counted.', '']
     for label, results, last in asset_results:
@@ -53,7 +55,7 @@ def render_markdown(title, catalog, asset_results, rule, today=None, prices_to=N
                   '|---|---|---|---|---|---|---|']
         for r in results:
             bn, bs = _base(r.baseline)
-            lines.append(f'| {r.horizon} trading days | {r.events.n} | {_share(r.events)} | '
+            lines.append(f'| {r.horizon} trading days | {r.events.n}{separate_text(r.events)} | {_share(r.events)} | '
                          f'{_median(r.events)} | {len(r.skipped)} | {bn} | {bs} |')
         lines.append('')
     if missing:

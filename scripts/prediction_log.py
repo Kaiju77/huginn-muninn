@@ -25,7 +25,7 @@ from src.huginn_muninn.catalog import load_catalog  # noqa: E402
 from src.huginn_muninn.crypto_hacks import HAND, RULE, tech_shock_catalog
 from src.huginn_muninn.ucdp_events import CATEGORY as UCDP
 from src.huginn_muninn.prices import load_closes  # noqa: E402
-from src.huginn_muninn.study import wilson_interval  # noqa: E402
+from src.huginn_muninn.study import separate_text, wilson_interval  # noqa: E402
 
 EVENTS = ROOT / 'data' / 'events' / 'mideast-conflict.csv'
 LOG = ROOT / 'data' / 'predictions' / 'log.csv'
@@ -102,8 +102,8 @@ def label(asset_id):
 
 def base_rate(r):
     if r.p_rose is None:
-        return f'too few (n={r.n})'
-    return (f'{pct(r.p_rose, False)} (n={r.n}, {r.rises} rose, 95% CI '
+        return f'too few (n={r.n}{separate_text(r)})'
+    return (f'{pct(r.p_rose, False)} (n={r.n}{separate_text(r)}, {r.rises} rose, 95% CI '
             f'{pct(r.ci_low, False)}-{pct(r.ci_high, False)})')
 
 
@@ -137,6 +137,8 @@ def report(rows, today):
              'horizon has passed. EIA publishes late, so a few closes after the entry may already '
              'be known when a row is recorded. Share, fund and Bitcoin prices may not be passed on, so '
              'only their entry dates are shown. '
+             'Comparable events whose periods overlap count together in the interval, in rows made from '
+             '30 December 2026. '
              'This is the live test of the walk-forward backtest (`reports/calibration.md`).', '',
              f'{len(rows)} predictions: {len(open_rows)} open, {len(scored)} scored, '
              f'{len(void)} void.', '',

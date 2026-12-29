@@ -61,6 +61,7 @@ class Row(NamedTuple):
     rose: Optional[bool] = None
     scored_on: Optional[date] = None
     category: str = 'mideast-conflict'
+    groups: Optional[int] = None  # separate groups of overlapping comparables; None in rows from before 30 Dec 2026
 
     @property
     def key(self):
@@ -181,7 +182,7 @@ def record(existing_rows, today, recent_events, comparable_fn, closes_by_asset,
                         today, event.event_id, asset_id, res.horizon, AFTER_NEWS,
                         s.n, s.rises, s.share, s.ci_low, s.ci_high, s.median, s.low, s.high,
                         b.share, b.n, b.rises, closes[i].on, closes[i].value, VOID,
-                        scored_on=today, category=category))
+                        scored_on=today, category=category, groups=s.groups))
                     have.add(key)
                     continue
                 s, b = res.events, res.baseline
@@ -192,7 +193,7 @@ def record(existing_rows, today, recent_events, comparable_fn, closes_by_asset,
                     b.share, b.n, b.rises,
                     entry.on if entry else None, entry.value if entry else None,
                     OPEN if entry else VOID,
-                    scored_on=None if entry else today, category=category))
+                    scored_on=None if entry else today, category=category, groups=s.groups))
                 have.add(key)
     return sorted(publishable(rows), key=sort_key)
 
@@ -290,14 +291,14 @@ def to_csv(rows):
 
 
 _DATES = ('made_on', 'entry_date', 'exit_date', 'scored_on')
-_INTS = ('horizon', 'n', 'rises', 'baseline_n', 'baseline_rises')
+_INTS = ('horizon', 'n', 'rises', 'baseline_n', 'baseline_rises', 'groups')
 _FLOATS = ('p_rose', 'ci_low', 'ci_high', 'median', 'low', 'high', 'baseline_p', 'entry_close',
            'exit_close', 'change')
 
 
 def from_csv(text):
     reader = csv.DictReader(io.StringIO(text), strict=True)
-    if tuple(reader.fieldnames or ()) not in (COLUMNS, COLUMNS[:-1]):
+    if tuple(reader.fieldnames or ()) not in (COLUMNS, COLUMNS[:-1], COLUMNS[:-2]):  # older logs lack the last ones
         raise ValueError(f'prediction log columns must be {",".join(COLUMNS)}')
     rows = []
     for raw in reader:

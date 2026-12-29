@@ -244,6 +244,13 @@ def comparison(asset):
     return n, rises, share, low, high, usual if usual is not None and 0 <= usual <= 1 else None
 
 
+def how_many(asset, noun=' cases'):
+    """The number of cases in words, with the separate periods when some overlap."""
+    events = (asset.get('figures20') or ({},))[0]
+    groups = events.get('groups')
+    return f"{int(events['n'])}{noun}" + (f" in {int(groups)} separate period{'s' * (groups != 1)}" if groups is not None else '')
+
+
 def plain_reason(category, asset):
     """One plain sentence for a holding, shown under Details."""
     what = category['label'] or 'such events'
@@ -251,11 +258,11 @@ def plain_reason(category, asset):
     verb = 'had done better than the S&P 500' if asset.get('relative') else 'was higher'
     if figures is None:
         n = (asset.get('figures20') or ({},))[0].get('n')
-        cases = f' ({int(n)} so far)' if n is not None else ''
+        cases = f' ({how_many(asset, "")} so far)' if n is not None else ''
         return f'Too few similar past events ({what}) to compare{cases}.'
     n, rises, share, low, high, usual = figures
-    text = (f'After similar past events ({what}), it {verb} 20 days later in {int(rises)} of {int(n)} '
-            f'cases ({share:.0%}, 95% CI {low:.0%}-{high:.0%})')
+    text = (f'After similar past events ({what}), it {verb} 20 days later in {int(rises)} of {how_many(asset)} '
+            f'({share:.0%}, 95% CI {low:.0%}-{high:.0%})')
     text += f', against {usual:.0%} in ordinary 20-day periods.' if usual is not None else '.'
     if asset['colour'] == 'green':
         text += ' That is more often than usual.'

@@ -14,7 +14,7 @@ if str(ROOT) not in sys.path:
 
 from src.huginn_muninn.assets import ASSETS  # noqa: E402
 from src.huginn_muninn.calibration import (  # noqa: E402
-    baseline_side_hits, bootstrap_diff, score, walk_forward)
+    baseline_side_hits, bootstrap_diff, score, separate, walk_forward)
 from src.huginn_muninn.catalog import first_per_episode, load_catalog  # noqa: E402
 from src.huginn_muninn.prices import load_closes  # noqa: E402
 from src.huginn_muninn.study import DEFAULT_HORIZONS, ENTRY_RULES  # noqa: E402
@@ -71,14 +71,17 @@ def build(entry='after_news', prices_dir=None, events_path=EVENTS):
                 continue
             d = bootstrap_diff(preds)
             diff = 'n/a' if d is None else f'{d[0]:+.3f} ({d[1]:+.3f} to {d[2]:+.3f})'
-            lines.append(f'| {asset.label} | {h} days | {s.n} | {s.hits} / {baseline_side_hits(preds)} | '
+            groups = len(separate(preds))
+            count = f'{s.n} ({groups} separate)' if groups < s.n else s.n
+            lines.append(f'| {asset.label} | {h} days | {count} | {s.hits} / {baseline_side_hits(preds)} | '
                          f'{fmt(s.brier_event)} | {fmt(s.brier_baseline)} | {diff} |')
     if not comparisons:
         return '\n'.join(lines + ['', 'Too few events (or no price files) to backtest: each '
                                    'prediction needs at least 8 earlier events with known outcomes.',
                                    '', '_Historical backtest, not a forecast or advice._', ''])
     lines += ['', '**How to read it.** Difference = event Brier minus baseline Brier; negative '
-              'means the event base rate did better. Only an interval entirely below 0 is evidence '
+              'means the event base rate did better. Predictions whose outcome periods overlap share price '
+              'moves, so the interval counts them together ("separate"). Only an interval entirely below 0 is evidence '
               f'of skill, and even then: there are {comparisons} comparisons here, so one or two will '
               'look good by luck alone.', '',
               f'**Limits.** {min(rows_n, default=0)} to {max(rows_n, default=0)} predictions per '

@@ -108,46 +108,46 @@ Hand-picked crises the rule misses are often oil-specific (tanker attacks, few d
 ## Base rates, hand-picked list (all years)
 
 **Brent**
-- 5 trading days: in 22 comparable events, Brent rose in 11 (50%, 95% CI 31-69%). Median +0.5%, range -6.5% to +22.2%. Baseline: 2007 non-overlapping 5-day windows, 1058 rose (53%, 95% CI 51-55%), median +0.3%, range -41.6% to +68.5%.
-- 20 trading days: in 21 comparable events, Brent rose in 8 (38%, 95% CI 21-59%). Median -4.4%, range -16.4% to +57.8%. Baseline: 501 non-overlapping 20-day windows, 267 rose (53%, 95% CI 49-58%), median +0.9%, range -61.8% to +82.1%.
+- 5 trading days: in 23 comparable events, Brent rose in 12 (52%, 95% CI 33-71%). Median +1.0%, range -6.5% to +22.2%. Baseline: 2009 non-overlapping 5-day windows, 1059 rose (53%, 95% CI 51-55%), median +0.3%, range -41.6% to +68.5%.
+- 20 trading days: in 22 comparable events, Brent rose in 8 (36%, 95% CI 20-57%). Median -4.6%, range -16.4% to +57.8%. Baseline: 502 non-overlapping 20-day windows, 267 rose (53%, 95% CI 49-58%), median +0.9%, range -61.8% to +82.1%.
 - 60 trading days: in 21 comparable events, Brent rose in 8 (38%, 95% CI 21-59%). Median -2.9%, range -67.6% to +47.9%. Baseline: 167 non-overlapping 60-day windows, 93 rose (56%, 95% CI 48-63%), median +1.6%, range -67.1% to +107.3%.
 
 **WTI**
-- 5 trading days: in 22 comparable events, WTI rose in 12 (55%, 95% CI 35-73%). Median +0.8%, range -8.3% to +33.1%. Baseline: 2059 non-overlapping 5-day windows, 1092 rose (53%, 95% CI 51-55%), median +0.3%, range -38.6% to +83.2%.
-- 20 trading days: in 21 comparable events, WTI rose in 10 (48%, 95% CI 28-68%). Median -2.0%, range -20.5% to +47.2%. Baseline: 515 non-overlapping 20-day windows, 282 rose (55%, 95% CI 50-59%), median +0.7%, range -32.4% to +80.2%.
+- 5 trading days: in 23 comparable events, WTI rose in 13 (57%, 95% CI 37-74%). Median +0.9%, range -8.3% to +33.1%. Baseline: 2061 non-overlapping 5-day windows, 1092 rose (53%, 95% CI 51-55%), median +0.3%, range -38.6% to +83.2%.
+- 20 trading days: in 22 comparable events, WTI rose in 10 (45%, 95% CI 27-65%). Median -3.1%, range -20.5% to +47.2%. Baseline: 515 non-overlapping 20-day windows, 282 rose (55%, 95% CI 50-59%), median +0.7%, range -32.4% to +80.2%.
 - 60 trading days: in 21 comparable events, WTI rose in 8 (38%, 95% CI 21-59%). Median -6.1%, range -67.4% to +44.9%. Baseline: 171 non-overlapping 60-day windows, 96 rose (56%, 95% CI 49-63%), median +2.3%, range -59.9% to +92.7%.
 
 **Henry Hub gas**
-- 5 trading days: in 19 comparable events, Henry Hub gas rose in 7 (37%, 95% CI 19-59%). Median -2.5%, range -12.0% to +32.1%. Baseline: 1504 non-overlapping 5-day windows, 736 rose (49%, 95% CI 46-51%), median +0.0%, range -82.2% to +380.0%.
-- 20 trading days: in 18 comparable events, Henry Hub gas rose in 5 (28%, 95% CI 12-51%). Median -3.9%, range -40.1% to +49.6%. Baseline: 376 non-overlapping 20-day windows, 187 rose (50%, 95% CI 45-55%), median +0.0%, range -82.4% to +408.6%.
+- 5 trading days: in 20 comparable events, Henry Hub gas rose in 8 (40%, 95% CI 22-61%). Median -1.5%, range -12.0% to +32.1%. Baseline: 1506 non-overlapping 5-day windows, 737 rose (49%, 95% CI 46-51%), median +0.0%, range -82.2% to +380.0%.
+- 20 trading days: in 19 comparable events, Henry Hub gas rose in 5 (26%, 95% CI 12-49%). Median -4.0%, range -40.1% to +49.6%. Baseline: 376 non-overlapping 20-day windows, 187 rose (50%, 95% CI 45-55%), median +0.0%, range -82.4% to +408.6%.
 - 60 trading days: in 18 comparable events, Henry Hub gas rose in 10 (56%, 95% CI 34-75%). Median +0.3%, range -20.7% to +78.9%. Baseline: 125 non-overlapping 60-day windows, 60 rose (48%, 95% CI 39-57%), median -2.4%, range -53.8% to +80.0%.
 
 **USD/NOK**
-- 5 trading days: in 22 comparable events, USD/NOK rose in 17 (77%, 95% CI 57-90%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2318 non-overlapping 5-day windows, 1150 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
-- 20 trading days: in 22 comparable events, USD/NOK rose in 11 (50%, 95% CI 31-69%). Median +0.3%, range -4.3% to +4.7%. Baseline: 579 non-overlapping 20-day windows, 298 rose (51%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
+- 5 trading days: in 23 comparable events, USD/NOK rose in 18 (78%, 95% CI 58-90%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2320 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
+- 20 trading days: in 22 comparable events, USD/NOK rose in 11 (50%, 95% CI 31-69%). Median +0.3%, range -4.3% to +4.7%. Baseline: 580 non-overlapping 20-day windows, 299 rose (52%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
 - 60 trading days: in 21 comparable events, USD/NOK rose in 11 (52%, 95% CI 32-72%). Median +1.1%, range -6.4% to +20.4%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
 
 ## Base rates, rule-based list (1989-2026)
 
 **Brent**
-- 5 trading days: in 65 comparable events, Brent rose in 32 (49%, 95% CI 37-61%). Median -0.4%, range -34.9% to +43.1%. Baseline: 2007 non-overlapping 5-day windows, 1058 rose (53%, 95% CI 51-55%), median +0.3%, range -41.6% to +68.5%.
-- 20 trading days: in 65 comparable events, Brent rose in 33 (51%, 95% CI 39-63%). Median +0.5%, range -28.2% to +69.4%. Baseline: 501 non-overlapping 20-day windows, 267 rose (53%, 95% CI 49-58%), median +0.9%, range -61.8% to +82.1%.
-- 60 trading days: in 65 comparable events, Brent rose in 36 (55%, 95% CI 43-67%). Median +1.5%, range -41.2% to +130.7%. Baseline: 167 non-overlapping 60-day windows, 93 rose (56%, 95% CI 48-63%), median +1.6%, range -67.1% to +107.3%.
+- 5 trading days: in 65 comparable events, Brent rose in 32 (49%, 95% CI 37-61%). Median -0.4%, range -34.9% to +43.1%. Baseline: 2009 non-overlapping 5-day windows, 1059 rose (53%, 95% CI 51-55%), median +0.3%, range -41.6% to +68.5%.
+- 20 trading days: in 65 comparable events, Brent rose in 33 (51%, 95% CI 39-63%). Median +0.5%, range -28.2% to +69.4%. Baseline: 502 non-overlapping 20-day windows, 267 rose (53%, 95% CI 49-58%), median +0.9%, range -61.8% to +82.1%.
+- 60 trading days: in 65 comparable events in 51 separate periods, Brent rose in 36 (55%, 95% CI 42-68%). Median +1.5%, range -41.2% to +130.7%. Baseline: 167 non-overlapping 60-day windows, 93 rose (56%, 95% CI 48-63%), median +1.6%, range -67.1% to +107.3%.
 
 **WTI**
-- 5 trading days: in 65 comparable events, WTI rose in 32 (49%, 95% CI 37-61%). Median -0.1%, range -28.2% to +21.7%. Baseline: 2059 non-overlapping 5-day windows, 1092 rose (53%, 95% CI 51-55%), median +0.3%, range -38.6% to +83.2%.
+- 5 trading days: in 65 comparable events, WTI rose in 32 (49%, 95% CI 37-61%). Median -0.1%, range -28.2% to +21.7%. Baseline: 2061 non-overlapping 5-day windows, 1092 rose (53%, 95% CI 51-55%), median +0.3%, range -38.6% to +83.2%.
 - 20 trading days: in 65 comparable events, WTI rose in 32 (49%, 95% CI 37-61%). Median -0.3%, range -25.5% to +56.7%. Baseline: 515 non-overlapping 20-day windows, 282 rose (55%, 95% CI 50-59%), median +0.7%, range -32.4% to +80.2%.
-- 60 trading days: in 65 comparable events, WTI rose in 36 (55%, 95% CI 43-67%). Median +1.9%, range -34.1% to +95.6%. Baseline: 171 non-overlapping 60-day windows, 96 rose (56%, 95% CI 49-63%), median +2.3%, range -59.9% to +92.7%.
+- 60 trading days: in 65 comparable events in 51 separate periods, WTI rose in 36 (55%, 95% CI 42-68%). Median +1.9%, range -34.1% to +95.6%. Baseline: 171 non-overlapping 60-day windows, 96 rose (56%, 95% CI 49-63%), median +2.3%, range -59.9% to +92.7%.
 
 **Henry Hub gas**
-- 5 trading days: in 52 comparable events, Henry Hub gas rose in 23 (44%, 95% CI 32-58%). Median -1.2%, range -30.3% to +17.1%. Baseline: 1504 non-overlapping 5-day windows, 736 rose (49%, 95% CI 46-51%), median +0.0%, range -82.2% to +380.0%.
+- 5 trading days: in 52 comparable events, Henry Hub gas rose in 23 (44%, 95% CI 32-58%). Median -1.2%, range -30.3% to +17.1%. Baseline: 1506 non-overlapping 5-day windows, 737 rose (49%, 95% CI 46-51%), median +0.0%, range -82.2% to +380.0%.
 - 20 trading days: in 52 comparable events, Henry Hub gas rose in 27 (52%, 95% CI 39-65%). Median +0.5%, range -42.7% to +37.6%. Baseline: 376 non-overlapping 20-day windows, 187 rose (50%, 95% CI 45-55%), median +0.0%, range -82.4% to +408.6%.
-- 60 trading days: in 52 comparable events, Henry Hub gas rose in 19 (37%, 95% CI 25-50%). Median -5.8%, range -42.4% to +102.6%. Baseline: 125 non-overlapping 60-day windows, 60 rose (48%, 95% CI 39-57%), median -2.4%, range -53.8% to +80.0%.
+- 60 trading days: in 52 comparable events in 42 separate periods, Henry Hub gas rose in 19 (37%, 95% CI 24-52%). Median -5.8%, range -42.4% to +102.6%. Baseline: 125 non-overlapping 60-day windows, 60 rose (48%, 95% CI 39-57%), median -2.4%, range -53.8% to +80.0%.
 
 **USD/NOK**
-- 5 trading days: in 65 comparable events, USD/NOK rose in 37 (57%, 95% CI 45-68%). Median +0.2%, range -3.4% to +4.0%. Baseline: 2318 non-overlapping 5-day windows, 1150 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
-- 20 trading days: in 65 comparable events, USD/NOK rose in 31 (48%, 95% CI 36-60%). Median -0.0%, range -9.3% to +4.3%. Baseline: 579 non-overlapping 20-day windows, 298 rose (51%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
-- 60 trading days: in 65 comparable events, USD/NOK rose in 29 (45%, 95% CI 33-57%). Median -0.5%, range -13.5% to +11.6%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
+- 5 trading days: in 65 comparable events, USD/NOK rose in 37 (57%, 95% CI 45-68%). Median +0.2%, range -3.4% to +4.0%. Baseline: 2320 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
+- 20 trading days: in 65 comparable events, USD/NOK rose in 31 (48%, 95% CI 36-60%). Median -0.0%, range -9.3% to +4.3%. Baseline: 580 non-overlapping 20-day windows, 299 rose (52%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
+- 60 trading days: in 65 comparable events in 51 separate periods, USD/NOK rose in 29 (45%, 95% CI 32-58%). Median -0.5%, range -13.5% to +11.6%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
 
 ## Backtest, rule-based list
 
@@ -157,18 +157,18 @@ Entry rule: `after_news`. Each event is "predicted" from earlier events whose ou
 |---|---|---|---|---|---|---|
 | Brent | 5 days | 57 | 27 / 31 | 0.262 | 0.250 | +0.012 (-0.006 to +0.031) |
 | Brent | 20 days | 57 | 26 / 28 | 0.262 | 0.251 | +0.010 (+0.001 to +0.020) |
-| Brent | 60 days | 56 | 28 / 33 | 0.263 | 0.244 | +0.019 (+0.007 to +0.034) |
+| Brent | 60 days | 56 (44 separate) | 28 / 33 | 0.263 | 0.244 | +0.019 (+0.003 to +0.044) |
 | WTI | 5 days | 57 | 25 / 27 | 0.262 | 0.252 | +0.010 (-0.005 to +0.025) |
 | WTI | 20 days | 57 | 24 / 28 | 0.259 | 0.253 | +0.006 (-0.006 to +0.018) |
-| WTI | 60 days | 56 | 30 / 33 | 0.260 | 0.243 | +0.016 (-0.001 to +0.035) |
+| WTI | 60 days | 56 (44 separate) | 30 / 33 | 0.260 | 0.243 | +0.016 (-0.001 to +0.033) |
 | Henry Hub gas | 5 days | 44 | 20 / 26 | 0.257 | 0.249 | +0.008 (-0.008 to +0.023) |
 | Henry Hub gas | 20 days | 44 | 19 / 24 | 0.264 | 0.253 | +0.011 (-0.002 to +0.023) |
-| Henry Hub gas | 60 days | 44 | 27 / 23 | 0.238 | 0.250 | -0.012 (-0.037 to +0.015) |
+| Henry Hub gas | 60 days | 44 (34 separate) | 27 / 23 | 0.238 | 0.250 | -0.012 (-0.039 to +0.018) |
 | USD/NOK | 5 days | 57 | 32 / 24 | 0.253 | 0.251 | +0.002 (-0.024 to +0.028) |
 | USD/NOK | 20 days | 57 | 27 / 30 | 0.280 | 0.250 | +0.030 (-0.007 to +0.067) |
-| USD/NOK | 60 days | 57 | 30 / 29 | 0.265 | 0.251 | +0.014 (-0.022 to +0.051) |
+| USD/NOK | 60 days | 57 (45 separate) | 30 / 29 | 0.265 | 0.251 | +0.014 (-0.022 to +0.052) |
 
-**How to read it.** Difference = event Brier minus baseline Brier; negative means the event base rate did better. Only an interval entirely below 0 is evidence of skill, and even then: there are 12 comparisons here, so one or two will look good by luck alone.
+**How to read it.** Difference = event Brier minus baseline Brier; negative means the event base rate did better. Predictions whose outcome periods overlap share price moves, so the interval counts them together ("separate"). Only an interval entirely below 0 is evidence of skill, and even then: there are 12 comparisons here, so one or two will look good by luck alone.
 
 **Limits.** 44 to 57 predictions per row is very few. This event list comes from a fixed rule applied to UCDP data, not hand-picking, so hindsight bias is smaller. But we chose the rule, and UCDP revises its death counts afterwards, so the selection still uses some later knowledge (see `src/huginn_muninn/ucdp_events.py`). The live prediction log is the real test.
 

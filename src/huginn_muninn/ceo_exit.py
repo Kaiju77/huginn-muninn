@@ -31,7 +31,7 @@ from src.huginn_muninn.catalog import first_per_episode, load_catalog
 from src.huginn_muninn.prices import load_closes
 from src.huginn_muninn.study import (
     AFTER_NEWS, DEFAULT_MAX_GAP_DAYS, DEFAULT_MIN_N, Summary, event_return,
-    sorted_closes, summarize, wilson_interval,
+    overlap_groups, separate_text, sorted_closes, summarize, wilson_interval,
 )
 
 CATEGORY = 'ceo-exit'
@@ -59,6 +59,7 @@ class Case(NamedTuple):
     days_to_low: Optional[int]
     recovered: tuple                  # ((days, True/False/None), ...); None = no dip or no data
     note: str                         # why a figure is missing, '' if none
+    windows: tuple = ()               # ((days, (entry date, date that many closes later)), ...); 0 = the first day
 
 
 class Aggregates(NamedTuple):
@@ -150,7 +151,7 @@ def walk_forward_vs_spy(events, prices, horizon=TRACK_HORIZON, min_n=DEFAULT_MIN
         if len(known) >= min_n:
             base = _baseline_vs_spy(stock, spy, event.date_public, horizon, min_n)
             preds.append(Prediction(event.event_id, horizon, len(known),
-                                    sum(known) / len(known), base, change > 0, change))
+                                    sum(known) / len(known), base, change > 0, change, (r.entry_date, r.exit_date)))
         outcomes.append((r.exit_date, change > 0))
     return preds
 
@@ -214,20 +215,27 @@ def case_figures(event, stock, spy, ticker, reason, max_gap=DEFAULT_MAX_GAP_DAYS
             if spy_change is not None:
                 rel = r.change - spy_change
         relative.append((h, rel))
+    windows = [(d, (entry_date, dates[entry_index + d])) for d in sorted({*HORIZONS, *RECOVERY_DAYS})
+               if entry_index + d < len(dates)]
+    if first_day is not None:
+        windows.append((0, (dates[pre_index], entry_date)))
     return Case(event.event_id, ticker, event.title, event.date_public, reason, entry_date,
-                first_day, tuple(relative), drop, days, tuple(recovered.items()), note)
+                first_day, tuple(relative), drop, days, tuple(recovered.items()), note, tuple(windows))
 
 
-def summarize_flags(flags, min_n=DEFAULT_MIN_N):
-    """Share of True with n, Wilson 95% CI and the too-few rule (no percentage below min_n)."""
+def summarize_flags(flags, min_n=DEFAULT_MIN_N, windows=None):
+    """Share of True with n, Wilson 95% CI and the too-few rule (no percentage below min_n).
+    Overlapping ``windows`` count as one, as in ``study.summarize``."""
     if min_n < DEFAULT_MIN_N:
         raise ValueError(f'min_n cannot be below {DEFAULT_MIN_N}')
     flags = list(flags)
     n, k = len(flags), sum(1 for f in flags if f)
-    if n < min_n:
-        return Summary(n, k, None, None, None, None, None, None, True)
-    low, high = wilson_interval(k, n)
-    return Summary(n, k, k / n, low, high, None, None, None, False)
+    groups = None if windows is None else len(overlap_groups(windows))
+    counted = n if groups is None else groups
+    if counted < min_n:
+        return Summary(n, k, None, None, None, None, None, None, True, groups)
+    low, high = wilson_interval(k * counted / n, counted)
+    return Summary(n, k, k / n, low, high, None, None, None, False, groups)
 
 
 def _overlaps(window, blocked):
@@ -299,10 +307,12 @@ def run_ceo_study(events, prices, min_n=DEFAULT_MIN_N):
         else ({h: [] for h in (1,) + HORIZONS}, [], [], {d: [] for d in RECOVERY_DAYS}))
     horizons = {}
     for h in HORIZONS:
-        values = [dict(c.relative)[h] for c in cases if dict(c.relative)[h] is not None]
-        horizons[h] = (summarize(values, min_n), summarize(rel_base[h], min_n),
+        found = [c for c in cases if dict(c.relative)[h] is not None]
+        values = [dict(c.relative)[h] for c in found]
+        horizons[h] = (summarize(values, min_n, [dict(c.windows)[h] for c in found]), summarize(rel_base[h], min_n),
                        len(cases) - len(values))
-    first = (summarize([c.first_day for c in cases if c.first_day is not None], min_n),
+    found = [c for c in cases if c.first_day is not None]
+    first = (summarize([c.first_day for c in found], min_n, [dict(c.windows)[0] for c in found]),
              summarize(rel_base[1], min_n))
     drop = (summarize([c.drop_to_low for c in cases if c.drop_to_low is not None], min_n),
             summarize(drops_base, min_n))
@@ -310,8 +320,9 @@ def run_ceo_study(events, prices, min_n=DEFAULT_MIN_N):
             summarize([float(x) for x in days_base], min_n))
     recovery = {}
     for d in RECOVERY_DAYS:
-        flags = [dict(c.recovered)[d] for c in cases if dict(c.recovered)[d] is not None]
-        recovery[d] = (summarize_flags(flags, min_n), summarize_flags(rec_base[d], min_n))
+        found = [c for c in cases if dict(c.recovered)[d] is not None]
+        recovery[d] = (summarize_flags([dict(c.recovered)[d] for c in found], min_n,
+                                       [dict(c.windows)[d] for c in found]), summarize_flags(rec_base[d], min_n))
     last = max((c.on for closes in prices.values() for c in closes[-1:]), default=None)
     return CeoStudy(tuple(cases), Aggregates(horizons, first, drop, days, recovery),
                     tuple(missing), last)
@@ -335,8 +346,8 @@ def share_text(s: Summary, label):
     if s.n == 0:
         return f'{label}: no cases with enough price history.'
     if s.too_few:
-        return f'{label}: too few cases (n={s.n}, need at least {DEFAULT_MIN_N}).'
-    return (f'{label}: {s.rises} of {s.n} ({s.share * 100:.0f}%, 95% CI '
+        return f'{label}: too few cases (n={s.n}{separate_text(s)}, need at least {DEFAULT_MIN_N}).'
+    return (f'{label}: {s.rises} of {s.n}{separate_text(s)} ({s.share * 100:.0f}%, 95% CI '
             f'{s.ci_low * 100:.0f}-{s.ci_high * 100:.0f}%)')
 
 
@@ -386,7 +397,7 @@ def _summary_row(label, pair, kind='share'):
         base = ('too few' if b.too_few else
                 f'{b.share * 100:.0f}% ({b.ci_low * 100:.0f}-{b.ci_high * 100:.0f}%)')
     rng = _range_text(s) if kind != 'flag' else ''
-    return f'| {label} | {s.n} | {cell} | {rng} | {b.n} | {base} |'
+    return f'| {label} | {s.n}{separate_text(s)} | {cell} | {rng} | {b.n} | {base} |'
 
 
 def render_markdown(study, events=None, today=None):
@@ -402,7 +413,8 @@ def render_markdown(study, events=None, today=None):
     lines += [f'{len(study.cases)} cases with prices'
               + (f'; no prices for {md(", ".join(study.missing_prices))}.' if study.missing_prices else '.'),
               'Entry is the first close on or after the public date. "Higher" means the stock beat SPY over '
-              'the same days (adjusted closes). Below n = 8 there is no percentage. The baseline is the '
+              'the same days (adjusted closes). Cases whose periods overlap share market days and count as one separate period in the interval; '
+              'below 8 there is no percentage. The baseline is the '
               'same stocks on ordinary days (non-overlapping windows that avoid the event windows). '
               'The case list was picked by hand and may overstate effects; see `data/events/README.md`.', '',
               '## Shares', '',

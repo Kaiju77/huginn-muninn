@@ -207,14 +207,14 @@ class FiguresTest(unittest.TestCase):
 
 
 class StudyTest(unittest.TestCase):
-    def build(self, n_events, long=True):
+    def build(self, n_events, long=True, apart=1):
         n = 700 if long else 40
         prices = {'SPY': closes([100.0 + i * 0.01 for i in range(n)])}
         events = []
         for k in range(n_events):
             ticker = f'T{k}'
             prices[ticker] = closes([100.0 + (i % 7) for i in range(n)])
-            events.append(event(weekdays(date(2020, 1, 1), 400)[300 + k], ticker, k + 1))
+            events.append(event(weekdays(date(2020, 1, 1), 600)[300 + k * apart], ticker, k + 1))
         return events, prices
 
     def test_too_few_cases_show_no_percentage(self):
@@ -228,10 +228,10 @@ class StudyTest(unittest.TestCase):
         self.assertNotIn('%)', text.split('Baseline')[0])
 
     def test_eight_cases_give_share_ci_and_range(self):
-        events, prices = self.build(8)
+        events, prices = self.build(8, apart=20)
         study = ceo_exit.run_ceo_study(events, prices)
         s = study.aggregates.horizons[20][0]
-        self.assertEqual(s.n, 8)
+        self.assertEqual((s.n, s.groups), (8, 8))
         self.assertFalse(s.too_few)
         self.assertIsNotNone(s.ci_low)
         self.assertIsNotNone(s.low)

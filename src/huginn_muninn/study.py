@@ -10,6 +10,9 @@ Rules (see PROJECT_STATE.md):
   captures the first reaction. Used to measure the reaction, not as a
   tradeable result.
 - Every share comes with n, a Wilson 95% interval, median and range.
+- Events whose outcome windows overlap share price moves, so they are not
+  separate evidence. The interval uses the number of groups of overlapping
+  windows as its n, and below ``min_n`` groups no share is reported.
 - Below ``min_n`` comparable events no share is reported. ``min_n`` can be
   raised but never set below 8.
 - Each horizon is compared with the unconditional baseline: non-overlapping
@@ -60,6 +63,7 @@ class Summary(NamedTuple):
     low: Optional[float]
     high: Optional[float]
     too_few: bool
+    groups: Optional[int] = None  # separate groups of overlapping windows; None: not worked out
 
 
 class HorizonResult(NamedTuple):
@@ -82,8 +86,32 @@ def sorted_closes(closes: Sequence[Close]) -> list:
     return ordered
 
 
-def wilson_interval(rises: int, n: int, z: float = Z_95):
-    """Wilson score interval for rises/n. Returns (low, high)."""
+def overlap_groups(windows) -> list:
+    """Group (entry, exit) windows that share a trading day's return, directly or
+    through a chain. Returns lists of positions, in order of entry. A window
+    that starts on the close where another ends shares nothing with it."""
+    groups, end = [], None
+    for i in sorted(range(len(windows)), key=lambda i: windows[i]):
+        start, stop = windows[i]
+        if end is None or start >= end:
+            groups.append([i])
+            end = stop
+        else:
+            groups[-1].append(i)
+            end = max(end, stop)
+    return groups
+
+
+def separate_text(s) -> str:
+    """' in 51 separate periods' when some events overlap, otherwise ''."""
+    if s.groups is None or s.groups >= s.n:
+        return ''
+    return f' in {s.groups} separate period' + 's' * (s.groups != 1)
+
+
+def wilson_interval(rises: float, n: int, z: float = Z_95):
+    """Wilson score interval for rises/n. Returns (low, high).
+    ``rises`` need not be whole when ``n`` counts groups of overlapping events."""
     if n <= 0:
         raise ValueError('n must be positive')
     if not 0 <= rises <= n:
@@ -97,8 +125,10 @@ def wilson_interval(rises: int, n: int, z: float = Z_95):
     return low, high
 
 
-def summarize(changes: Sequence[float], min_n: int = DEFAULT_MIN_N) -> Summary:
-    """Summarize fractional changes. A rise is a change strictly above 0."""
+def summarize(changes: Sequence[float], min_n: int = DEFAULT_MIN_N, windows=None) -> Summary:
+    """Summarize fractional changes. A rise is a change strictly above 0.
+    ``windows`` holds each change's (entry, exit); overlapping ones count as one
+    for the interval and for ``min_n``."""
     if min_n < DEFAULT_MIN_N:
         raise ValueError(f'min_n cannot be below {DEFAULT_MIN_N}')
     changes = list(changes)
@@ -107,12 +137,16 @@ def summarize(changes: Sequence[float], min_n: int = DEFAULT_MIN_N) -> Summary:
     n = len(changes)
     if n == 0:
         return Summary(0, 0, None, None, None, None, None, None, True)
+    if windows is not None and len(windows) != n:
+        raise ValueError('one window per change is required')
+    groups = None if windows is None else len(overlap_groups(windows))
+    counted = n if groups is None else groups
     rises = sum(1 for c in changes if c > 0)
     mid, low, high = median(changes), min(changes), max(changes)
-    if n < min_n:
-        return Summary(n, rises, None, None, None, mid, low, high, True)
-    ci_low, ci_high = wilson_interval(rises, n)
-    return Summary(n, rises, rises / n, ci_low, ci_high, mid, low, high, False)
+    if counted < min_n:
+        return Summary(n, rises, None, None, None, mid, low, high, True, groups)
+    ci_low, ci_high = wilson_interval(rises * counted / n, counted)
+    return Summary(n, rises, rises / n, ci_low, ci_high, mid, low, high, False, groups)
 
 
 def event_return(
@@ -228,7 +262,7 @@ def run_study(
                 returns.append(result)
         results.append(HorizonResult(
             horizon,
-            summarize([r.change for r in returns], min_n),
+            summarize([r.change for r in returns], min_n, [(r.entry_date, r.exit_date) for r in returns]),
             summarize(baseline_changes(base, horizon, last_start), min_n),
             tuple(returns),
             tuple(skipped),
@@ -248,11 +282,11 @@ def format_result(result: HorizonResult, asset: str = 'the asset') -> str:
         return f'{days}: no comparable events with enough price history.'
     if s.too_few:
         return (
-            f'{days}: too few comparable events (n={s.n}, need more). '
+            f'{days}: too few comparable events (n={s.n}{separate_text(s)}, need more). '
             f'Median {_pct(s.median)}, range {_pct(s.low)} to {_pct(s.high)}.'
         )
     line = (
-        f'{days}: in {s.n} comparable events, {asset} rose in {s.rises} '
+        f'{days}: in {s.n} comparable events{separate_text(s)}, {asset} rose in {s.rises} '
         f'({s.share * 100:.0f}%, 95% CI {s.ci_low * 100:.0f}-{s.ci_high * 100:.0f}%). '
         f'Median {_pct(s.median)}, range {_pct(s.low)} to {_pct(s.high)}.'
     )

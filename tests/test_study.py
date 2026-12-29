@@ -11,6 +11,7 @@ from src.huginn_muninn.study import (
     sorted_closes,
     summarize,
     wilson_interval,
+    HorizonResult,
 )
 
 
@@ -221,9 +222,7 @@ class CodexReviewRegressionTest(unittest.TestCase):
         self.assertIn('range', baseline)
 
     def test_2_baseline_with_too_few_windows_shows_no_share(self):
-        closes = series(range(100, 114))  # 14 closes: windows start at 0, 5
-        events = [Event(f'e{i}', c.on) for i, c in enumerate(closes[:8])]
-        [result] = run_study(events, closes, horizons=(5,))
+        result = HorizonResult(5, summarize([0.1] * 8), summarize([0.1] * 2), (), ())
         self.assertIn('Baseline: too few windows (n=2)', format_result(result))
 
     def test_3_min_n_below_eight_is_rejected(self):

@@ -9,7 +9,7 @@ from typing import NamedTuple
 from .assets import CATEGORY_EVENTS
 from .catalog import first_per_episode, load_catalog
 from .mdsafe import md
-from .study import run_study
+from .study import run_study, separate_text
 
 HAND = CATEGORY_EVENTS['tech-shock']
 RULE = HAND.with_name('tech-shock-defillama.csv')
@@ -109,8 +109,8 @@ def share_text(result):
     """Share higher alongside the normal-period baseline, suppressed below n=8."""
     s, b, h = result.events, result.baseline, result.horizon
     if s.too_few or s.share is None:
-        return f'{h} days: too few comparable events (n={s.n})'
-    text = (f'{h} days: {s.share * 100:.0f}% (n={s.n}, 95% CI '
+        return f'{h} days: too few comparable events (n={s.n}{separate_text(s)})'
+    text = (f'{h} days: {s.share * 100:.0f}% (n={s.n}{separate_text(s)}, 95% CI '
             f'{s.ci_low * 100:.0f}-{s.ci_high * 100:.0f}%, range '
             f'{s.low * 100:+.1f}% to {s.high * 100:+.1f}%)')
     if b.share is not None:

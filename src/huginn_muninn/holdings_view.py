@@ -3,7 +3,7 @@ strings; every text from a file is escaped here."""
 
 from html import escape
 
-from .holdings import COLOUR_ORDER, comparison
+from .holdings import COLOUR_ORDER, comparison, how_many
 
 # Kai's radar colours. A label always goes with the colour.
 PARTS = (('red', 'Rose less often than usual'), ('yellow', 'No clear difference'),
@@ -109,7 +109,7 @@ def signal(category, asset):
     figures = comparison(asset)
     if figures is None:
         n = (asset.get('figures20') or ({},))[0].get('n')
-        so_far = f' ({int(n)} so far)' if n is not None else ''
+        so_far = f' ({how_many(asset, "")} so far)' if n is not None else ''
         return (f'<div class="hm-pill"><i class="hm-grey"></i>{LABELS["grey"]}</div>'
                 f'<div class="hm-muted">Too few similar past events ({what}) to compare{so_far}.</div>')
     n, rises, share, low, high, usual = figures
@@ -126,7 +126,7 @@ def signal(category, asset):
             f'<span class="hm-band" style="left:{low:.2%};width:{high - low:.2%}"></span>{line}'
             f'<span class="hm-dot" style="left:{share:.2%}"></span></div>'
             f'<div class="hm-ends"><span>0%</span><span>100%</span></div>'
-            f'<div class="hm-muted">After similar events ({what}), {verb} 20 days later in {int(rises)} of {int(n)} cases: <b>{share:.0%}</b> '
+            f'<div class="hm-muted">After similar events ({what}), {verb} 20 days later in {int(rises)} of {how_many(asset)}: <b>{share:.0%}</b> '
             f'(95% CI {low:.0%}-{high:.0%}).{against}</div>')
 
 

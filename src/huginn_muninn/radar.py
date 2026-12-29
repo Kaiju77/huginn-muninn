@@ -5,7 +5,7 @@ from datetime import timedelta
 
 from src.huginn_muninn.catalog import first_per_episode
 from src.huginn_muninn.mdsafe import md, url
-from src.huginn_muninn.study import AFTER_NEWS, Summary, run_study
+from src.huginn_muninn.study import AFTER_NEWS, Summary, run_study, separate_text
 
 LEGEND = ('🟢 rose more often than usual after such events · 🔴 fell more often than usual · '
           '🟡 no clear difference · ⚪ too few cases to compare. History, not advice; you decide.')
@@ -121,11 +121,11 @@ def _share(summary):
 
 def figure_text(horizon, events, baseline, relative):
     if events.n < 8 or events.share is None:
-        return f'{horizon} days: too few cases (n={events.n})'
+        return f'{horizon} days: too few cases (n={events.n}{separate_text(events)})'
     verb = 'beat SPY' if relative else 'rose'
-    text = (f'after {horizon} days {verb} in {events.rises} of {events.n} '
+    text = (f'after {horizon} days {verb} in {events.rises} of {events.n}{separate_text(events)} '
             f'({_share(events)})' if horizon == 20 else
-            f'{horizon} days: {_share(events)} (n={events.n})')
+            f'{horizon} days: {_share(events)} (n={events.n}{separate_text(events)})')
     if baseline.share is None:
         text += f', baseline too few windows (n={baseline.n})'
     else:
@@ -173,6 +173,8 @@ def render(categories, tech_count=None, tech_enabled=False):
 
 def _summary_data(s: Summary):
     out = {'n': s.n, 'rises': s.rises}
+    if s.groups is not None and s.groups < s.n:
+        out['groups'] = s.groups
     if s.n >= 8 and s.share is not None:
         out.update(share=s.share, ci_low=s.ci_low, ci_high=s.ci_high)
     for key in ('median', 'low', 'high'):
