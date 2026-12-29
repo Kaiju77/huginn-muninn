@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-29T15:21:43+00:00",
+ "fetched_at": "2026-12-29T18:21:20+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -10,7 +10,14 @@
    "title": "Google says hackers stole code linked to Gemini AI models over Christmas",
    "url": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas",
    "domain": "theguardian.com",
-   "seendate": "20261229T151520Z",
+   "seendate": "20261229T175011Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Two Vienna students hacked a Starlink dish, netting $100,000 SpaceX bounty",
+   "url": "https://therecord.media/starlink-hack-vienna-students",
+   "domain": "therecord.media",
+   "seendate": "20261229T164500Z",
    "sourcecountry": ""
   },
   {
@@ -21,17 +28,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "University of Arizona delays classes after cyberattack",
-   "url": "https://therecord.media/arizona-cyberattack-university-ai",
-   "domain": "therecord.media",
-   "seendate": "20261228T191500Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Cyberattack disrupts access to hundreds of scientific journals",
-   "url": "https://therecord.media/cyberattack-disrupts-access-to-science-journals",
-   "domain": "therecord.media",
-   "seendate": "20261228T185900Z",
+   "title": "Wyoming declares state of emergency after flood of cyberattacks",
+   "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261229T163243Z",
    "sourcecountry": ""
   },
   {
@@ -81,13 +81,6 @@
    "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
    "domain": "bleepingcomputer.com",
    "seendate": "20261228T122341Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Vodafone data breach exposes banking details of some UK customers",
-   "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261227T164059Z",
    "sourcecountry": ""
   },
   {

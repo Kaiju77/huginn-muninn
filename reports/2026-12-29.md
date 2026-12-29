@@ -109,7 +109,7 @@ Track record: 5 days: no better than the baseline in the backtest (12 cases); 20
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 2 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 15 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
@@ -121,7 +121,7 @@ To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and
 
 **Also noted** (not conflict escalations, so no base rates yet):
 
-- Iran dismisses leaked US talks proposal (talks, iran, [source](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks))
+- Libya unity talks stall (talks, libya, [source](https://www.aljazeera.com/news-analysis/2026/12/29/rival-leaders-manoeuvre-for-power-as-libya-unity-talks-falter))
 
 ## CEO exits
 
@@ -134,6 +134,8 @@ No 8-K item 5.02 filing from these companies in the last 3 days.
 **Tech and security headlines (check the headline; a person decides):**
 
 - [Google says hackers stole code linked to Gemini AI models over Christmas](https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas) (theguardian.com)
+- [Two Vienna students hacked a Starlink dish, netting $100,000 SpaceX bounty](https://therecord.media/starlink-hack-vienna-students) (therecord.media)
+- [Wyoming declares state of emergency after flood of cyberattacks](https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/) (bleepingcomputer.com)
 - [Google confirms hackers stole Gemini 4 AI model code in breach](https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/) (bleepingcomputer.com)
 - [Citrix says breach exposed customers’ device management credentials](https://therecord.media/citrix-cyberattack-breach-cloud) (therecord.media)
 - [Red Hat takes Ansible Galaxy offline following security breach](https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/) (bleepingcomputer.com)
@@ -141,16 +143,20 @@ No 8-K item 5.02 filing from these companies in the last 3 days.
 - [CISA confirms SonicWall auth bypass now exploited in attacks](https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/) (bleepingcomputer.com)
 - [Citrix discloses breach, urges customers to rotate credentials](https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/) (bleepingcomputer.com)
 - [Google Moves to Stop Gemini From Helping Users Break Encryption](https://decrypt.co/385712/google-stop-gemini-helping-users-break-encryption) (decrypt.co)
-- [Blackboard confirms security breach behind global LMS outage](https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/) (bleepingcomputer.com)
-- [HaloPSA urges self-hosted users to go offline amid zero-day attacks](https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/) (bleepingcomputer.com)
 
 Base rates for tech and security shocks are not shown in this brief.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-29 15:21 UTC, covering the previous 36 hours.
+Fetched 2026-12-29 18:21 UTC, covering the previous 36 hours.
 
-- [Iran officials denounce US attack on Cuba, warn of ‘urgent threat’ to peace](https://www.aljazeera.com/news/2026/12/29/iran-officials-denounce-us-attack-on-cuba-warn-of-urgent-threat-to-peace?traffic_source=rss) (aljazeera.com)
-- [Iran dismisses leaked US talks proposal as spin before ‘another attack’](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks) (theguardian.com)
+- [Iran Data Center Threat Renewed : Spreading AWS Data Across Bahrain Zones Did Not Save It](https://www.techtimes.com/articles/333020/20261228/iran-data-center-threat-renewed-spreading-aws-data-across-bahrain-zones-did-not-save-it.htm) (techtimes.com)
+- [Is Greece Europe Last Great Gas Exploration Frontier ? &#124; Peak Oil News and Message Boards](https://peakoil.com/geology/is-greece-europes-last-great-gas-exploration-frontier) (peakoil.com)
+- [Trump Claims Iran is Desperate to Make a Deal But is Holding Out Due to Democrat Lack of Unity](https://www.ibtimes.com/trump-blames-democrats-lack-iran-deal-3811383) (ibtimes.com)
+- [Qatar LNG Fleet Comes Under Mounting Attack as Hormuz Shipping Crisis Deepens](https://gcaptain.com/qatars-lng-fleet-comes-under-mounting-attack-as-hormuz-shipping-crisis-deepens/) (gcaptain.com)
+- [BREAKING : Trump calls for UNITY to end the war with Iran](https://therightscoop.com/breaking-trump-calls-for-unity-to-end-the-war-with-iran/) (therightscoop.com)
+- [Gulf Markets Rise Despite Increased Tensions , Tanker](https://www.marinelink.com/news/gulf-markets-rise-despite-increased-545392) (marinelink.com)
+- [UK fuel bills up £13bn since start of Iran war](https://bmmagazine.co.uk/news/uk-fuel-bills-iran-war-13bn/) (bmmagazine.co.uk)
+- [Hormuz Tensions Keep Brent Above $90 Into Year - End](https://oilprice.com/Energy/Crude-Oil/Hormuz-Tensions-Keep-Brent-Above-90-Into-Year-End.html) (oilprice.com)
 
 Headlines from the same day are context. They do not prove why a price moved.

@@ -2,18 +2,31 @@
  "date": "2026-12-29",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 2,
- "candidates": [],
+ "headlines": 15,
+ "candidates": [
+  {
+   "candidate_id": "c-20261230-hormuz-gulf",
+   "date_public": "2026-12-30",
+   "title": "Attacks on vessels in Strait of Hormuz",
+   "region": "hormuz-gulf",
+   "episode_hint": "2026-hormuz-gulf-1112",
+   "source_url": "https://english.aawsat.com/world/5358062-iran-says-3-oil-tankers-struck-mines-strait-hormuz",
+   "n_sites": 2,
+   "status": "pending",
+   "urls": "https://english.aawsat.com/world/5358062-iran-says-3-oil-tankers-struck-mines-strait-hormuz|https://gcaptain.com/qatars-lng-fleet-comes-under-mounting-attack-as-hormuz-shipping-crisis-deepens/",
+   "event_type": "attack"
+  }
+ ],
  "notes": [
   {
-   "title": "Iran dismisses leaked US talks proposal",
-   "region": "iran",
+   "title": "Libya unity talks stall",
+   "region": "libya",
    "event_type": "talks",
-   "url": "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks",
+   "url": "https://www.aljazeera.com/news-analysis/2026/12/29/rival-leaders-manoeuvre-for-power-as-libya-unity-talks-falter",
    "sites": 1
   }
  ],
- "rejected": 0,
+ "rejected": 1,
  "error": "",
  "provider": "groq"
 }
