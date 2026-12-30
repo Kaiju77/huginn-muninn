@@ -2,12 +2,12 @@
  "date": "2026-12-30",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 17,
+ "headlines": 16,
  "candidates": [
   {
    "candidate_id": "c-20261230-hormuz-gulf",
    "date_public": "2026-12-30",
-   "title": "Tankers hit mines and exploded near Strait of Hormuz",
+   "title": "Oil tankers hit mines and explode near Strait of Hormuz",
    "region": "hormuz-gulf",
    "episode_hint": "2026-hormuz-gulf-1112",
    "source_url": "https://en.apa.az/asia/five-tankers-catch-fire-after-hitting-mines-in-strait-of-hormuz-545405",
@@ -19,7 +19,7 @@
   {
    "candidate_id": "c-20261230-saudi",
    "date_public": "2026-12-30",
-   "title": "Projectile struck tanker near Saudi Aramco Jazan refinery",
+   "title": "Tanker struck by projectile near Saudi Aramco Jazan refinery",
    "region": "saudi",
    "episode_hint": "",
    "source_url": "https://sana.sy/en/international/2372544/",

@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-30T10:54:35+00:00",
+ "fetched_at": "2026-12-30T11:03:14+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
   "gdelt": "ok",
@@ -256,13 +256,6 @@
    "url": "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks",
    "domain": "theguardian.com",
    "seendate": "20261228T171646Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Trump was briefed on Israeli intelligence asserting a Cuba drone threat: Reuters",
-   "url": "https://www.cnbc.com/2026/12/29/trump-briefed-israeli-intelligence-cuba-drone-threat.html",
-   "domain": "cnbc.com",
-   "seendate": "20261229T225816Z",
    "sourcecountry": ""
   }
  ]

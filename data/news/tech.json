@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-30T10:54:35+00:00",
+ "fetched_at": "2026-12-30T11:03:14+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -18,13 +18,6 @@
    "url": "https://www.aljazeera.com/economy/2026/12/30/google-says-hackers-stole-code-from-gemini-ai-models?traffic_source=rss",
    "domain": "aljazeera.com",
    "seendate": "20261230T060352Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "North Korea stole record $7bn in crypto in 2026, Seoul spy agency says",
-   "url": "https://www.aljazeera.com/news/2026/12/30/north-korea-stole-record-7bn-in-crypto-in-2026-seoul-spy-agency-says?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261230T045925Z",
    "sourcecountry": ""
   },
   {
