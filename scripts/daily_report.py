@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.huginn_muninn import ceo_exit, crypto_hacks, daily, radar  # noqa: E402
+from src.huginn_muninn import ceo_exit, crypto_hacks, daily, plain, radar  # noqa: E402
 from src.huginn_muninn.mdsafe import fold, md, url  # noqa: E402
 from src.huginn_muninn.assets import ASSETS, BY_ID, CATEGORY_ASSETS  # noqa: E402
 from src.huginn_muninn.catalog import first_per_episode, load_catalog  # noqa: E402
@@ -40,6 +40,7 @@ TECH_FIGURES_IN_BRIEF = False
 TECH_FIGURE_ASSETS = ('btc', 'cyber', 'qqq')
 TECH_MAX_HITS = 5
 NEWS_MAX = 5
+DETAILS = 'All the figures, events to approve and headlines'
 DISCLAIMER = '_Historical base rates and headlines. Not a forecast or advice. You make the decisions._'
 
 
@@ -79,6 +80,17 @@ def news_lines(today, news_path):
     for title, domain, link, _seen in items[:NEWS_MAX]:
         out.append(f'- [{md(title)}]({url(link)}) ({md(domain)})')
     return out
+
+
+def conflict_news_missing(today, news_path, candidates_path):
+    """True when today's conflict headlines or the suggested events could not be read."""
+    try:
+        news = json.loads(Path(news_path).read_text(encoding='utf-8'))
+        fetched = daily.parse_fetched(news['fetched_at']).astimezone(timezone.utc).date()
+        read_candidates(candidates_path)
+        return fetched != today or not news['articles']
+    except (OSError, ValueError, KeyError, TypeError):
+        return True
 
 
 def candidate_lines(today, path, ai_path=AI):
@@ -411,12 +423,14 @@ def build(today, prices_dir=None, events_path=EVENTS, news_path=NEWS, recent_day
     catalog = load_catalog(events_path)
     lines = [f'# Daily market brief, {today.isoformat()}', '', DISCLAIMER, '']
     try:
-        lines += radar_lines(today, catalog, candidates_path, ceo_news_path, tech_news_path,
-                             prices_dir, stock_dir, ceo_events_path, tech_events_path,
-                             scorecard_path)
+        categories, tech_count = radar_categories(
+            today, catalog, candidates_path, ceo_news_path, tech_news_path, prices_dir, stock_dir,
+            ceo_events_path, tech_events_path, scorecard_path)
+        details = radar.render(categories, tech_count=tech_count, tech_enabled=TECH_FIGURES_IN_BRIEF)
     except RADAR_ERRORS:
-        lines += ['## Radar', '', RADAR_UNAVAILABLE, '']
-    loaded = {}
+        categories, details = None, ['## Radar', '', RADAR_UNAVAILABLE, '']
+    top, lines = lines, details
+    loaded, moves = {}, []
     lines += ['## Moves', '',
               '| Asset | Latest close | Price | 1 day | 5 days | 1-day move vs history |',
               '|---|---|---|---|---|---|']
@@ -432,6 +446,7 @@ def build(today, prices_dir=None, events_path=EVENTS, news_path=NEWS, recent_day
             continue
         loaded[asset.asset_id] = closes
         m = daily.move(asset.label, asset.unit, closes)
+        moves.append((asset.asset_id, m))
         lines.append(f'| {asset.label} | {m.on.isoformat()} | {m.close:g} {asset.unit} | '
                      f'{pct(m.change_1d)} | {pct(m.change_5d)} | {unusual(m.rank_1d)} |')
     lines += ['', 'EIA publishes a few days late, so the latest close can be several days old.', '']
@@ -480,7 +495,12 @@ def build(today, prices_dir=None, events_path=EVENTS, news_path=NEWS, recent_day
     lines += ['## Headlines (GDELT)', '']
     lines += news_lines(today, news_path)
     lines += ['', 'Headlines from the same day are context. They do not prove why a price moved.', '']
-    return '\n'.join(lines)
+    tracks = {c.category_id: load_track_record(scorecard_path, event_list=c.category_id)
+              for c in categories or []}
+    second = {name: load_track_record(scorecard_path, event_list=f'{name}-ucdp') for name in tracks}
+    short = plain.in_short(categories, tracks, moves, second,
+                           conflict_news_missing(today, news_path, candidates_path))
+    return '\n'.join(top + short + fold(DETAILS, lines))
 
 
 RADAR_DATA = ROOT / 'data' / 'radar.json'

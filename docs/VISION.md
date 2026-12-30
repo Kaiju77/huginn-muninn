@@ -66,8 +66,11 @@ Kai, for his own decisions. The public site is a portfolio piece framed as "hist
 - **2026-12-25:** Kai wants information to work by. A "My plan" page is designed (PLAN item 17): what to do this month, on track or not, what would help most. Kai wants the money to last until 87.
 - **2026-12-27:** My plan has a slider for the goal, and shows what is left after tax. The goal itself stays before tax.
 - **2026-12-27:** the tech-shock base rates stay out of the public brief (Kai followed the recommendation): none of the 15 backtest cells beats the baseline. Headlines only, `TECH_FIGURES_IN_BRIEF` stays off. Look again only if a cell beats the baseline.
+- **2026-12-30:** Kai found the shortened brief still not readable for a layman: "I need it served up to me in simple clear terms", with clear, fast signals, what they mean and how to use them. The brief opens in everyday words (PLAN item 19); figures stand behind a click. The rule of no buy or sell calls stands.
 
 ## Still open
+
+- Conflicts outside the Middle East (Kai noticed on 30 December that the US strike on Cuba of 28 December was missing): follow them or not?
 
 - Event types after tech shocks: M&A, central bank surprises, sanctions.
 - Candidate event `c-20261112-hormuz-gulf`: approve or reject.

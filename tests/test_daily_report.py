@@ -94,7 +94,8 @@ class BuildTest(unittest.TestCase):
 
     def test_event_figures_are_folded_and_the_moves_stay_visible(self):
         text = build(date(2026, 3, 20), self.dir, EVENTS, self.news)
-        shown = re.sub(r'<details markdown="1">\n.*?\n</details>\n', '', text, flags=re.S)
+        inside = text.split(f'<summary>{daily_report.DETAILS}</summary>')[1].rstrip().removesuffix('</details>')
+        shown = re.sub(r'<details markdown="1">\n.*?\n</details>\n', '', inside, flags=re.S)
         self.assertNotIn('details', shown)
         self.assertRegex(shown, r'Since the news: Brent [+-][\d.]+% \(14 trading days\)')
         self.assertNotIn('comparable events', shown)
@@ -108,9 +109,11 @@ class BuildTest(unittest.TestCase):
         self.assertIn('News unavailable.', text)
         self.assertIn('Not a forecast or advice', text)
 
-    def test_radar_immediately_after_disclaimer(self):
+    def test_plain_words_first_then_the_radar_folded(self):
         text = build(date(2026, 11, 11), self.dir, EVENTS, self.news)
-        self.assertIn(daily_report.DISCLAIMER + '\n\n## Radar\n', text)
+        self.assertIn(daily_report.DISCLAIMER + '\n\n## Today in short\n', text)
+        self.assertIn(f'<summary>{daily_report.DETAILS}</summary>\n\n## Radar\n', text)
+        self.assertEqual(text.count('<details'), text.count('</details>'))
         self.assertLess(text.index('## Radar'), text.index('## Moves'))
 
     def test_radar_survives_bad_candidates_and_price_file(self):
@@ -129,7 +132,7 @@ class BuildTest(unittest.TestCase):
                                          prices_dir=prices, stock_dir=prices)
         self.assertIn('## Radar', lines)
         self.assertNotIn('WTI', '\n'.join(lines))
-        with mock.patch.object(daily_report, 'radar_lines', side_effect=KeyError('status')):
+        with mock.patch.object(daily_report, 'radar_categories', side_effect=KeyError('status')):
             text = build(date(2026, 11, 11), self.dir, EVENTS, self.news)
         self.assertIn(daily_report.RADAR_UNAVAILABLE, text)
 

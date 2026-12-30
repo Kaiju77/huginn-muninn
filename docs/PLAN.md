@@ -425,6 +425,8 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Built 30 December 2026:* as designed. The brief for 29 December goes from about 2,660 words to about 670 before opening anything. Older dated briefs are left as they were. The first brief in the new form comes with the next daily run. Review round 42.
 
+   *19b. Plain words first* (Kai, 30 December: not readable for a layman). `plain.py` writes "Today in short" at the top: is there a signal, what happened (at most 3), big price moves, what it can be used for, and what the page does not follow. Rules only, no model. A signal is named only when its scorecard cell beats the baseline; a green or red radar colour without that is called a curiosity. When the wider UCDP list does not confirm a signal, it says so; missing news, prices or test results are said and never read as "nothing". No frequency is given there, so none stands without its n, interval and range. All the rest is in one fold. eye: does Kai understand it within a minute?
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).

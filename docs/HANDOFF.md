@@ -5,7 +5,7 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 ## Where things stand
 
 - The public site and the daily runs work; the daily run commits data and the brief to `main`.
-- Built and reviewed: PLAN items 4, 5a, 5b-1, 5c, 6a, 6b, 6c(i), 7a, 7b, 8, 9, 10, 11, 12, 13a, 13b, 14, 15, 16 (test only), 17, 18 and 19 (shorter daily brief: detail behind folds; first seen with the next daily run). Last review: round 42. 830 tests, five browser checks.
+- Built and reviewed: PLAN items 4, 5a, 5b-1, 5c, 6a, 6b, 6c(i), 7a, 7b, 8, 9, 10, 11, 12, 13a, 13b, 14, 15, 16 (test only), 17, 18 and 19 (shorter daily brief, opening with "Today in short" in plain words, `plain.py`). Last review: round 43. 838 tests, five browser checks.
 - The public site (item 15) opens on a front page for employers (`front_page.py`, figures computed at build); the brief is at `brief.html`. Tiingo prices are never written to the log or a report; commits before 24 December still hold twelve cells with them (rewriting history needs Kai's yes).
 - Item 18 (30 December) fixed the must-fix faults from the outside review (`docs/archive/ASTRA-REVIEW-2026-12-29.md`). The daily run now writes the scorecard before the brief, checks itself (`scripts/check_run.py`), and labels a partial run in the brief and on the site (`data/run_status.json`). A partial run ends red on purpose.
 - The scorecard so far: 1 of 57 backtest cells beats the baseline (USD/NOK, 5 days). The event signals do not say where to put savings.
@@ -16,6 +16,8 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 - My goal (items 12, 13a, 13b): Kai fills in the numbers on the page. Typed numbers are not kept; to keep one, put it in `private/goal.json`.
 
 ## Next
+
+- Waiting for Kai: follow conflicts outside the Middle East (Cuba was missed)? Advice given: yes, as headlines marked "no history yet". Eye: recheck of "Today in short".
 
 0. My plan is "provisional" while the state pension in the private `goal.json` is for a later stop than planned. Two private figures would settle it: NAV's estimate for the planned stop, and `paid_in` (what Kai paid in for the own savings held today; optional).
 1. Kai tries the goal slider on My plan and may choose a new goal (`wanted` in the private `goal.json`).

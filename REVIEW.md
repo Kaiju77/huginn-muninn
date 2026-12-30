@@ -1,5 +1,9 @@
 # Review log
 
+## 2026-12-30: review round 43 (Sonnet reviewer agent; plain words at the top of the brief, PLAN item 19b; 838 tests)
+
+Nine findings, all fixed; tests in `tests/test_plain.py`. The main ones: missing news, prices or test results read as "no signal" or "did not pass"; the dollar signal did not say that the wider event list does not confirm it, or that nothing is left after a month; a live result was called a test on past events; the "not confirmed" warning could disappear because of other news; company shares were described as rising instead of beating the market; one asset could count as two signals; the use text spoke of changing money whatever the signal was.
+
 ## 2026-12-30: review round 42 (Sonnet reviewer agent; shorter daily brief, PLAN item 19; 830 tests)
 
 One finding, fixed with a test: the same tech headline from several feeds was listed and counted more than once, so the section's "and N more" could disagree with the radar's count. Hostile headlines, missing files, empty days and the output checks held.
