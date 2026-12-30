@@ -1,5 +1,9 @@
 # Review log
 
+## 2026-12-30: review round 44 (main session on Codex Astra's redesign of the brief, PLAN item 19c; 844 tests)
+
+One finding, fixed with a test: the top no longer said how small the typical change behind a signal is. Checked: every distinction from round 43 is kept, all figures are still on the page, `radar.json` code is untouched, and the page at 375 and 1280 pixels in light and dark has no sideways scroll.
+
 ## 2026-12-30: review round 43 (Sonnet reviewer agent; plain words at the top of the brief, PLAN item 19b; 838 tests)
 
 Nine findings, all fixed; tests in `tests/test_plain.py`. The main ones: missing news, prices or test results read as "no signal" or "did not pass"; the dollar signal did not say that the wider event list does not confirm it, or that nothing is left after a month; a live result was called a test on past events; the "not confirmed" warning could disappear because of other news; company shares were described as rising instead of beating the market; one asset could count as two signals; the use text spoke of changing money whatever the signal was.

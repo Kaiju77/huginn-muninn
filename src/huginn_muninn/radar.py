@@ -4,7 +4,7 @@ import math
 from datetime import timedelta
 
 from src.huginn_muninn.catalog import first_per_episode
-from src.huginn_muninn.mdsafe import fold, md, url
+from src.huginn_muninn.mdsafe import md, url
 from src.huginn_muninn.study import AFTER_NEWS, Summary, run_study, separate_text
 
 LEGEND = ('🟢 rose more often than usual after such events · 🔴 fell more often than usual · '
@@ -163,27 +163,62 @@ def category_events(hits):
     return out
 
 
+def _comparison(s, *, event):
+    if s.n < 8 or s.share is None:
+        return f'Too few cases (n={s.n}{separate_text(s)})'
+    count = f' · {s.rises} of {s.n}' if event else ''
+    typical = f'median {s.median:+.1%} · ' if event else ''
+    return (f'**{s.share:.0%}** · n={s.n}{separate_text(s)}{count}<br />'
+            f'95% CI {s.ci_low:.0%}–{s.ci_high:.0%}<br />'
+            f'{typical}range {s.low:+.1%} to {s.high:+.1%}')
+
+
+def _record(track):
+    if track is None:
+        return 'Test unavailable'
+    status, n, live = track
+    if status == 'too few':
+        return f'Too few to test ({n})'
+    verdict = {'beat the baseline': 'Beat the usual pattern',
+               'no better than the baseline': 'No better than usual',
+               'worse than the baseline': 'Worse than usual'}.get(status, md(status))
+    return f'{verdict} ({"live" if live else "past events"}, {n} cases)'
+
+
 def asset_lines(assets):
-    """Assets with a clear difference in full; the rest by name, with their figures folded."""
-    marks = [(colour(*a.figures[20])[0], a) for a in sorted(assets, key=asset_rank)]
-    out, rest = [], []
-    for mark, asset in marks:
-        if mark in '🟢🔴':
-            out += [asset_line(asset), '']
-        else:
-            rest += [asset_line(asset), '']
-    for mark, text in (('🟡', 'No clear difference'), ('⚪', 'Too few cases to compare')):
-        names = [md(a.label) for m, a in marks if m == mark]
-        if names:
-            out += [f'{mark} {text}: {", ".join(names)}.', '']
-    return out + (fold('Figures for the assets without a clear difference', rest[:-1]) if rest else [])
+    if not assets:
+        return []
+    relative = assets[0].relative
+    measure = 'Beat the US market (SPY)' if relative else 'Price rose'
+    out = [f'| {measure} | After similar events | In ordinary periods |',
+           '|---|---|---|']
+    for asset in sorted(assets, key=asset_rank):
+        mark, _ = colour(*asset.figures[20])
+        direction = {'🟢': 'Beat SPY more often' if asset.relative else 'Rose more often',
+                     '🔴': 'Trailed SPY more often' if asset.relative else 'Fell more often',
+                     '🟡': 'No clear difference', '⚪': 'Too few cases'}[mark]
+        for days in (20, 5):
+            events, baseline = asset.figures[days]
+            label = f'**{md(asset.label)}** · {days} days'
+            if days == 20:
+                label += f'<br />{mark} {direction}<br />{_record(asset.track)}'
+            usual = _comparison(baseline, event=False) if events.n >= 8 and events.share is not None else '—'
+            out.append(f'| {label} | {_comparison(events, event=True)} | {usual} |')
+    return out + ['']
 
 
 def render(categories, tech_count=None, tech_enabled=False):
-    out = ['## Radar', '', LEGEND, '']
+    out = ['## Radar', '']
     active = [c for c in categories if c.hits]
     if not active and not tech_count:
         out += ['No new event today that the tool has history for.', '']
+    if any(c.assets for c in active):
+        out += ['Compare the same number of trading days after similar news and in ordinary periods. '
+                'The colours describe the 20-day comparison only. A difference alone is not a signal.', '',
+                LEGEND, '',
+                'The percentages show how often prices rose or shares beat the market. '
+                'n counts cases. The 95% CI shows uncertainty about that share. '
+                'The median is the middle change and the range runs from the lowest to the highest change.', '']
     for category in sorted(active, key=category_rank):
         out += [f'**{md(category.label)}**', '', *category_events(category.hits), '']
         if category.assets:

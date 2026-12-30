@@ -41,6 +41,36 @@ main.report{max-width:860px;padding-block:20px}
 .report summary{cursor:pointer}
 .report code{background:var(--panel);padding:1px 4px;font-size:.9em}
 .report hr{border:0;border-top:1px solid var(--line)}
+.brief{overflow-wrap:anywhere}
+.brief>h1{margin:10px 0 0;padding-bottom:10px;border-bottom:3px double var(--ink);font:600 .85rem/1.5 system-ui;letter-spacing:.07em;text-transform:uppercase}
+.brief>h2{font:600 clamp(2rem,5vw,3rem)/1.1 Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;letter-spacing:-.025em;margin:24px 0 12px}
+.brief>p{max-width:68ch;margin:10px 0}
+.brief>h2+p{font-size:clamp(1.08rem,2.4vw,1.28rem);line-height:1.48;max-width:60ch}
+.brief>h2+p+p{border-left:3px solid var(--dot);padding:6px 14px;color:var(--soft)}
+.brief>h3{border-top:1px solid var(--line);padding-top:16px;margin:24px 0 10px;font-size:1.05rem}
+.brief>ul{padding:0;list-style:none;margin:0}
+.brief>ul>li{padding:5px 0}
+.brief>ul>li+li{border-top:1px solid var(--line)}
+.brief>ul strong{font-variant-numeric:tabular-nums}
+.brief>h3:last-of-type,.brief>h3:last-of-type+p{color:var(--soft);font-size:.95rem}
+.brief>details{margin-top:24px;border-block:1px solid var(--line)}
+.brief summary{background:var(--panel);padding:14px 16px;font-weight:600}
+.brief summary:hover,.brief summary:focus-visible{color:var(--link);text-decoration:underline}
+.brief details h2{border-top:1px solid var(--line);margin:32px 0 12px;padding-top:16px;font-size:1.35rem}
+.brief details h2:first-of-type{border:0;margin-top:8px}
+.brief details ul{padding-left:1.3em}
+.brief table{line-height:1.45;max-width:100%}
+.brief th,.brief td{padding:10px 12px;min-width:6em}
+.brief th{background:var(--panel)}
+.brief td:last-child{min-width:13em}
+.brief table:has(th:nth-child(3):last-child) td{min-width:13em;width:33.33%}
+.brief table:has(th:nth-child(3):last-child) tr:nth-child(odd) td{border-top:2px solid var(--dot)}
+@media(max-width:640px){
+.brief table:has(th:nth-child(3):last-child) tr{display:grid;grid-template-columns:1fr 1fr}
+.brief table:has(th:nth-child(3):last-child) :is(th,td){min-width:0;width:auto;padding:8px;overflow-wrap:anywhere}
+.brief table:has(th:nth-child(3):last-child) :is(th,td):first-child{grid-column:1/-1;background:var(--panel)}
+.brief table:has(th:nth-child(3):last-child) tr:nth-child(odd) td:not(:first-child){border-top:0}
+}
 .front h1{font-size:clamp(2.1rem,6vw,3.4rem);margin:44px 0 16px;max-width:17em}
 .lede{font-size:clamp(1.05rem,2.2vw,1.2rem);max-width:41em;margin:0 0 22px}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px}

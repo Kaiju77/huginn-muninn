@@ -10,9 +10,9 @@ from scripts import daily_report
 from scripts.daily_report import build
 from scripts.fetch_news import parse, url
 from scripts.fetch_prices import write_csv
-from src.huginn_muninn import daily
+from src.huginn_muninn import ceo_exit, daily
 from src.huginn_muninn.assets import BY_ID
-from src.huginn_muninn.study import Close
+from src.huginn_muninn.study import Close, summarize
 
 ROOT = Path(__file__).resolve().parent.parent
 EVENTS = ROOT / 'data' / 'events' / 'mideast-conflict.csv'
@@ -80,6 +80,17 @@ class BuildTest(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def test_price_table_orders_by_size_and_keeps_uncertainty(self):
+        days = weekdays(date(2026, 1, 1), 12)
+        for label, size in [('brent', 3), ('wti', -7)]:
+            write_csv(list(zip(days, [100] * 11 + [100 + size])), self.dir / f'{label}.csv', 'USD/barrel')
+        text = build(days[-1], self.dir, EVENTS, self.news)
+        table = text.split('## Prices')[1].split('## Radar')[0]
+        self.assertLess(table.index('| WTI |'), table.index('| Brent |'))
+        self.assertIn(f'| WTI | {days[-1]} | 93 USD/barrel | -7.0%', table)
+        self.assertIn('n=10, 95% CI 72%–100%, range 0.0% to 0.0%', table)
+        self.assertEqual(daily_report.unusual(1, [Close(d, 100) for d in days[:9]]), 'too few days (n=7)')
+
     def test_no_look_ahead_for_a_past_date(self):
         text = build(date(2026, 3, 20), self.dir, EVENTS, self.news)
         self.assertIn('| Brent | 2026-03-20 |', text)
@@ -111,10 +122,11 @@ class BuildTest(unittest.TestCase):
 
     def test_plain_words_first_then_the_radar_folded(self):
         text = build(date(2026, 11, 11), self.dir, EVENTS, self.news)
-        self.assertIn(daily_report.DISCLAIMER + '\n\n## Today in short\n', text)
-        self.assertIn(f'<summary>{daily_report.DETAILS}</summary>\n\n## Radar\n', text)
+        self.assertTrue(text.startswith('# Daily market brief, 2026-11-11\n\n## We cannot say today'))
+        self.assertIn('Not a forecast or advice', text.split('<details')[0])
+        self.assertIn(f'<summary>{daily_report.DETAILS}</summary>\n\n## Prices\n', text)
         self.assertEqual(text.count('<details'), text.count('</details>'))
-        self.assertLess(text.index('## Radar'), text.index('## Moves'))
+        self.assertLess(text.index('## Prices'), text.index('## Radar'))
 
     def test_radar_survives_bad_candidates_and_price_file(self):
         # Review round 25: a malformed candidates.csv or price file crashed the brief.
@@ -122,7 +134,7 @@ class BuildTest(unittest.TestCase):
         bad.write_text('a,b\n1,2\n', encoding='utf-8')
         text = build(date(2026, 11, 11), self.dir, EVENTS, self.news, candidates_path=bad)
         self.assertIn('## Radar', text)
-        self.assertIn('## Moves', text)
+        self.assertIn('## Prices', text)
         prices = self.dir / 'broken'
         prices.mkdir()
         (prices / BY_ID['wti'].csv_path.name).write_text('date,value\n2020-01-01,abc\n')
@@ -381,6 +393,16 @@ class TrackRecordTest(unittest.TestCase):
         section = text.split('2026 Iran war begins', 1)[1].split('\n## ', 1)[0]
         labels = [BY_ID[a].label for a in ('brent', 'wti', 'henry_hub', 'usd_nok')]
         return sorted(labels, key=lambda label: section.index(f'**{label}**'))
+
+    def test_ceo_comparison_includes_both_observed_ranges(self):
+        study = mock.Mock()
+        study.aggregates.horizons = {20: (summarize([-.05, .02] * 5),)}
+        study.aggregates.first_day = (summarize([.01] * 10),)
+        study.aggregates.recovery = {60: (ceo_exit.summarize_flags([True, False] * 5),)}
+        line = daily_report._ceo_comparison(study)
+        self.assertIn('range -5.0% to +2.0% relative to SPY', line)
+        self.assertIn('observed range: no to yes', line)
+        self.assertEqual(line.count('95% CI'), 2)
 
     def test_ceo_track_record_follows_base_rate(self):
         (self.dir / 'ceo.json').write_text(json.dumps({

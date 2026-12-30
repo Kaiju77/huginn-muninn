@@ -22,7 +22,7 @@ from src.huginn_muninn.mdsafe import fold, md, url  # noqa: E402
 from src.huginn_muninn.assets import ASSETS, BY_ID, CATEGORY_ASSETS  # noqa: E402
 from src.huginn_muninn.catalog import first_per_episode, load_catalog  # noqa: E402
 from src.huginn_muninn.prices import load_closes  # noqa: E402
-from src.huginn_muninn.study import format_result, run_study  # noqa: E402
+from src.huginn_muninn.study import format_result, run_study, wilson_interval  # noqa: E402
 from scripts import check_run  # noqa: E402
 from scripts.suggest_events import AI, CANDIDATES, ai_status, read_candidates  # noqa: E402
 
@@ -40,8 +40,7 @@ TECH_FIGURES_IN_BRIEF = False
 TECH_FIGURE_ASSETS = ('btc', 'cyber', 'qqq')
 TECH_MAX_HITS = 5
 NEWS_MAX = 5
-DETAILS = 'All the figures, events to approve and headlines'
-DISCLAIMER = '_Historical base rates and headlines. Not a forecast or advice. You make the decisions._'
+DETAILS = 'Details · Prices, comparisons, events and sources'
 
 
 def pct(x, signed=True):
@@ -50,14 +49,21 @@ def pct(x, signed=True):
     return f'{x * 100:+.1f}%' if signed else f'{x * 100:.0f}%'
 
 
-def unusual(rank):
+def unusual(rank, closes):
     if rank is None:
         return 'n/a'
+    history = [abs(b.value / a.value - 1) for a, b in zip(closes, closes[1:-1]) if a.value > 0]
+    n = len(history)
+    if n < 8:
+        return f'too few days (n={n})'
+    if rank < 0.80:
+        return 'normal'
+    low, high = wilson_interval(round(rank * n), n)
+    label = f'larger than {rank:.0%} of days'
     if rank >= 0.95:
-        return f'**larger than {rank * 100:.0f}% of days**'
-    if rank >= 0.80:
-        return f'larger than {rank * 100:.0f}% of days'
-    return 'normal'
+        label = f'**{label}**'
+    return (f'{label} (n={n}, 95% CI {low:.0%}–{high:.0%}, '
+            f'range {min(history):.1%} to {max(history):.1%})')
 
 
 def news_lines(today, news_path):
@@ -105,7 +111,7 @@ def candidate_lines(today, path, ai_path=AI):
     ai = ai_status(today, ai_path)
     out = ['## Event screen', '']
     if ai is not None:
-        out.append(f'AI screen ({ai.get("provider", "")} {ai["model"]}) read {ai["headlines"]} relevant headlines; '
+        out.append(f'AI screen ({md(ai.get("provider", ""))} {md(ai["model"])}) read {md(ai["headlines"])} relevant headlines; '
                    f'every result is checked by code (region, cited headlines, 2+ sites).')
     else:
         out.append('AI screen unavailable today; the keyword screen was used '
@@ -123,7 +129,7 @@ def candidate_lines(today, path, ai_path=AI):
     else:
         out += ['No new conflict escalation found today.', '']
     if ai is not None and ai.get('notes'):
-        out += fold('Also noted (not conflict escalations, so no base rates yet)', [
+        out += fold('Other reports outside the conflict study', [
             f'- {md(n["title"])} ({md(n["event_type"]).replace("_", "-")}, '
             f'{md(n["region"])}, [source]({url(n["url"])}))' for n in ai['notes']])
     return out
@@ -147,6 +153,25 @@ def _ceo_headlines(today, ceo_news_path, ceo_events_path, *, radar_only=False):
     return found, []
 
 
+def _ceo_comparison(study):
+    if study is None:
+        return ceo_exit.base_rate_line(None)
+    results = study.aggregates
+    shares = results.horizons[20][0]
+    recovery = results.recovery[60][0]
+    parts = [ceo_exit.share_text(shares, 'higher than SPY after 20 days')]
+    if shares.share is not None:
+        parts.append(f'range {shares.low:+.1%} to {shares.high:+.1%} relative to SPY')
+    first = results.first_day[0]
+    if first.n:
+        parts.append(f'first day median {first.median:+.1%}, range {first.low:+.1%} to {first.high:+.1%}')
+    parts.append(ceo_exit.share_text(recovery, 'back at the pre-news price within 60 days after a drop'))
+    if recovery.share is not None:
+        outcomes = 'no to yes' if 0 < recovery.rises < recovery.n else ('yes only' if recovery.rises else 'no only')
+        parts.append('observed range: ' + outcomes)
+    return 'After comparable sudden CEO exits: ' + '; '.join(parts) + '. Historical, not a forecast.'
+
+
 def ceo_lines(today, ceo_news_path, ceo_events_path=None, stock_dir=None, scorecard_path=SCORECARD):
     """Independent headline and filing checks, with one shared base rate."""
     found, status = _ceo_headlines(today, ceo_news_path, ceo_events_path)
@@ -163,7 +188,7 @@ def ceo_lines(today, ceo_news_path, ceo_events_path=None, stock_dir=None, scorec
         track = load_track_record(scorecard_path, event_list=ceo_exit.CATEGORY)
         line = NO_TRACK_RECORD if track is None else track_line(
             ceo_exit.RELATIVE_ASSET, [ceo_exit.TRACK_HORIZON], track)
-        out += [ceo_exit.base_rate_line(study), '', line, '']
+        out += [_ceo_comparison(study), '', line, '']
     return out
 
 
@@ -421,7 +446,7 @@ def build(today, prices_dir=None, events_path=EVENTS, news_path=NEWS, recent_day
     ceo_news_path = ceo_news_path or Path(news_path).parent / 'ceo.json'
     tech_news_path = tech_news_path or Path(news_path).parent / 'tech.json'
     catalog = load_catalog(events_path)
-    lines = [f'# Daily market brief, {today.isoformat()}', '', DISCLAIMER, '']
+    top = [f'# Daily market brief, {today.isoformat()}', '']
     try:
         categories, tech_count = radar_categories(
             today, catalog, candidates_path, ceo_news_path, tech_news_path, prices_dir, stock_dir,
@@ -429,29 +454,31 @@ def build(today, prices_dir=None, events_path=EVENTS, news_path=NEWS, recent_day
         details = radar.render(categories, tech_count=tech_count, tech_enabled=TECH_FIGURES_IN_BRIEF)
     except RADAR_ERRORS:
         categories, details = None, ['## Radar', '', RADAR_UNAVAILABLE, '']
-    top, lines = lines, details
-    loaded, moves = {}, []
-    lines += ['## Moves', '',
-              '| Asset | Latest close | Price | 1 day | 5 days | 1-day move vs history |',
-              '|---|---|---|---|---|---|']
+    loaded, moves, rows = {}, [], []
+    lines = ['## Prices', '',
+             '| Asset | Latest close | Price | 1 day | 5 days | Size of daily move vs history |',
+             '|---|---|---|---|---|---|']
     for asset in ASSETS:
         path = (prices_dir / f'{asset.asset_id}.csv') if prices_dir else asset.csv_path
         if not path.exists():
-            lines.append(f'| {asset.label} | no data yet | | | | |')
+            rows.append((1, f'| {md(asset.label)} | no data yet | | | | |'))
             continue
         # No look-ahead: a brief for ``today`` only sees closes up to today.
         closes = [c for c in load_closes(path) if c.on <= today]
         if len(closes) < 2:
-            lines.append(f'| {asset.label} | no data on or before {today.isoformat()} | | | | |')
+            rows.append((1, f'| {md(asset.label)} | no data on or before {today.isoformat()} | | | | |'))
             continue
         loaded[asset.asset_id] = closes
         m = daily.move(asset.label, asset.unit, closes)
         moves.append((asset.asset_id, m))
-        lines.append(f'| {asset.label} | {m.on.isoformat()} | {m.close:g} {asset.unit} | '
-                     f'{pct(m.change_1d)} | {pct(m.change_5d)} | {unusual(m.rank_1d)} |')
+        row = (f'| {md(asset.label)} | {m.on.isoformat()} | {m.close:g} {md(asset.unit)} | '
+               f'{pct(m.change_1d)} | {pct(m.change_5d)} | {unusual(m.rank_1d, closes)} |')
+        rows.append((-abs(m.change_1d) if m.change_1d is not None else 1, row))
+    lines.extend(row for _, row in sorted(rows, key=lambda pair: pair[0]))
     lines += ['', 'EIA publishes a few days late, so the latest close can be several days old.', '']
 
-    lines += [f'## Recent events (last {recent_days} days)', '']
+    lines += details
+    lines += ['## Recent events', '', f'Last {recent_days} days.', '']
     recent = daily.recent_events(catalog, today, recent_days)
     if not recent:
         earlier = [e for e in catalog if e.date_public <= today]  # no future events
@@ -464,8 +491,9 @@ def build(today, prices_dir=None, events_path=EVENTS, news_path=NEWS, recent_day
     for event in recent:
         comparable = [e for e in first_per_episode(catalog)
                       if e.episode != event.episode and e.date_public < event.date_public]
+        source = url(event.source_url)
         lines += [f'### {md(event.title)} ({event.date_public.isoformat()})', '',
-                  f'Source: {url(event.source_url)}', '']
+                  f'[Source]({source})' if source else 'Source unavailable.', '']
         blocks, since = [], []
         for asset_id in ('brent', 'wti', 'henry_hub', 'usd_nok'):
             if asset_id not in loaded:
@@ -484,7 +512,7 @@ def build(today, prices_dir=None, events_path=EVENTS, news_path=NEWS, recent_day
         if blocks:
             lines += [f'Since the news: {", ".join(since)}.', '']
             blocks.sort(key=lambda b: b[0])  # stable: ties keep today's order
-            lines += fold('What happened after comparable past events',
+            lines += fold('Similar past events',
                           [line for _, block in blocks for line in block][:-1])
 
     lines += candidate_lines(today, candidates_path, ai_path)

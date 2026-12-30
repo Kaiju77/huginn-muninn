@@ -427,6 +427,8 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *19b. Plain words first* (Kai, 30 December: not readable for a layman). `plain.py` writes "Today in short" at the top: is there a signal, what happened (at most 3), big price moves, what it can be used for, and what the page does not follow. Rules only, no model. A signal is named only when its scorecard cell beats the baseline; a green or red radar colour without that is called a curiosity. When the wider UCDP list does not confirm a signal, it says so; missing news, prices or test results are said and never read as "nothing". No frequency is given there, so none stands without its n, interval and range. All the rest is in one fold. eye: does Kai understand it within a minute?
 
+   *19c. Professional look* (Kai, 30 December: "use astra 6.3 to make it professional yet simple to understand for anyone"). Built by Codex Astra 6.3 (medium), reviewed in the main session; 844 tests. The day's answer is the headline; then what happened, price moves, how to use it and its limits; the details in one fold, with the radar as a table and the biggest price move first. Its own styling (`.brief` in `front_page.py`), other pages unchanged. Decisions: figures moved from the top to the details, except the typical size of a signal, which was put back; "larger than 95% of days" and the CEO comparison now carry n, interval and range; every past figure is still on the page and `radar.json` is unchanged.
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).

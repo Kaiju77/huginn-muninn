@@ -73,10 +73,11 @@ def build(out, reports=REPORTS, scores=ROOT / 'data' / 'scorecard.json', root=RO
         path = Path(reports) / src
         body = path.read_text(encoding='utf-8') if path.exists() else '# Not generated yet\n'
         # One layout per page, so the menu can mark the page without template logic.
+        classes = 'wrap report brief' if page == 'brief.md' else 'wrap report'
         (out / '_layouts' / href).write_text(front_page.shell(
             f'{label} | Huginn &amp; Muninn', 'Historical base rates, with their uncertainty. Not advice.',
             ('' if check_run.LABEL in body else banner)  # the brief carries its own label
-            + '<main class="wrap report">{{ content }}</main>', MENU, href), encoding='utf-8')
+            + f'<main class="{classes}">{{{{ content }}}}</main>', MENU, href), encoding='utf-8')
         (out / page).write_text(f'---\nlayout: {page[:-3]}\n---\n\n{no_liquid(body.rstrip())}\n', encoding='utf-8')
         written.append(page)
     return written

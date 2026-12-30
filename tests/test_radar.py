@@ -60,18 +60,38 @@ class RadarTest(unittest.TestCase):
         text = '\n'.join(radar.render(cats))
         self.assertLess(text.index('**strong**'), text.index('**yellow**'))
 
-    def test_only_clear_differences_are_shown_in_full(self):
+    def test_table_labels_every_colour_and_keeps_both_horizons(self):
         hits = [radar.Hit('Known', 'https://x/k'), radar.Hit('Maybe', 'https://x/m', radar.PENDING)]
         assets = [asset('Red', 0.1, 0.375), asset('Yellow', 0.4, 0.6), asset('Grey', None, None, n=7)]
         text = '\n'.join(radar.render([radar.Category('War', hits, assets)]))
-        shown, folded = text.split('<details markdown="1">')
-        self.assertIn(radar.asset_line(assets[0]), shown)
-        self.assertIn('🟡 No clear difference: Yellow.', shown)
-        self.assertIn('⚪ Too few cases to compare: Grey.', shown)
-        self.assertIn('- 1 unconfirmed, listed under "Event screen" below', shown)
+        self.assertIn('| Price rose | After similar events | In ordinary periods |', text)
+        self.assertIn('🔴 Fell more often', text)
+        self.assertIn('🟡 No clear difference', text)
+        self.assertIn('⚪ Too few cases', text)
+        self.assertIn('- 1 unconfirmed, listed under "Event screen" below', text)
         self.assertNotIn('Maybe', text)
-        for a in assets[1:]:
-            self.assertIn(radar.asset_line(a), folded)
+        for a in assets:
+            for days in (5, 20):
+                row = next(line for line in text.splitlines() if f'**{a.label}** · {days} days' in line)
+                if a.label == 'Grey':
+                    self.assertIn('Too few cases (n=7)', row)
+                    self.assertNotIn('%', row)
+                else:
+                    self.assertEqual(row.count('95% CI'), 2)
+                    self.assertEqual(row.count('range'), 2)
+                    self.assertIn('n=10', row)
+                    self.assertIn('n=20', row)
+                    self.assertIn('median +10.0%', row)
+
+    def test_relative_table_escapes_labels_and_shows_test_source(self):
+        a = asset('x', .75, .9)
+        relative = radar.AssetHistory('<b>|{{x}}', a.figures, ('beat the baseline', 9, True), True)
+        text = '\n'.join(radar.asset_lines([relative]))
+        self.assertIn('Beat the US market (SPY)', text)
+        self.assertIn('🟢 Beat SPY more often', text)
+        self.assertIn('live, 9 cases', text)
+        self.assertIn('&lt;b&gt;&#124;', text)
+        self.assertNotIn('{{', text)
 
     def test_hit_cap_deduplication_and_escaping(self):
         hits = [radar.Hit('Hack <b> [x] {{y}}', 'javascript:alert(1)')]
@@ -150,8 +170,10 @@ class RadarDataTest(unittest.TestCase):
         self.assertEqual([a['asset_id'] for a in cat['assets']], ['brent', 'gold'])
         self.assertEqual([a['colour'] for a in cat['assets']], ['green', 'grey'])
         markdown = radar.render(cats)
-        for a in cat['assets']:
-            self.assertIn(a['line'], markdown)
+        for a, original in zip(cat['assets'], [green, grey]):
+            self.assertEqual(a['line'], radar.asset_line(original))
+            self.assertIn(f'**{a["label"]}** · 20 days', '\n'.join(markdown))
+        self.assertTrue(cat['assets'][0]['line'].startswith('🟢 Brent: after 20 days rose in 7 of 10'))
         self.assertNotIn('share', cat['assets'][1]['horizons']['20']['events'])
         self.assertNotIn('median', cat['assets'][1]['horizons']['20']['events'])
         text = json.dumps(data, allow_nan=False)
