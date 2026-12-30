@@ -1,0 +1,143 @@
+{
+ "fetched_at": "2026-12-30T11:53:19+00:00",
+ "query": "feeds only (world_conflicts.relevant)",
+ "sources": {
+  "gdelt": "none",
+  "feeds": 15
+ },
+ "articles": [
+  {
+   "title": "Trump says US talking to Cuba 'on daily basis' after strikes",
+   "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261230T073428Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Cubans tell of anxiety and fears over what could follow US strikes",
+   "url": "https://www.bbc.co.uk/news/articles/crx22gw8891wo?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261229T213432Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
+   "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261230T112911Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Democrats push war powers measure after Trump's strikes on Cuba",
+   "url": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261229T014110Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Why US strike on Cuba won't play out like its attack on Venezuela",
+   "url": "https://www.bbc.co.uk/news/articles/c6p99y8k31xgo?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261229T183525Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "US strike on Havana in maps and images",
+   "url": "https://www.bbc.co.uk/news/articles/ckg55yr1yv29o?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261229T133452Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Trump claims Rubio held ‘good talks’ with Cuba as world warns against fresh strikes – live updates",
+   "url": "https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates",
+   "domain": "theguardian.com",
+   "seendate": "20261230T112022Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "US isolated as UN security council members condemn attack on Cuba",
+   "url": "https://www.theguardian.com/world/2026/dec/29/us-isolated-un-security-council-condemn-attack-cuba-trump",
+   "domain": "theguardian.com",
+   "seendate": "20261230T060502Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Hakeem Jeffries and incoming Democrats prepare to press White House over Cuba strikes",
+   "url": "https://www.theguardian.com/us-news/2026/dec/29/democrats-congress-question-white-house-cuba-strike",
+   "domain": "theguardian.com",
+   "seendate": "20261229T201621Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Dozens of Polymarket accounts placed bets on US strike on Cuba hours before military action – report",
+   "url": "https://www.theguardian.com/world/2026/dec/29/polymarket-bets-us-attack-cuba",
+   "domain": "theguardian.com",
+   "seendate": "20261229T172200Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "CCTV captures moment of US strikes on Cuban shipyard – video",
+   "url": "https://www.theguardian.com/world/video/2026/dec/29/cctv-captures-moment-of-us-strike-on-cuban-shipyard-video",
+   "domain": "theguardian.com",
+   "seendate": "20261229T092957Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Amsterdam protesters condemn US military strikes on Cuba",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/amsterdam-protesters-condemn-us-military-strikes-on-cuba?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261230T101546Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Russian attacks on Ukraine kill at least one, trap miners underground",
+   "url": "https://www.aljazeera.com/news/2026/12/30/russian-attacks-on-ukraine-kill-at-least-one-trap-miners-underground?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261230T091003Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Trump says patience with 'Cuban dictatorship is not unlimited' as UN chief condemns American strikes",
+   "url": "https://www.cnbc.com/2026/12/30/us-cuba-attack-trump-un.html",
+   "domain": "cnbc.com",
+   "seendate": "20261230T095705Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Markets shrug off U.S. strike on Cuba",
+   "url": "https://www.cnbc.com/2026/12/29/cuba-strike-markets-muted-trump.html",
+   "domain": "cnbc.com",
+   "seendate": "20261229T110510Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Cuba posed ‘direct threat to our homeland’, says Trump after U.S. attacks island",
+   "url": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
+   "domain": "cnbc.com",
+   "seendate": "20261229T131150Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "U.S. strikes on Cuba disrupted flights. What travel insurance may cover",
+   "url": "https://www.cnbc.com/2026/12/28/cuba-flight-disruptions-travel-insurance-refunds.html",
+   "domain": "cnbc.com",
+   "seendate": "20261229T102353Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "American Airlines pauses Cuba flights until at least Jan. 2, following post-attack ban by FAA",
+   "url": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
+   "domain": "cnbc.com",
+   "seendate": "20261229T111930Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Trump Drops Bombs on Cuba, Bitcoin Drops Below $48,000",
+   "url": "https://decrypt.co/385682/trump-drops-bombs-cuba-bitcoin-drops-below",
+   "domain": "decrypt.co",
+   "seendate": "20261228T175047Z",
+   "sourcecountry": ""
+  }
+ ]
+}
