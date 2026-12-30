@@ -4,25 +4,25 @@ _Historical base rates, not a forecast or advice. You make the decisions._
 
 Generated 2026-12-30; prices to 2026-12-29.
 
-21 cases with prices.
+19 cases with prices; no prices for WFC, WYNN.
 Entry is the first close on or after the public date. "Higher" means the stock beat SPY over the same days (adjusted closes). Cases whose periods overlap share market days and count as one separate period in the interval; below 8 there is no percentage. The baseline is the same stocks on ordinary days (windows that avoid the event windows and do not overlap within one stock; different stocks share days, so the baseline interval is a little too narrow). The case list was picked by hand and may overstate effects; see `data/events/README.md`.
 
 ## Shares
 
 | Figure | n | Share (95% CI) | Median and range | Baseline n | Baseline share (95% CI) |
 |---|---|---|---|---|---|
-| Stock higher than SPY after 5 trading days | 21 in 20 separate periods | 38% (20-60%) | median -0.6%, range -13.2% to +11.7% | 22869 | 51% (50-51%) |
-| Stock higher than SPY after 20 trading days | 21 in 19 separate periods | 48% (28-69%) | median -0.4%, range -16.3% to +14.5% | 5700 | 51% (50-53%) |
-| Stock higher than SPY after 60 trading days (1 left out: too few days since the news, or no SPY close on those dates) | 20 in 17 separate periods | 55% (33-75%) | median +3.3%, range -43.4% to +29.0% | 1886 | 53% (50-55%) |
-| Stock higher than SPY after 250 trading days (1 left out: too few days since the news, or no SPY close on those dates) | 20 in 9 separate periods | 65% (34-87%) | median +7.2%, range -51.6% to +83.4% | 435 | 55% (50-60%) |
-| First day: stock higher than SPY | 21 | 52% (32-72%) | median +0.6%, range -4.2% to +22.9% | 114466 | 50% (49-50%) |
-| Back at the pre-news price within 20 days (of cases below it on day 1) | 10 | 60% (31-83%) |  | 897 | 79% (76-82%) |
-| Back at the pre-news price within 60 days (of cases below it on day 1) | 9 in 8 separate periods | 78% (43-94%) |  | 895 | 89% (87-91%) |
+| Stock higher than SPY after 5 trading days | 19 | 42% (23-64%) | median -0.6%, range -13.2% to +11.7% | 20398 | 51% (50-51%) |
+| Stock higher than SPY after 20 trading days | 19 in 18 separate periods | 47% (27-69%) | median -0.4%, range -16.3% to +11.5% | 5083 | 52% (51-53%) |
+| Stock higher than SPY after 60 trading days (1 left out: too few days since the news, or no SPY close on those dates) | 18 in 16 separate periods | 50% (28-72%) | median +1.0%, range -43.4% to +29.0% | 1682 | 52% (50-55%) |
+| Stock higher than SPY after 250 trading days (1 left out: too few days since the news, or no SPY close on those dates) | 18 in 9 separate periods | 67% (35-88%) | median +10.3%, range -51.6% to +83.4% | 388 | 55% (50-60%) |
+| First day: stock higher than SPY | 19 | 53% (32-73%) | median +0.6%, range -4.2% to +22.9% | 102104 | 50% (49-50%) |
+| Back at the pre-news price within 20 days (of cases below it on day 1) | 9 | 56% (27-81%) |  | 811 | 79% (76-82%) |
+| Back at the pre-news price within 60 days (of cases below it on day 1) | 8 in 7 separate periods | too few |  | 810 | 89% (87-91%) |
 
 ## Drop and timing
 
-- Drop to the low within 60 trading days, from the close before the news: n=20, median -3.1%, range -70.9% to +0.0%. Baseline: n=1886, median -6.6%, range -78.6% to +0.0%.
-- Trading days from the entry to that low (cases that fell below the pre-news close): n=17, median 16, range 0 to 60. Baseline: n=1702, median 24.
+- Drop to the low within 60 trading days, from the close before the news: n=18, median -5.1%, range -70.9% to +0.0%. Baseline: n=1682, median -6.5%, range -78.6% to +0.0%.
+- Trading days from the entry to that low (cases that fell below the pre-news close): n=15, median 23, range 0 to 60. Baseline: n=1514, median 24.
 - First-day move relative to SPY: median +0.6%, range -4.2% to +22.9%.
 
 ## Cases
@@ -39,10 +39,8 @@ Entry is the first close on or after the public date. "Higher" means the stock b
 | 2012-04-10 | BBY | scandal | Best Buy CEO Brian Dunn resigns during an investigation of his conduct | -4.2% | +1.2% | -5.4% | +2.4% | +2.6% | -19.9% | 28 | [source](https://money.cnn.com/2012/04/10/markets/best-buy/index.htm) |
 | 2012-10-16 | C | fired | Citigroup CEO Vikram Pandit steps down abruptly | +0.6% | +1.9% | +1.3% | +12.5% | +15.8% | -6.6% | 31 | [source](https://www.npr.org/sections/thetwo-way/2012/10/16/162995393/citigroup-ceo-vikram-pandit-steps-down) |
 | 2014-05-05 | TGT | scandal | Target CEO Gregg Steinhafel steps down after the data breach | -3.6% | -1.1% | -6.8% | -1.8% | +23.2% | -10.1% | 16 | [source](https://www.pbs.org/newshour/economy/target-stock-tumbles-ceo-resigns) |
-| 2016-10-13 | WFC | scandal | Wells Fargo CEO John Stumpf retires after the fake-accounts scandal | -0.9% | -0.0% | +14.5% | +16.1% | +5.9% | -1.8% | 2 | [source](https://newsroom.wf.com/press-release/corporate-and-financial/wells-fargo-chairman-ceo-john-stumpf-retires-board-directors) |
 | 2017-09-26 | EFX | scandal | Equifax CEO Richard Smith retires after the data breach | +0.9% | +2.6% | -0.4% | +4.8% | +7.0% | +0.0% |  | [source](https://www.npr.org/sections/thetwo-way/2017/09/26/553693826/equifax-chief-steps-down-after-massive-data-breach) |
 | 2018-02-06 | LULU | scandal | Lululemon CEO Laurent Potdevin resigns for breaching the code of conduct | -0.4% | -0.6% | +2.1% | +29.0% | +83.4% | -1.0% | 2 | [source](https://money.cnn.com/2018/02/05/news/companies/lululemon-ceo-resigns/index.html) |
-| 2018-02-07 | WYNN | scandal | Steve Wynn resigns as CEO and chairman of Wynn Resorts | +9.2% | -7.9% | -1.1% | +9.1% | -28.2% | -0.2% | 3 | [source](https://investors.wynnresorts.com/news-releases/news-release-details/wynn-resorts-ceo-steps-down) |
 | 2019-11-04 | MCD | fired | McDonald's fires CEO Steve Easterbrook over a relationship with an employee | -3.1% | +1.8% | +2.3% | +9.0% | +7.5% | -2.7% | 0 | [source](https://fortune.com/2019/11/03/mcdonalds-ceo-steve-easterbrook-out-relationship-employee/) |
 | 2019-12-23 | BA | fired | Boeing CEO Dennis Muilenburg resigns during the 737 MAX crisis | +2.8% | -3.7% | -9.1% | -43.4% | -51.6% | -70.9% | 60 | [source](https://boeing.mediaroom.com/2019-12-23-boeing-announces-leadership-changes) |
 | 2022-11-21 | DIS | fired | Disney board removes CEO Bob Chapek and brings back Bob Iger | +6.7% | -3.1% | -7.7% | +4.1% | -19.6% | -8.3% | 25 | [source](https://www.nbcnews.com/pop-culture/pop-culture-news/why-disney-replaced-ceo-brought-back-bob-iger-rcna58156) |

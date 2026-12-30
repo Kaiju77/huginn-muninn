@@ -1,11 +1,88 @@
 {
- "fetched_at": "2026-12-30T10:21:55+00:00",
+ "fetched_at": "2026-12-30T10:54:35+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
   "gdelt": "ok",
   "feeds": 15
  },
  "articles": [
+  {
+   "title": "Iran claims tankers hit mines and caught fire near Strait of Hormuz ; warns shipping firms",
+   "url": "http://www.arabherald.com/news/279533316/iran-claims-tankers-hit-mines-and-caught-fire-near-strait-of-hormuz-warns-shipping-firms",
+   "domain": "arabherald.com",
+   "seendate": "20261230T103000Z",
+   "sourcecountry": "Syria"
+  },
+  {
+   "title": "Economy proves resilient in 2026 but will be tested in year ahead",
+   "url": "https://www.dailyecho.co.uk/news/national/26853340.economy-proves-resilient-2026-will-tested-year-ahead/",
+   "domain": "dailyecho.co.uk",
+   "seendate": "20261230T101500Z",
+   "sourcecountry": "United Kingdom"
+  },
+  {
+   "title": "Ohio gas tax pause set to expire Jan . 2 - Weirton Daily Times",
+   "url": "https://www.weirtondailytimes.com/news/local-news/2026/12/ohio-gas-tax-pause-set-to-expire-jan-2/",
+   "domain": "weirtondailytimes.com",
+   "seendate": "20261230T101500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Cuba strikes show Trump desire to dominate Western Hemisphere",
+   "url": "https://www.ironmountaindailynews.com/opinion/2026/12/cuba-strikes-show-trump-desire-to-dominate-western-hemisphere/",
+   "domain": "ironmountaindailynews.com",
+   "seendate": "20261230T101500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "This analyst nailed the Iran war impact on oil . Here what she thinks is next . ",
+   "url": "https://www.hindustantimes.com/world-news/this-analyst-nailed-the-iran-war-s-impact-on-oil-here-s-what-she-thinks-is-next-101798613143701.html",
+   "domain": "hindustantimes.com",
+   "seendate": "20261230T101500Z",
+   "sourcecountry": "India"
+  },
+  {
+   "title": "Go it alone if you must . But try bipartisanship first",
+   "url": "https://www.bostonglobe.com/2026/12/30/opinion/democrats-congress-bipartisanship-schumer-trump/",
+   "domain": "bostonglobe.com",
+   "seendate": "20261230T101500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Iran Says Two More Oil Tankers Explode Near the Strait of Hormuz",
+   "url": "https://oilprice.com/Latest-Energy-News/World-News/Iran-Says-Two-More-Oil-Tankers-Explode-Near-the-Strait-of-Hormuz.html",
+   "domain": "oilprice.com",
+   "seendate": "20261230T101500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "When Power Overrides International Law : My Disappointment With Donald Trump And The Erosion Of The International Order – Ghanamma . com",
+   "url": "https://www.ghanamma.com/2026/12/30/when-power-overrides-international-law-my-disappointment-with-donald-trump-and-the-erosion-of-the-international-order-31/",
+   "domain": "ghanamma.com",
+   "seendate": "20261230T101500Z",
+   "sourcecountry": "Ghana"
+  },
+  {
+   "title": "Sensex , Nifty annual performance 2026 : Global shocks weigh on markets ; 2027 outlook positive",
+   "url": "https://www.thehindubusinessline.com/markets/from-west-asia-war-to-weak-rupee-five-factors-that-battered-indian-markets-in-2026/article71871814.ece",
+   "domain": "thehindubusinessline.com",
+   "seendate": "20261230T101500Z",
+   "sourcecountry": "India"
+  },
+  {
+   "title": "Tanker Hit by Unidentified Projectile at Saudi Jazan Refinery",
+   "url": "https://www.deccanchronicle.com/world/tanker-hit-by-unidentified-projectile-at-saudi-arabias-jazan-refinery-2018621",
+   "domain": "deccanchronicle.com",
+   "seendate": "20261230T101500Z",
+   "sourcecountry": "India"
+  },
+  {
+   "title": "World shares are mixed after a pullback in major tech stocks drags Wall St lower",
+   "url": "http://www.goskagit.com/news/ap_business/world-shares-are-mixed-after-a-pullback-in-major-tech-stocks-drags-wall-st-lower/article_6760d5ef-1954-5a42-ab70-dcae66b425b7.html",
+   "domain": "goskagit.com",
+   "seendate": "20261230T101500Z",
+   "sourcecountry": "United States"
+  },
   {
    "title": "Between blueberries and a  ceasefire : A year of fighting for life in Gaza | Israel - Palestine conflict News",
    "url": "https://www.aljazeera.com/features/2026/12/30/between-blueberries-and-a-ceasefire-in-gaza-a-year-of-fighting-for-life",
@@ -33,13 +110,6 @@
    "domain": "aa.com.tr",
    "seendate": "20261230T100000Z",
    "sourcecountry": "Turkey"
-  },
-  {
-   "title": "Economy proves resilient in 2026 but will be tested in year ahead",
-   "url": "https://www.thewestmorlandgazette.co.uk/news/national/26853340.economy-proves-resilient-2026-will-tested-year-ahead/",
-   "domain": "thewestmorlandgazette.co.uk",
-   "seendate": "20261230T100000Z",
-   "sourcecountry": "United Kingdom"
   },
   {
    "title": "Worshiping amid the Rubble - Christianity Today",
@@ -98,25 +168,11 @@
    "sourcecountry": "United States"
   },
   {
-   "title": "World shares are mixed after a pullback in major tech stocks drags Wall St lower",
-   "url": "https://www.newsday.com/business/stock-markets-ai-earnings-oil-k66935",
-   "domain": "newsday.com",
-   "seendate": "20261230T094500Z",
-   "sourcecountry": "United States"
-  },
-  {
    "title": "UKMTO says projectile hit tanker near Saudi Aramco Jazan refinery",
    "url": "https://sana.sy/en/international/2372544/",
    "domain": "sana.sy",
    "seendate": "20261230T094500Z",
    "sourcecountry": "Syria"
-  },
-  {
-   "title": "When Power Overrides International Law : My Disappointment With Donald Trump And The Erosion Of The International Order – Ghanamma . com",
-   "url": "https://www.ghanamma.com/2026/12/30/when-power-overrides-international-law-my-disappointment-with-donald-trump-and-the-erosion-of-the-international-order-29/",
-   "domain": "ghanamma.com",
-   "seendate": "20261230T094500Z",
-   "sourcecountry": "Ghana"
   },
   {
    "title": "Asian markets mixed as India gains and South Korea blocks Naver deal",
@@ -194,48 +250,6 @@
    "domain": "arabnews.com",
    "seendate": "20261230T090000Z",
    "sourcecountry": "Saudi Arabia"
-  },
-  {
-   "title": "Rising US crude stockpiles weigh on prices - Shafaqna English | International Shia News & Fatwas",
-   "url": "https://en.shafaqna.com/503654/rising-us-crude-stockpiles-weigh-on-prices/",
-   "domain": "en.shafaqna.com",
-   "seendate": "20261230T090000Z",
-   "sourcecountry": "Saudi Arabia"
-  },
-  {
-   "title": "We made it to the end of the year , but at what cost ? - The Observer Media Ltd",
-   "url": "https://observer.ug/viewpoint/we-made-it-to-the-end-of-the-year-but-at-what-cost/",
-   "domain": "observer.ug",
-   "seendate": "20261230T090000Z",
-   "sourcecountry": "Uganda"
-  },
-  {
-   "title": "The Ghost of Che | Countercurrents",
-   "url": "https://countercurrents.org/2026/12/the-ghost-of-che/",
-   "domain": "countercurrents.org",
-   "seendate": "20261230T084500Z",
-   "sourcecountry": "India"
-  },
-  {
-   "title": "China eyed bases in India backyard : Pentagon",
-   "url": "https://www.orissapost.com/china-eyed-bases-in-indias-backyard-pentagon/",
-   "domain": "orissapost.com",
-   "seendate": "20261230T083000Z",
-   "sourcecountry": "India"
-  },
-  {
-   "title": "PETRONAS to shut PRefChem refinery for three - month maintenance , sources say",
-   "url": "https://www.thestar.com.my/business/business-news/2026/12/30/petronas-to-shut-prefchem-refinery-for-three-month-maintenance-sources-say",
-   "domain": "thestar.com.my",
-   "seendate": "20261230T083000Z",
-   "sourcecountry": "Malaysia"
-  },
-  {
-   "title": "KSA : Saudi Arabia lifts Jazan alert ; UKMTO says tanker hit at refinery",
-   "url": "https://www.gdnonline.com:443/Details/1417220",
-   "domain": "gdnonline.com",
-   "seendate": "20261230T083000Z",
-   "sourcecountry": "United States"
   },
   {
    "title": "Iran dismisses leaked US talks proposal as spin before ‘another attack’",

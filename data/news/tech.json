@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-30T10:21:55+00:00",
+ "fetched_at": "2026-12-30T10:54:35+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -10,7 +10,7 @@
    "title": "Google says cutting-edge AI code stolen in Christmas hack",
    "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
    "domain": "bbc.co.uk",
-   "seendate": "20261230T034345Z",
+   "seendate": "20261230T104735Z",
    "sourcecountry": ""
   },
   {

@@ -2,18 +2,18 @@
  "date": "2026-12-30",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 15,
+ "headlines": 17,
  "candidates": [
   {
    "candidate_id": "c-20261230-hormuz-gulf",
    "date_public": "2026-12-30",
-   "title": "Tankers exploded after hitting mines in Strait of Hormuz",
+   "title": "Tankers hit mines and exploded near Strait of Hormuz",
    "region": "hormuz-gulf",
    "episode_hint": "2026-hormuz-gulf-1112",
    "source_url": "https://en.apa.az/asia/five-tankers-catch-fire-after-hitting-mines-in-strait-of-hormuz-545405",
-   "n_sites": 2,
+   "n_sites": 4,
    "status": "pending",
-   "urls": "https://en.apa.az/asia/five-tankers-catch-fire-after-hitting-mines-in-strait-of-hormuz-545405|https://sputnikglobe.com/20261230/several-tankers-explode-catch-fire-near-strait-of-hormuz---irgc-1125326322.html",
+   "urls": "http://www.arabherald.com/news/279533316/iran-claims-tankers-hit-mines-and-caught-fire-near-strait-of-hormuz-warns-shipping-firms|https://en.apa.az/asia/five-tankers-catch-fire-after-hitting-mines-in-strait-of-hormuz-545405|https://oilprice.com/Latest-Energy-News/World-News/Iran-Says-Two-More-Oil-Tankers-Explode-Near-the-Strait-of-Hormuz.html|https://sputnikglobe.com/20261230/several-tankers-explode-catch-fire-near-strait-of-hormuz---irgc-1125326322.html",
    "event_type": "attack"
   },
   {
@@ -22,10 +22,10 @@
    "title": "Projectile struck tanker near Saudi Aramco Jazan refinery",
    "region": "saudi",
    "episode_hint": "",
-   "source_url": "https://www.gdnonline.com:443/Details/1417220",
+   "source_url": "https://sana.sy/en/international/2372544/",
    "n_sites": 2,
    "status": "pending",
-   "urls": "https://sana.sy/en/international/2372544/|https://www.gdnonline.com:443/Details/1417220",
+   "urls": "https://sana.sy/en/international/2372544/|https://www.deccanchronicle.com/world/tanker-hit-by-unidentified-projectile-at-saudi-arabias-jazan-refinery-2018621",
    "event_type": "attack"
   }
  ],
@@ -33,7 +33,7 @@
   {
    "title": "Iraq integrates Kataib Hezbollah into Popular Mobilization Commission",
    "region": "iraq",
-   "event_type": "talks",
+   "event_type": "other",
    "url": "https://aa.com.tr/en/middle-east/iraq-announces-integration-of-kataib-hezbollah-into-popular-mobilization-commission/4175575",
    "sites": 1
   }

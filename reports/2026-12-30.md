@@ -1,61 +1,93 @@
 # Daily market brief, 2026-12-30
 
-_Historical base rates and headlines. Not a forecast or advice. You make the decisions._
+**Partial update.** At least one share price could not be fetched.
+
+## One weak signal today
+
+**The dollar against the krone** rose more often than usual in the week after Middle East conflict news. The typical change was +0.6%, and it did not go that way every time. After a month there is no clear difference.
+
+It passed our test on past events, but a wider list of events did not confirm it. Today’s news is not confirmed yet.
+
+**US natural gas** fell more often than usual in the month after Middle East conflict news, but this did not pass our test.
+
+### What happened
+
+- [Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks) (not confirmed yet)
+- [Attacks on vessels in Strait of Hormuz](https://english.aawsat.com/world/5358062-iran-says-3-oil-tankers-struck-mines-strait-hormuz) (not confirmed yet)
+- [Saudi airstrike on Yemen Red Sea port city](https://www.wgauradio.com/news/world/10-year-old/6AO7OVT4EQ457P2WUWLMHSCW2I/) (not confirmed yet)
+- and 3 more
+
+### Notable price moves
+
+- **-9.7% · 22 December 2026** · US natural gas fell in one day.
+
+### How to use this
+
+A stronger dollar costs more kroner. Dollar savings are then worth more in kroner. This matters mostly if you are exchanging money anyway.
+
+History only. Not a forecast or advice to buy or sell. This brief gives no reason to change long-term savings.
+
+### Limits of this brief
+
+We track Middle East conflicts, chief executives leaving large companies, and tech and security news. Conflicts elsewhere are excluded.
+
+<details markdown="1">
+<summary>Details · Prices, comparisons, events and sources</summary>
+
+## Prices
+
+| Asset | Latest close | Price | 1 day | 5 days | Size of daily move vs history |
+|---|---|---|---|---|---|
+| Henry Hub gas | 2026-12-22 | 2.7 USD/MMBtu | -9.7% | -17.9% | **larger than 95% of days** (n=7529, 95% CI 95%–96%, range 0.0% to 319.0%) |
+| WTI | 2026-12-22 | 86.64 USD/barrel | +2.6% | +11.5% | normal |
+| Brent | 2026-12-22 | 93.05 USD/barrel | +1.1% | +11.7% | normal |
+| USD/NOK | 2026-12-29 | 9.9826 NOK per USD | +0.3% | -0.1% | normal |
+
+EIA publishes a few days late, so the latest close can be several days old.
 
 ## Radar
 
+Compare the same number of trading days after similar news and in ordinary periods. The colours describe the 20-day comparison only. A difference alone is not a signal.
+
 🟢 rose more often than usual after such events · 🔴 fell more often than usual · 🟡 no clear difference · ⚪ too few cases to compare. History, not advice; you decide.
+
+The percentages show how often prices rose or shares beat the market. n counts cases. The 95% CI shows uncertainty about that share. The median is the middle change and the range runs from the lowest to the highest change.
 
 **Middle East conflict**
 
 - 6 unconfirmed, listed under "Event screen" below
 
-🔴 Henry Hub gas: after 20 days rose in 5 of 19 (26%, 95% CI 12%-49%), usually 50% (n=376, 95% CI 45%-55%, range -82.4% to +408.6%); median -4.0%, range -40.1% to +49.6%. 5 days: 40%, 95% CI 22%-61% (n=20), usually 49% (n=1506, 95% CI 46%-51%, range -82.2% to +380.0%); median -1.5%, range -12.0% to +32.1%. Track record: no better than the baseline in the backtest (11 cases).
-
-🟡 No clear difference: Brent, WTI, S&amp;P 500, Energy (XLE), Gold, GLD fund, USD/NOK, Defence (ITA).
-
-<details markdown="1">
-<summary>Figures for the assets without a clear difference</summary>
-
-🟡 Brent: after 20 days rose in 8 of 22 (36%, 95% CI 20%-57%), usually 53% (n=502, 95% CI 49%-58%, range -61.8% to +82.1%); median -4.6%, range -16.4% to +57.8%. 5 days: 52%, 95% CI 33%-71% (n=23), usually 53% (n=2009, 95% CI 51%-55%, range -41.6% to +68.5%); median +1.0%, range -6.5% to +22.2%. No clear difference. Track record: no better than the baseline in the backtest (14 cases).
-
-🟡 WTI: after 20 days rose in 10 of 22 (45%, 95% CI 27%-65%), usually 55% (n=515, 95% CI 50%-59%, range -32.4% to +80.2%); median -3.1%, range -20.5% to +47.2%. 5 days: 57%, 95% CI 37%-74% (n=23), usually 53% (n=2061, 95% CI 51%-55%, range -38.6% to +83.2%); median +0.9%, range -8.3% to +33.1%. No clear difference. Track record: no better than the baseline in the backtest (14 cases).
-
-🟡 S&amp;P 500: after 20 days rose in 14 of 18 (78%, 95% CI 55%-91%), usually 65% (n=339, 95% CI 60%-70%, range -20.1% to +13.0%); median +1.9%, range -7.7% to +5.2%. 5 days: 42%, 95% CI 23%-64% (n=19), usually 59% (n=1357, 95% CI 56%-62%, range -18.9% to +19.4%); median -0.3%, range -5.4% to +4.6%. No clear difference. Track record: no better than the baseline in the backtest (10 cases).
-
-🟡 Energy (XLE): after 20 days rose in 7 of 18 (39%, 95% CI 20%-61%), usually 56% (n=339, 95% CI 51%-61%, range -41.3% to +36.2%); median -1.6%, range -12.7% to +9.3%. 5 days: 53%, 95% CI 32%-73% (n=19), usually 55% (n=1357, 95% CI 52%-57%, range -24.3% to +25.8%); median +0.4%, range -5.5% to +3.1%. No clear difference. Track record: no better than the baseline in the backtest (10 cases).
-
-🟡 Gold, GLD fund: after 20 days rose in 6 of 16 (38%, 95% CI 18%-61%), usually 53% (n=278, 95% CI 47%-59%, range -15.8% to +18.1%); median -0.5%, range -15.4% to +6.1%. 5 days: 41%, 95% CI 22%-64% (n=17), usually 53% (n=1112, 95% CI 50%-56%, range -11.9% to +13.8%); median -1.3%, range -5.6% to +3.5%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
-
-🟡 USD/NOK: after 20 days rose in 11 of 22 (50%, 95% CI 31%-69%), usually 52% (n=580, 95% CI 47%-56%, range -7.6% to +17.8%); median +0.3%, range -4.3% to +4.7%. 5 days: 78%, 95% CI 58%-90% (n=23), usually 50% (n=2320, 95% CI 48%-52%, range -6.7% to +10.1%); median +0.6%, range -2.7% to +2.7%. No clear difference. Track record: no better than the baseline in the backtest (14 cases).
-
-🟡 Defence (ITA): after 20 days rose in 8 of 16 (50%, 95% CI 28%-72%), usually 63% (n=259, 95% CI 57%-69%, range -35.0% to +17.9%); median -0.2%, range -15.8% to +7.8%. 5 days: 53%, 95% CI 31%-74% (n=17), usually 58% (n=1038, 95% CI 55%-61%, range -26.0% to +17.8%); median +0.0%, range -4.9% to +1.9%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
-
-</details>
+| Price rose | After similar events | In ordinary periods |
+|---|---|---|
+| **Henry Hub gas** · 20 days<br />🔴 Fell more often<br />No better than usual (past events, 11 cases) | **26%** · n=19 · 5 of 19<br />95% CI 12%–49%<br />median -4.0% · range -40.1% to +49.6% | **50%** · n=376<br />95% CI 45%–55%<br />range -82.4% to +408.6% |
+| **Henry Hub gas** · 5 days | **40%** · n=20 · 8 of 20<br />95% CI 22%–61%<br />median -1.5% · range -12.0% to +32.1% | **49%** · n=1506<br />95% CI 46%–51%<br />range -82.2% to +380.0% |
+| **Brent** · 20 days<br />🟡 No clear difference<br />No better than usual (past events, 14 cases) | **36%** · n=22 · 8 of 22<br />95% CI 20%–57%<br />median -4.6% · range -16.4% to +57.8% | **53%** · n=502<br />95% CI 49%–58%<br />range -61.8% to +82.1% |
+| **Brent** · 5 days | **52%** · n=23 · 12 of 23<br />95% CI 33%–71%<br />median +1.0% · range -6.5% to +22.2% | **53%** · n=2009<br />95% CI 51%–55%<br />range -41.6% to +68.5% |
+| **WTI** · 20 days<br />🟡 No clear difference<br />No better than usual (past events, 14 cases) | **45%** · n=22 · 10 of 22<br />95% CI 27%–65%<br />median -3.1% · range -20.5% to +47.2% | **55%** · n=515<br />95% CI 50%–59%<br />range -32.4% to +80.2% |
+| **WTI** · 5 days | **57%** · n=23 · 13 of 23<br />95% CI 37%–74%<br />median +0.9% · range -8.3% to +33.1% | **53%** · n=2061<br />95% CI 51%–55%<br />range -38.6% to +83.2% |
+| **S&amp;P 500** · 20 days<br />🟡 No clear difference<br />No better than usual (past events, 10 cases) | **78%** · n=18 · 14 of 18<br />95% CI 55%–91%<br />median +1.9% · range -7.7% to +5.2% | **65%** · n=339<br />95% CI 60%–70%<br />range -20.1% to +13.0% |
+| **S&amp;P 500** · 5 days | **42%** · n=19 · 8 of 19<br />95% CI 23%–64%<br />median -0.3% · range -5.4% to +4.6% | **59%** · n=1357<br />95% CI 56%–62%<br />range -18.9% to +19.4% |
+| **Gold, GLD fund** · 20 days<br />🟡 No clear difference<br />No better than usual (past events, 8 cases) | **38%** · n=16 · 6 of 16<br />95% CI 18%–61%<br />median -0.5% · range -15.4% to +6.1% | **53%** · n=278<br />95% CI 47%–59%<br />range -15.8% to +18.1% |
+| **Gold, GLD fund** · 5 days | **41%** · n=17 · 7 of 17<br />95% CI 22%–64%<br />median -1.3% · range -5.6% to +3.5% | **53%** · n=1112<br />95% CI 50%–56%<br />range -11.9% to +13.8% |
+| **USD/NOK** · 20 days<br />🟡 No clear difference<br />No better than usual (past events, 14 cases) | **50%** · n=22 · 11 of 22<br />95% CI 31%–69%<br />median +0.3% · range -4.3% to +4.7% | **52%** · n=580<br />95% CI 47%–56%<br />range -7.6% to +17.8% |
+| **USD/NOK** · 5 days | **78%** · n=23 · 18 of 23<br />95% CI 58%–90%<br />median +0.6% · range -2.7% to +2.7% | **50%** · n=2320<br />95% CI 48%–52%<br />range -6.7% to +10.1% |
+| **Defence (ITA)** · 20 days<br />🟡 No clear difference<br />No better than usual (past events, 8 cases) | **50%** · n=16 · 8 of 16<br />95% CI 28%–72%<br />median -0.2% · range -15.8% to +7.8% | **63%** · n=259<br />95% CI 57%–69%<br />range -35.0% to +17.9% |
+| **Defence (ITA)** · 5 days | **53%** · n=17 · 9 of 17<br />95% CI 31%–74%<br />median +0.0% · range -4.9% to +1.9% | **58%** · n=1038<br />95% CI 55%–61%<br />range -26.0% to +17.8% |
 
 19 tech and security headlines; base rates are not shown in this brief.
 
-## Moves
+## Recent events
 
-| Asset | Latest close | Price | 1 day | 5 days | 1-day move vs history |
-|---|---|---|---|---|---|
-| Brent | 2026-12-22 | 93.05 USD/barrel | +1.1% | +11.7% | normal |
-| WTI | 2026-12-22 | 86.64 USD/barrel | +2.6% | +11.5% | normal |
-| Henry Hub gas | 2026-12-22 | 2.7 USD/MMBtu | -9.7% | -17.9% | **larger than 95% of days** |
-| USD/NOK | 2026-12-29 | 9.9826 NOK per USD | +0.3% | -0.1% | normal |
-
-EIA publishes a few days late, so the latest close can be several days old.
-
-## Recent events (last 90 days)
+Last 90 days.
 
 ### Iran threatens Hormuz, tankers hit mines (2026-11-12)
 
-Source: https://www.ibtimes.com.au/iran-strait-hormuz-prewar-status-shipping-concerns-1878465
+[Source](https://www.ibtimes.com.au/iran-strait-hormuz-prewar-status-shipping-concerns-1878465)
 
 Since the news: Brent -2.5% (28 trading days), WTI -6.1% (27 trading days), Henry Hub gas -10.0% (27 trading days), USD/NOK +4.7% (31 trading days).
 
 <details markdown="1">
-<summary>What happened after comparable past events</summary>
+<summary>Similar past events</summary>
 
 **USD/NOK**: 31 trading days since the news, +4.7% since then. After comparable past events:
 - 5 trading days: in 21 comparable events, USD/NOK rose in 16 (76%, 95% CI 55-89%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2320 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
@@ -89,12 +121,12 @@ Track record: 5 days: no better than the baseline in the backtest (12 cases); 20
 
 ### Israeli airstrikes in Gaza causing civilian casualties (2026-12-11)
 
-Source: https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in-gaza-on-eisenkots-first-day-as-pm
+[Source](https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in-gaza-on-eisenkots-first-day-as-pm)
 
 Since the news: Brent +10.3% (7 trading days), WTI +9.7% (7 trading days), Henry Hub gas -5.9% (7 trading days), USD/NOK +0.7% (10 trading days).
 
 <details markdown="1">
-<summary>What happened after comparable past events</summary>
+<summary>Similar past events</summary>
 
 **USD/NOK**: 10 trading days since the news, +0.7% since then. After comparable past events:
 - 5 trading days: in 22 comparable events, USD/NOK rose in 17 (77%, 95% CI 57-90%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2320 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
@@ -128,7 +160,7 @@ Track record: 5 days: no better than the baseline in the backtest (12 cases); 20
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 15 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 17 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
@@ -142,9 +174,9 @@ AI screen (groq openai/gpt-oss-120b) read 15 relevant headlines; every result is
 To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
 
 <details markdown="1">
-<summary>Also noted (not conflict escalations, so no base rates yet)</summary>
+<summary>Other reports outside the conflict study</summary>
 
-- Iraq integrates Kataib Hezbollah into Popular Mobilization Commission (talks, iraq, [source](https://aa.com.tr/en/middle-east/iraq-announces-integration-of-kataib-hezbollah-into-popular-mobilization-commission/4175575))
+- Iraq integrates Kataib Hezbollah into Popular Mobilization Commission (other, iraq, [source](https://aa.com.tr/en/middle-east/iraq-announces-integration-of-kataib-hezbollah-into-popular-mobilization-commission/4175575))
 
 </details>
 
@@ -158,23 +190,26 @@ No 8-K item 5.02 filing from these companies in the last 3 days.
 
 **Tech and security headlines (check the headline; a person decides):**
 
+- [Google says cutting-edge AI code stolen in Christmas hack](https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
 - [Coinbase says Christmas Day hack didn't affect customer funds](https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/) (bleepingcomputer.com)
 - [New BunkerBuster Linux kernel flaw lets attackers bypass firewalls](https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/) (bleepingcomputer.com)
 - [Asian bank cyberattacks led to $20 million in unauthorized transfers. Customers could face longer waits](https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html) (cnbc.com)
 - [Google says hackers stole code from Gemini AI models](https://www.aljazeera.com/economy/2026/12/30/google-says-hackers-stole-code-from-gemini-ai-models?traffic_source=rss) (aljazeera.com)
-- [North Korea stole record $7bn in crypto in 2026, Seoul spy agency says](https://www.aljazeera.com/news/2026/12/30/north-korea-stole-record-7bn-in-crypto-in-2026-seoul-spy-agency-says?traffic_source=rss) (aljazeera.com)
 - and 14 more
 
 Base rates for tech and security shocks are not shown in this brief.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-30 10:21 UTC, covering the previous 36 hours.
+Fetched 2026-12-30 10:54 UTC, covering the previous 36 hours.
 
-- [Between blueberries and a ceasefire : A year of fighting for life in Gaza &#124; Israel - Palestine conflict News](https://www.aljazeera.com/features/2026/12/30/between-blueberries-and-a-ceasefire-in-gaza-a-year-of-fighting-for-life) (aljazeera.com)
-- [Several Tankers Explode , Catch Fire Near Strait of Hormuz](https://sputnikglobe.com/20261230/several-tankers-explode-catch-fire-near-strait-of-hormuz---irgc-1125326322.html) (sputnikglobe.com)
-- [Iraq announces integration of Kataib Hezbollah into Popular Mobilization Commission](https://aa.com.tr/en/middle-east/iraq-announces-integration-of-kataib-hezbollah-into-popular-mobilization-commission/4175575) (aa.com.tr)
-- [US says it grounded flight of holidaying Iranian soldiers in Thailand](https://www.abc.net.au/news/2026-12-30/iran-linked-flights-grounded-in-phuket-us-says/107545732) (abc.net.au)
-- [Energy and trade shocks reshape global economy in 2026](https://sana.sy/en/economic/2372576/) (sana.sy)
+- [Iran claims tankers hit mines and caught fire near Strait of Hormuz ; warns shipping firms](http://www.arabherald.com/news/279533316/iran-claims-tankers-hit-mines-and-caught-fire-near-strait-of-hormuz-warns-shipping-firms) (arabherald.com)
+- [Ohio gas tax pause set to expire Jan . 2 - Weirton Daily Times](https://www.weirtondailytimes.com/news/local-news/2026/12/ohio-gas-tax-pause-set-to-expire-jan-2/) (weirtondailytimes.com)
+- [This analyst nailed the Iran war impact on oil . Here what she thinks is next .](https://www.hindustantimes.com/world-news/this-analyst-nailed-the-iran-war-s-impact-on-oil-here-s-what-she-thinks-is-next-101798613143701.html) (hindustantimes.com)
+- [Iran Says Two More Oil Tankers Explode Near the Strait of Hormuz](https://oilprice.com/Latest-Energy-News/World-News/Iran-Says-Two-More-Oil-Tankers-Explode-Near-the-Strait-of-Hormuz.html) (oilprice.com)
+- [Tanker Hit by Unidentified Projectile at Saudi Jazan Refinery](https://www.deccanchronicle.com/world/tanker-hit-by-unidentified-projectile-at-saudi-arabias-jazan-refinery-2018621) (deccanchronicle.com)
 
 Headlines from the same day are context. They do not prove why a price moved.
+
+
+</details>

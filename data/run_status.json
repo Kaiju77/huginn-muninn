@@ -1,5 +1,7 @@
 {
  "date": "2026-12-30",
- "run_id": "52729785907-1",
- "problems": []
+ "run_id": "52733989903-1",
+ "problems": [
+  "At least one share price could not be fetched."
+ ]
 }
