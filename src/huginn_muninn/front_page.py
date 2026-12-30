@@ -38,6 +38,7 @@ main.report{max-width:860px;padding-block:20px}
 .report h1{font-size:clamp(1.7rem,5vw,2.3rem)}
 .report table{display:block;overflow-x:auto;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 .report th,.report td{border-bottom:1px solid var(--line);padding:8px 14px 8px 0;text-align:left;vertical-align:top;overflow-wrap:normal}
+.report summary{cursor:pointer}
 .report code{background:var(--panel);padding:1px 4px;font-size:.9em}
 .report hr{border:0;border-top:1px solid var(--line)}
 .front h1{font-size:clamp(2.1rem,6vw,3.4rem);margin:44px 0 16px;max-width:17em}

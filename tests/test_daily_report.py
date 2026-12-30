@@ -1,4 +1,5 @@
 import json
+import re
 import tempfile
 import unittest
 from unittest import mock
@@ -90,6 +91,15 @@ class BuildTest(unittest.TestCase):
         self.assertIn('in 20 comparable events', text)  # 21 episodes minus its own
         self.assertIn('95% CI', text)
         self.assertIn('Baseline', text)
+
+    def test_event_figures_are_folded_and_the_moves_stay_visible(self):
+        text = build(date(2026, 3, 20), self.dir, EVENTS, self.news)
+        shown = re.sub(r'<details markdown="1">\n.*?\n</details>\n', '', text, flags=re.S)
+        self.assertNotIn('details', shown)
+        self.assertRegex(shown, r'Since the news: Brent [+-][\d.]+% \(14 trading days\)')
+        self.assertNotIn('comparable events', shown)
+        self.assertIn('comparable events', text)
+        self.assertIn('</summary>\n\n**', text)  # GitHub needs the blank line to read Markdown
 
     def test_quiet_day_and_missing_inputs(self):
         text = build(date(2026, 11, 11), self.dir, EVENTS, self.news)
@@ -204,10 +214,19 @@ class TechLinesTest(unittest.TestCase):
         self.assertIn('No tech or security headline today', text)
         self.assertIn('not shown in this brief', text)
 
-    def test_hits_newest_first_capped_at_ten_with_domain(self):
+    def test_same_title_from_several_feeds_is_listed_once(self):
+        self.news.write_text(json.dumps({'fetched_at': f'{self.TODAY}T12:00:00+00:00', 'articles': [
+            {'title': 'Ransomware hit X', 'url': f'https://x/{i}', 'domain': 'x',
+             'seendate': f'{self.TODAY:%Y%m%d}T100000Z'} for i in range(7)]}), encoding='utf-8')
+        text = self.text()
+        self.assertEqual(text.count('Ransomware hit X'), 1)
+        self.assertNotIn('more', text)
+
+    def test_hits_newest_first_capped_at_five_with_domain(self):
         self.write([self.art(f'Ransomware hit {i}', i % 7 + 1, f'https://x.example/{i}') for i in range(12)])
         text = self.text()
-        self.assertEqual(text.count('\n- ['), 10)
+        self.assertEqual(text.count('\n- ['), 5)
+        self.assertRegex(text, r'\n- and \d+ more\n')
         self.assertIn('(bleepingcomputer.com)', text)
         self.assertLess(text.index('Ransomware hit 6'), text.index('Ransomware hit 5'))
 

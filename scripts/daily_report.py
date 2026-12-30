@@ -18,7 +18,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.huginn_muninn import ceo_exit, crypto_hacks, daily, radar  # noqa: E402
-from src.huginn_muninn.mdsafe import md, url  # noqa: E402
+from src.huginn_muninn.mdsafe import fold, md, url  # noqa: E402
 from src.huginn_muninn.assets import ASSETS, BY_ID, CATEGORY_ASSETS  # noqa: E402
 from src.huginn_muninn.catalog import first_per_episode, load_catalog  # noqa: E402
 from src.huginn_muninn.prices import load_closes  # noqa: E402
@@ -38,7 +38,8 @@ NO_TRACK_RECORD = 'Track record not available today.'
 # base-rate figures stay out of it. When off, no price file is read for this section.
 TECH_FIGURES_IN_BRIEF = False
 TECH_FIGURE_ASSETS = ('btc', 'cyber', 'qqq')
-TECH_MAX_HITS = 10
+TECH_MAX_HITS = 5
+NEWS_MAX = 5
 DISCLAIMER = '_Historical base rates and headlines. Not a forecast or advice. You make the decisions._'
 
 
@@ -75,7 +76,7 @@ def news_lines(today, news_path):
     if not items:
         return ['News unavailable (the fetch returned no usable headlines).']
     out = [f'Fetched {fetched.strftime("%Y-%m-%d %H:%M")} UTC, covering the previous 36 hours.', '']
-    for title, domain, link, _seen in items:
+    for title, domain, link, _seen in items[:NEWS_MAX]:
         out.append(f'- [{md(title)}]({url(link)}) ({md(domain)})')
     return out
 
@@ -110,11 +111,9 @@ def candidate_lines(today, path, ai_path=AI):
     else:
         out += ['No new conflict escalation found today.', '']
     if ai is not None and ai.get('notes'):
-        out += ['**Also noted** (not conflict escalations, so no base rates yet):', '']
-        for n in ai['notes']:
-            out.append(f'- {md(n["title"])} ({md(n["event_type"]).replace("_", "-")}, '
-                       f'{md(n["region"])}, [source]({url(n["url"])}))')
-        out.append('')
+        out += fold('Also noted (not conflict escalations, so no base rates yet)', [
+            f'- {md(n["title"])} ({md(n["event_type"]).replace("_", "-")}, '
+            f'{md(n["region"])}, [source]({url(n["url"])}))' for n in ai['notes']])
     return out
 
 
@@ -258,8 +257,12 @@ def tech_lines(today, tech_news_path, stock_dir=None, events_path=None):
         out += ['No tech or security headline today.', '']
     else:
         out += ['**Tech and security headlines (check the headline; a person decides):**', '']
-        for a in articles[:TECH_MAX_HITS]:
-            out.append(f'- [{md(a.get("title", ""))}]({url(a.get("url", ""))}) ({md(a.get("domain", ""))})')
+        # One line per title, as the radar counts them.
+        hits = radar.unique_hits([radar.Hit(a['title'], a['url'], a.get('domain', '')) for a in articles])
+        for h in hits[:TECH_MAX_HITS]:
+            out.append(f'- [{md(h.title)}]({url(h.link)}) ({md(h.note)})')
+        if len(hits) > TECH_MAX_HITS:
+            out.append(f'- and {len(hits) - TECH_MAX_HITS} more')
         out.append('')
     if not TECH_FIGURES_IN_BRIEF:
         return out + ['Base rates for tech and security shocks are not shown in this brief.', '']
@@ -448,12 +451,13 @@ def build(today, prices_dir=None, events_path=EVENTS, news_path=NEWS, recent_day
                       if e.episode != event.episode and e.date_public < event.date_public]
         lines += [f'### {md(event.title)} ({event.date_public.isoformat()})', '',
                   f'Source: {url(event.source_url)}', '']
-        blocks = []
+        blocks, since = [], []
         for asset_id in ('brent', 'wti', 'henry_hub', 'usd_nok'):
             if asset_id not in loaded:
                 continue
             asset = BY_ID[asset_id]
             ctx = daily.event_context(event, comparable, loaded[asset_id])
+            since.append(f'{asset.label} {pct(ctx.change_since)} ({ctx.days_since} trading days)')
             block = [f'**{asset.label}**: {ctx.days_since} trading days since the news, '
                      f'{pct(ctx.change_since)} since then. After comparable past events:']
             block += [f'- {format_result(r, asset.label)}' for r in ctx.results]
@@ -462,8 +466,11 @@ def build(today, prices_dir=None, events_path=EVENTS, news_path=NEWS, recent_day
                 block += ['', track_line(asset_id, horizons, track)]
             blocks.append(((track_rank(asset_id, horizons, track) if track is not None else []),
                            block + ['']))
-        for _, block in sorted(blocks, key=lambda b: b[0]):  # stable: ties keep today's order
-            lines += block
+        if blocks:
+            lines += [f'Since the news: {", ".join(since)}.', '']
+            blocks.sort(key=lambda b: b[0])  # stable: ties keep today's order
+            lines += fold('What happened after comparable past events',
+                          [line for _, block in blocks for line in block][:-1])
 
     lines += candidate_lines(today, candidates_path, ai_path)
     lines += ceo_lines(today, ceo_news_path,

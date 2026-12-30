@@ -417,6 +417,14 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Built 30 December 2026:* as designed. Decisions: (1) fewer than 8 separate groups is "too few" everywhere, also for the examples the backtest learns from; (2) the same grouping for CEO exits, although they are different shares; (3) the baseline of ordinary days is not grouped across shares, and the CEO report says its interval is a little too narrow; (4) rows already in the live log keep their old intervals, new ones store the group count; (5) a partial run ends as failed even when only a share price is missing; (6) an approval by hand keeps the label of a partial run. *Effect:* 60-day rows for the rule-based conflict list have 51 separate periods for 65 events (gas 42 for 52), and their intervals are 2 to 4 points wider in all. No colour or status changed among the oil, gas and krone cells, and USD/NOK after 5 days still beats the baseline with the same interval. The first daily run (29 December, 23:15 UTC, green, no problems) judged 57 cells instead of 62: the five 60-day tech cells are now "too few" (4 to 7 separate periods). Left: a fetch that crosses midnight UTC is still called missing in the brief. Review round 41.
 
+19. **A shorter daily brief** (outside review, section on usefulness; asked for on 30 December 2026).
+
+   *What:* the brief shows what is new and what differs; the repeated evidence is behind a click (`mdsafe.fold`, a `<details>` block that works on the site and on GitHub). Radar: assets with a clear difference (green, red) in full, the others by name with their figures folded; unconfirmed events only as a count, since the event screen lists them. Recent events: the moves since the news in one line, the base rates and track records folded. "Also noted" folded. At most 5 tech and 5 GDELT headlines (was 10 and 8). No computed figure is removed or changed, and `data/radar.json` is the same.
+
+   *Checks:* `tests/test_radar.py`, `tests/test_daily_report.py`. eye: is the brief quick to read on the phone, and do the folds open?
+
+   *Built 30 December 2026:* as designed. The brief for 29 December goes from about 2,660 words to about 670 before opening anything. Older dated briefs are left as they were. The first brief in the new form comes with the next daily run. Review round 42.
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).

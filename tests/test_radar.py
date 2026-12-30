@@ -60,6 +60,19 @@ class RadarTest(unittest.TestCase):
         text = '\n'.join(radar.render(cats))
         self.assertLess(text.index('**strong**'), text.index('**yellow**'))
 
+    def test_only_clear_differences_are_shown_in_full(self):
+        hits = [radar.Hit('Known', 'https://x/k'), radar.Hit('Maybe', 'https://x/m', radar.PENDING)]
+        assets = [asset('Red', 0.1, 0.375), asset('Yellow', 0.4, 0.6), asset('Grey', None, None, n=7)]
+        text = '\n'.join(radar.render([radar.Category('War', hits, assets)]))
+        shown, folded = text.split('<details markdown="1">')
+        self.assertIn(radar.asset_line(assets[0]), shown)
+        self.assertIn('🟡 No clear difference: Yellow.', shown)
+        self.assertIn('⚪ Too few cases to compare: Grey.', shown)
+        self.assertIn('- 1 unconfirmed, listed under "Event screen" below', shown)
+        self.assertNotIn('Maybe', text)
+        for a in assets[1:]:
+            self.assertIn(radar.asset_line(a), folded)
+
     def test_hit_cap_deduplication_and_escaping(self):
         hits = [radar.Hit('Hack <b> [x] {{y}}', 'javascript:alert(1)')]
         hits += [radar.Hit(f'Event {i}', f'https://x/{i}') for i in range(7)]

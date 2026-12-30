@@ -1,5 +1,9 @@
 # Review log
 
+## 2026-12-30: review round 42 (Sonnet reviewer agent; shorter daily brief, PLAN item 19; 830 tests)
+
+One finding, fixed with a test: the same tech headline from several feeds was listed and counted more than once, so the section's "and N more" could disagree with the radar's count. Hostile headlines, missing files, empty days and the output checks held.
+
 ## 2026-12-30: review round 41 (Codex Sol; must-fix faults from the outside review, PLAN item 18; 827 tests)
 
 Nine findings. Seven fixed, with tests:

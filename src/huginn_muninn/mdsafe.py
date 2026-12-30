@@ -16,6 +16,12 @@ def md(text):
     return ''.join(_ENTITIES.get(c, c) for c in text)
 
 
+def fold(title, lines):
+    """``lines`` of Markdown behind a click. The attribute makes kramdown (the site) read
+    the inside as Markdown; GitHub needs the blank lines. ``title`` must be safe already."""
+    return ['<details markdown="1">', f'<summary>{title}</summary>', '', *lines, '', '</details>', '']
+
+
 def url(text):
     """An http(s) link target, or '' for anything else."""
     text = str(text).strip()

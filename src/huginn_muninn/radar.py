@@ -4,12 +4,13 @@ import math
 from datetime import timedelta
 
 from src.huginn_muninn.catalog import first_per_episode
-from src.huginn_muninn.mdsafe import md, url
+from src.huginn_muninn.mdsafe import fold, md, url
 from src.huginn_muninn.study import AFTER_NEWS, Summary, run_study, separate_text
 
 LEGEND = ('🟢 rose more often than usual after such events · 🔴 fell more often than usual · '
           '🟡 no clear difference · ⚪ too few cases to compare. History, not advice; you decide.')
 MAX_EVENTS = 5
+PENDING = 'unconfirmed, needs your approval'
 
 
 @dataclass(frozen=True)
@@ -40,7 +41,7 @@ def conflict_hits(today, catalog, candidates):
     hits = [Hit(e.title, e.source_url) for e in catalog
             if 0 <= (today - e.date_public).days <= 7]
     days = {today.isoformat(), (today - timedelta(days=1)).isoformat()}
-    hits.extend(Hit(r['title'], r['source_url'], 'unconfirmed, needs your approval')
+    hits.extend(Hit(r['title'], r['source_url'], PENDING)
                 for r in candidates if r['status'] == 'pending' and r['date_public'] in days)
     return hits
 
@@ -153,16 +154,40 @@ def asset_line(asset):
     return text
 
 
+def category_events(hits):
+    """Events by name; the unconfirmed ones only as a count, since the event screen lists them."""
+    out = hit_lines([h for h in hits if h.note != PENDING])
+    pending = sum(h.note == PENDING for h in hits)
+    if pending:
+        out.append(f'- {pending} unconfirmed, listed under "Event screen" below')
+    return out
+
+
+def asset_lines(assets):
+    """Assets with a clear difference in full; the rest by name, with their figures folded."""
+    marks = [(colour(*a.figures[20])[0], a) for a in sorted(assets, key=asset_rank)]
+    out, rest = [], []
+    for mark, asset in marks:
+        if mark in '🟢🔴':
+            out += [asset_line(asset), '']
+        else:
+            rest += [asset_line(asset), '']
+    for mark, text in (('🟡', 'No clear difference'), ('⚪', 'Too few cases to compare')):
+        names = [md(a.label) for m, a in marks if m == mark]
+        if names:
+            out += [f'{mark} {text}: {", ".join(names)}.', '']
+    return out + (fold('Figures for the assets without a clear difference', rest[:-1]) if rest else [])
+
+
 def render(categories, tech_count=None, tech_enabled=False):
     out = ['## Radar', '', LEGEND, '']
     active = [c for c in categories if c.hits]
     if not active and not tech_count:
         out += ['No new event today that the tool has history for.', '']
     for category in sorted(active, key=category_rank):
-        out += [f'**{md(category.label)}**', '', *hit_lines(category.hits), '']
+        out += [f'**{md(category.label)}**', '', *category_events(category.hits), '']
         if category.assets:
-            for asset in sorted(category.assets, key=asset_rank):
-                out += [asset_line(asset), '']
+            out += asset_lines(category.assets)
         else:
             out += ['No price files available.', '']
     if not tech_enabled and tech_count:
