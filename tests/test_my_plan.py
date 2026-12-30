@@ -150,13 +150,11 @@ class TrackTest(unittest.TestCase):
     rates = series([0.004, -0.003, 0.006] * 80)
 
     def test_colours_follow_worst_and_middle(self):
-        plan = goal.plan(self.rates, inputs(), 60)
-        worst, middle = my_plan.hundreds(plan.worst.income), my_plan.hundreds(plan.middle.income)
         varied = series([0.02] * 60 + [-0.005] * 60 + [0.01] * 120)
         plan = goal.plan(varied, inputs(), 60)
-        worst, middle = my_plan.hundreds(plan.worst.income), my_plan.hundreds(plan.middle.income)
+        worst, middle = int(plan.worst.income), int(plan.middle.income)  # whole kroner, not as shown
         self.assertLess(worst, middle)
-        for wanted, colour in ((worst, 'green'), (worst + 100, 'yellow'), (middle, 'yellow'), (middle + 100, 'red'), (0, None)):
+        for wanted, colour in ((worst, 'green'), (worst + 2, 'yellow'), (middle, 'yellow'), (middle + 2, 'red'), (0, None)):
             self.assertEqual(my_plan.tracks(varied, inputs(wanted=wanted), 60)[0].colour, colour, wanted)
 
     def test_the_shorter_payout_is_shown_only_when_it_is_shorter(self):
@@ -282,13 +280,43 @@ class TrackTest(unittest.TestCase):
         self.assertIn('A higher salary normally gives more', job.note)
         self.assertIn('Stopping at 60 normally gives less', job.note)
 
+    def test_a_goal_is_not_reached_by_rounding(self):  # outside review, fault 8
+        self.assertFalse(my_plan.reaches(29951, 30000))
+        self.assertTrue(my_plan.reaches(29999.9999, 30000))
+        # What is missing agrees with the amounts shown (review round 47).
+        self.assertEqual(my_plan.missing(29951, 30000, nok), 'less than 100 kr')
+        self.assertEqual(my_plan.missing(29940, 30000, nok), 'about 100 kr')
+        self.assertEqual(my_plan.missing(28040, 30000, nok), 'about 2000 kr')
+        varied = series([0.02] * 60 + [-0.005] * 60 + [0.01] * 120)
+        plan = goal.plan(varied, inputs(), 60)
+        for outcome, colour in ((plan.middle, 'red'), (plan.worst, 'yellow')):
+            wanted = int(outcome.income) + 2  # the same as the income when rounded to 100 kr, or nearly
+            given = inputs(wanted=wanted)
+            found = my_plan.tracks(varied, given, 60)
+            self.assertEqual(found[0].colour, colour)
+            self.assertIn('less than 100 kr', my_plan.summary_card(found[0], given, 60, nok))
+            way = my_plan.ways(varied, given, wanted, 60)[0]
+            enough = goal.plan(varied, given | {'monthly': way.typical if colour == 'red' else way.worst}, 60)
+            self.assertTrue(my_plan.reaches((enough.middle if colour == 'red' else enough.worst).income, wanted))
+        given = inputs(wanted=30000)
+        track = my_plan.tracks(varied, given, 60)[0]
+        now = track.plan.middle.income
+        text = my_plan.levers_card([my_plan.Lever('x', my_plan.hundreds(now) + 1 - now if my_plan.hundreds(now) >= now else 0.6)],
+                                   track, given, nok)
+        self.assertIn('Less than 100 kr more a month', text)
+        self.assertNotIn('+0', text)
+        for total, said in ((29951, 'Less than 100 kr short'), (30000, 'Reaches your goal'), (29900, None)):
+            text = my_plan.levers_card([my_plan.Lever('x', total - now)], track, given, nok)
+            for words in ('Less than 100 kr short', 'Reaches your goal'):
+                self.assertEqual(words in text, words == said, total)
+
     def test_the_summary_for_each_colour(self):
         varied = series([0.02] * 60 + [-0.005] * 60 + [0.01] * 120)
         for wanted, said in ((1000, 'even in the worst period'), (0, 'no goal to compare with')):
             given = inputs(wanted=wanted)
             self.assertIn(said, my_plan.summary_card(my_plan.tracks(varied, given, 60)[0], given, 60, nok))
         plan = goal.plan(varied, inputs(), 60)
-        given = inputs(wanted=my_plan.hundreds(plan.middle.income))
+        given = inputs(wanted=int(plan.middle.income))
         self.assertIn('too little', my_plan.summary_card(my_plan.tracks(varied, given, 60)[0], given, 60, nok))
 
     def test_where_the_income_comes_from(self):

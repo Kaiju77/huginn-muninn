@@ -1,5 +1,9 @@
 # Review log
 
+## 2026-12-31: review round 47 (Sonnet reviewer agent; radar colours and exact goal, PLAN item 22; 859 tests)
+
+Five findings, none in the interval or the savings advice. Fixed: "less than 100 kr" could disagree with the amounts shown; a change could read "+0 kr a month. Reaches your goal."; My holdings did not say that the usual share is uncertain too. Left as they are: goals that are not whole hundreds beside rounded amounts, and a difference of under half a krone between My plan and My goal.
+
 ## 2026-12-30: review round 46 (Sonnet reviewer agent; My plan compared with a month ago, PLAN item 21; 857 tests)
 
 Four findings, all fixed: rounding could show a part with the wrong sign (payments as a loss), now tested on 5,000 made-up months; the text said that a higher age always lowers the amount, which history does not guarantee; when the stop was over 20 years away a month ago, the page did not say why nothing was compared; and "paid in" did not say that it counts only the monthly payments in the holdings list.

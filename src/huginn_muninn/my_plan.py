@@ -72,6 +72,17 @@ def hundreds(amount):
     return round(amount / 100) * 100
 
 
+def reaches(income, wanted):
+    """Compared in whole kroner, not as shown; half a krone is calculation noise."""
+    return income >= wanted - 0.5
+
+
+def missing(income, wanted, nok):
+    """What is missing to the goal, in words that agree with the amounts shown."""
+    short = hundreds(wanted) - hundreds(income)
+    return f'about {nok(short)}' if short > 0 else 'less than 100 kr'
+
+
 def shares_of(total, parts):
     """The parts in whole hundreds that add up to ``total``. Each goes to the hundred just below or above it,
     so none ever changes sign."""
@@ -152,9 +163,9 @@ def tracks(series, inputs, stop):
     found = []
     for until in ages:
         plan = goal.plan(series, inputs | {'until_age': until}, stop)
-        wanted = hundreds(inputs['wanted'])  # compared as shown, to the nearest 100 kr
-        colour = (None if not inputs['wanted'] else 'green' if hundreds(plan.worst.income) >= wanted
-                  else 'yellow' if hundreds(plan.middle.income) >= wanted else 'red')
+        wanted = inputs['wanted']
+        colour = (None if not wanted else 'green' if reaches(plan.worst.income, wanted)
+                  else 'yellow' if reaches(plan.middle.income, wanted) else 'red')
         found.append(Track(until, plan, colour))
     return found
 
@@ -240,7 +251,7 @@ def levers(series, inputs, stop):
     """One change at a time, the most extra income in a typical period first."""
     plan = goal.plan(series, inputs, stop)
     now = plan.middle.income
-    gap = goal.round_up(plan.needed_middle) - inputs['monthly'] if hundreds(now) < hundreds(inputs['wanted']) else 0
+    gap = goal.round_up(plan.needed_middle) - inputs['monthly'] if not reaches(now, inputs['wanted']) else 0
     until, found = inputs['until_age'], []
     for step in sorted({*STEPS, *([gap] if gap > 0 else [])}):
         given = inputs | {'monthly': inputs['monthly'] + step}
@@ -274,7 +285,7 @@ def ways(series, inputs, wanted, stop):
     given = inputs | {'wanted': wanted}
 
     def saving(plan, now):
-        return [min(now, goal.round_up(needed)) if now is not None and hundreds(start.income) >= hundreds(wanted)
+        return [min(now, goal.round_up(needed)) if now is not None and reaches(start.income, wanted)
                 else goal.round_up(needed)
                 for start, needed in ((plan.middle, plan.needed_middle), (plan.worst, plan.needed_worst))]
 
@@ -474,10 +485,10 @@ def summary_card(track, inputs, stop, nok):
         said = f'The goal you chose is {nok(wanted)} a month before tax. You would have reached that even in the worst period since 1991.'
     elif track.colour == 'yellow':
         said = (f'The goal you chose is {nok(wanted)} a month before tax, so a typical period is enough. In the worst period since 1991 you would have '
-                f'had {nok(worst)}, which is {nok(hundreds(wanted) - worst)} too little.')
+                f'had {nok(worst)}, which is {missing(plan.worst.income, wanted, nok)} too little.')
     else:
         more = goal.round_up(plan.needed_middle) - inputs['monthly']
-        said = (f'The goal you chose is {nok(wanted)} a month before tax, so about {nok(hundreds(wanted) - middle)} a month is missing. Saving about {nok(more)} '
+        said = (f'The goal you chose is {nok(wanted)} a month before tax, so {missing(plan.middle.income, wanted, nok)} a month is missing. Saving about {nok(more)} '
                 f'more a month from now on would have closed the gap in a typical period. You have {years} years to '
                 'change this.')
     body += para(said) + income_range(track, wanted, 1.15 * max(wanted, plan.best.income, 1), nok)
@@ -521,6 +532,9 @@ def shorter_body(track, inputs, stop, nok, main):
         text += {'green': f' Both reach the {nok(wanted)} you want.',
                  'yellow': f' The typical one reaches the {nok(wanted)} you want, the worst does not.',
                  'red': f' Neither reaches the {nok(wanted)} you want.'}[track.colour]
+        short = {'yellow': track.plan.worst, 'red': track.plan.middle}.get(track.colour)
+        if short and hundreds(short.income) >= hundreds(wanted):
+            text += f' The {"worst" if track.colour == "yellow" else "typical"} one is less than 100 kr short.'
         if provisional(track.plan, stop) and track.colour != 'red':
             text += f' This is provisional: it counts the state pension for working until {track.plan.source}.'
     return inner(para(text) + para(after_text(track, inputs, stop, nok)))
@@ -553,10 +567,14 @@ def levers_card(found, track, inputs, nok):
     for lever in found:
         then = hundreds(now + lever.extra)
         amount = then - hundreds(now)  # so it adds up as shown
-        reached = ' Reaches your goal.' if wanted and then >= hundreds(wanted) > hundreds(now) else ''
+        reached = ''
+        if wanted and not reaches(now, wanted):
+            reached = (' Reaches your goal.' if reaches(now + lever.extra, wanted) else
+                       ' Less than 100 kr short of your goal.' if then >= hundreds(wanted) else '')
         body += (line(lever.label, escape(nok(then)))
                  + f'<div class="hm-help" style="width:{max(1, 100 * lever.extra / most):.0f}%"></div>'
-                 + para(f'{"+" if amount > 0 else ""}{nok(amount)} a month.{reached}'
+                 + para((f'{"+" if amount > 0 else ""}{nok(amount)} a month.' if amount or round(lever.extra) <= 0 else
+                         'Less than 100 kr more a month.') + reached
                         + (f' {hand_text(lever.hand, now + lever.extra, nok)}' if lever.hand else '')
                         + (f' {lever.note}' if lever.note else ''), True))
     return card('What would help most?', body)

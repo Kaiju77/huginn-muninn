@@ -207,7 +207,8 @@ def show_holdings():
     st.subheader('Each holding')
     if any(signals for _, signals in matched):
         st.caption('Dot: how often it was higher 20 days after similar events. Band: 95% confidence '
-                   'interval. Line: how often in ordinary 20-day periods.')
+                   'interval. Line: how often in ordinary 20-day periods, which is uncertain too, so a band '
+                   'just beside the line can still be no clear difference.')
     cards = view.ordered(matched)
     for start in range(0, len(cards), 2):  # row by row, so the order holds on a phone
         for column, (row, signals) in zip(st.columns(2), cards[start:start + 2]):

@@ -7,12 +7,12 @@ from src.huginn_muninn.study import Close, Event, Summary, summarize
 
 
 def summary(low, high, median=0.1, n=10):
-    return Summary(n, 7, 0.7 if n >= 8 else None, low, high,
+    return Summary(n, 7, (low + high) / 2 if n >= 8 else None, low, high,
                    median, -0.2, 0.3, n < 8)
 
 
 def asset(label, low, high, median=0.1, n=10, track=None):
-    pair = (summary(low, high, median, n), summarize([-0.1, 0.1] * 10))
+    pair = (summary(low, high, median, n), summarize([-0.1, 0.1] * 1000))
     return radar.AssetHistory(label, {5: pair, 20: pair}, track)
 
 
@@ -35,6 +35,21 @@ class RadarTest(unittest.TestCase):
         line = radar.asset_line(a)
         self.assertIn('too few cases (n=7)', line)
         self.assertNotIn('%', line)
+
+    def test_the_uncertainty_of_the_usual_share_counts(self):
+        # Newcombe (1998), method 10, example (a): 56/70 against 48/80 gives 0.0524 to 0.3339.
+        def share(rises, n):
+            return summarize([0.1] * rises + [-0.1] * (n - rises))
+        low, high = radar.difference(share(56, 70), share(48, 80))
+        self.assertAlmostEqual(low, 0.0524, 4)
+        self.assertAlmostEqual(high, 0.3339, 4)
+        # 5 of 20 is clear of the usual 50% itself, but not when that 50% comes from only 40 windows.
+        events = share(5, 20)
+        self.assertLess(events.ci_high, 0.5)
+        self.assertEqual(radar.colour(events, share(20, 40))[0], '🟡')
+        self.assertEqual(radar.colour(events, share(2000, 4000))[0], '🔴')
+        # Swapping rises and falls swaps the colour.
+        self.assertEqual(radar.colour(share(15, 20), share(2000, 4000))[0], '🟢')
 
     def test_baseline_too_few_cannot_colour(self):
         self.assertEqual(radar.colour(summary(0.6, 0.9), summarize([0.1] * 7)),

@@ -57,14 +57,24 @@ def study_figures(today, catalog, closes):
     return {r.horizon: (r.events, r.baseline) for r in results}
 
 
+def difference(events: Summary, baseline: Summary):
+    """95% interval for the share after events minus the usual share (Newcombe's method,
+    from the two Wilson intervals), so the uncertainty of both counts."""
+    gap = events.share - baseline.share
+    low = gap - math.hypot(events.share - events.ci_low, baseline.ci_high - baseline.share)
+    high = gap + math.hypot(events.ci_high - events.share, baseline.share - baseline.ci_low)
+    return round(low, 9), round(high, 9)
+
+
 def colour(events: Summary, baseline: Summary):
-    """Return the colour and the distance from the closest CI edge."""
+    """Return the colour and how far the interval for the difference is from zero."""
     if events.n < 8 or events.share is None or baseline.share is None:
         return '⚪', None
-    if events.ci_low > baseline.share:
-        return '🟢', events.ci_low - baseline.share
-    if events.ci_high < baseline.share:
-        return '🔴', baseline.share - events.ci_high
+    low, high = difference(events, baseline)
+    if low > 0:
+        return '🟢', low
+    if high < 0:
+        return '🔴', -high
     return '🟡', 0.0
 
 
@@ -214,7 +224,8 @@ def render(categories, tech_count=None, tech_enabled=False):
         out += ['No new event today that the tool has history for.', '']
     if any(c.assets for c in active):
         out += ['Compare the same number of trading days after similar news and in ordinary periods. '
-                'The colours describe the 20-day comparison only. A difference alone is not a signal.', '',
+                'The colours describe the 20-day comparison only, and count the uncertainty of both shares. '
+                'A difference alone is not a signal.', '',
                 LEGEND, '',
                 'The percentages show how often prices rose or shares beat the market. '
                 'n counts cases. The 95% CI shows uncertainty about that share. '

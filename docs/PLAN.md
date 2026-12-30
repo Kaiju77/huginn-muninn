@@ -447,6 +447,16 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Built 30 December 2026:* `month_ago`, `shares_of` and `month_body` in `my_plan.py`, `plan_since` in `app/streamlit_app.py`. Decisions: (1) it stands under Show more, not in "In short", to keep the top simple; (2) the age a month ago comes from `age_on`; (3) the parts are taken one at a time, age, payments, market, and rounded so that none changes sign; (4) paid in counts only the monthly payments in the holdings list, and the page says so. Left: changes in `goal.json` are not compared, as that would need last month's file. Review round 46.
 
+22. **Radar colours and exact goal** (outside review, faults 7 and 8; Kai, 31 December 2026: "Fix both"). Design 31 December.
+
+   *(1) Radar colours.* A colour now needs the difference between the share after events and the usual share to be clear, counting the uncertainty of both: Newcombe's 95% interval for a difference, made from the two Wilson intervals that are already shown (so overlapping events still count as one group). Green when it lies wholly above zero, red wholly below, else yellow. The four colours and their meaning (VISION, 19 December) are the same. The order within a colour follows the edge of the same interval.
+
+   *(2) Exact goal.* My plan compares whole kroner with the goal (half a krone for calculation noise), as My goal does; rounding to 100 kr is only for display. When the amount shown equals the goal but does not reach it, the page says that less than 100 kr is missing.
+
+   *Checks:* `tests/test_radar.py` (the edges, a published worked example of the interval, a case that was red only against the baseline point), `tests/test_my_plan.py` (29,951 does not reach 30,000; the advice still reaches it), `e2e/plan_check.py`.
+
+   *Built 31 December 2026:* `difference` and `colour` in `radar.py`; `reaches` and `missing` in `my_plan.py`. *Effect:* none of the colours in the radar of 30 December changed; Henry Hub gas stays red, but only just (its interval against the usual share is -39 to -0.4 points). My holdings says that the usual share is uncertain too. Left: a goal that is not a whole hundred can still stand beside a rounded amount up to 50 kr off. Review round 47.
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).
