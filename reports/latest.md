@@ -1,7 +1,5 @@
 # Daily market brief, 2026-12-30
 
-**Partial update.** At least one share price could not be fetched.
-
 ## One weak signal today
 
 **The dollar against the krone** rose more often than usual in the week after Middle East conflict news. The typical change was +0.6%, and it did not go that way every time. After a month there is no clear difference.
@@ -19,8 +17,8 @@ It passed our test on past events, but a wider list of events did not confirm it
 
 ### Conflicts elsewhere
 
-- **Cuba** · [Markets shrug off U.S. strike on Cuba](https://www.cnbc.com/2026/12/29/cuba-strike-markets-muted-trump.html) (16 headlines)
-- **Russia and Ukraine** · [Russian attacks on Ukraine kill at least one, trap miners underground](https://www.aljazeera.com/news/2026/12/30/russian-attacks-on-ukraine-kill-at-least-one-trap-miners-underground?traffic_source=rss) (2 headlines)
+- **Cuba** · [Markets shrug off U.S. strike on Cuba](https://www.cnbc.com/2026/12/29/cuba-strike-markets-muted-trump.html) (17 headlines)
+- **Russia and Ukraine** · [Ukraine hit by huge missile and drone attack on eve of new year ceasefire](https://www.theguardian.com/world/2026/dec/30/ukraine-hit-by-huge-missile-and-drone-attack-on-eve-of-new-year-ceasefire) (3 headlines)
 
 No history yet: we have no past cases to compare these with, so they are news, not signals.
 
@@ -74,6 +72,8 @@ The percentages show how often prices rose or shares beat the market. n counts c
 | **WTI** · 5 days | **57%** · n=23 · 13 of 23<br />95% CI 37%–74%<br />median +0.9% · range -8.3% to +33.1% | **53%** · n=2061<br />95% CI 51%–55%<br />range -38.6% to +83.2% |
 | **S&amp;P 500** · 20 days<br />🟡 No clear difference<br />No better than usual (past events, 10 cases) | **78%** · n=18 · 14 of 18<br />95% CI 55%–91%<br />median +1.9% · range -7.7% to +5.2% | **65%** · n=339<br />95% CI 60%–70%<br />range -20.1% to +13.0% |
 | **S&amp;P 500** · 5 days | **42%** · n=19 · 8 of 19<br />95% CI 23%–64%<br />median -0.3% · range -5.4% to +4.6% | **59%** · n=1357<br />95% CI 56%–62%<br />range -18.9% to +19.4% |
+| **Energy (XLE)** · 20 days<br />🟡 No clear difference<br />No better than usual (past events, 10 cases) | **39%** · n=18 · 7 of 18<br />95% CI 20%–61%<br />median -1.6% · range -12.7% to +9.3% | **56%** · n=339<br />95% CI 51%–61%<br />range -41.3% to +36.2% |
+| **Energy (XLE)** · 5 days | **53%** · n=19 · 10 of 19<br />95% CI 32%–73%<br />median +0.4% · range -5.5% to +3.1% | **55%** · n=1357<br />95% CI 52%–57%<br />range -24.3% to +25.8% |
 | **Gold, GLD fund** · 20 days<br />🟡 No clear difference<br />No better than usual (past events, 8 cases) | **38%** · n=16 · 6 of 16<br />95% CI 18%–61%<br />median -0.5% · range -15.4% to +6.1% | **53%** · n=278<br />95% CI 47%–59%<br />range -15.8% to +18.1% |
 | **Gold, GLD fund** · 5 days | **41%** · n=17 · 7 of 17<br />95% CI 22%–64%<br />median -1.3% · range -5.6% to +3.5% | **53%** · n=1112<br />95% CI 50%–56%<br />range -11.9% to +13.8% |
 | **USD/NOK** · 20 days<br />🟡 No clear difference<br />No better than usual (past events, 14 cases) | **50%** · n=22 · 11 of 22<br />95% CI 31%–69%<br />median +0.3% · range -4.3% to +4.7% | **52%** · n=580<br />95% CI 47%–56%<br />range -7.6% to +17.8% |
@@ -81,7 +81,7 @@ The percentages show how often prices rose or shares beat the market. n counts c
 | **Defence (ITA)** · 20 days<br />🟡 No clear difference<br />No better than usual (past events, 8 cases) | **50%** · n=16 · 8 of 16<br />95% CI 28%–72%<br />median -0.2% · range -15.8% to +7.8% | **63%** · n=259<br />95% CI 57%–69%<br />range -35.0% to +17.9% |
 | **Defence (ITA)** · 5 days | **53%** · n=17 · 9 of 17<br />95% CI 31%–74%<br />median +0.0% · range -4.9% to +1.9% | **58%** · n=1038<br />95% CI 55%–61%<br />range -26.0% to +17.8% |
 
-18 tech and security headlines; base rates are not shown in this brief.
+19 tech and security headlines; base rates are not shown in this brief.
 
 ## Recent events
 
@@ -167,7 +167,7 @@ Track record: 5 days: no better than the baseline in the backtest (12 cases); 20
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 23 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 1 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
@@ -180,15 +180,6 @@ AI screen (groq openai/gpt-oss-120b) read 23 relevant headlines; every result is
 
 To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
 
-<details markdown="1">
-<summary>Other reports outside the conflict study</summary>
-
-- Iraqi militia tone softens and integrates into PMF (talks, iraq, [source](https://aa.com.tr/en/middle-east/iraq-announces-integration-of-kataib-hezbollah-into-popular-mobilization-commission/4175575))
-- Jazan alert lifted in Saudi Arabia (de-escalation, saudi, [source](https://middle-east-online.com/en/jazan-alert-lifted-houthi-threats-keep-saudi-arabia-edge))
-- Saudi Arabia approves Pakistan‑GCC free trade agreement (talks, saudi, [source](https://www.moneycontrol.com/world/saudi-arabia-approves-pakistan-gcc-fta-what-shehbaz-sharif-hopes-to-gain-from-the-gulf-trade-deal-article-14113794.html))
-
-</details>
-
 ## CEO exits
 
 No headline today about a CEO leaving a large listed company.
@@ -199,24 +190,20 @@ No 8-K item 5.02 filing from these companies in the last 3 days.
 
 **Tech and security headlines (check the headline; a person decides):**
 
+- [Slovakia confirms cyberattack on government systems](https://therecord.media/slovakia-cyberattack-government-office) (therecord.media)
+- [AI agents breached dozens of systems in Uzbekistan hacking campaign](https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan) (therecord.media)
+- [26-year-old Linux glibc flaw gives hackers root on most distros](https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/) (bleepingcomputer.com)
 - [Google says cutting-edge AI code stolen in Christmas hack](https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
 - [Coinbase says Christmas Day hack didn't affect customer funds](https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/) (bleepingcomputer.com)
-- [New BunkerBuster Linux kernel flaw lets attackers bypass firewalls](https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/) (bleepingcomputer.com)
-- [Asian bank cyberattacks led to $20 million in unauthorized transfers. Customers could face longer waits](https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html) (cnbc.com)
-- [Google says hackers stole code from Gemini AI models](https://www.aljazeera.com/economy/2026/12/30/google-says-hackers-stole-code-from-gemini-ai-models?traffic_source=rss) (aljazeera.com)
-- and 13 more
+- and 14 more
 
 Base rates for tech and security shocks are not shown in this brief.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-30 11:53 UTC, covering the previous 36 hours.
+Fetched 2026-12-30 14:43 UTC, covering the previous 36 hours.
 
-- [2026 was a roller - coaster year for fuel prices . What next for 2027 ?](https://www.kazu.org/npr-news/2026-12-30/2026-was-a-roller-coaster-year-for-fuel-prices-whats-next-for-2027) (kazu.org)
-- [Iraqi militia softens tone without committing to disarmament](https://middle-east-online.com/en/iraqi-militia-softens-tone-without-committing-disarmament) (middle-east-online.com)
-- [Jazan alert lifted but Houthi threats keep Saudi Arabia on edge](https://middle-east-online.com/en/jazan-alert-lifted-houthi-threats-keep-saudi-arabia-edge) (middle-east-online.com)
-- [Oil prices fall more than 1 &#37; due to increased US crude stockpiles](https://middle-east-online.com/en/oil-prices-fall-more-1-due-increased-us-crude-stockpiles) (middle-east-online.com)
-- [Saudi Arabia services exports rise 5 . 1 &#37; in Q3 2026](https://middle-east-online.com/en/saudi-arabia%e2%80%99s-services-exports-rise-51-q3-2026) (middle-east-online.com)
+- [UAE orders trial of flydubai co-pilot for attempted murder and hijacking](https://www.aljazeera.com/news/2026/12/30/uae-orders-trial-of-flydubai-co-pilot-for-attempted-murder-and-hijacking?traffic_source=rss) (aljazeera.com)
 
 Headlines from the same day are context. They do not prove why a price moved.
 

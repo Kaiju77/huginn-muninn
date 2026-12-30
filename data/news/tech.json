@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-30T11:53:19+00:00",
+ "fetched_at": "2026-12-30T14:43:06+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -11,13 +11,6 @@
    "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
    "domain": "bbc.co.uk",
    "seendate": "20261230T104735Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Google says hackers stole code from Gemini AI models",
-   "url": "https://www.aljazeera.com/economy/2026/12/30/google-says-hackers-stole-code-from-gemini-ai-models?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261230T060352Z",
    "sourcecountry": ""
   },
   {
@@ -35,6 +28,20 @@
    "sourcecountry": ""
   },
   {
+   "title": "Slovakia confirms cyberattack on government systems",
+   "url": "https://therecord.media/slovakia-cyberattack-government-office",
+   "domain": "therecord.media",
+   "seendate": "20261230T131500Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "AI agents breached dozens of systems in Uzbekistan hacking campaign",
+   "url": "https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan",
+   "domain": "therecord.media",
+   "seendate": "20261230T130000Z",
+   "sourcecountry": ""
+  },
+  {
    "title": "Two Vienna students hacked a Starlink dish, netting $100,000 SpaceX bounty",
    "url": "https://therecord.media/starlink-hack-vienna-students",
    "domain": "therecord.media",
@@ -42,10 +49,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "Citrix says breach exposed customers’ device management credentials",
-   "url": "https://therecord.media/citrix-cyberattack-breach-cloud",
-   "domain": "therecord.media",
-   "seendate": "20261229T133000Z",
+   "title": "26-year-old Linux glibc flaw gives hackers root on most distros",
+   "url": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261230T125152Z",
    "sourcecountry": ""
   },
   {
@@ -109,20 +116,6 @@
    "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
    "domain": "bleepingcomputer.com",
    "seendate": "20261229T081458Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Blackboard confirms security breach behind global LMS outage",
-   "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261228T213741Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
-   "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261228T195935Z",
    "sourcecountry": ""
   },
   {

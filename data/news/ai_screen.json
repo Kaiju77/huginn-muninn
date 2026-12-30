@@ -2,45 +2,10 @@
  "date": "2026-12-30",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 23,
- "candidates": [
-  {
-   "candidate_id": "c-20261230-hormuz-gulf",
-   "date_public": "2026-12-30",
-   "title": "Series of tanker attacks near Strait of Hormuz",
-   "region": "hormuz-gulf",
-   "episode_hint": "2026-hormuz-gulf-1112",
-   "source_url": "https://sputnikglobe.com/20261230/several-tankers-explode-catch-fire-near-strait-of-hormuz---irgc-1125326322.html",
-   "n_sites": 7,
-   "status": "pending",
-   "urls": "http://www.britainnews.net/news/279533316/iran-claims-tankers-hit-mines-and-caught-fire-near-strait-of-hormuz-warns-shipping-firms|https://econotimes.com/Iran-s-Revolutionary-Guard-Navy-Claims-Two-Tanker-Explosions-Near-Hormuz-1790715|https://oilprice.com/Latest-Energy-News/World-News/Iran-Says-Two-More-Oil-Tankers-Explode-Near-the-Strait-of-Hormuz.html|https://sputnikglobe.com/20261230/several-tankers-explode-catch-fire-near-strait-of-hormuz---irgc-1125326322.html|https://www.islamicinvitationturkey.com/oil-tanker-burns-completely-after-irgc-attack-in-strait/|https://www.newdelhitimes.com/indian-sailor-killed-drone-strait-of-hormuz-mv-ocean-freedom/|https://www.presstv.co.uk/Detail/2026/12/30/784425/rs-irgc-navy-2-more-tankers-smuggling-oil-suffer-blasts-in-strait-of-hormuz",
-   "event_type": "attack"
-  }
- ],
- "notes": [
-  {
-   "title": "Iraqi militia tone softens and integrates into PMF",
-   "region": "iraq",
-   "event_type": "talks",
-   "url": "https://aa.com.tr/en/middle-east/iraq-announces-integration-of-kataib-hezbollah-into-popular-mobilization-commission/4175575",
-   "sites": 2
-  },
-  {
-   "title": "Jazan alert lifted in Saudi Arabia",
-   "region": "saudi",
-   "event_type": "de_escalation",
-   "url": "https://middle-east-online.com/en/jazan-alert-lifted-houthi-threats-keep-saudi-arabia-edge",
-   "sites": 1
-  },
-  {
-   "title": "Saudi Arabia approves Pakistan‑GCC free trade agreement",
-   "region": "saudi",
-   "event_type": "talks",
-   "url": "https://www.moneycontrol.com/world/saudi-arabia-approves-pakistan-gcc-fta-what-shehbaz-sharif-hopes-to-gain-from-the-gulf-trade-deal-article-14113794.html",
-   "sites": 1
-  }
- ],
- "rejected": 1,
+ "headlines": 1,
+ "candidates": [],
+ "notes": [],
+ "rejected": 0,
  "error": "",
  "provider": "groq"
 }

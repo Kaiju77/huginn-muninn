@@ -38,10 +38,16 @@ Unmatched episodes
 - 2026-09-06 Liquid Network: about USD 320 million stolen
 - 2026-10-29 Binance CEX: about USD 6360 million stolen
 
-No Bitcoin price file yet.
+Bitcoin share higher after entry (after news)
+
+- 5 days: 50% (n=32, 95% CI 34-66%, range -28.3% to +33.2%), normal periods 53% (n=797)
+- 20 days: 50% (n=32, 95% CI 34-66%, range -35.5% to +82.9%), normal periods 57% (n=199)
 
 ## Hand list
 
 5 episodes, 5 matched, 0 unmatched.
 
-No Bitcoin price file yet.
+Bitcoin share higher after entry (after news)
+
+- 5 days: too few comparable events (n=5)
+- 20 days: too few comparable events (n=5)

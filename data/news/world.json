@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-30T11:53:19+00:00",
+ "fetched_at": "2026-12-30T14:43:06+00:00",
  "query": "feeds only (world_conflicts.relevant)",
  "sources": {
   "gdelt": "none",
@@ -24,7 +24,7 @@
    "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
    "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
    "domain": "bbc.co.uk",
-   "seendate": "20261230T112911Z",
+   "seendate": "20261230T131406Z",
    "sourcecountry": ""
   },
   {
@@ -35,10 +35,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "Why US strike on Cuba won't play out like its attack on Venezuela",
-   "url": "https://www.bbc.co.uk/news/articles/c6p99y8k31xgo?at_medium=RSS&at_campaign=rss",
+   "title": "What reasons are US leaders giving for Cuba strikes?",
+   "url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
    "domain": "bbc.co.uk",
-   "seendate": "20261229T183525Z",
+   "seendate": "20261230T114344Z",
    "sourcecountry": ""
   },
   {
@@ -49,10 +49,17 @@
    "sourcecountry": ""
   },
   {
-   "title": "Trump claims Rubio held ‘good talks’ with Cuba as world warns against fresh strikes – live updates",
+   "title": "Cuba’s president vows defiance against Trump administration pressure and casts doubt on US reason for attack – live",
    "url": "https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates",
    "domain": "theguardian.com",
-   "seendate": "20261230T112022Z",
+   "seendate": "20261230T143022Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Pope Leo urges US and Cuba to open ‘sincere dialogue’ after Havana strike",
+   "url": "https://www.theguardian.com/world/2026/dec/30/pope-concern-welfare-cuba-us-attack",
+   "domain": "theguardian.com",
+   "seendate": "20261230T130245Z",
    "sourcecountry": ""
   },
   {
@@ -63,10 +70,24 @@
    "sourcecountry": ""
   },
   {
-   "title": "Hakeem Jeffries and incoming Democrats prepare to press White House over Cuba strikes",
-   "url": "https://www.theguardian.com/us-news/2026/dec/29/democrats-congress-question-white-house-cuba-strike",
+   "title": "Ukraine hit by huge missile and drone attack on eve of new year ceasefire",
+   "url": "https://www.theguardian.com/world/2026/dec/30/ukraine-hit-by-huge-missile-and-drone-attack-on-eve-of-new-year-ceasefire",
    "domain": "theguardian.com",
-   "seendate": "20261229T201621Z",
+   "seendate": "20261230T121235Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Glasgow police investigate alleged assault on woman at protest over US attack on Cuba",
+   "url": "https://www.theguardian.com/uk-news/2026/dec/30/glasgow-police-investigate-assault-woman-protest-us-attack-on-cuba",
+   "domain": "theguardian.com",
+   "seendate": "20261230T124542Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "First Thing: UN security council members denounce US attack on Cuba",
+   "url": "https://www.theguardian.com/us-news/2026/dec/30/first-thing-un-security-council-members-denounce-us-attack-on-cuba",
+   "domain": "theguardian.com",
+   "seendate": "20261230T131609Z",
    "sourcecountry": ""
   },
   {
@@ -91,17 +112,17 @@
    "sourcecountry": ""
   },
   {
-   "title": "Russian attacks on Ukraine kill at least one, trap miners underground",
+   "title": "Russian attacks on Ukraine kill at least one person, trap miners underground",
    "url": "https://www.aljazeera.com/news/2026/12/30/russian-attacks-on-ukraine-kill-at-least-one-trap-miners-underground?traffic_source=rss",
    "domain": "aljazeera.com",
    "seendate": "20261230T091003Z",
    "sourcecountry": ""
   },
   {
-   "title": "Trump says patience with 'Cuban dictatorship is not unlimited' as UN chief condemns American strikes",
-   "url": "https://www.cnbc.com/2026/12/30/us-cuba-attack-trump-un.html",
+   "title": "Trump's Cuba strikes raise stakes for Rubio in 2028",
+   "url": "https://www.cnbc.com/2026/12/30/trump-cuba-rubio-vance-2028-republican-megadonors.html",
    "domain": "cnbc.com",
-   "seendate": "20261230T095705Z",
+   "seendate": "20261230T134853Z",
    "sourcecountry": ""
   },
   {
