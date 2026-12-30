@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-29T23:17:47+00:00",
+ "fetched_at": "2026-12-30T10:21:55+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
   "gdelt": "ok",
@@ -7,486 +7,234 @@
  },
  "articles": [
   {
-   "title": "Year in review : How world and Türkiye fared in 2026",
-   "url": "https://www.dailysabah.com/opinion/columns/year-in-review-how-world-and-turkiye-fared-in-2026",
-   "domain": "dailysabah.com",
-   "seendate": "20261229T223000Z",
+   "title": "Between blueberries and a  ceasefire : A year of fighting for life in Gaza | Israel - Palestine conflict News",
+   "url": "https://www.aljazeera.com/features/2026/12/30/between-blueberries-and-a-ceasefire-in-gaza-a-year-of-fighting-for-life",
+   "domain": "aljazeera.com",
+   "seendate": "20261230T100000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Several Tankers Explode , Catch Fire Near Strait of Hormuz",
+   "url": "https://sputnikglobe.com/20261230/several-tankers-explode-catch-fire-near-strait-of-hormuz---irgc-1125326322.html",
+   "domain": "sputnikglobe.com",
+   "seendate": "20261230T100000Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Iraq announces integration of Kataib Hezbollah into Popular Mobilization Commission",
+   "url": "https://aa.com.tr/en/middle-east/iraq-announces-integration-of-kataib-hezbollah-into-popular-mobilization-commission/4175575",
+   "domain": "aa.com.tr",
+   "seendate": "20261230T100000Z",
    "sourcecountry": "Turkey"
   },
   {
-   "title": "With Cuba strikes , Trump again seeks dominance over Western Hemisphere",
-   "url": "https://www.citizensvoice.com/2026/12/29/cuba-strikes-trump-western-hemisphere-dominance/",
-   "domain": "citizensvoice.com",
-   "seendate": "20261229T223000Z",
-   "sourcecountry": "United States"
+   "title": "Global markets volatile ahead of Fed minutes amid AI code breach dragging tech stocks",
+   "url": "https://aa.com.tr/en/economy/global-markets-volatile-ahead-of-fed-minutes-amid-ai-code-breach-dragging-tech-stocks/4175536",
+   "domain": "aa.com.tr",
+   "seendate": "20261230T100000Z",
+   "sourcecountry": "Turkey"
   },
   {
-   "title": "The Ghost of Che",
-   "url": "https://slguardian.org/the-ghost-of-che/",
-   "domain": "slguardian.org",
-   "seendate": "20261229T223000Z",
-   "sourcecountry": "Sri Lanka"
-  },
-  {
-   "title": "  Obey Tehran : The collapse of the Islamic Republic military doctrine in Iraq",
-   "url": "https://www.jpost.com:443/opinion/article-919564",
-   "domain": "jpost.com",
-   "seendate": "20261229T223000Z",
-   "sourcecountry": "Israel"
-  },
-  {
-   "title": "Death toll rises to 35 following Saudi airstrikes on Yemen Red Sea port city : Houthis - Xinhua",
-   "url": "https://english.news.cn/20261230/f8e60dd2b5e24fcfa79aa50090633f8e/c.html",
-   "domain": "english.news.cn",
-   "seendate": "20261229T223000Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Cuba at a crossroads : rapid intervention or a drawn - out conflict ? - Jowhar News Leader",
-   "url": "https://jowhar.com/cuba-at-a-crossroads-rapid-intervention-or-a-drawn-out-conflict/",
-   "domain": "jowhar.com",
-   "seendate": "20261229T223000Z",
-   "sourcecountry": "Somalia"
-  },
-  {
-   "title": "Wall Street Lost Ground Tuesday As Declines In Big Tech & Travel Stocks Weighed On The Market",
-   "url": "https://tvnewscheck.com/business/article/wall-street-lost-ground-tuesday-as-declines-in-big-tech-travel-stocks-weighed-on-the-market/",
-   "domain": "tvnewscheck.com",
-   "seendate": "20261229T223000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Stocks waver as investors await Cuba fallout",
-   "url": "https://www.nzherald.co.nz/business/stocks-waver-as-investors-await-cuba-fallout/O2VAIMU4MNGNXIJWKCYPAGBPLI/",
-   "domain": "nzherald.co.nz",
-   "seendate": "20261229T221500Z",
-   "sourcecountry": "New Zealand"
-  },
-  {
-   "title": "How much political change promised after July Uprising has Bangladesh achieved ? ",
-   "url": "https://bdnews24.com/politics/i6q4qwr96r",
-   "domain": "bdnews24.com",
-   "seendate": "20261229T221500Z",
-   "sourcecountry": "Bangladesh"
-  },
-  {
-   "title": "Yemen Houthis say they attacked energy facilities across Saudi Arabia",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemens-houthis-say-they-attacked-energy-facilities-across-saudi-arabia",
-   "domain": "middleeasteye.net",
-   "seendate": "20261229T221500Z",
-   "sourcecountry": "Israel"
-  },
-  {
-   "title": "Cuba drone strike : US fears Houthi - style shipping threat , expert says",
-   "url": "https://www.foxbusiness.com/economy/vital-energy-corridor-runs-just-off-cubas-coast-heres-whats-riding-it",
-   "domain": "foxbusiness.com",
-   "seendate": "20261229T221500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "PSX up 312 points as volatility limits gains",
-   "url": "https://tribune.com.pk/story/2648043/psx-up-312-points-as-volatility-limits-gains",
-   "domain": "tribune.com.pk",
-   "seendate": "20261229T221500Z",
-   "sourcecountry": "Pakistan"
-  },
-  {
-   "title": "Oil Dips Below $90 in Quiet Holiday Trading With Focus on Hormuz",
-   "url": "https://www.livemint.com/market/oil-dips-below-90-in-quiet-holiday-trading-with-focus-on-hormuz-11798579331271.html",
-   "domain": "livemint.com",
-   "seendate": "20261229T221500Z",
-   "sourcecountry": "India"
-  },
-  {
-   "title": "  No one takes it seriously : Former MI6 chief rejects claim Cuba poses  growing threat  to US",
-   "url": "https://www.lbc.co.uk/article/former-mi6-chief-rejects-us-claim-cuba-poses-threat-5Hjdq2j_2/",
-   "domain": "lbc.co.uk",
-   "seendate": "20261229T221500Z",
+   "title": "Economy proves resilient in 2026 but will be tested in year ahead",
+   "url": "https://www.thewestmorlandgazette.co.uk/news/national/26853340.economy-proves-resilient-2026-will-tested-year-ahead/",
+   "domain": "thewestmorlandgazette.co.uk",
+   "seendate": "20261230T100000Z",
    "sourcecountry": "United Kingdom"
   },
   {
-   "title": "Stocks close lower on Wall Street as another pullback in big tech shares weighs on market",
-   "url": "http://www.thegazette.com/news/world/stocks-close-lower-on-wall-street-as-another-pullback-in-big-tech-shares-weighs-on/article_11041d43-b6df-5b41-ad1e-d33d9a69d8d7.html",
-   "domain": "thegazette.com",
-   "seendate": "20261229T220000Z",
+   "title": "Worshiping amid the Rubble - Christianity Today",
+   "url": "https://www.christianitytoday.com/2026/12/worshiping-amid-rubble/",
+   "domain": "christianitytoday.com",
+   "seendate": "20261230T100000Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "Alina Fernandez Criticizes Cuba Communist Regime on CNN",
-   "url": "https://www.newsbusters.org/blogs/nb/siena-do/2026/12/29/cuban-literacy-program-castros-daughter-schools-cnn-communisms",
-   "domain": "newsbusters.org",
-   "seendate": "20261229T220000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Trump calls Cuba  direct threat  to US after attacks",
-   "url": "https://www.wbkb11.com/news/politics/national-politics/trump-calls-cuba-direct-threat-to-us-after-attacks/article_7e37d03a-0c26-5c7e-8b76-359a48a33482.html",
-   "domain": "wbkb11.com",
-   "seendate": "20261229T220000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Holiday briefing : Google cant secure its AI code",
-   "url": "https://www.interest.co.nz/economy/141618/us-regional-data-lackluster-us-treasury-yields-rise-lower-demand-google-cant-keep",
-   "domain": "interest.co.nz",
-   "seendate": "20261229T220000Z",
-   "sourcecountry": "New Zealand"
-  },
-  {
-   "title": "Trump Says U . S . on  One Yard Line  With Iran Blames Democrats for Delaying Deal",
-   "url": "https://www.breitbart.com/politics/2026/12/29/trump-says-u-s-on-one-yard-line-with-iran-blames-democrats-for-delaying-deal/",
-   "domain": "breitbart.com",
-   "seendate": "20261229T220000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Detroit residents protest Cuba attack , Michigan lawmakers divided",
-   "url": "https://www.wemu.org/michigan-news/2026-12-29/detroit-residents-protest-cuba-attack-michigan-lawmakers-divided",
-   "domain": "wemu.org",
-   "seendate": "20261229T220000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Wars Cost Energy Importers $680 Billion in Extra Fuel Costs",
-   "url": "https://oilprice.com/Energy/Energy-General/Wars-Cost-Energy-Importers-680-Billion-in-Extra-Fuel-Costs.html",
-   "domain": "oilprice.com",
-   "seendate": "20261229T220000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Cubans in Lansing react to U . S . attack on Cuba with fear , anger and hopes for change – Lansing City Pulse",
-   "url": "https://lansingcitypulse.com/cubans-in-lansing-react-to-u-s-attack-on-cuba-with-fear-anger-and-hopes-for-change/",
-   "domain": "lansingcitypulse.com",
-   "seendate": "20261229T220000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "UAE Economy to Surge 9 . 4 % in 2027 as Oil Output Jumps  | Peak Oil News and Message Boards",
-   "url": "https://peakoil.com/production/uaes-economy-to-surge-9-4-in-2027-as-oil-output-jumps",
-   "domain": "peakoil.com",
-   "seendate": "20261229T220000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Trump Bombing Cuba Is Illegal , Based on Lies , and Dangerous Fantasies",
-   "url": "https://obrag.org/2026/12/trump-bombing-cuba-is-illegal-based-on-lies-and-dangerous-fantasies/comment-page-1/",
-   "domain": "obrag.org",
-   "seendate": "20261229T214500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "MacDill bomb suspect sister offers to testify against him , seeks release from jail – Orlando Sentinel",
-   "url": "https://www.orlandosentinel.com/2026/12/29/macdill-bomb-suspects-sister-offers-to-testify-against-him-seeks-release-from-jail/",
-   "domain": "orlandosentinel.com",
-   "seendate": "20261229T214500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Saudi cabinet authorises signing of Pakistan - GCC free trade agreement",
-   "url": "https://tribune.com.pk/story/2648022/saudi-cabinet-authorises-signing-of-pakistan-gcc-free-trade-agreement",
-   "domain": "tribune.com.pk",
-   "seendate": "20261229T214500Z",
-   "sourcecountry": "Pakistan"
-  },
-  {
-   "title": "Stock market news : Wall Street losing ground",
-   "url": "https://www.bnnbloomberg.ca/investing/2026/12/29/wall-street-losing-ground-as-declines-in-big-tech-and-travel-stocks-weigh-on-market/",
-   "domain": "bnnbloomberg.ca",
-   "seendate": "20261229T214500Z",
-   "sourcecountry": "Canada"
-  },
-  {
-   "title": "Why Trump really bombed Cuba",
-   "url": "https://www.vox.com/politics/515957/why-trump-bombed-cuba-war-strikes",
-   "domain": "vox.com",
-   "seendate": "20261229T214500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Trump bombed Cuba and a new danger may be lurking just offshore : expert",
-   "url": "https://www.rawstory.com/trump-cuba-energy/",
-   "domain": "rawstory.com",
-   "seendate": "20261229T214500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Trump Claims He Controls Hormuz",
-   "url": "https://drudge.com/news/296357/trump-claims-he-controls-hormuz",
-   "domain": "drudge.com",
-   "seendate": "20261229T214500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "International Business : European stocks steady but US futures weaken",
-   "url": "https://www.gdnonline.com:443/Details/1417181",
-   "domain": "gdnonline.com",
-   "seendate": "20261229T213000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Don Jr . Scrambles to Explain Why Cuba Bombing Is Different to Iran",
-   "url": "https://www.thedailybeast.com/don-jr-scrambles-to-explain-why-cuba-bombing-is-different-to-iran",
-   "domain": "thedailybeast.com",
-   "seendate": "20261229T213000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Trump Cuban Drone Crisis - Energy & Capital",
-   "url": "https://www.energyandcapital.com/trumps-cuban-drone-crisis/",
-   "domain": "energyandcapital.com",
-   "seendate": "20261229T213000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Trump Strikes on Cuba Echo All the Way to Moscow",
-   "url": "https://www.themoscowtimes.com/2026/12/29/trumps-strikes-on-cuba-echo-all-the-way-to-moscow-a812638",
-   "domain": "themoscowtimes.com",
-   "seendate": "20261229T213000Z",
-   "sourcecountry": "Russia"
-  },
-  {
-   "title": "With Cuba strikes , Trump again seeks to assert dominance over the Western Hemisphere",
-   "url": "http://www.idahostatejournal.com/news/national/with-cuba-strikes-trump-again-seeks-to-assert-dominance-over-the-western-hemisphere/article_760eaaad-de79-556b-aaa9-df0c6d43531d.html",
-   "domain": "idahostatejournal.com",
-   "seendate": "20261229T213000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "From Venezuela to Cuba : Trump return to the age of empire | The Daily Star",
-   "url": "https://www.thedailystar.net/slow-reads/geopolitical-insights/news/venezuela-cuba-trumps-return-the-age-empire-4372906",
-   "domain": "thedailystar.net",
-   "seendate": "20261229T213000Z",
-   "sourcecountry": "Bangladesh"
-  },
-  {
-   "title": "Trump Spirals Over Iran After Damning Report Exposes Military Failures",
-   "url": "https://newrepublic.com/post/219412/donald-trump-freaks-damning-report-iran-war-failures",
-   "domain": "newrepublic.com",
-   "seendate": "20261229T213000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Bombshell Report Reveals How Trump Allies Are Plundering Venezuela",
-   "url": "https://newrepublic.com/post/219417/report-trump-allies-plundering-venezuela-oil-deals",
-   "domain": "newrepublic.com",
-   "seendate": "20261229T213000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Key dates and figures for Falklands oil as Sea Lion heads towards first oil in 2028",
-   "url": "https://en.mercopress.com/2026/12/29/key-dates-and-figures-for-falklands-oil-as-sea-lion-heads-towards-first-oil-in-2028",
-   "domain": "en.mercopress.com",
-   "seendate": "20261229T213000Z",
-   "sourcecountry": "Argentina"
-  },
-  {
-   "title": "National Grid wants to hit NYC customers with $410 annual gas bill hike",
-   "url": "https://nypost.com/2026/12/29/business/national-grid-wants-to-hit-nyc-customers-with-410-annual-gas-bill-hike/",
-   "domain": "nypost.com",
-   "seendate": "20261229T213000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Australian grain outlook for 2027 : fertiliser and trade | Stock & Land",
-   "url": "https://www.stockandland.com.au/story/9404464/australian-grain-outlook-for-2027-fertiliser-and-trade/",
-   "domain": "stockandland.com.au",
-   "seendate": "20261229T213000Z",
-   "sourcecountry": "Australia"
-  },
-  {
-   "title": "Yemen strike kills 28 people , Palestinian 10 - year - old killed in Gaza , and other Mideast news - Las Vegas Sun News",
-   "url": "https://lasvegassun.com/news/2026/dec/29/yemen-strike-kills-28-people-palestinian-10-year-o/",
-   "domain": "lasvegassun.com",
-   "seendate": "20261229T213000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Sisi and Bahrain King discuss ways to contain Iran crisis",
-   "url": "https://middle-east-online.com/en/sisi-and-bahrain%e2%80%99s-king-discuss-ways-contain-iran-crisis",
-   "domain": "middle-east-online.com",
-   "seendate": "20261229T213000Z",
-   "sourcecountry": "Iraq"
-  },
-  {
-   "title": "Trump Cuba Strikes Even Less Popular Than Iran War , Poll Reveals",
-   "url": "https://dailycaller.com/2026/12/29/americans-reject-cuba-strikes-poll-shows/",
-   "domain": "dailycaller.com",
-   "seendate": "20261229T213000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "International Business : Plentiful crude oil but expensive fuels",
-   "url": "https://www.gdnonline.com:443/Details/1417175",
-   "domain": "gdnonline.com",
-   "seendate": "20261229T213000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "The Latest : UN holds emergency meeting over US attack on Cuba",
-   "url": "https://www.local3news.com/regional-national/the-latest-un-holds-emergency-meeting-over-us-attack-on-cuba/article_699f02aa-193d-5763-941e-df305e68d2fe.html",
-   "domain": "local3news.com",
-   "seendate": "20261229T213000Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Column : How dumb does he think we are ? Trump lies about Cuba are insulting",
-   "url": "https://www.latimes.com/opinion/story/2026-12-29/trumps-lies-about-cuba-are-insulting",
-   "domain": "latimes.com",
-   "seendate": "20261229T211500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Cuba strike part of Trump , Rubio plan for regime change , ex - adviser says",
-   "url": "https://www.foxnews.com/politics/cuba-strike-months-years-making-not-last-minute-move-former-socom-advisor-says",
-   "domain": "foxnews.com",
-   "seendate": "20261229T211500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Iran War Day 305 : Vance to Meet Israeli National Security Advisor",
-   "url": "https://www.theamericanconservative.com/iran-war-day-305-vance-to-meet-israeli-national-security-advisor/",
-   "domain": "theamericanconservative.com",
-   "seendate": "20261229T211500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Trump administration offers shifting explanations for strike on Cuba",
-   "url": "https://www.41nbc.com/trump-administration-justifications-military-strike-cuba/",
-   "domain": "41nbc.com",
-   "seendate": "20261229T211500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Trump , officials give variety of reasons to justify Cuban airstrikes , from drones to Monroe Doctrine",
-   "url": "http://www.southernminn.com/faribault_daily_news/news/nation/trump-officials-give-variety-of-reasons-to-justify-cuban-airstrikes-from-drones-to-monroe-doctrine/article_34fd8ceb-ec94-51dd-8c16-79e91f30bd95.html",
-   "domain": "southernminn.com",
-   "seendate": "20261229T211500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Trump administration defends Cuba strikes , Democrats challenge legality",
-   "url": "https://www.fox21online.com/news/national/trump-administration-defends-cuba-strikes-democrats-challenge-legality/article_7cafacb5-81bf-547a-af20-d7d3434f3c1a.html",
-   "domain": "fox21online.com",
-   "seendate": "20261229T211500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "With $175 Billion In Remittances in 2026 , India Retains Its Top Position – OpEd",
-   "url": "https://www.eurasiareview.com/29122026-with-175-billion-in-remittances-in-2026-india-retains-its-top-position-oped/",
-   "domain": "eurasiareview.com",
-   "seendate": "20261229T211500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Australian grain outlook for 2027 : fertiliser and trade | Stock Journal",
-   "url": "https://www.stockjournal.com.au/story/9404464/australian-grain-outlook-for-2027-fertiliser-and-trade/",
-   "domain": "stockjournal.com.au",
-   "seendate": "20261229T211500Z",
-   "sourcecountry": "Australia"
-  },
-  {
-   "title": "Yemen strike kills 28 people , and other Mideast news",
-   "url": "https://www.wgauradio.com/news/world/10-year-old/6AO7OVT4EQ457P2WUWLMHSCW2I/",
-   "domain": "wgauradio.com",
-   "seendate": "20261229T211500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "With Cuba strikes , Trump again seeks to assert dominance over Western Hemisphere",
-   "url": "https://norfolkdailynews.com/news/national/news_national/with-cuba-strikes-trump-again-seeks-to-assert-dominance-over-western-hemisphere/article_60413844-88aa-4557-bab0-fc4dfcba50f3.html",
-   "domain": "norfolkdailynews.com",
-   "seendate": "20261229T210000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "FTSE 100 edges higher to extend winning streak",
-   "url": "https://www.lbc.co.uk/article/bbbbe073ff0a40138e134fc705ec251f-5Hjdq2Z_2/",
-   "domain": "lbc.co.uk",
-   "seendate": "20261229T210000Z",
+   "title": "Cuba and the US attack : Why Scotland must stand with Havana",
+   "url": "https://www.thenational.scot/politics/26853153.cuba-us-attack-scotland-must-stand-havana/",
+   "domain": "thenational.scot",
+   "seendate": "20261230T094500Z",
    "sourcecountry": "United Kingdom"
   },
   {
-   "title": "US Forces Destroy Suspected Iranian Mine - Laying Drone in Strait of Hormuz",
-   "url": "https://www.theepochtimes.com/world/us-forces-destroy-suspected-iranian-mine-laying-drone-in-strait-of-hormuz-6142453",
-   "domain": "theepochtimes.com",
-   "seendate": "20261229T210000Z",
+   "title": "Unobtrusive C12 restaurant worth the search",
+   "url": "https://www.harborcountry-news.com/news/unobtrusive-c12-restaurant-worth-the-search/article_d2837cd9-42fe-5bdf-9d7d-c24fb00e6567.html",
+   "domain": "harborcountry-news.com",
+   "seendate": "20261230T094500Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "Macron Claims Trump Violated International Law With Attack On Cuba Military",
-   "url": "https://victorygirlsblog.com/macron-claims-trump-violated-international-law-with-attack-on-cubas-military/",
-   "domain": "victorygirlsblog.com",
-   "seendate": "20261229T210000Z",
+   "title": "US says it grounded flight of holidaying Iranian soldiers in Thailand",
+   "url": "https://www.abc.net.au/news/2026-12-30/iran-linked-flights-grounded-in-phuket-us-says/107545732",
+   "domain": "abc.net.au",
+   "seendate": "20261230T094500Z",
+   "sourcecountry": "Australia"
+  },
+  {
+   "title": "Experts say Cuba strikes could have limited economic impact on Las Vegas",
+   "url": "https://news3lv.com/news/local/experts-say-cuba-strikes-could-have-limited-economic-impact-on-las-vegas",
+   "domain": "news3lv.com",
+   "seendate": "20261230T094500Z",
    "sourcecountry": "United States"
   },
   {
-   "title": "Wars , a wedding & world sans umpires",
-   "url": "https://www.tribuneindia.com/news/comment/wars-a-wedding-world-sans-umpires/",
-   "domain": "tribuneindia.com",
-   "seendate": "20261229T204500Z",
+   "title": "Scottish artists income must reach working - class creatives",
+   "url": "https://www.thenational.scot/politics/26853152.scottish-artists-income-must-reach-working-class-creatives/",
+   "domain": "thenational.scot",
+   "seendate": "20261230T094500Z",
+   "sourcecountry": "United Kingdom"
+  },
+  {
+   "title": "Energy and trade shocks reshape global economy in 2026",
+   "url": "https://sana.sy/en/economic/2372576/",
+   "domain": "sana.sy",
+   "seendate": "20261230T094500Z",
+   "sourcecountry": "Syria"
+  },
+  {
+   "title": "Ohio gas tax pause set to expire Jan . 2 - The Herald Star",
+   "url": "https://www.heraldstaronline.com/news/local-news/2026/12/ohio-gas-tax-pause-set-to-expire-jan-2/",
+   "domain": "heraldstaronline.com",
+   "seendate": "20261230T094500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "World shares are mixed after a pullback in major tech stocks drags Wall St lower",
+   "url": "https://www.newsday.com/business/stock-markets-ai-earnings-oil-k66935",
+   "domain": "newsday.com",
+   "seendate": "20261230T094500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "UKMTO says projectile hit tanker near Saudi Aramco Jazan refinery",
+   "url": "https://sana.sy/en/international/2372544/",
+   "domain": "sana.sy",
+   "seendate": "20261230T094500Z",
+   "sourcecountry": "Syria"
+  },
+  {
+   "title": "When Power Overrides International Law : My Disappointment With Donald Trump And The Erosion Of The International Order – Ghanamma . com",
+   "url": "https://www.ghanamma.com/2026/12/30/when-power-overrides-international-law-my-disappointment-with-donald-trump-and-the-erosion-of-the-international-order-29/",
+   "domain": "ghanamma.com",
+   "seendate": "20261230T094500Z",
+   "sourcecountry": "Ghana"
+  },
+  {
+   "title": "Asian markets mixed as India gains and South Korea blocks Naver deal",
+   "url": "https://sana.sy/en/economic/2372582/",
+   "domain": "sana.sy",
+   "seendate": "20261230T094500Z",
+   "sourcecountry": "Syria"
+  },
+  {
+   "title": "IEA chief says Azerbaijan to benefit from rising global energy risks",
+   "url": "https://www.trend.az/azerbaijan/4262913.html",
+   "domain": "trend.az",
+   "seendate": "20261230T094500Z",
+   "sourcecountry": "Azerbaijan"
+  },
+  {
+   "title": "AP News Summary at 1 : 44 a . m . EST",
+   "url": "https://www.gjsentinel.com/news/us/ap-news-summary-at-1-44-a-m-est/article_4ce73456-9a8d-528c-be28-ab17e53e3873.html",
+   "domain": "gjsentinel.com",
+   "seendate": "20261230T094500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "From Sussexes to Burnham , Express columnists look back on 2026 and predict what next | united kingdom | News",
+   "url": "https://www.express.co.uk/news/uk/2277547/comment-express-columnists-predictions-2027",
+   "domain": "express.co.uk",
+   "seendate": "20261230T091500Z",
+   "sourcecountry": "United Kingdom"
+  },
+  {
+   "title": "Analysis : As Russia Loses Ground in the Balkans , Albania Says Moscow Is Targeting Its EU Bid",
+   "url": "https://www.kyivpost.com/analysis/94200",
+   "domain": "kyivpost.com",
+   "seendate": "20261230T091500Z",
+   "sourcecountry": "Ukraine"
+  },
+  {
+   "title": "5 Global Strategic Challenges Facing America in 2027 . ",
+   "url": "https://thyblackman.com/2026/12/30/2027-global-strategic-challenges-facing-america/",
+   "domain": "thyblackman.com",
+   "seendate": "20261230T091500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Opinion : Is Trump Really Prepared to Face Cuba  War of All the People ? ",
+   "url": "https://www.kyivpost.com/opinion/94206",
+   "domain": "kyivpost.com",
+   "seendate": "20261230T091500Z",
+   "sourcecountry": "Ukraine"
+  },
+  {
+   "title": "Five tankers catch fire after hitting mines in Strait of Hormuz",
+   "url": "https://en.apa.az/asia/five-tankers-catch-fire-after-hitting-mines-in-strait-of-hormuz-545405",
+   "domain": "en.apa.az",
+   "seendate": "20261230T090000Z",
+   "sourcecountry": "Azerbaijan"
+  },
+  {
+   "title": "Today in Norway : A roundup of the latest news on Wednesday",
+   "url": "https://www.thelocal.no/20261230/today-in-norway-a-roundup-of-the-latest-news-on-wednesday-269",
+   "domain": "thelocal.no",
+   "seendate": "20261230T090000Z",
+   "sourcecountry": "Norway"
+  },
+  {
+   "title": "Three Swiss firms among world 100 most valuable",
+   "url": "https://www.swissinfo.ch/eng/swiss-economy/three-swiss-firms-among-100-most-valuable/92613425",
+   "domain": "swissinfo.ch",
+   "seendate": "20261230T090000Z",
+   "sourcecountry": "Switzerland"
+  },
+  {
+   "title": "Arab News | Oil falls more than 1 % as US stockpiles rise",
+   "url": "https://www.arabnews.com/business/oil-falls-more-than-1-as-us-stockpiles-rise-3018245",
+   "domain": "arabnews.com",
+   "seendate": "20261230T090000Z",
+   "sourcecountry": "Saudi Arabia"
+  },
+  {
+   "title": "Rising US crude stockpiles weigh on prices - Shafaqna English | International Shia News & Fatwas",
+   "url": "https://en.shafaqna.com/503654/rising-us-crude-stockpiles-weigh-on-prices/",
+   "domain": "en.shafaqna.com",
+   "seendate": "20261230T090000Z",
+   "sourcecountry": "Saudi Arabia"
+  },
+  {
+   "title": "We made it to the end of the year , but at what cost ? - The Observer Media Ltd",
+   "url": "https://observer.ug/viewpoint/we-made-it-to-the-end-of-the-year-but-at-what-cost/",
+   "domain": "observer.ug",
+   "seendate": "20261230T090000Z",
+   "sourcecountry": "Uganda"
+  },
+  {
+   "title": "The Ghost of Che | Countercurrents",
+   "url": "https://countercurrents.org/2026/12/the-ghost-of-che/",
+   "domain": "countercurrents.org",
+   "seendate": "20261230T084500Z",
    "sourcecountry": "India"
   },
   {
-   "title": "Wall Street losing ground as declines in big tech and travel stocks weigh on market - Boston News , Weather , Sports",
-   "url": "https://whdh.com/news/wall-street-losing-ground-as-declines-in-big-tech-and-travel-stocks-weigh-on-market/",
-   "domain": "whdh.com",
-   "seendate": "20261229T204500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "U . S . diesel prices fall to $4 . 71 to end 2026",
-   "url": "https://www.fleetowner.com:443/emissions-efficiency/news/55427442/us-diesel-prices-fall-to-471-to-end-2026",
-   "domain": "fleetowner.com",
-   "seendate": "20261229T204500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Trump faces mounting questions over Cuba strikes",
-   "url": "https://www.odt.co.nz/news/world/trump-faces-mounting-questions-over-cuba-strikes-cov7pwqm",
-   "domain": "odt.co.nz",
-   "seendate": "20261229T204500Z",
-   "sourcecountry": "New Zealand"
-  },
-  {
-   "title": "Oil falls for the fourth day as a confounding year winds down",
-   "url": "https://investinglive.com/commodities/oil-falls-for-the-fourth-day-as-a-confounding-year-winds-down/",
-   "domain": "investinglive.com",
-   "seendate": "20261229T204500Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "LNG Tankers Turn Away From Florida Straits After Strikes on Cuba",
-   "url": "http://www.maritimeprofessional.com/news/tankers-turn-away-from-florida-425347",
-   "domain": "maritimeprofessional.com",
-   "seendate": "20261229T204500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "The economic undercurrents of Trump attack on Cuba",
-   "url": "https://www.dailymaverick.co.za/article/2026-12-29-clutching-at-cobalt-economic-undercurrents-of-trumps-attack-on-cuba/",
-   "domain": "dailymaverick.co.za",
-   "seendate": "20261229T204500Z",
-   "sourcecountry": "South Africa"
-  },
-  {
-   "title": "Trump identifies the main reason a deal with Iran is  impossible to get  * WorldNetDaily * by Joe Kovacs",
-   "url": "https://www.wnd.com/2026/12/trump-identifies-main-reason-deal-iran-is-impossible/",
-   "domain": "wnd.com",
-   "seendate": "20261229T204500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "India and The World 2026 : Deals , Diplomacy and Harder Edge to Autonomy",
-   "url": "https://www.ummid.com/news/2026/12/29/india-and-the-world-2026-deals-diplomacy-and-harder-edge-to-autonomy.html",
-   "domain": "ummid.com",
-   "seendate": "20261229T204500Z",
+   "title": "China eyed bases in India backyard : Pentagon",
+   "url": "https://www.orissapost.com/china-eyed-bases-in-indias-backyard-pentagon/",
+   "domain": "orissapost.com",
+   "seendate": "20261230T083000Z",
    "sourcecountry": "India"
   },
   {
-   "title": "Russian oil exports beyond China , India remain limited in 2026 despite new market plans",
-   "url": "https://www.hydrocarbonprocessing.com/news/2026/12/russian-oil-exports-beyond-china-india-remain-limited-in-2026-despite-new-market-plans/",
-   "domain": "hydrocarbonprocessing.com",
-   "seendate": "20261229T203000Z",
+   "title": "PETRONAS to shut PRefChem refinery for three - month maintenance , sources say",
+   "url": "https://www.thestar.com.my/business/business-news/2026/12/30/petronas-to-shut-prefchem-refinery-for-three-month-maintenance-sources-say",
+   "domain": "thestar.com.my",
+   "seendate": "20261230T083000Z",
+   "sourcecountry": "Malaysia"
+  },
+  {
+   "title": "KSA : Saudi Arabia lifts Jazan alert ; UKMTO says tanker hit at refinery",
+   "url": "https://www.gdnonline.com:443/Details/1417220",
+   "domain": "gdnonline.com",
+   "seendate": "20261230T083000Z",
    "sourcecountry": "United States"
   },
   {
@@ -494,6 +242,13 @@
    "url": "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks",
    "domain": "theguardian.com",
    "seendate": "20261228T171646Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Trump was briefed on Israeli intelligence asserting a Cuba drone threat: Reuters",
+   "url": "https://www.cnbc.com/2026/12/29/trump-briefed-israeli-intelligence-cuba-drone-threat.html",
+   "domain": "cnbc.com",
+   "seendate": "20261229T225816Z",
    "sourcecountry": ""
   }
  ]

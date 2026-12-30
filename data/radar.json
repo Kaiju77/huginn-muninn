@@ -1,28 +1,38 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "categories": [
   {
    "label": "Middle East conflict",
    "category_id": "mideast-conflict",
    "events": [
     {
-     "title": "Israeli airstrikes kill Hezbollah commander in Lebanon",
-     "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
-     "note": "unconfirmed, needs your approval"
-    },
-    {
-     "title": "Funeral held for Hezbollah commander killed in Israeli strike",
-     "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
-     "note": "unconfirmed, needs your approval"
-    },
-    {
      "title": "Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’",
      "link": "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks",
      "note": "unconfirmed, needs your approval"
     },
     {
+     "title": "Attacks on vessels in Strait of Hormuz",
+     "link": "https://english.aawsat.com/world/5358062-iran-says-3-oil-tankers-struck-mines-strait-hormuz",
+     "note": "unconfirmed, needs your approval"
+    },
+    {
+     "title": "Saudi airstrike on Yemen Red Sea port city",
+     "link": "https://www.wgauradio.com/news/world/10-year-old/6AO7OVT4EQ457P2WUWLMHSCW2I/",
+     "note": "unconfirmed, needs your approval"
+    },
+    {
      "title": "Iran dismisses leaked US talks proposal as spin before ‘another attack’",
      "link": "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks",
+     "note": "unconfirmed, needs your approval"
+    },
+    {
+     "title": "Tankers exploded after hitting mines in Strait of Hormuz",
+     "link": "https://en.apa.az/asia/five-tankers-catch-fire-after-hitting-mines-in-strait-of-hormuz-545405",
+     "note": "unconfirmed, needs your approval"
+    },
+    {
+     "title": "Projectile struck tanker near Saudi Aramco Jazan refinery",
+     "link": "https://www.gdnonline.com:443/Details/1417220",
      "note": "unconfirmed, needs your approval"
     }
    ],

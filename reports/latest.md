@@ -1,4 +1,4 @@
-# Daily market brief, 2026-12-29
+# Daily market brief, 2026-12-30
 
 _Historical base rates and headlines. Not a forecast or advice. You make the decisions._
 
@@ -8,12 +8,14 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 **Middle East conflict**
 
-- [Israeli airstrikes kill Hezbollah commander in Lebanon](https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss) (unconfirmed, needs your approval)
-- [Funeral held for Hezbollah commander killed in Israeli strike](https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss) (unconfirmed, needs your approval)
-- [Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks) (unconfirmed, needs your approval)
-- [Iran dismisses leaked US talks proposal as spin before ‘another attack’](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks) (unconfirmed, needs your approval)
+- 6 unconfirmed, listed under "Event screen" below
 
 🔴 Henry Hub gas: after 20 days rose in 5 of 19 (26%, 95% CI 12%-49%), usually 50% (n=376, 95% CI 45%-55%, range -82.4% to +408.6%); median -4.0%, range -40.1% to +49.6%. 5 days: 40%, 95% CI 22%-61% (n=20), usually 49% (n=1506, 95% CI 46%-51%, range -82.2% to +380.0%); median -1.5%, range -12.0% to +32.1%. Track record: no better than the baseline in the backtest (11 cases).
+
+🟡 No clear difference: Brent, WTI, S&amp;P 500, Energy (XLE), Gold, GLD fund, USD/NOK, Defence (ITA).
+
+<details markdown="1">
+<summary>Figures for the assets without a clear difference</summary>
 
 🟡 Brent: after 20 days rose in 8 of 22 (36%, 95% CI 20%-57%), usually 53% (n=502, 95% CI 49%-58%, range -61.8% to +82.1%); median -4.6%, range -16.4% to +57.8%. 5 days: 52%, 95% CI 33%-71% (n=23), usually 53% (n=2009, 95% CI 51%-55%, range -41.6% to +68.5%); median +1.0%, range -6.5% to +22.2%. No clear difference. Track record: no better than the baseline in the backtest (14 cases).
 
@@ -29,7 +31,9 @@ _Historical base rates and headlines. Not a forecast or advice. You make the dec
 
 🟡 Defence (ITA): after 20 days rose in 8 of 16 (50%, 95% CI 28%-72%), usually 63% (n=259, 95% CI 57%-69%, range -35.0% to +17.9%); median -0.2%, range -15.8% to +7.8%. 5 days: 53%, 95% CI 31%-74% (n=17), usually 58% (n=1038, 95% CI 55%-61%, range -26.0% to +17.8%); median +0.0%, range -4.9% to +1.9%. No clear difference. Track record: no better than the baseline in the backtest (8 cases).
 
-17 tech and security headlines; base rates are not shown in this brief.
+</details>
+
+19 tech and security headlines; base rates are not shown in this brief.
 
 ## Moves
 
@@ -47,6 +51,11 @@ EIA publishes a few days late, so the latest close can be several days old.
 ### Iran threatens Hormuz, tankers hit mines (2026-11-12)
 
 Source: https://www.ibtimes.com.au/iran-strait-hormuz-prewar-status-shipping-concerns-1878465
+
+Since the news: Brent -2.5% (28 trading days), WTI -6.1% (27 trading days), Henry Hub gas -10.0% (27 trading days), USD/NOK +4.7% (31 trading days).
+
+<details markdown="1">
+<summary>What happened after comparable past events</summary>
 
 **USD/NOK**: 31 trading days since the news, +4.7% since then. After comparable past events:
 - 5 trading days: in 21 comparable events, USD/NOK rose in 16 (76%, 95% CI 55-89%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2320 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
@@ -76,9 +85,16 @@ Track record: 5 days: no better than the baseline in the backtest (15 cases); 20
 
 Track record: 5 days: no better than the baseline in the backtest (12 cases); 20 days: no better than the baseline in the backtest (11 cases); 60 days: no better than the baseline in the backtest (10 cases).
 
+</details>
+
 ### Israeli airstrikes in Gaza causing civilian casualties (2026-12-11)
 
 Source: https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in-gaza-on-eisenkots-first-day-as-pm
+
+Since the news: Brent +10.3% (7 trading days), WTI +9.7% (7 trading days), Henry Hub gas -5.9% (7 trading days), USD/NOK +0.7% (10 trading days).
+
+<details markdown="1">
+<summary>What happened after comparable past events</summary>
 
 **USD/NOK**: 10 trading days since the news, +0.7% since then. After comparable past events:
 - 5 trading days: in 22 comparable events, USD/NOK rose in 17 (77%, 95% CI 57-90%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2320 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
@@ -108,24 +124,29 @@ Track record: 5 days: no better than the baseline in the backtest (15 cases); 20
 
 Track record: 5 days: no better than the baseline in the backtest (12 cases); 20 days: no better than the baseline in the backtest (11 cases); 60 days: no better than the baseline in the backtest (10 cases).
 
+</details>
+
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 28 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 15 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
-- `c-20261228-lebanon`: [Israeli airstrikes kill Hezbollah commander in Lebanon](https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss) (airstrike,3 sites)
-- `c-20261228-israel`: [Funeral held for Hezbollah commander killed in Israeli strike](https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss) (3 sites, may belong to episode 2026-gaza-1211)
 - `c-20261229-iran`: [Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks) (3 sites, may belong to episode 2026-hormuz-gulf-1112)
+- `c-20261230-hormuz-gulf`: [Attacks on vessels in Strait of Hormuz](https://english.aawsat.com/world/5358062-iran-says-3-oil-tankers-struck-mines-strait-hormuz) (attack,2 sites, may belong to episode 2026-hormuz-gulf-1112)
+- `c-20261230-yemen-red-sea`: [Saudi airstrike on Yemen Red Sea port city](https://www.wgauradio.com/news/world/10-year-old/6AO7OVT4EQ457P2WUWLMHSCW2I/) (airstrike,3 sites)
 - `c-20261229-iran-2`: [Iran dismisses leaked US talks proposal as spin before ‘another attack’](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks) (4 sites, may belong to episode 2026-hormuz-gulf-1112)
+- `c-20261230-hormuz-gulf-2`: [Tankers exploded after hitting mines in Strait of Hormuz](https://en.apa.az/asia/five-tankers-catch-fire-after-hitting-mines-in-strait-of-hormuz-545405) (attack,2 sites, may belong to episode 2026-hormuz-gulf-1112)
+- `c-20261230-saudi`: [Projectile struck tanker near Saudi Aramco Jazan refinery](https://www.gdnonline.com:443/Details/1417220) (attack,2 sites)
 
 To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
 
-**Also noted** (not conflict escalations, so no base rates yet):
+<details markdown="1">
+<summary>Also noted (not conflict escalations, so no base rates yet)</summary>
 
-- Egypt and Bahrain discuss containing Iran crisis (talks, iran, [source](https://middle-east-online.com/en/sisi-and-bahrain%e2%80%99s-king-discuss-ways-contain-iran-crisis))
-- US envoy Vance to meet Israeli security advisor (talks, israel, [source](https://www.theamericanconservative.com/iran-war-day-305-vance-to-meet-israeli-national-security-advisor/))
-- Iran rejects leaked US talks proposal (talks, iran, [source](https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks))
+- Iraq integrates Kataib Hezbollah into Popular Mobilization Commission (talks, iraq, [source](https://aa.com.tr/en/middle-east/iraq-announces-integration-of-kataib-hezbollah-into-popular-mobilization-commission/4175575))
+
+</details>
 
 ## CEO exits
 
@@ -137,30 +158,23 @@ No 8-K item 5.02 filing from these companies in the last 3 days.
 
 **Tech and security headlines (check the headline; a person decides):**
 
-- [Coinbase Hacker Prepped for 19 Months, Stole $87 Million, Analysts Say](https://decrypt.co/385765/coinbase-hacker-19-months-preparations-estimates-loss) (decrypt.co)
-- [Google says attacker stole code of Gemini AI models in cyber breach](https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html) (cnbc.com)
-- [PaperCut patches seven flaws exploited in zero-day attacks](https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/) (bleepingcomputer.com)
-- [FBI Investigates Hack That Stole Code From Google’s Most Powerful AI Model](https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model) (decrypt.co)
-- [Hackers exploit critical RCE flaw in ByteDance AI agent](https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/) (bleepingcomputer.com)
-- [Two Vienna students hacked a Starlink dish, netting $100,000 SpaceX bounty](https://therecord.media/starlink-hack-vienna-students) (therecord.media)
-- [Wyoming declares state of emergency after flood of cyberattacks](https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/) (bleepingcomputer.com)
-- [Google confirms hackers stole Gemini 4 AI model code in breach](https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/) (bleepingcomputer.com)
-- [Citrix says breach exposed customers’ device management credentials](https://therecord.media/citrix-cyberattack-breach-cloud) (therecord.media)
-- [Red Hat takes Ansible Galaxy offline following security breach](https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/) (bleepingcomputer.com)
+- [Coinbase says Christmas Day hack didn't affect customer funds](https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/) (bleepingcomputer.com)
+- [New BunkerBuster Linux kernel flaw lets attackers bypass firewalls](https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/) (bleepingcomputer.com)
+- [Asian bank cyberattacks led to $20 million in unauthorized transfers. Customers could face longer waits](https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html) (cnbc.com)
+- [Google says hackers stole code from Gemini AI models](https://www.aljazeera.com/economy/2026/12/30/google-says-hackers-stole-code-from-gemini-ai-models?traffic_source=rss) (aljazeera.com)
+- [North Korea stole record $7bn in crypto in 2026, Seoul spy agency says](https://www.aljazeera.com/news/2026/12/30/north-korea-stole-record-7bn-in-crypto-in-2026-seoul-spy-agency-says?traffic_source=rss) (aljazeera.com)
+- and 14 more
 
 Base rates for tech and security shocks are not shown in this brief.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-29 23:17 UTC, covering the previous 36 hours.
+Fetched 2026-12-30 10:21 UTC, covering the previous 36 hours.
 
-- [Obey Tehran : The collapse of the Islamic Republic military doctrine in Iraq](https://www.jpost.com:443/opinion/article-919564) (jpost.com)
-- [Death toll rises to 35 following Saudi airstrikes on Yemen Red Sea port city : Houthis - Xinhua](https://english.news.cn/20261230/f8e60dd2b5e24fcfa79aa50090633f8e/c.html) (english.news.cn)
-- [Yemen Houthis say they attacked energy facilities across Saudi Arabia](https://www.middleeasteye.net/live-blog/live-blog-update/yemens-houthis-say-they-attacked-energy-facilities-across-saudi-arabia) (middleeasteye.net)
-- [Cuba drone strike : US fears Houthi - style shipping threat , expert says](https://www.foxbusiness.com/economy/vital-energy-corridor-runs-just-off-cubas-coast-heres-whats-riding-it) (foxbusiness.com)
-- [Oil Dips Below $90 in Quiet Holiday Trading With Focus on Hormuz](https://www.livemint.com/market/oil-dips-below-90-in-quiet-holiday-trading-with-focus-on-hormuz-11798579331271.html) (livemint.com)
-- [Trump Says U . S . on One Yard Line With Iran Blames Democrats for Delaying Deal](https://www.breitbart.com/politics/2026/12/29/trump-says-u-s-on-one-yard-line-with-iran-blames-democrats-for-delaying-deal/) (breitbart.com)
-- [Wars Cost Energy Importers $680 Billion in Extra Fuel Costs](https://oilprice.com/Energy/Energy-General/Wars-Cost-Energy-Importers-680-Billion-in-Extra-Fuel-Costs.html) (oilprice.com)
-- [UAE Economy to Surge 9 . 4 &#37; in 2027 as Oil Output Jumps &#124; Peak Oil News and Message Boards](https://peakoil.com/production/uaes-economy-to-surge-9-4-in-2027-as-oil-output-jumps) (peakoil.com)
+- [Between blueberries and a ceasefire : A year of fighting for life in Gaza &#124; Israel - Palestine conflict News](https://www.aljazeera.com/features/2026/12/30/between-blueberries-and-a-ceasefire-in-gaza-a-year-of-fighting-for-life) (aljazeera.com)
+- [Several Tankers Explode , Catch Fire Near Strait of Hormuz](https://sputnikglobe.com/20261230/several-tankers-explode-catch-fire-near-strait-of-hormuz---irgc-1125326322.html) (sputnikglobe.com)
+- [Iraq announces integration of Kataib Hezbollah into Popular Mobilization Commission](https://aa.com.tr/en/middle-east/iraq-announces-integration-of-kataib-hezbollah-into-popular-mobilization-commission/4175575) (aa.com.tr)
+- [US says it grounded flight of holidaying Iranian soldiers in Thailand](https://www.abc.net.au/news/2026-12-30/iran-linked-flights-grounded-in-phuket-us-says/107545732) (abc.net.au)
+- [Energy and trade shocks reshape global economy in 2026](https://sana.sy/en/economic/2372576/) (sana.sy)
 
 Headlines from the same day are context. They do not prove why a price moved.

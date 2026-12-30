@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-29T23:17:47+00:00",
+ "fetched_at": "2026-12-30T10:21:55+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -7,10 +7,38 @@
  },
  "articles": [
   {
+   "title": "Google says cutting-edge AI code stolen in Christmas hack",
+   "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261230T034345Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Google says hackers stole code from Gemini AI models",
+   "url": "https://www.aljazeera.com/economy/2026/12/30/google-says-hackers-stole-code-from-gemini-ai-models?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261230T060352Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "North Korea stole record $7bn in crypto in 2026, Seoul spy agency says",
+   "url": "https://www.aljazeera.com/news/2026/12/30/north-korea-stole-record-7bn-in-crypto-in-2026-seoul-spy-agency-says?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261230T045925Z",
+   "sourcecountry": ""
+  },
+  {
    "title": "Google says attacker stole code of Gemini AI models in cyber breach",
    "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
    "domain": "cnbc.com",
    "seendate": "20261229T210846Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Asian bank cyberattacks led to $20 million in unauthorized transfers. Customers could face longer waits",
+   "url": "https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html",
+   "domain": "cnbc.com",
+   "seendate": "20261230T075023Z",
    "sourcecountry": ""
   },
   {
@@ -25,6 +53,20 @@
    "url": "https://therecord.media/citrix-cyberattack-breach-cloud",
    "domain": "therecord.media",
    "seendate": "20261229T133000Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Coinbase says Christmas Day hack didn't affect customer funds",
+   "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261230T091632Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
+   "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261230T081411Z",
    "sourcecountry": ""
   },
   {
