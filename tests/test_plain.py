@@ -54,7 +54,7 @@ class PlainTest(unittest.TestCase):
         out = text([usd], track, second={('usd_nok', 5): (plain.FAILED[0], 57, False)})
         self.assertIn('## One weak signal today', out)
         self.assertIn('live record', out)
-        self.assertNotIn('past events.', out)
+        self.assertNotIn('test on past events', out)
         self.assertIn('a wider list of events did not confirm it', out)
         self.assertIn('After a month there is no clear difference', out)
 

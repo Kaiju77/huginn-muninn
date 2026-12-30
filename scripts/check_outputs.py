@@ -55,6 +55,12 @@ def check(now=None, root=ROOT):
     need(section.count('\n- [') <= 10, 'brief: more than 10 tech headlines')
     need('%' not in section, 'brief: percentage in the tech section')
 
+    # 20: conflicts outside the Middle East
+    world = root / 'data/news/world.json'
+    need(world.exists() and fresh(json.loads(world.read_text(encoding='utf-8'))['fetched_at'], now),
+         'world.json: missing or old')
+    need('### Conflicts elsewhere' in brief, 'brief: no section on conflicts elsewhere')
+
     # 6b: SEC filings
     sec = json.loads((root / 'data/news/sec_8k.json').read_text(encoding='utf-8'))
     need(fresh(sec['fetched_at'], now), 'sec_8k.json: fetched_at is old')

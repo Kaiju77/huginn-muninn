@@ -67,10 +67,10 @@ Kai, for his own decisions. The public site is a portfolio piece framed as "hist
 - **2026-12-27:** My plan has a slider for the goal, and shows what is left after tax. The goal itself stays before tax.
 - **2026-12-27:** the tech-shock base rates stay out of the public brief (Kai followed the recommendation): none of the 15 backtest cells beats the baseline. Headlines only, `TECH_FIGURES_IN_BRIEF` stays off. Look again only if a cell beats the baseline.
 - **2026-12-30:** Kai found the shortened brief still not readable for a layman: "I need it served up to me in simple clear terms", with clear, fast signals, what they mean and how to use them. The brief opens in everyday words (PLAN item 19); figures stand behind a click. The rule of no buy or sell calls stands.
+- **2026-12-30:** conflicts outside the Middle East (the US strike on Cuba was missing) are shown in the brief as plain headlines marked "no history yet" (Kai: "Yes, as headlines"). They get no base rates, colours or signals.
 
 ## Still open
 
-- Conflicts outside the Middle East (Kai noticed on 30 December that the US strike on Cuba of 28 December was missing): follow them or not?
 
 - Event types after tech shocks: M&A, central bank surprises, sanctions.
 - Candidate event `c-20261112-hormuz-gulf`: approve or reject.

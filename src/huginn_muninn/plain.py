@@ -3,6 +3,7 @@ anything useful to say, and what that means. Rules only, no model. It names no p
 for how often something rose or fell: those stand below with their uncertainty."""
 from src.huginn_muninn.mdsafe import md, url
 from src.huginn_muninn.radar import PENDING, colour, unique_hits
+from src.huginn_muninn.world_conflicts import MAX_PLACES
 
 MAX_EVENTS = 3
 BEAT = 'beat the baseline'
@@ -16,8 +17,9 @@ NAMES = {'brent': 'Oil (Brent)', 'wti': 'US oil (WTI)', 'henry_hub': 'US natural
 AFTER = {5: 'the week', 20: 'the month'}  # trading days
 KRONE = {True: 'A stronger dollar costs more kroner. Dollar savings are then worth more in kroner.',
          False: 'A weaker dollar costs fewer kroner. Dollar savings are then worth less in kroner.'}
-COVERS = ('We track Middle East conflicts, chief executives leaving large companies, and tech and security news. '
-          'Conflicts elsewhere are excluded.')
+COVERS = ('We compare Middle East conflicts and chief executives leaving large companies with past events. '
+          'Tech and security news and conflicts elsewhere are headlines only.')
+NO_HISTORY = 'No history yet: we have no past cases to compare these with, so they are news, not signals.'
 
 
 def _name(asset_id, label):
@@ -92,6 +94,22 @@ def _events(categories):
     return out
 
 
+def _elsewhere(conflicts):
+    """Conflicts outside the Middle East, by name only; None when they were not read."""
+    if conflicts is None:
+        return ['Headlines about conflicts elsewhere could not be read today.']
+    if not conflicts:
+        return ['We found no headlines about attacks elsewhere today.']
+    out = []
+    for c in conflicts[:MAX_PLACES]:
+        link = url(c.link)
+        title = f'[{md(c.title)}]({link})' if link else md(c.title)
+        out.append(f'- **{md(c.place)}** · {title} ({c.n} headline{"" if c.n == 1 else "s"})')
+    if len(conflicts) > MAX_PLACES:
+        out.append('- Also in the news: ' + ', '.join(md(c.place) for c in conflicts[MAX_PLACES:]))
+    return out + ['', NO_HISTORY]
+
+
 def _moves(moves):
     known = [(asset_id, m) for asset_id, m in moves if m.rank_1d is not None and m.change_1d is not None]
     if not known:
@@ -104,10 +122,11 @@ def _moves(moves):
     return out or ['No unusually large moves in the latest prices we could check.']
 
 
-def in_short(categories, tracks, moves, second=None, news_missing=False):
+def in_short(categories, tracks, moves, second=None, news_missing=False, elsewhere=None):
     """``categories`` from the radar (None when it could not be read), ``tracks`` and
     ``second`` {category id: track record or None} for the main and the wider event list,
-    ``moves`` [(asset id, daily.Move)], ``news_missing`` when today's news was not read."""
+    ``moves`` [(asset id, daily.Move)], ``news_missing`` when today's news was not read,
+    ``elsewhere`` the conflicts outside the Middle East (None when not read)."""
     active = [c for c in categories or [] if c.hits]
     tested, untested = signals(active, tracks, second or {})
     scored = any((tracks.get(c.category_id) or {}).get((a.asset_id, h), ('',))[0] in FAILED
@@ -141,6 +160,7 @@ def in_short(categories, tracks, moves, second=None, news_missing=False):
         out += [_untested_line(category, asset, status), '']
     if active:
         out += ['### What happened', '', *_events(active), '']
+    out += ['### Conflicts elsewhere', '', *_elsewhere(elsewhere), '']
     out += ['### Notable price moves', '', *_moves(moves), '', '### How to use this', '']
     dollar = next((a.figures[h] for _, a, h, _, _ in tested if a.asset_id == 'usd_nok'), None)
     if dollar:

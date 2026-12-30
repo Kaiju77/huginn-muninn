@@ -429,6 +429,14 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *19c. Professional look* (Kai, 30 December: "use astra 6.3 to make it professional yet simple to understand for anyone"). Built by Codex Astra 6.3 (medium), reviewed in the main session; 844 tests. The day's answer is the headline; then what happened, price moves, how to use it and its limits; the details in one fold, with the radar as a table and the biggest price move first. Its own styling (`.brief` in `front_page.py`), other pages unchanged. Decisions: figures moved from the top to the details, except the typical size of a signal, which was put back; "larger than 95% of days" and the CEO comparison now carry n, interval and range; every past figure is still on the page and `radar.json` is unchanged.
 
+20. **Conflicts elsewhere, as headlines** (Kai, 30 December 2026; the US strike on Cuba was missing).
+
+   *What:* `world_conflicts.py` keeps headlines from the news feeds about armed violence in a place outside the Middle East (fixed word lists; about 28 places or regions, and one that is not listed is not seen). Words that can only mean violence count alone; "strike", "attack" and "explosion" do not count next to weather, accident, labour, sport, politics or business words. `fetch_news.py` writes `data/news/world.json` in the daily run. The brief gets "Conflicts elsewhere" after "What happened": at most 3 places with one headline each, most reported first, the others by name, and "No history yet". Nothing here reaches the radar, the signals or a figure. Not read and nothing found are said differently.
+
+   *Checks:* `tests/test_world_conflicts.py`, `scripts/check_outputs.py`. eye: does the list name the conflicts Kai has heard about that day?
+
+   *Built 30 December 2026.* No new source: the same feeds as before, no extra request. Left: GDELT is not asked about these places. Review round 45.
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).

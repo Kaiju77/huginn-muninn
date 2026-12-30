@@ -1,5 +1,9 @@
 # Review log
 
+## 2026-12-30: review round 45 (Sonnet reviewer agent; conflicts elsewhere, PLAN item 20; 852 tests)
+
+Nine findings, all fixed; the headlines named in the review are test cases. The first filter reused the Middle East attack words: it listed earthquakes, rail strikes, factory explosions and verbal attacks, dropped strikes that mentioned satellites, and missed massacres, clashes and blasts. It now has its own two word lists. Also fixed: New Mexico and similar names, West Bank news under another country, weapons only mentioned, "nothing found" when only the tech feeds answered, and damaged files that could stop the brief.
+
 ## 2026-12-30: review round 44 (main session on Codex Astra's redesign of the brief, PLAN item 19c; 844 tests)
 
 One finding, fixed with a test: the top no longer said how small the typical change behind a signal is. Checked: every distinction from round 43 is kept, all figures are still on the page, `radar.json` code is untouched, and the page at 375 and 1280 pixels in light and dark has no sideways scroll.

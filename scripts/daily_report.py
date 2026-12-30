@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.huginn_muninn import ceo_exit, crypto_hacks, daily, plain, radar  # noqa: E402
+from src.huginn_muninn import ceo_exit, crypto_hacks, daily, plain, radar, world_conflicts  # noqa: E402
 from src.huginn_muninn.mdsafe import fold, md, url  # noqa: E402
 from src.huginn_muninn.assets import ASSETS, BY_ID, CATEGORY_ASSETS  # noqa: E402
 from src.huginn_muninn.catalog import first_per_episode, load_catalog  # noqa: E402
@@ -97,6 +97,22 @@ def conflict_news_missing(today, news_path, candidates_path):
         return fetched != today or not news['articles']
     except (OSError, ValueError, KeyError, TypeError):
         return True
+
+
+def conflicts_elsewhere(today, path):
+    """Attacks outside the Middle East in today's headlines, or None when they were not read."""
+    try:
+        news = json.loads(Path(path).read_text(encoding='utf-8'))
+        fetched = daily.parse_fetched(news['fetched_at'])
+        if fetched.astimezone(timezone.utc).date() != today:
+            return None
+        articles = news['articles']
+        if not isinstance(articles, list) or not all(
+                isinstance(a, dict) and isinstance(a.get('seendate'), str) for a in articles):
+            return None
+        return world_conflicts.conflicts(daily.in_window(articles, fetched))
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, OverflowError, RecursionError):
+        return None
 
 
 def candidate_lines(today, path, ai_path=AI):
@@ -527,7 +543,8 @@ def build(today, prices_dir=None, events_path=EVENTS, news_path=NEWS, recent_day
               for c in categories or []}
     second = {name: load_track_record(scorecard_path, event_list=f'{name}-ucdp') for name in tracks}
     short = plain.in_short(categories, tracks, moves, second,
-                           conflict_news_missing(today, news_path, candidates_path))
+                           conflict_news_missing(today, news_path, candidates_path),
+                           conflicts_elsewhere(today, Path(news_path).with_name('world.json')))
     return '\n'.join(top + short + fold(DETAILS, lines))
 
 

@@ -29,6 +29,7 @@ if str(ROOT) not in sys.path:
 from src.huginn_muninn import candidates  # noqa: E402
 from src.huginn_muninn import ceo_exit  # noqa: E402
 from src.huginn_muninn.ceo_exit import CEO_WORDS, LEAVES  # noqa: E402,F401
+from src.huginn_muninn import world_conflicts  # noqa: E402
 from src.huginn_muninn.ingest import feeds  # noqa: E402
 OUT = ROOT / 'data' / 'news' / 'latest.json'
 ENDPOINT = 'https://api.gdeltproject.org/api/v2/doc/doc'
@@ -42,6 +43,7 @@ CEO_QUERY = ('(ceo OR "chief executive") (resigns OR resigned OR ousted OR "step
              'sourcelang:english')
 CEO_OUT = ROOT / 'data' / 'news' / 'ceo.json'
 # Tech, security and crypto headlines (item 6a): feeds only, no GDELT query.
+GENERAL_NEWS = ('bbc.co.uk', 'bbc.com', 'theguardian.com', 'aljazeera.com', 'nytimes.com', 'cnbc.com')
 TECH_OUT = ROOT / 'data' / 'news' / 'tech.json'
 
 
@@ -182,7 +184,7 @@ def write(path, query, articles, sources):
     path.write_text(json.dumps(payload, indent=1, ensure_ascii=False), encoding='utf-8')
 
 
-def main(out=OUT, fetch_feeds=feeds.fetch_all, tech_out=None):
+def main(out=OUT, fetch_feeds=feeds.fetch_all, tech_out=None, world_out=None):
     gdelt = None
     try:
         gdelt = get(url())
@@ -201,6 +203,16 @@ def main(out=OUT, fetch_feeds=feeds.fetch_all, tech_out=None):
             print(f'{len(tech)} tech headlines')
         except OSError as err:   # tech headlines never stop the conflict and CEO files
             print(f'tech headlines not written: {type(err).__name__}', file=sys.stderr)
+    # Conflicts outside the Middle East: headlines only. Not written when just the tech feeds answered.
+    if any((a.get('domain') or '').endswith(GENERAL_NEWS) for a in items):
+        world = [a for a in items if world_conflicts.relevant(a.get('title') or '')
+                 and not tech_relevant(a['title'])]
+        try:
+            write(world_out or Path(out).with_name('world.json'), 'feeds only (world_conflicts.relevant)',
+                  world, {'gdelt': 'none', 'feeds': n_ok})
+            print(f'{len(world)} headlines on conflicts elsewhere')
+        except OSError as err:
+            print(f'conflicts elsewhere not written: {type(err).__name__}', file=sys.stderr)
     if gdelt is None and n_ok == 0:
         print('news not written: GDELT and every feed failed', file=sys.stderr)
         fetch_ceo()   # independent query: still try it
