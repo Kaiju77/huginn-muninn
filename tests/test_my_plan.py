@@ -1,6 +1,7 @@
 """My plan (PLAN item 17), on made-up holdings, prices and returns."""
 
 import json
+import random
 import tempfile
 import unittest
 from datetime import date, timedelta
@@ -341,6 +342,80 @@ class TrackTest(unittest.TestCase):
         self.assertIn('Now your rule counts', my_plan.fall_card(('Fund', 0.2), 'Wait', ''))
         self.assertNotIn('Now your rule', my_plan.fall_card(('Fund', 0.5), None, ''))
         self.assertNotIn('Now your rule', my_plan.fall_card(('Fund', 0.199), 'Wait', ''))
+
+
+class MonthAgoTest(unittest.TestCase):
+    rates = series([0.004, -0.003, 0.006] * 80)
+    history = {FUND: prices(date(2026, 1, 1), date(2026, 6, 19), lambda day: 110.0 if day >= date(2026, 6, 18) else 100.0),
+               BOND: prices(date(2026, 1, 1), date(2026, 6, 19), lambda day: 90.0 if day >= date(2026, 6, 18) else 100.0)}
+    rows = [fund(units=5000.0, monthly_nok=20000),
+            fund(name='Pension: Fund', isin=BOND, units=3000.0, monthly_nok=0)]
+
+    def month(self, rows=None, age_then=50, **changes):
+        rows = rows or self.rows
+        worths = {row: fund_prices.value(row, self.history[row.isin], TODAY) for row in rows if row.isin}
+        pots = {'saved': sum(worths[row].amount for row in rows if row.isin == FUND),
+                'workplace': sum(worths[row].amount for row in rows if row.isin == BOND)}
+        given = inputs(**(pots | changes))
+        return my_plan.month_ago(self.rates, given, 60, age_then, rows, worths, self.history, TODAY), given
+
+    def test_a_month_ago_is_the_plan_with_the_savings_of_then(self):
+        found, given = self.month()
+        income = lambda **pots: goal.plan(self.rates, given | pots, 60).middle.income
+        then = income(saved=500000, workplace=300000)
+        paid = income(saved=520000, workplace=300000)
+        now = income(saved=5200 * 110, workplace=3000 * 90)
+        self.assertEqual(found.since, date(2026, 5, 19))
+        self.assertAlmostEqual(found.before.plan.middle.income, then)
+        self.assertAlmostEqual(found.now.plan.middle.income, now)
+        self.assertAlmostEqual(found.paid, paid - then)
+        self.assertAlmostEqual(found.market, now - paid)
+        self.assertEqual(found.older, 0)
+
+    def test_a_year_older_is_told_apart(self):
+        found, given = self.month(age_then=49)
+        self.assertLess(found.older, 0)
+        self.assertAlmostEqual(found.paid, self.month()[0].paid)
+        self.assertAlmostEqual(found.before.plan.middle.income + found.older + found.paid + found.market,
+                               found.now.plan.middle.income)
+        self.assertIn('one year less until you stop', my_plan.month_body(found, nok, str))
+        self.assertNotIn('one year less', my_plan.month_body(self.month()[0], nok, str))
+
+    def test_the_lines_shown_add_up(self):
+        def track(income, colour='red'):
+            outcome = goal.Outcome(income, 0, 0, '', '')
+            return my_plan.Track(87, goal.Plan(outcome, outcome, outcome, 0, 0, 0, None, False, (outcome,)), colour)
+        for before, paid, market, older in ((10040, 60, 70, 0), (10049, 149, -20, 0), (10000, 160, 340, -890)):
+            found = my_plan.Month(TODAY, track(before), track(before + paid + market + older), paid, market, older, ())
+            shown = [int(text.split(' kr')[0]) for text in
+                     my_plan.month_body(found, nok, str).replace('</span></div>', '').split('</span><span>')[1:]]
+            self.assertEqual(shown[0] + sum(shown[2:]), shown[1], shown)
+        same = my_plan.month_body(my_plan.Month(TODAY, track(10010), track(10040), 60, -30, 0, ('<b>',)), nok, str)
+        self.assertIn('about the same', same)
+        self.assertNotIn('Why it changed', same)
+        self.assertIn('&lt;b&gt;', same)
+        moved = my_plan.month_body(my_plan.Month(TODAY, track(9000), track(10000, 'yellow'), 0, 1000, 0, ()), nok, str)
+        self.assertIn('was &quot;Not yet&quot; and is now &quot;Nearly there&quot;', moved)
+
+    def test_a_part_never_changes_sign(self):  # review round 46
+        self.assertEqual(my_plan.shares_of(-100, [63.9, -39.5, -38.8]), [100, -100, -100])
+        self.assertEqual(my_plan.shares_of(100, [34, 33, -52]), [100, 0, 0])
+        dice = random.Random(1)
+        for _ in range(5000):
+            before = dice.uniform(5000, 30000)
+            parts = [dice.choice((0, dice.uniform(-400, 400))) for _ in range(3)]
+            total = my_plan.hundreds(before + sum(parts)) - my_plan.hundreds(before)
+            shown = my_plan.shares_of(total, parts)
+            self.assertEqual(sum(shown), total, parts)
+            for part, seen in zip(parts, shown):
+                self.assertTrue(part * seen >= 0 and abs(part - seen) < 100, (parts, shown))
+
+    def test_what_cannot_be_compared(self):
+        self.assertIsNone(self.month([Holding('House', 'other', 5)])[0])
+        found, given = self.month([self.rows[0], Holding('House', 'other', 5000)], saved=577000)
+        self.assertEqual(found.left_out, ('House',))
+        self.assertAlmostEqual(found.before.plan.middle.income,
+                               goal.plan(self.rates, given | {'saved': 505000}, 60).middle.income)
 
 
 class RuleTest(unittest.TestCase):

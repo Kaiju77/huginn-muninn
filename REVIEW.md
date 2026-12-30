@@ -1,5 +1,9 @@
 # Review log
 
+## 2026-12-30: review round 46 (Sonnet reviewer agent; My plan compared with a month ago, PLAN item 21; 857 tests)
+
+Four findings, all fixed: rounding could show a part with the wrong sign (payments as a loss), now tested on 5,000 made-up months; the text said that a higher age always lowers the amount, which history does not guarantee; when the stop was over 20 years away a month ago, the page did not say why nothing was compared; and "paid in" did not say that it counts only the monthly payments in the holdings list.
+
 ## 2026-12-30: review round 45 (Sonnet reviewer agent; conflicts elsewhere, PLAN item 20; 852 tests)
 
 Nine findings, all fixed; the headlines named in the review are test cases. The first filter reused the Middle East attack words: it listed earthquakes, rail strikes, factory explosions and verbal attacks, dropped strikes that mentioned satellites, and missed massacres, clashes and blasts. It now has its own two word lists. Also fixed: New Mexico and similar names, West Bank news under another country, weapons only mentioned, "nothing found" when only the tech feeds answered, and damaged files that could stop the brief.

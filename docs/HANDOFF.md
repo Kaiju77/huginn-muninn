@@ -5,7 +5,7 @@ For the next session. Read `CLAUDE.md`, then `docs/VISION.md` and `docs/PLAN.md`
 ## Where things stand
 
 - The public site and the daily runs work; the daily run commits data and the brief to `main`.
-- Built and reviewed: PLAN items 4, 5a, 5b-1, 5c, 6a, 6b, 6c(i), 7a, 7b, 8, 9, 10, 11, 12, 13a, 13b, 14, 15, 16 (test only), 17, 18, 20 and 19 (shorter daily brief, opening with "Today in short" in plain words, `plain.py`). The page was redesigned by Astra (19c). Last review: round 45. 852 tests, five browser checks.
+- Built and reviewed: PLAN items 4, 5a, 5b-1, 5c, 6a, 6b, 6c(i), 7a, 7b, 8, 9, 10, 11, 12, 13a, 13b, 14, 15, 16 (test only), 17, 18, 19 (shorter daily brief, `plain.py`), 20 and 21 (My plan against a month ago, under Show more). Last review: round 46. 857 tests, five browser checks.
 - The public site (item 15) opens on a front page for employers (`front_page.py`, figures computed at build); the brief is at `brief.html`. Tiingo prices are never written to the log or a report; commits before 24 December still hold twelve cells with them (rewriting history needs Kai's yes).
 - Item 18 (30 December) fixed the must-fix faults from the outside review (`docs/archive/ASTRA-REVIEW-2026-12-29.md`). The daily run now writes the scorecard before the brief, checks itself (`scripts/check_run.py`), and labels a partial run in the brief and on the site (`data/run_status.json`). A partial run ends red on purpose.
 - The scorecard so far: 1 of 57 backtest cells beats the baseline (USD/NOK, 5 days). The event signals do not say where to put savings.

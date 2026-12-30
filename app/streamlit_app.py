@@ -736,6 +736,22 @@ def goal_slider(series, inputs, stop, track):
     st.html(my_plan.ways_card(found, inputs, wanted, track, savings_nok, hand))
 
 
+def plan_since(series, inputs, stop, rows, worths, prices):
+    """The plan against a month ago, or why it cannot be compared."""
+    today = date.today()
+    whole = my_plan.change(rows, worths, prices, today)
+    try:
+        found = whole and my_plan.month_ago(series, inputs, stop, goal.load(today=whole.since)['age'],
+                                            rows, worths, prices, today)
+    except ValueError:
+        return my_plan.inner(my_plan.para('Your age went up in the last month. With your age before that, the time until '
+                                          'you stop is longer than the history can test, so there is no plan to '
+                                          'compare with.', True))
+    if not found:
+        return my_plan.inner(my_plan.para('There is no plan from a month ago to compare with.', True))
+    return my_plan.month_body(found, savings_nok, day_text)
+
+
 def show_plan():
     st.html(f'{view.style()}<style>{my_plan.CSS}</style>')
     st.title('My plan')
@@ -760,7 +776,9 @@ def show_plan():
     with more:
         st.subheader('Show more')
         shorter, meaning = st.container(), st.container()
-        with st.expander('Your money since last month'):
+        with st.expander('What changed since last month'):
+            plan_change = st.container()
+            st.subheader('Your money')
             st.html(my_plan.change_body(total, my_plan.change(rows, worths, prices, date.today()), savings_nok, day_text))
         with st.expander('News in the world'):
             st.html(plan_world(rows))
@@ -782,6 +800,8 @@ def show_plan():
         if inputs['wanted']:
             with higher:
                 goal_slider(loaded.series, inputs, stop, found[0])
+        plan_change.subheader('Your plan')
+        plan_change.html(plan_since(loaded.series, inputs, stop, rows, worths, prices))
         with meaning.expander('What do the numbers mean?'):
             st.html(my_plan.meaning_body(found[0], inputs, stop, len(loaded.series) - months + 1,
                                          len(loaded.series) // months, savings_nok))

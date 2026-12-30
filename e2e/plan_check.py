@@ -54,7 +54,7 @@ def more(page, title):
     section = page.get_by_test_id('stExpander').filter(has=page.get_by_text(title, exact=True))
     if section.locator('details[open]').count() == 0:
         section.locator('summary').click()
-    expect(section.locator('.hm-inner')).to_be_visible()
+    expect(section.locator('.hm-inner').first).to_be_visible()
     return section
 
 
@@ -122,8 +122,13 @@ def main():
                     higher = ways(page, 17000)
                     assert higher[0] > takes[0] and all(a <= b for a, b in zip(takes, higher)), (takes, higher)
                     expect(card(page, 'In short')).to_contain_text(re.compile(r'goal you chose is 12\s000'))
-                    total, paid, market = [number(text) for text in
-                                           more(page, 'Your money since last month').locator('.hm-line span:last-child').all_inner_texts()]
+                    since = more(page, 'What changed since last month').locator('.hm-inner')
+                    expect(since).to_have_count(2)
+                    plan, money = ([number(text) for text in part.locator('.hm-line span:last-child').all_inner_texts()]
+                                   for part in since.all())
+                    # The plan a month ago plus what moved it is the plan now, the same as In short says.
+                    assert plan[1] == before_tax and (plan[0] == plan[1] or plan[0] + sum(plan[2:]) == plan[1]), (plan, before_tax)
+                    total, paid, market = money
                     assert total == paid + market and paid in (1000, 2000) and market > 0, (total, paid, market)
 
                     for wanted, label in ((9500, 'On track, provisional'), (900000, 'Not yet, provisional')):
@@ -175,7 +180,7 @@ def main():
                     page.get_by_test_id('stSidebarCollapseButton').click(timeout=60_000)
                     expect(page.get_by_text(STANDING, exact=True)).to_be_visible(timeout=60_000)
                     for title in ('If the money only had to last until 77', 'What do the numbers mean?',
-                                  'Your money since last month', 'News in the world'):
+                                  'What changed since last month', 'News in the world'):
                         more(page, title)
                     page.wait_for_function(FITS)
             finally:

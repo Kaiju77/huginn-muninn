@@ -437,6 +437,16 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Built 30 December 2026.* No new source: the same feeds as before, no extra request. Left: GDELT is not asked about these places. Review round 45.
 
+21. **My plan compared with a month ago** (outside review, `docs/archive/ASTRA-REVIEW-2026-12-29.md`, section D5; asked for on 30 December 2026). Design 30 December.
+
+   *What:* the section under Show more, now "What changed since last month", first shows the plan: the typical income a month as the page would have shown it a month ago, the income now, and what made the difference: payments, the market, and a year less to save when the age went up in the month. It says so when the goal's status changed. The change in kroner stays below it. "In short" is not changed.
+
+   *How:* nothing is stored. The savings a month ago come from units, fund prices and assumed payments (`change`, item 17), own savings and workplace pension apart; the plan is worked out again with them. Today's numbers in `goal.json` count for both months, and the page says that a change made there does not show. A holding that cannot be compared counts with today's amount both times and is named. Amounts are to the nearest 100 kr, and the lines add up as shown.
+
+   *Checks:* `tests/test_my_plan.py` (the amount a month ago equals the plan worked out by hand; the parts add up; a birthday; nothing to compare), `e2e/plan_check.py` (then plus the parts equals now, now equals "In short"). eye: does Kai see why the figure moved?
+
+   *Built 30 December 2026:* `month_ago`, `shares_of` and `month_body` in `my_plan.py`, `plan_since` in `app/streamlit_app.py`. Decisions: (1) it stands under Show more, not in "In short", to keep the top simple; (2) the age a month ago comes from `age_on`; (3) the parts are taken one at a time, age, payments, market, and rounded so that none changes sign; (4) paid in counts only the monthly payments in the holdings list, and the page says so. Left: changes in `goal.json` are not compared, as that would need last month's file. Review round 46.
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).

@@ -6,6 +6,7 @@ from bisect import bisect_left, bisect_right
 from calendar import monthrange
 from datetime import date, timedelta
 from html import escape
+from math import floor
 from typing import NamedTuple
 
 from src.huginn_muninn import goal, tax
@@ -55,9 +56,30 @@ class Change(NamedTuple):
         return self.now - self.before - self.paid
 
 
+class Month(NamedTuple):
+    """The plan a month ago against now; the parts are typical income a month."""
+    since: date
+    before: Track
+    now: Track
+    paid: float
+    market: float
+    older: float  # from the age going up in the month
+    left_out: tuple
+
+
 def hundreds(amount):
     """To the nearest 100 kr, as the page shows it."""
     return round(amount / 100) * 100
+
+
+def shares_of(total, parts):
+    """The parts in whole hundreds that add up to ``total``. Each goes to the hundred just below or above it,
+    so none ever changes sign."""
+    low = [floor(round(part, 6) / 100) * 100 for part in parts]
+    left = round((total - sum(low)) / 100)
+    for index in sorted(range(len(parts)), key=lambda i: low[i] - parts[i])[:max(0, left)]:
+        low[index] += 100
+    return low
 
 
 def _spaced(amount):
@@ -331,6 +353,24 @@ def change(rows, worths, history, today):
     return Change(since, before, now, paid, tuple(left_out)) if since else None
 
 
+def month_ago(series, inputs, stop, age_then, rows, worths, history, today):
+    """The plan as it would have looked a month ago and what moved it since, or None without prices.
+    Only the savings and the age differ; every other number is today's."""
+    whole = change(rows, worths, history, today)
+    if not whole:
+        return None
+    then, paid = {}, {}
+    for pot, work in (('saved', False), ('workplace', True)):
+        found = change([row for row in rows if row.name.startswith('Pension:') == work], worths, history, today)
+        then[pot] = max(0, inputs[pot] - (found.now - found.before if found else 0))
+        paid[pot] = then[pot] + (found.paid if found else 0)
+    # One thing changes at a time: the age, then the payments, then the market.
+    steps = [tracks(series, given, stop)[0] for given in
+             (inputs | then | {'age': age_then}, inputs | then, inputs | paid, inputs)]
+    start, older, payments, now = (track.plan.middle.income for track in steps)
+    return Month(whole.since, steps[0], steps[-1], payments - older, now - payments, older - start, whole.left_out)
+
+
 def below_top(rows, history):
     """(name, how far the largest followed fund is below its highest price), or None.
     Splits and year-end payouts are not counted as falls."""
@@ -548,6 +588,31 @@ def ways_card(found, inputs, wanted, track, nok, hand=None):
         'The slider only changes this card. To keep a new goal, change wanted in goal.json.', True))
 
 
+def month_body(found, nok, day_text):
+    """The plan now against a month ago, and why it moved."""
+    before, now = (hundreds(track.plan.middle.income) for track in (found.before, found.now))
+    body = (para(f'What you could have a month until {found.now.until} in a typical period, before tax:')
+            + line(f'With your savings on {day_text(found.since)}', escape(nok(before)))
+            + line('Now', escape(nok(now))))
+    if before == now:
+        body += para('That is about the same: less than 100 kr a month apart.')
+    else:
+        parts = {'Paid in by you and your employer': found.paid, 'The market': found.market}
+        if found.older:
+            parts['Your age went up: one year less until you stop'] = found.older
+        shown = dict(zip(parts, shares_of(now - before, list(parts.values()))))  # so the lines add up as shown
+        body += para('Why it changed:') + ''.join(
+            line(name, ('+' if part > 0 else '') + escape(nok(part))) for name, part in shown.items())
+    if found.before.colour != found.now.colour:
+        body += para(f'Your goal was "{STATUS[found.before.colour]}" and is now "{STATUS[found.now.colour]}".')
+    body += para("Both use today's numbers in goal.json, so a change you made there does not show. The page counts whole "
+                 'years until you stop: payments lift the amount a little each month, and it usually falls when your age goes up.',
+                 True)
+    if found.left_out:
+        body += para("Counted with today's amount both times: " + ', '.join(found.left_out) + '.', True)
+    return inner(body)
+
+
 def change_body(total, found, nok, day_text):
     body = f'<div class="hm-sum">{escape(nok(total))}</div>'
     if not found:
@@ -560,7 +625,8 @@ def change_body(total, found, nok, day_text):
     body += (line(f'Change since {day_text(found.since)}', signed(found.now - found.before))
              + line('Paid in by you and your employer', signed(found.paid)) + line('The market', signed(market))
              + para('One month says little: a few percent up or down is common, and one day can change it a lot. '
-                    'Payments are assumed made on their day, not checked with your account.', True))
+                    'Paid in counts only the monthly payments in your holdings list, assumed made on their day and not '
+                    'checked with your account.', True))
     if found.left_out:
         body += para('Not in the change: ' + ', '.join(found.left_out) + '.', True)
     return inner(body)
