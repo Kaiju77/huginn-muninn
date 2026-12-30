@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-30T14:43:06+00:00",
+ "fetched_at": "2026-12-30T23:02:55+00:00",
  "query": "feeds only (world_conflicts.relevant)",
  "sources": {
   "gdelt": "none",
@@ -7,31 +7,17 @@
  },
  "articles": [
   {
-   "title": "Trump says US talking to Cuba 'on daily basis' after strikes",
-   "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+   "title": "Analysis: Vance and Rubio navigate 2028 election tightrope after Cuba attack",
+   "url": "https://www.bbc.co.uk/news/articles/c9gkkg7pr32no?at_medium=RSS&at_campaign=rss",
    "domain": "bbc.co.uk",
-   "seendate": "20261230T073428Z",
+   "seendate": "20261230T184924Z",
    "sourcecountry": ""
   },
   {
-   "title": "Cubans tell of anxiety and fears over what could follow US strikes",
-   "url": "https://www.bbc.co.uk/news/articles/crx22gw8891wo?at_medium=RSS&at_campaign=rss",
+   "title": "Watch: On the ground in Cuba after US strikes",
+   "url": "https://www.bbc.co.uk/news/videos/c83vv9ry3v1ro?at_medium=RSS&at_campaign=rss",
    "domain": "bbc.co.uk",
-   "seendate": "20261229T213432Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
-   "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261230T131406Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Democrats push war powers measure after Trump's strikes on Cuba",
-   "url": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261229T014110Z",
+   "seendate": "20261230T195903Z",
    "sourcecountry": ""
   },
   {
@@ -49,52 +35,24 @@
    "sourcecountry": ""
   },
   {
-   "title": "Cuba’s president vows defiance against Trump administration pressure and casts doubt on US reason for attack – live",
-   "url": "https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates",
+   "title": "Cuban president vows never to surrender as world leaders condemn Trump’s airstrikes",
+   "url": "https://www.theguardian.com/world/2026/dec/30/cuban-president-vows-never-to-surrender-as-world-leaders-condemn-trumps-airstrike",
    "domain": "theguardian.com",
-   "seendate": "20261230T143022Z",
+   "seendate": "20261230T192249Z",
    "sourcecountry": ""
   },
   {
-   "title": "Pope Leo urges US and Cuba to open ‘sincere dialogue’ after Havana strike",
-   "url": "https://www.theguardian.com/world/2026/dec/30/pope-concern-welfare-cuba-us-attack",
-   "domain": "theguardian.com",
-   "seendate": "20261230T130245Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "US isolated as UN security council members condemn attack on Cuba",
-   "url": "https://www.theguardian.com/world/2026/dec/29/us-isolated-un-security-council-condemn-attack-cuba-trump",
-   "domain": "theguardian.com",
-   "seendate": "20261230T060502Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Ukraine hit by huge missile and drone attack on eve of new year ceasefire",
+   "title": "Ukraine hit by huge missile and drone attack shortly before start of ceasefire",
    "url": "https://www.theguardian.com/world/2026/dec/30/ukraine-hit-by-huge-missile-and-drone-attack-on-eve-of-new-year-ceasefire",
    "domain": "theguardian.com",
-   "seendate": "20261230T121235Z",
+   "seendate": "20261230T160246Z",
    "sourcecountry": ""
   },
   {
-   "title": "Glasgow police investigate alleged assault on woman at protest over US attack on Cuba",
-   "url": "https://www.theguardian.com/uk-news/2026/dec/30/glasgow-police-investigate-assault-woman-protest-us-attack-on-cuba",
+   "title": "Badenoch and Farage criticised for silence over US attack on Cuba",
+   "url": "https://www.theguardian.com/politics/2026/dec/30/badenoch-farage-criticised-for-silence-us-attack-on-cuba",
    "domain": "theguardian.com",
-   "seendate": "20261230T124542Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "First Thing: UN security council members denounce US attack on Cuba",
-   "url": "https://www.theguardian.com/us-news/2026/dec/30/first-thing-un-security-council-members-denounce-us-attack-on-cuba",
-   "domain": "theguardian.com",
-   "seendate": "20261230T131609Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Dozens of Polymarket accounts placed bets on US strike on Cuba hours before military action – report",
-   "url": "https://www.theguardian.com/world/2026/dec/29/polymarket-bets-us-attack-cuba",
-   "domain": "theguardian.com",
-   "seendate": "20261229T172200Z",
+   "seendate": "20261230T183032Z",
    "sourcecountry": ""
   },
   {
@@ -105,45 +63,38 @@
    "sourcecountry": ""
   },
   {
-   "title": "Amsterdam protesters condemn US military strikes on Cuba",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/amsterdam-protesters-condemn-us-military-strikes-on-cuba?traffic_source=rss",
+   "title": "Sudan presents UN with evidence of drone attacks from Ethiopia",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-sudan-accuses-ethiopia-rsf-attacks?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261230T101546Z",
+   "seendate": "20261230T214832Z",
    "sourcecountry": ""
   },
   {
-   "title": "Russian attacks on Ukraine kill at least one person, trap miners underground",
-   "url": "https://www.aljazeera.com/news/2026/12/30/russian-attacks-on-ukraine-kill-at-least-one-trap-miners-underground?traffic_source=rss",
+   "title": "Will the US strike on Cuba bolster China’s claim on Taiwan?",
+   "url": "https://www.aljazeera.com/video/inside-story/2026/12/30/will-the-us-strike-on-cuba-bolster-chinas-claim-on-taiwan?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261230T091003Z",
+   "seendate": "20261230T210010Z",
    "sourcecountry": ""
   },
   {
-   "title": "Trump's Cuba strikes raise stakes for Rubio in 2028",
-   "url": "https://www.cnbc.com/2026/12/30/trump-cuba-rubio-vance-2028-republican-megadonors.html",
-   "domain": "cnbc.com",
-   "seendate": "20261230T134853Z",
+   "title": "Three Colombian soldiers killed in drone attacks blamed on rebel group",
+   "url": "https://www.aljazeera.com/news/2026/12/30/three-colombian-soldiers-killed-in-drone-attacks-blamed-on-rebel-group?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261230T204140Z",
    "sourcecountry": ""
   },
   {
-   "title": "Markets shrug off U.S. strike on Cuba",
-   "url": "https://www.cnbc.com/2026/12/29/cuba-strike-markets-muted-trump.html",
-   "domain": "cnbc.com",
-   "seendate": "20261229T110510Z",
+   "title": "Russia strikes Kyiv, damaging kindergarten ahead of New Year ceasefire",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-russia-strikes-kyiv-kindergarten-ceasefire?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261230T153135Z",
    "sourcecountry": ""
   },
   {
-   "title": "Cuba posed ‘direct threat to our homeland’, says Trump after U.S. attacks island",
-   "url": "https://www.cnbc.com/2026/12/28/trump-cuba-strikes-press-conference.html",
-   "domain": "cnbc.com",
-   "seendate": "20261229T131150Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "U.S. strikes on Cuba disrupted flights. What travel insurance may cover",
-   "url": "https://www.cnbc.com/2026/12/28/cuba-flight-disruptions-travel-insurance-refunds.html",
-   "domain": "cnbc.com",
-   "seendate": "20261229T102353Z",
+   "title": "Germany questions legality of US strikes on Cuba",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/germany-questions-legality-of-us-strikes-on-cuba?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261230T150212Z",
    "sourcecountry": ""
   },
   {
@@ -151,13 +102,6 @@
    "url": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
    "domain": "cnbc.com",
    "seendate": "20261229T111930Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Trump Drops Bombs on Cuba, Bitcoin Drops Below $48,000",
-   "url": "https://decrypt.co/385682/trump-drops-bombs-cuba-bitcoin-drops-below",
-   "domain": "decrypt.co",
-   "seendate": "20261228T175047Z",
    "sourcecountry": ""
   }
  ]

@@ -1,23 +1,366 @@
 {
- "fetched_at": "2026-12-30T14:43:06+00:00",
+ "fetched_at": "2026-12-30T23:02:55+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
-  "gdelt": "failed",
+  "gdelt": "ok",
   "feeds": 15
  },
  "articles": [
   {
-   "title": "Iran dismisses leaked US talks proposal as spin before ‘another attack’",
-   "url": "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks",
+   "title": "Iran says 6",
+   "url": "http://www.iranherald.com/news/279533964/iran-says-6-violating-oil-tankers-ablaze-in-hormuz-strait",
+   "domain": "iranherald.com",
+   "seendate": "20261230T223000Z",
+   "sourcecountry": "Iran"
+  },
+  {
+   "title": "Cuba strikes underline return to quasi - feudal imperialism in Latin America",
+   "url": "https://japantoday.com/category/features/opinions/cuba-strikes-underline-a-trump-return-to-quasi-feudal-imperialism-in-latin-america",
+   "domain": "japantoday.com",
+   "seendate": "20261230T223000Z",
+   "sourcecountry": "Japan"
+  },
+  {
+   "title": "Crude Oil Plunges As Data Shows Significant Increase In U . S . Crude Oil Inventories",
+   "url": "https://www.rttnews.com/3726165/crude-oil-plunges-as-data-shows-significant-increase-in-u-s-crude-oil-inventories.aspx",
+   "domain": "rttnews.com",
+   "seendate": "20261230T223000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "From Hormuz To Houston , Embedded Volatility Shapes Dirty Tanker Freight | Hellenic Shipping News Worldwide",
+   "url": "https://www.hellenicshippingnews.com/from-hormuz-to-houston-embedded-volatility-shapes-dirty-tanker-freight/",
+   "domain": "hellenicshippingnews.com",
+   "seendate": "20261230T223000Z",
+   "sourcecountry": "China"
+  },
+  {
+   "title": "Meet the attorney taking down terrorism networks , one lawsuit at a time",
+   "url": "https://nebraska.tv/news/nation-world/meet-the-attorney-taking-down-terrorism-networks-one-lawsuit-at-a-time-israel-iran",
+   "domain": "nebraska.tv",
+   "seendate": "20261230T221500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "U . S . Inventory Rise Causes 2 % Drop In Oil , As Cuban Chokeholds Still A Potential Source Of Headwinds Ship & Bunker",
+   "url": "https://shipandbunker.com/news/world/860372-us-inventory-rise-causes-2-drop-in-oil-as-cuban-chokeholds-still-a-potential-source-of-headwinds",
+   "domain": "shipandbunker.com",
+   "seendate": "20261230T221500Z",
+   "sourcecountry": "Singapore"
+  },
+  {
+   "title": "Here What To Know About The US Military Strikes On Cuba – 710am KURV",
+   "url": "https://www.kurv.com/heres-what-to-know-about-the-us-military-strikes-on-cuba/",
+   "domain": "kurv.com",
+   "seendate": "20261230T221500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Wall Street losses mount in final stretch of 2026 as U . S . stocks fall for third straight day | National / World News",
+   "url": "https://www.news-gazette.com/news/nation-world/wall-street-s-losses-mount-in-final-stretch-of-2026-as-u-s-stocks-fall/article_b19015a9-e299-5e42-86f9-342229197224.html",
+   "domain": "news-gazette.com",
+   "seendate": "20261230T221500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "TOP STORY : Iran war sends gas prices to record highs , power bills to highest in years",
+   "url": "https://www.guampdn.com/news/top-story-iran-war-sends-gas-prices-to-record-highs-power-bills-to-highest-in/article_cd4a65be-838a-4120-9f02-ea9afb9ba180.html",
+   "domain": "guampdn.com",
+   "seendate": "20261230T221500Z",
+   "sourcecountry": "Guam"
+  },
+  {
+   "title": "Jack OConnor Once Hunted Urial Rams in Iran with a Prince Jack OConnor Once Hunted Urial Rams in Iran with a Prince",
+   "url": "https://www.outdoorlife.com/hunting/jack-oconnor-iran-sheep-hunt/",
+   "domain": "outdoorlife.com",
+   "seendate": "20261230T221500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Wall Street losses mount in final stretch of 2026 as U . S . stocks fall for third straight day | News",
+   "url": "http://www.dailyadvance.com/news/world/wall-street-s-losses-mount-in-final-stretch-of-2026-as-u-s-stocks-fall/article_9de72115-5fbb-54a0-a419-e47e2277a9ae.html",
+   "domain": "dailyadvance.com",
+   "seendate": "20261230T221500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Pipelines Bypassing Strait of Hormuz Provide Critical Outlets for Middle East Crude Oil  | Peak Oil News and Message Boards",
+   "url": "https://peakoil.com/production/pipelines-bypassing-strait-of-hormuz-provide-critical-outlets-for-middle-east-crude-oil",
+   "domain": "peakoil.com",
+   "seendate": "20261230T220000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Iran war adds $3 . 8bn to Pakistan economic burden",
+   "url": "https://www.pakistantoday.com.pk/2026/12/31/iran-war-piles-dollar38b-burden-on-pakistan-as-oil-bill-surges-growth-slows",
+   "domain": "pakistantoday.com.pk",
+   "seendate": "20261230T220000Z",
+   "sourcecountry": "Pakistan"
+  },
+  {
+   "title": "Progressive Charlestown",
+   "url": "https://www.progressive-charlestown.com/search?updated-max=2026-12-28T11:08:00-05:00&max-results=15",
+   "domain": "progressive-charlestown.com",
+   "seendate": "20261230T220000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "How U . S . sanctions and oil restrictions unraveled Cuba economy long before dropping bombs",
+   "url": "https://www.cbc.ca/news/business/cuba-economy-collapse-tourism-sanctions-blockade-9.7477332",
+   "domain": "cbc.ca",
+   "seendate": "20261230T220000Z",
+   "sourcecountry": "Canada"
+  },
+  {
+   "title": "US Oil Reserve Sinks to 40 - Year Low : What Could Happen in 2027 ?  | Peak Oil News and Message Boards",
+   "url": "https://peakoil.com/production/us-oil-reserve-sinks-to-40-year-low-what-could-happen-in-2027",
+   "domain": "peakoil.com",
+   "seendate": "20261230T220000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Libya Says Oil Output Hit 90 % of 2026 Goals",
+   "url": "https://www.riotimesonline.com/libya-noc-says-90-percent-2026-oil-production-targets-reached/",
+   "domain": "riotimesonline.com",
+   "seendate": "20261230T220000Z",
+   "sourcecountry": "Brazil"
+  },
+  {
+   "title": "U . S . military attack on Cuba calls for the lifeline of international solidarity",
+   "url": "https://www.peoplesworld.org/article/u-s-military-attack-on-cuba-calls-for-the-lifeline-of-international-solidarity/",
+   "domain": "peoplesworld.org",
+   "seendate": "20261230T220000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Iran Says 3 Tankers Hit Mines in Hormuz",
+   "url": "https://www.riotimesonline.com/iran-guards-say-three-tankers-hit-mines-hormuz-dec-29/",
+   "domain": "riotimesonline.com",
+   "seendate": "20261230T220000Z",
+   "sourcecountry": "Brazil"
+  },
+  {
+   "title": "Trump says US holding  extremely good talks  with Cuba after Havana strikes",
+   "url": "https://newsroomamerica.com/a/YpnjmD3fw4U46VFQXkc7UXvbxpx/cuba_cut_diplomatic_ties_with_washington_after_the_28_december_attack_and_the_uk_says_it_has_seen_no_evidence_justifying_the_strikes_under_international_law.html",
+   "domain": "newsroomamerica.com",
+   "seendate": "20261230T214500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Oil Prices Fall as U . S . Inventory Build Outweighs Risks in the Middle East 4th Update",
+   "url": "https://www.morningstar.com/news/dow-jones/202612304186/oil-prices-fall-as-us-inventory-build-outweighs-risks-in-the-middle-east-4th-update",
+   "domain": "morningstar.com",
+   "seendate": "20261230T214500Z",
+   "sourcecountry": "China"
+  },
+  {
+   "title": "Iran Regime Prepares Fuel Price Increases as Official Inflation Approaches 100 Percent",
+   "url": "https://www.ncr-iran.org/en/news/economy/irans-regime-prepares-fuel-price-increases-as-official-inflation-approaches-100-percent/",
+   "domain": "ncr-iran.org",
+   "seendate": "20261230T214500Z",
+   "sourcecountry": "Iran"
+  },
+  {
+   "title": "The ( silent ) return of the Monroe Doctrine | In Focus",
+   "url": "https://www.rentonreporter.com/2026/12/30/the-silent-return-of-the-monroe-doctrine-in-focus/",
+   "domain": "rentonreporter.com",
+   "seendate": "20261230T214500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Here what to know about the US military strikes on Cuba",
+   "url": "https://www.kvoa.com/news/national/heres-what-to-know-about-the-us-military-strikes-on-cuba/article_d6381fb6-3674-5dfe-9af9-ed6d72f3d83a.html",
+   "domain": "kvoa.com",
+   "seendate": "20261230T214500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Dow Jones Top Energy Headlines at 4 PM ET : Oil Prices Fall as U . S . Inventory Build Outweighs Risks in the Middle East | U . S . ... ",
+   "url": "https://www.morningstar.com/news/dow-jones/202612304370/dow-jones-top-energy-headlines-at-4-pm-et-oil-prices-fall-as-us-inventory-build-outweighs-risks-in-the-middle-east-us",
+   "domain": "morningstar.com",
+   "seendate": "20261230T214500Z",
+   "sourcecountry": "China"
+  },
+  {
+   "title": "Iran War Day 306 : Iran Producing Hundreds of Drones Per Month",
+   "url": "https://www.theamericanconservative.com/iran-war-day-306-iran-producing-hundreds-of-drones-per-month/",
+   "domain": "theamericanconservative.com",
+   "seendate": "20261230T214500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Strait of Hormuz Ship Attacks : A Running Tracker",
+   "url": "https://www.hngn.com/articles/274272/20261230/strait-hormuz-ship-attacks-running-tracker.htm",
+   "domain": "hngn.com",
+   "seendate": "20261230T214500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Twenty Years After Saddam Hussein Execution , Iraq Regional Threat Has Changed , Not Disappeared - Analysis",
+   "url": "https://www.i24news.tv/en/news/analysis-opinion/artc-twenty-years-after-saddam-hussein-s-execution-iraq-s-regional-threat-has-changed-not-disappeared-analysis",
+   "domain": "i24news.tv",
+   "seendate": "20261230T213000Z",
+   "sourcecountry": "Israel"
+  },
+  {
+   "title": "Chinese Car Carrier Hit and Damaged Off Fujairah",
+   "url": "https://maritime-executive.com/article/chinese-car-carrier-hit-and-damaged-off-fujairah",
+   "domain": "maritime-executive.com",
+   "seendate": "20261230T213000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Redding Chico Eureka",
+   "url": "https://krcrtv.com/news/nation-world/meet-the-attorney-taking-down-terrorism-networks-one-lawsuit-at-a-time-israel-iran",
+   "domain": "krcrtv.com",
+   "seendate": "20261230T213000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Trump signs Eastern Mediterranean Gateway Act , elevating region in US foreign policy",
+   "url": "https://www.azernews.az/region/270200.html",
+   "domain": "azernews.az",
+   "seendate": "20261230T213000Z",
+   "sourcecountry": "Azerbaijan"
+  },
+  {
+   "title": "Two oil tankers hit naval mines in Strait of Hormuz , IRGC says | Hellenic Shipping News Worldwide",
+   "url": "https://www.hellenicshippingnews.com/two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-irgc-says/",
+   "domain": "hellenicshippingnews.com",
+   "seendate": "20261230T213000Z",
+   "sourcecountry": "China"
+  },
+  {
+   "title": "World shares stay down after Fed minutes , oil drops as US inventories rise",
+   "url": "https://www.livemint.com/market/world-shares-stay-down-after-fed-minutes-oil-drops-as-us-inventories-rise-11798659797641.html",
+   "domain": "livemint.com",
+   "seendate": "20261230T213000Z",
+   "sourcecountry": "India"
+  },
+  {
+   "title": "US stocks slide for third straight day as Wall Street rounds out final days of trading in 2026",
+   "url": "http://www.greenevillesun.com/business/ap_business/us-stocks-slide-for-third-straight-day-as-wall-street-rounds-out-final-days-of/article_55ec1220-e2d3-520d-9e03-b8abb9d6612e.html",
+   "domain": "greenevillesun.com",
+   "seendate": "20261230T211500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Can an ailing economy save the Albanese government ? ",
+   "url": "https://www.southcoastregister.com.au/story/9415509/can-an-ailing-economy-save-the-albanese-government/",
+   "domain": "southcoastregister.com.au",
+   "seendate": "20261230T211500Z",
+   "sourcecountry": "Australia"
+  },
+  {
+   "title": "POWER 2026 Year in Review : Defining Stories",
+   "url": "https://www.powermag.com/extraordinary-year-in-power-2026/",
+   "domain": "powermag.com",
+   "seendate": "20261230T211500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "How much fertiliser stress will rising biofuel demand cause ? | Stock Journal",
+   "url": "https://www.stockjournal.com.au/story/9404877/how-much-fertiliser-stress-will-rising-biofuel-demand-cause/",
+   "domain": "stockjournal.com.au",
+   "seendate": "20261230T211500Z",
+   "sourcecountry": "Australia"
+  },
+  {
+   "title": "European Markets Finish With Modest Gains",
+   "url": "https://www.finanzen.ch/nachrichten/aktien/european-markets-finish-with-modest-gains-1036856890",
+   "domain": "finanzen.ch",
+   "seendate": "20261230T211500Z",
+   "sourcecountry": "Switzerland"
+  },
+  {
+   "title": "Stock market news : U . S . stocks slide for third straight day",
+   "url": "https://www.bnnbloomberg.ca/investing/investor-outlook/2026/12/30/us-stocks-slide-for-third-straight-day-as-wall-street-rounds-out-final-days-of-trading-in-2026/",
+   "domain": "bnnbloomberg.ca",
+   "seendate": "20261230T211500Z",
+   "sourcecountry": "Canada"
+  },
+  {
+   "title": "How much fertiliser stress will rising biofuel demand cause ? | Stock & Land",
+   "url": "https://www.stockandland.com.au/story/9404877/how-much-fertiliser-stress-will-rising-biofuel-demand-cause/",
+   "domain": "stockandland.com.au",
+   "seendate": "20261230T210000Z",
+   "sourcecountry": "Australia"
+  },
+  {
+   "title": "Cuba Díaz - Canel Vows  Never Surrender  After Report Says Trump Was Rebuffed On Billions In Real Estate , Assets",
+   "url": "https://www.zerohedge.com/geopolitical/cubas-diaz-canel-vows-never-surrender-after-report-says-trump-rebuffed-billions-real",
+   "domain": "zerohedge.com",
+   "seendate": "20261230T210000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Airstrikes reported across Yemen and Saudi Arabia , and other Mideast news - Las Vegas Sun News",
+   "url": "https://lasvegassun.com/news/2026/dec/30/airstrikes-reported-across-yemen-and-saudi-arabia-/",
+   "domain": "lasvegassun.com",
+   "seendate": "20261230T210000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Economic outlook uncertain amid tensions",
+   "url": "https://www.tribuneindia.com/news/comment/economic-outlook-uncertain-amid-tensions/",
+   "domain": "tribuneindia.com",
+   "seendate": "20261230T204500Z",
+   "sourcecountry": "India"
+  },
+  {
+   "title": "How BofA Savita Subramanian got close on her 2026 S & P 500 call",
+   "url": "https://www.cnbc.com/2026/12/30/savita-subramanian-bank-of-america-sp-500-2026-forecast.html",
+   "domain": "cnbc.com",
+   "seendate": "20261230T204500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "The 100 best TV shows of the 21st century",
+   "url": "https://www.nzherald.co.nz/entertainment/the-100-best-tv-shows-of-the-21st-century/premium/PT3MGZ2SO5G77JMNNWRAHML7XM/",
+   "domain": "nzherald.co.nz",
+   "seendate": "20261230T204500Z",
+   "sourcecountry": "New Zealand"
+  },
+  {
+   "title": "The local stories that shaped 2026 in the Monadnock Region",
+   "url": "https://www.keenesentinel.com/news/local/the-local-stories-that-shaped-2026-in-the-monadnock-region/article_82391820-1561-4494-89ab-eb491bb500b9.html",
+   "domain": "keenesentinel.com",
+   "seendate": "20261230T204500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": " [ Wang Son - taek ] America self - defeating operations",
+   "url": "https://www.koreaherald.com/article/10984539",
+   "domain": "koreaherald.com",
+   "seendate": "20261230T204500Z",
+   "sourcecountry": "South Korea"
+  },
+  {
+   "title": "Airstrikes reported across Yemen and Saudi Arabia , and other Mideast news",
+   "url": "https://www.dailygazette.com/hv360/ap/business/airstrikes-reported-across-yemen-and-saudi-arabia-and-other-mideast-news/article_2aefdd48-058c-518d-9d17-ce063fba29c1.html",
+   "domain": "dailygazette.com",
+   "seendate": "20261230T204500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Yemen’s Houthis claim attacks on Saudi ports, airport and power station",
+   "url": "https://www.theguardian.com/world/2026/dec/30/yemens-houthis-attack-saudi-ports-airport-and-power-station",
    "domain": "theguardian.com",
-   "seendate": "20261228T171646Z",
+   "seendate": "20261230T223000Z",
    "sourcecountry": ""
   },
   {
-   "title": "UAE orders trial of flydubai co-pilot for attempted murder and hijacking",
-   "url": "https://www.aljazeera.com/news/2026/12/30/uae-orders-trial-of-flydubai-co-pilot-for-attempted-murder-and-hijacking?traffic_source=rss",
+   "title": "Israeli strike in Tripoli marks first attack in northern Lebanon since June",
+   "url": "https://www.aljazeera.com/news/2026/12/30/israeli-strike-in-tripoli-marks-first-attack-in-northern-lebanon-since-june?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261230T115106Z",
+   "seendate": "20261230T204036Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Netanyahu denies knowledge of Israel intel-sharing on Iran drones in Cuba",
+   "url": "https://www.aljazeera.com/news/2026/12/30/netanyahu-denies-knowledge-of-israel-intel-sharing-on-iran-drones-in-cuba?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261230T190805Z",
    "sourcecountry": ""
   }
  ]

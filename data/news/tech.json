@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-30T14:43:06+00:00",
+ "fetched_at": "2026-12-30T23:02:55+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -11,6 +11,13 @@
    "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
    "domain": "bbc.co.uk",
    "seendate": "20261230T104735Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Google says the Gemini hack was material. It hasn’t said why",
+   "url": "https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html",
+   "domain": "cnbc.com",
+   "seendate": "20261230T182415Z",
    "sourcecountry": ""
   },
   {
@@ -28,6 +35,20 @@
    "sourcecountry": ""
   },
   {
+   "title": "Rhode Island cancels New Year court dates after cyberattack",
+   "url": "https://therecord.media/rhode-island-cancels-court-dates-after-incident",
+   "domain": "therecord.media",
+   "seendate": "20261230T195500Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Singapore grapples with wave of cyberattacks as HIV treatment provider discloses ransom demand",
+   "url": "https://therecord.media/singapore-cyberattacks-hiv-ai",
+   "domain": "therecord.media",
+   "seendate": "20261230T183000Z",
+   "sourcecountry": ""
+  },
+  {
    "title": "Slovakia confirms cyberattack on government systems",
    "url": "https://therecord.media/slovakia-cyberattack-government-office",
    "domain": "therecord.media",
@@ -35,17 +56,17 @@
    "sourcecountry": ""
   },
   {
-   "title": "AI agents breached dozens of systems in Uzbekistan hacking campaign",
-   "url": "https://therecord.media/ai-agents-hit-dozens-of-systems-uzbekistan",
-   "domain": "therecord.media",
-   "seendate": "20261230T130000Z",
+   "title": "Princess Cruises phishing emails use real customer booking data",
+   "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261230T163142Z",
    "sourcecountry": ""
   },
   {
-   "title": "Two Vienna students hacked a Starlink dish, netting $100,000 SpaceX bounty",
-   "url": "https://therecord.media/starlink-hack-vienna-students",
-   "domain": "therecord.media",
-   "seendate": "20261229T164500Z",
+   "title": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
+   "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261230T152618Z",
    "sourcecountry": ""
   },
   {
@@ -105,17 +126,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "CISA confirms SonicWall auth bypass now exploited in attacks",
-   "url": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261229T091632Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Citrix discloses breach, urges customers to rotate credentials",
-   "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261229T081458Z",
+   "title": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Deposit Bug in Its Software",
+   "url": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug",
+   "domain": "decrypt.co",
+   "seendate": "20261230T163658Z",
    "sourcecountry": ""
   },
   {
@@ -137,20 +151,6 @@
    "url": "https://decrypt.co/resources/who-are-lazarus-group-and-tradertraitor-inside-north-koreas-hacking-groups",
    "domain": "decrypt.co",
    "seendate": "20261229T120104Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Google Moves to Stop Gemini From Helping Users Break Encryption",
-   "url": "https://decrypt.co/385712/google-stop-gemini-helping-users-break-encryption",
-   "domain": "decrypt.co",
-   "seendate": "20261228T221201Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "The Year in Quantum Computing 2026: Forcing Crypto's Hand",
-   "url": "https://decrypt.co/385036/the-year-in-quantum-computing-2026-forcing-cryptos-hand",
-   "domain": "decrypt.co",
-   "seendate": "20261228T150103Z",
    "sourcecountry": ""
   }
  ]

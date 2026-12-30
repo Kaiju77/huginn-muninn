@@ -2,7 +2,7 @@
 
 _Historical base rates, not a forecast or advice. You make the decisions._
 
-Generated 2026-12-30; prices to 2026-12-29.
+Generated 2026-12-30; prices to 2026-12-30.
 
 21 cases with prices.
 Entry is the first close on or after the public date. "Higher" means the stock beat SPY over the same days (adjusted closes). Cases whose periods overlap share market days and count as one separate period in the interval; below 8 there is no percentage. The baseline is the same stocks on ordinary days (windows that avoid the event windows and do not overlap within one stock; different stocks share days, so the baseline interval is a little too narrow). The case list was picked by hand and may overstate effects; see `data/events/README.md`.
@@ -15,7 +15,7 @@ Entry is the first close on or after the public date. "Higher" means the stock b
 | Stock higher than SPY after 20 trading days | 21 in 19 separate periods | 48% (28-69%) | median -0.4%, range -16.3% to +14.5% | 5700 | 51% (50-53%) |
 | Stock higher than SPY after 60 trading days (1 left out: too few days since the news, or no SPY close on those dates) | 20 in 17 separate periods | 55% (33-75%) | median +3.3%, range -43.4% to +29.0% | 1886 | 53% (50-55%) |
 | Stock higher than SPY after 250 trading days (1 left out: too few days since the news, or no SPY close on those dates) | 20 in 9 separate periods | 65% (34-87%) | median +7.2%, range -51.6% to +83.4% | 435 | 55% (50-60%) |
-| First day: stock higher than SPY | 21 | 52% (32-72%) | median +0.6%, range -4.2% to +22.9% | 114466 | 50% (49-50%) |
+| First day: stock higher than SPY | 21 | 52% (32-72%) | median +0.6%, range -4.2% to +22.9% | 114483 | 50% (49-50%) |
 | Back at the pre-news price within 20 days (of cases below it on day 1) | 10 | 60% (31-83%) |  | 897 | 79% (76-82%) |
 | Back at the pre-news price within 60 days (of cases below it on day 1) | 9 in 8 separate periods | 78% (43-94%) |  | 895 | 89% (87-91%) |
 

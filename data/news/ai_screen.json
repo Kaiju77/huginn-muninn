@@ -2,10 +2,50 @@
  "date": "2026-12-30",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 1,
- "candidates": [],
- "notes": [],
- "rejected": 0,
+ "headlines": 26,
+ "candidates": [
+  {
+   "candidate_id": "c-20261231-hormuz-gulf",
+   "date_public": "2026-12-31",
+   "title": "Two oil tankers struck naval mines in Strait of Hormuz",
+   "region": "hormuz-gulf",
+   "episode_hint": "2026-hormuz-gulf-1112",
+   "source_url": "https://www.hellenicshippingnews.com/two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-irgc-says/",
+   "n_sites": 2,
+   "status": "pending",
+   "urls": "https://www.hellenicshippingnews.com/two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-irgc-says/|https://www.riotimesonline.com/iran-guards-say-three-tankers-hit-mines-hormuz-dec-29/",
+   "event_type": "attack"
+  },
+  {
+   "candidate_id": "c-20261231-saudi",
+   "date_public": "2026-12-31",
+   "title": "Houthis launch attacks on Saudi ports, airport and power station",
+   "region": "saudi",
+   "episode_hint": "",
+   "source_url": "https://www.dailygazette.com/hv360/ap/business/airstrikes-reported-across-yemen-and-saudi-arabia-and-other-mideast-news/article_2aefdd48-058c-518d-9d17-ce063fba29c1.html",
+   "n_sites": 3,
+   "status": "pending",
+   "urls": "https://lasvegassun.com/news/2026/dec/30/airstrikes-reported-across-yemen-and-saudi-arabia-/|https://www.dailygazette.com/hv360/ap/business/airstrikes-reported-across-yemen-and-saudi-arabia-and-other-mideast-news/article_2aefdd48-058c-518d-9d17-ce063fba29c1.html|https://www.theguardian.com/world/2026/dec/30/yemens-houthis-attack-saudi-ports-airport-and-power-station",
+   "event_type": "attack"
+  }
+ ],
+ "notes": [
+  {
+   "title": "Libya reports oil output reaching 90% of 2026 target",
+   "region": "libya",
+   "event_type": "other",
+   "url": "https://www.riotimesonline.com/libya-noc-says-90-percent-2026-oil-production-targets-reached/",
+   "sites": 1
+  },
+  {
+   "title": "Iran prepares to raise domestic fuel prices amid inflation",
+   "region": "iran",
+   "event_type": "other",
+   "url": "https://www.ncr-iran.org/en/news/economy/irans-regime-prepares-fuel-price-increases-as-official-inflation-approaches-100-percent/",
+   "sites": 1
+  }
+ ],
+ "rejected": 1,
  "error": "",
  "provider": "groq"
 }
