@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-31T14:51:15+00:00",
+ "fetched_at": "2026-12-31T18:18:11+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -42,13 +42,6 @@
    "sourcecountry": ""
   },
   {
-   "title": "Google says attacker stole code of Gemini AI models in cyber breach",
-   "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html",
-   "domain": "cnbc.com",
-   "seendate": "20261229T210846Z",
-   "sourcecountry": ""
-  },
-  {
    "title": "France pulls the plug on state websites amid ‘unprecedented’ hacks",
    "url": "https://therecord.media/france-cyberattacks-website-offline",
    "domain": "therecord.media",
@@ -67,6 +60,20 @@
    "url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
    "domain": "therecord.media",
    "seendate": "20261231T110000Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+   "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261231T161411Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+   "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261231T154947Z",
    "sourcecountry": ""
   },
   {
@@ -126,17 +133,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "Wyoming declares state of emergency after flood of cyberattacks",
-   "url": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261229T163243Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Google confirms hackers stole Gemini 4 AI model code in breach",
-   "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261229T150016Z",
+   "title": "How AI and Quantum Fears Crashed Bitcoin in 2026",
+   "url": "https://decrypt.co/385788/how-ai-quantum-fears-crashed-bitcoin-2026",
+   "domain": "decrypt.co",
+   "seendate": "20261231T160103Z",
    "sourcecountry": ""
   },
   {

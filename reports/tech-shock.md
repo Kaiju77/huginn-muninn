@@ -12,7 +12,7 @@ Entry is the first close on or after the public date. "Higher" means the asset c
 | Horizon | n | Share higher (95% CI) | Median and range | Skipped | Baseline n | Baseline share (95% CI) |
 |---|---|---|---|---|---|---|
 | 5 trading days | 50 in 48 separate periods | 46% (33% to 60%) | -0.6% (-30.1% to +33.2%) | 0 | 797 | 53% (50% to 57%) |
-| 20 trading days | 50 in 44 separate periods | 46% (32% to 60%) | -3.5% (-40.0% to +83.8%) | 0 | 199 | 57% (50% to 63%) |
+| 20 trading days | 50 in 44 separate periods | 46% (32% to 60%) | -3.8% (-40.0% to +83.8%) | 0 | 199 | 57% (50% to 63%) |
 | 60 trading days | 48 in 15 separate periods | 50% (27% to 73%) | -1.8% (-47.5% to +171.8%) | 2 | 66 | 56% (44% to 67%) |
 
 ## Cybersecurity (CIBR) (prices to 2026-12-30)

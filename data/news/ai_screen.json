@@ -2,35 +2,18 @@
  "date": "2026-12-31",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 10,
- "candidates": [
+ "headlines": 33,
+ "candidates": [],
+ "notes": [
   {
-   "candidate_id": "c-20261231-iran",
-   "date_public": "2026-12-31",
-   "title": "US considers major strikes on Iran",
+   "title": "US President Trump considers major strikes on Iran",
    "region": "iran",
-   "episode_hint": "2026-hormuz-gulf-1112",
-   "source_url": "https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports",
-   "n_sites": 2,
-   "status": "pending",
-   "urls": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss|https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports",
-   "event_type": "attack"
-  },
-  {
-   "candidate_id": "c-20261231-yemen-red-sea",
-   "date_public": "2026-12-31",
-   "title": "Houthis attack Saudi ports and Yemen city Taiz",
-   "region": "yemen-red-sea",
-   "episode_hint": "",
-   "source_url": "https://www.theguardian.com/world/2026/dec/30/yemens-houthis-attack-saudi-ports-airport-and-power-station",
-   "n_sites": 2,
-   "status": "pending",
-   "urls": "https://www.aljazeera.com/news/2026/12/31/yemeni-parties-demand-un-action-after-houthi-attack-kills-two-in-taiz?traffic_source=rss|https://www.theguardian.com/world/2026/dec/30/yemens-houthis-attack-saudi-ports-airport-and-power-station",
-   "event_type": "attack"
+   "event_type": "talks",
+   "url": "https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports",
+   "sites": 9
   }
  ],
- "notes": [],
- "rejected": 0,
+ "rejected": 3,
  "error": "",
  "provider": "groq"
 }

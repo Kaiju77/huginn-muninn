@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-31T14:51:15+00:00",
+ "fetched_at": "2026-12-31T18:18:11+00:00",
  "query": "feeds only (world_conflicts.relevant)",
  "sources": {
   "gdelt": "none",
@@ -39,6 +39,13 @@
    "url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
    "domain": "bbc.co.uk",
    "seendate": "20261230T114344Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Al Jazeera staff honour colleague killed in Sudan drone strike",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-clip-al-jazeera-cameraman-killed-sudan-drone-strike?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261231T161215Z",
    "sourcecountry": ""
   },
   {

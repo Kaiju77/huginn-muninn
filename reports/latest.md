@@ -18,7 +18,7 @@ It passed our test on past events, but a wider list of events did not confirm it
 ### Conflicts elsewhere
 
 - **Cuba** · [Watch: On the ground in Cuba after US strikes](https://www.bbc.co.uk/news/videos/c83vv9ry3v1ro?at_medium=RSS&at_campaign=rss) (6 headlines)
-- **Sudan** · [Al Jazeera cameraman killed in drone strike on hotel in Sudan](https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss) (1 headline)
+- **Sudan** · [Al Jazeera cameraman killed in drone strike on hotel in Sudan](https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss) (2 headlines)
 
 No history yet: we have no past cases to compare these with, so they are news, not signals.
 
@@ -46,7 +46,7 @@ We compare Middle East conflicts and chief executives leaving large companies wi
 | Henry Hub gas | 2026-12-29 | 2.62 USD/MMBtu | -3.0% | -12.4% | normal |
 | Brent | 2026-12-29 | 88.09 USD/barrel | -2.2% | -2.5% | normal |
 | WTI | 2026-12-29 | 80.9 USD/barrel | -1.8% | -4.2% | normal |
-| USD/NOK | 2026-12-30 | 10.0241 NOK per USD | +0.4% | +0.7% | normal |
+| USD/NOK | 2026-12-31 | 10.0076 NOK per USD | -0.2% | +0.8% | normal |
 
 EIA publishes a few days late, so the latest close can be several days old.
 
@@ -77,11 +77,11 @@ The percentages show how often prices rose or shares beat the market. n counts c
 | **Gold, GLD fund** · 20 days<br />🟡 No clear difference<br />No better than usual (past events, 8 cases) | **38%** · n=16 · 6 of 16<br />95% CI 18%–61%<br />median -0.5% · range -15.4% to +6.1% | **53%** · n=278<br />95% CI 47%–59%<br />range -15.8% to +18.1% |
 | **Gold, GLD fund** · 5 days | **41%** · n=17 · 7 of 17<br />95% CI 22%–64%<br />median -1.3% · range -5.6% to +3.5% | **53%** · n=1112<br />95% CI 50%–56%<br />range -11.9% to +13.8% |
 | **USD/NOK** · 20 days<br />🟡 No clear difference<br />No better than usual (past events, 14 cases) | **50%** · n=22 · 11 of 22<br />95% CI 31%–69%<br />median +0.3% · range -4.3% to +4.7% | **52%** · n=580<br />95% CI 47%–56%<br />range -7.6% to +17.8% |
-| **USD/NOK** · 5 days | **78%** · n=23 · 18 of 23<br />95% CI 58%–90%<br />median +0.6% · range -2.7% to +2.7% | **50%** · n=2320<br />95% CI 48%–52%<br />range -6.7% to +10.1% |
+| **USD/NOK** · 5 days | **78%** · n=23 · 18 of 23<br />95% CI 58%–90%<br />median +0.6% · range -2.7% to +2.7% | **50%** · n=2321<br />95% CI 48%–52%<br />range -6.7% to +10.1% |
 | **Defence (ITA)** · 20 days<br />🟡 No clear difference<br />No better than usual (past events, 8 cases) | **50%** · n=16 · 8 of 16<br />95% CI 28%–72%<br />median -0.2% · range -15.8% to +7.8% | **63%** · n=259<br />95% CI 57%–69%<br />range -35.0% to +17.9% |
 | **Defence (ITA)** · 5 days | **53%** · n=17 · 9 of 17<br />95% CI 31%–74%<br />median +0.0% · range -4.9% to +1.9% | **58%** · n=1039<br />95% CI 55%–61%<br />range -26.0% to +17.8% |
 
-15 tech and security headlines; base rates are not shown in this brief.
+18 tech and security headlines; base rates are not shown in this brief.
 
 ## Recent events
 
@@ -91,13 +91,13 @@ Last 90 days.
 
 [Source](https://www.ibtimes.com.au/iran-strait-hormuz-prewar-status-shipping-concerns-1878465)
 
-Since the news: Brent -7.7% (31 trading days), WTI -12.4% (31 trading days), Henry Hub gas -12.7% (31 trading days), USD/NOK +5.2% (32 trading days).
+Since the news: Brent -7.7% (31 trading days), WTI -12.4% (31 trading days), Henry Hub gas -12.7% (31 trading days), USD/NOK +5.0% (33 trading days).
 
 <details markdown="1">
 <summary>Similar past events</summary>
 
-**USD/NOK**: 32 trading days since the news, +5.2% since then. After comparable past events:
-- 5 trading days: in 21 comparable events, USD/NOK rose in 16 (76%, 95% CI 55-89%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2320 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
+**USD/NOK**: 33 trading days since the news, +5.0% since then. After comparable past events:
+- 5 trading days: in 21 comparable events, USD/NOK rose in 16 (76%, 95% CI 55-89%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2321 non-overlapping 5-day windows, 1152 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
 - 20 trading days: in 21 comparable events, USD/NOK rose in 10 (48%, 95% CI 28-68%). Median -0.1%, range -4.3% to +4.7%. Baseline: 580 non-overlapping 20-day windows, 299 rose (52%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
 - 60 trading days: in 21 comparable events, USD/NOK rose in 11 (52%, 95% CI 32-72%). Median +1.1%, range -6.4% to +20.4%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
 
@@ -130,13 +130,13 @@ Track record: 5 days: no better than the baseline in the backtest (12 cases); 20
 
 [Source](https://www.theguardian.com/world/2026/dec/11/israeli-strikes-kill-10-in-gaza-on-eisenkots-first-day-as-pm)
 
-Since the news: Brent +4.4% (10 trading days), WTI +2.4% (11 trading days), Henry Hub gas -8.7% (11 trading days), USD/NOK +1.1% (11 trading days).
+Since the news: Brent +4.4% (10 trading days), WTI +2.4% (11 trading days), Henry Hub gas -8.7% (11 trading days), USD/NOK +1.0% (12 trading days).
 
 <details markdown="1">
 <summary>Similar past events</summary>
 
-**USD/NOK**: 11 trading days since the news, +1.1% since then. After comparable past events:
-- 5 trading days: in 22 comparable events, USD/NOK rose in 17 (77%, 95% CI 57-90%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2320 non-overlapping 5-day windows, 1151 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
+**USD/NOK**: 12 trading days since the news, +1.0% since then. After comparable past events:
+- 5 trading days: in 22 comparable events, USD/NOK rose in 17 (77%, 95% CI 57-90%). Median +0.6%, range -2.7% to +2.7%. Baseline: 2321 non-overlapping 5-day windows, 1152 rose (50%, 95% CI 48-52%), median -0.0%, range -6.7% to +10.1%.
 - 20 trading days: in 22 comparable events, USD/NOK rose in 11 (50%, 95% CI 31-69%). Median +0.3%, range -4.3% to +4.7%. Baseline: 580 non-overlapping 20-day windows, 299 rose (52%, 95% CI 47-56%), median +0.1%, range -7.6% to +17.8%.
 - 60 trading days: in 21 comparable events, USD/NOK rose in 11 (52%, 95% CI 32-72%). Median +1.1%, range -6.4% to +20.4%. Baseline: 193 non-overlapping 60-day windows, 95 rose (49%, 95% CI 42-56%), median -0.1%, range -13.3% to +25.5%.
 
@@ -167,7 +167,7 @@ Track record: 5 days: no better than the baseline in the backtest (12 cases); 20
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 10 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 33 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
@@ -182,6 +182,13 @@ AI screen (groq openai/gpt-oss-120b) read 10 relevant headlines; every result is
 
 To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
 
+<details markdown="1">
+<summary>Other reports outside the conflict study</summary>
+
+- US President Trump considers major strikes on Iran (talks, iran, [source](https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports))
+
+</details>
+
 ## CEO exits
 
 No headline today about a CEO leaving a large listed company.
@@ -192,24 +199,24 @@ No 8-K item 5.02 filing from these companies in the last 3 days.
 
 **Tech and security headlines (check the headline; a person decides):**
 
+- [Anthropic confirms failed cyberattacks amid Google AI breach](https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/) (bleepingcomputer.com)
+- [How AI and Quantum Fears Crashed Bitcoin in 2026](https://decrypt.co/385788/how-ai-quantum-fears-crashed-bitcoin-2026) (decrypt.co)
+- [Vail Resorts data breach exposed personal info of 8.9 million guests](https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/) (bleepingcomputer.com)
 - [Zoho confirms data breach after hackers compromise employee accounts](https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/) (bleepingcomputer.com)
 - [France pulls the plug on state websites amid ‘unprecedented’ hacks](https://therecord.media/france-cyberattacks-website-offline) (therecord.media)
-- [Spanish soccer federation hit by cyberattack ahead of winter transfer window](https://therecord.media/spain-football-rfef-cyberattack) (therecord.media)
-- [European banks shut off online services as cyberattacks surge](https://therecord.media/european-banks-shut-online-services-amid-ai-fears) (therecord.media)
-- [Crypto hack losses more than tripled to a record high in 2026 with overall theft at $10 billion](https://www.cnbc.com/2026/12/31/crypto-hack-losses-2026.html) (cnbc.com)
-- and 10 more
+- and 13 more
 
 Base rates for tech and security shocks are not shown in this brief.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-31 14:51 UTC, covering the previous 36 hours.
+Fetched 2026-12-31 18:18 UTC, covering the previous 36 hours.
 
-- [10-year Treasury yield jumps above 5.1&#37; as oil rallies on Iran report](https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html) (cnbc.com)
-- [FTSE 100 equals its best annual streak ever; oil price jumps 5&#37; as Trump ‘weighs fresh attacks on Iran’ - business live](https://www.theguardian.com/business/live/2026/dec/31/stock-markets-2926-ftse-100-wall-street-europe-gold-oil-bitcoin-latest-news-updates) (theguardian.com)
-- [Palestinian-American goes on hunger strike in Israeli detention](https://www.theguardian.com/world/2026/dec/31/palestinian-american-goes-on-hunger-strike-in-israeli-detention) (theguardian.com)
-- [Oil prices jump 6&#37; on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years](https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html) (cnbc.com)
-- [Yemeni parties demand UN action after Houthi attack kills two in Taiz](https://www.aljazeera.com/news/2026/12/31/yemeni-parties-demand-un-action-after-houthi-attack-kills-two-in-taiz?traffic_source=rss) (aljazeera.com)
+- [Crude oil prices retreat from highs , India fuel price relief hinges on 2027 outlook](http://www.bignewsnetwork.com/news/279535822/crude-oil-prices-retreat-from-highs-india-fuel-price-relief-hinges-on-2027-outlook) (bignewsnetwork.com)
+- [Oil price jumps after Trump said to be weighing up fresh strikes on Iran](https://www.aol.co.uk/articles/oil-price-jumps-trump-said-170515000.html) (aol.co.uk)
+- [Ayuda in the time of energy emergency](https://www.philstar.com/headlines/2027/01/01/2580288/ayuda-time-energy-emergency) (philstar.com)
+- [Iran says new US attack would threaten the whole region](https://www.wahpetondailynews.com/news/national/iran-says-new-us-attack-would-threaten-the-whole-region) (wahpetondailynews.com)
+- [Iran Army chief warns of](http://www.bignewsnetwork.com/news/279535841/iran-army-chief-warns-of-more-crushing-response-if-enemy-repeats-mistake) (bignewsnetwork.com)
 
 Headlines from the same day are context. They do not prove why a price moved.
 

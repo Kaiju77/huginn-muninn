@@ -1,11 +1,354 @@
 {
- "fetched_at": "2026-12-31T14:51:15+00:00",
+ "fetched_at": "2026-12-31T18:18:11+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
-  "gdelt": "failed",
+  "gdelt": "ok",
   "feeds": 15
  },
  "articles": [
+  {
+   "title": "Crude oil prices retreat from highs , India fuel price relief hinges on 2027 outlook",
+   "url": "http://www.bignewsnetwork.com/news/279535822/crude-oil-prices-retreat-from-highs-india-fuel-price-relief-hinges-on-2027-outlook",
+   "domain": "bignewsnetwork.com",
+   "seendate": "20261231T174500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Oil price jumps after Trump said to be weighing up fresh strikes on Iran",
+   "url": "https://www.aol.co.uk/articles/oil-price-jumps-trump-said-170515000.html",
+   "domain": "aol.co.uk",
+   "seendate": "20261231T174500Z",
+   "sourcecountry": "United Kingdom"
+  },
+  {
+   "title": "Ayuda in the time of energy emergency",
+   "url": "https://www.philstar.com/headlines/2027/01/01/2580288/ayuda-time-energy-emergency",
+   "domain": "philstar.com",
+   "seendate": "20261231T174500Z",
+   "sourcecountry": "Philippines"
+  },
+  {
+   "title": "Stock Market Awaits Earnings From MSC Industrial , Serial Acquirer Simply Good Foods",
+   "url": "https://www.investors.com:443/research/earnings-preview/stock-market-earnings-msc-industrial-apogee-simply-good-foods/",
+   "domain": "investors.com",
+   "seendate": "20261231T174500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "So Wait , the President CANT Charge Wall Street $100 , 000 for Early Access to His Market - Moving Truth Social Posts ? ",
+   "url": "https://www.jezebel.com/trump-truth-social-judge-ruling-unconstitutional-early-access-wall-street-market-moving-social-media-posts-api",
+   "domain": "jezebel.com",
+   "seendate": "20261231T174500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Average US 30 - year mortgage rate rises to 7 . 25 %, the highest in six weeks",
+   "url": "http://www.goskagit.com/news/ap_business/average-us-30-year-mortgage-rate-rises-to-7-25-the-highest-in-six-weeks/article_c0f4ceba-2a5c-5d45-8efa-ae48ac825051.html",
+   "domain": "goskagit.com",
+   "seendate": "20261231T174500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "US markets face more losses ; S & P 500 on track for its longest losing streak since 2011",
+   "url": "https://www.dailynews.com/2026/12/31/stock-market-wall-street-trading/",
+   "domain": "dailynews.com",
+   "seendate": "20261231T174500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Iran says new US attack would threaten the whole region",
+   "url": "https://www.wahpetondailynews.com/news/national/iran-says-new-us-attack-would-threaten-the-whole-region",
+   "domain": "wahpetondailynews.com",
+   "seendate": "20261231T174500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "World rings in 2027 after a year of new wars , political upheaval , AI threats – NBC 5 Dallas - Fort Worth",
+   "url": "https://www.nbcdfw.com/news/national-international/world-rings-in-2027-after-a-year-of-new-wars-political-upheaval-ai-threats/4123396/",
+   "domain": "nbcdfw.com",
+   "seendate": "20261231T174500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Iran Army chief warns of",
+   "url": "http://www.bignewsnetwork.com/news/279535841/iran-army-chief-warns-of-more-crushing-response-if-enemy-repeats-mistake",
+   "domain": "bignewsnetwork.com",
+   "seendate": "20261231T174500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Stock Market Midday , Dec . 31 : Markets Slide as Headwinds Mount , Copper Stocks Gain",
+   "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-midday-dec-31-markets-slide-as-headwinds-mount-copper-stocks-gain/?source=iedfolrf0000001",
+   "domain": "fool.com",
+   "seendate": "20261231T174500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Iran Warns of Wider War as Trump Considers Renewed Strikes",
+   "url": "https://www.wfnc640am.com/2026/12/31/iran-warns-of-wider-war-as-trump-considers-renewed-strikes/",
+   "domain": "wfnc640am.com",
+   "seendate": "20261231T174500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Three factors weakening the shekel",
+   "url": "https://en.globes.co.il/en/article-three-factors-weakening-the-shekel-1001569913",
+   "domain": "en.globes.co.il",
+   "seendate": "20261231T174500Z",
+   "sourcecountry": "Israel"
+  },
+  {
+   "title": "Remembering influential figures and stars who have died in 2026",
+   "url": "https://www.whsv.com/2026/12/31/remembering-influential-figures-stars-who-have-died-2026/",
+   "domain": "whsv.com",
+   "seendate": "20261231T174500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Iran threatens  painful  Middle East war as Trump mulls new strikes | National & World",
+   "url": "https://www.kake.com/news/national/iran-threatens-painful-middle-east-war-as-trump-mulls-new-strikes/article_7fd35d74-4376-511c-9db4-21a8c4247adb.html",
+   "domain": "kake.com",
+   "seendate": "20261231T174500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Markets dip , oil prices soar and Treasury yields rise to close out a turbulent 2026",
+   "url": "https://www.kob.com/ap-top-news/markets-dip-oil-prices-soar-and-treasury-yields-rise-to-close-out-a-turbulent-2026/",
+   "domain": "kob.com",
+   "seendate": "20261231T174500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "  Missed opportunity : climate - sceptic leader regrets",
+   "url": "https://www.therural.com.au/story/9415904/missed-opportunity-climate-sceptic-leaders-regrets/",
+   "domain": "therural.com.au",
+   "seendate": "20261231T174500Z",
+   "sourcecountry": "Australia"
+  },
+  {
+   "title": "European shares end 2026 with fourth annual gain in a row",
+   "url": "https://www.rte.ie/news/business/2026/1231/1604426-european-shares-end-2026-with-fourth-annual-gain-in-a-row/",
+   "domain": "rte.ie",
+   "seendate": "20261231T171500Z",
+   "sourcecountry": "Ireland"
+  },
+  {
+   "title": "The peace president sure likes to start unconstitutional wars",
+   "url": "https://www.sbsun.com/2026/12/31/the-peace-president-sure-likes-to-start-unconstitutional-wars/",
+   "domain": "sbsun.com",
+   "seendate": "20261231T171500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Xi calls on more people in Taiwan to join the  reunification  cause in New Year message",
+   "url": "https://www.clickondetroit.com/news/world/2026/12/31/xi-calls-on-more-people-in-taiwan-to-join-the-reunification-cause-in-new-year-message/",
+   "domain": "clickondetroit.com",
+   "seendate": "20261231T170000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Saudi - Led Coalition Says 26 Naval Mines Found and Removed",
+   "url": "https://econotimes.com/Saudi-Led-Coalition-Says-26-Naval-Mines-Found-and-Removed-1791200",
+   "domain": "econotimes.com",
+   "seendate": "20261231T170000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Arab News | Taking Saudi business stories to the world classrooms",
+   "url": "https://www.arabnews.com/opinion/taking-saudi-business-stories-to-the-worlds-classrooms-3018298",
+   "domain": "arabnews.com",
+   "seendate": "20261231T170000Z",
+   "sourcecountry": "Saudi Arabia"
+  },
+  {
+   "title": "Gold Ends 2026 Down 17 %, Silver Makes Worst Price Drop Since 1981",
+   "url": "https://www.bullionvault.com/gold-news/gold-price-news/gold-silver-price-2026-123120261",
+   "domain": "bullionvault.com",
+   "seendate": "20261231T170000Z",
+   "sourcecountry": "United Kingdom"
+  },
+  {
+   "title": "Like the Israel lobby , the  Cuba lobby  is integral to US imperialism",
+   "url": "https://www.middleeasteye.net/opinion/us-imperialism-cuba-lobby-israel-lobby-strikes-havana",
+   "domain": "middleeasteye.net",
+   "seendate": "20261231T164500Z",
+   "sourcecountry": "Israel"
+  },
+  {
+   "title": "Iran  ready for war  as Trump mulls resuming strikes",
+   "url": "https://www.maitlandmercury.com.au/story/9415907/iran-ready-for-war-as-trump-mulls-resuming-strikes/",
+   "domain": "maitlandmercury.com.au",
+   "seendate": "20261231T164500Z",
+   "sourcecountry": "Australia"
+  },
+  {
+   "title": "Iraq challenges Iran proxies , but will the militias disarm ? - analysis",
+   "url": "https://www.jpost.com:443/middle-east/article-919958",
+   "domain": "jpost.com",
+   "seendate": "20261231T164500Z",
+   "sourcecountry": "Israel"
+  },
+  {
+   "title": "January Social Security benefits set to rise here when they come",
+   "url": "https://www.independent.co.uk/us/money/january-2027-social-security-payments-b3110704.html",
+   "domain": "independent.co.uk",
+   "seendate": "20261231T163000Z",
+   "sourcecountry": "United Kingdom"
+  },
+  {
+   "title": "US - Cuba strikes latest : Trump warns army ready to defend Guantanamo Bay",
+   "url": "https://www.independent.co.uk/news/world/americas/cuba-trump-strikes-live-updates-b3110684.html",
+   "domain": "independent.co.uk",
+   "seendate": "20261231T163000Z",
+   "sourcecountry": "United Kingdom"
+  },
+  {
+   "title": "From the Gulf to the Great Sands : A Private Journey Through Abu Dhabi , Al Ain and Liwa",
+   "url": "https://www.luxurytravelmagazine.com/news-articles/from-the-gulf-to-the-great-sands-a-private-journey-through-abu-dhabi-al-ain-and-liwa",
+   "domain": "luxurytravelmagazine.com",
+   "seendate": "20261231T163000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "In New Year message , Xi calls for  reunification  of Taiwan",
+   "url": "https://www.advocate-news.com/2026/12/31/xi-taiwan-reunification-china/",
+   "domain": "advocate-news.com",
+   "seendate": "20261231T163000Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "FTSE 100 jumps 10 % in 2026 after hitting all - time highs",
+   "url": "https://www.fenlandcitizen.co.uk/national/ftse-100-jumps-10-in-2026-after-hitting-all-time-highs-176086/",
+   "domain": "fenlandcitizen.co.uk",
+   "seendate": "20261231T163000Z",
+   "sourcecountry": "United Kingdom"
+  },
+  {
+   "title": "Trump weighs major strikes on Iran to  get them back to the negotiating table , says report",
+   "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-iran-strikes-israel-negotiations-b3110535.html",
+   "domain": "independent.co.uk",
+   "seendate": "20261231T163000Z",
+   "sourcecountry": "United Kingdom"
+  },
+  {
+   "title": "Oil prices surge on Iran worries , stocks struggle at year - end",
+   "url": "https://www.geo.tv/latest/697187-oil-prices-surge-on-iran-worries-stocks-struggle-at-year-end",
+   "domain": "geo.tv",
+   "seendate": "20261231T163000Z",
+   "sourcecountry": "Pakistan"
+  },
+  {
+   "title": "BILKULONLINE – THE DAILY NEWS WRAP - Bilkul Online",
+   "url": "https://bilkulonline.com/2026/12/31/bilkulonline-the-daily-news-wrap-3/",
+   "domain": "bilkulonline.com",
+   "seendate": "20261231T163000Z",
+   "sourcecountry": "India"
+  },
+  {
+   "title": "World rings in 2027 after a year of new wars , political upheaval , AI threats – NBC Bay Area",
+   "url": "https://www.nbcbayarea.com/news/national-international/world-rings-in-2027-after-a-year-of-new-wars-political-upheaval-ai-threats/4197975/",
+   "domain": "nbcbayarea.com",
+   "seendate": "20261231T161500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Soaring Crude Oil Prices May Weigh On Wall Street",
+   "url": "https://www.rttnews.com/3726309/soaring-crude-oil-prices-may-weigh-on-wall-street.aspx",
+   "domain": "rttnews.com",
+   "seendate": "20261231T161500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "Stock market today : U . S . stocks losing ground , oil prices up",
+   "url": "https://www.bnnbloomberg.ca/business/2026/12/31/markets-dip-oil-prices-soar-and-us-treasury-yields-rise-to-close-out-a-turbulent-2026/",
+   "domain": "bnnbloomberg.ca",
+   "seendate": "20261231T161500Z",
+   "sourcecountry": "Canada"
+  },
+  {
+   "title": "U . S . Stocks Extending Recent Pullback As Crude Oil Prices Spike",
+   "url": "https://www.finanzen.ch/nachrichten/aktien/u-s-stocks-extending-recent-pullback-as-crude-oil-prices-spike-1036857594",
+   "domain": "finanzen.ch",
+   "seendate": "20261231T161500Z",
+   "sourcecountry": "Switzerland"
+  },
+  {
+   "title": "Iran says ready for renewed war as Trump weighs resuming strikes",
+   "url": "https://www.al-monitor.com/originals/2026/12/iran-says-ready-renewed-war-trump-weighs-resuming-strikes",
+   "domain": "al-monitor.com",
+   "seendate": "20261231T161500Z",
+   "sourcecountry": "Israel"
+  },
+  {
+   "title": "Millions of households in Great Britain face  intolerable  rise in energy bills",
+   "url": "https://www.aol.co.uk/articles/millions-uk-households-face-intolerable-150616000.html",
+   "domain": "aol.co.uk",
+   "seendate": "20261231T161500Z",
+   "sourcecountry": "United Kingdom"
+  },
+  {
+   "title": "Trump mulls resuming Iran strikes",
+   "url": "https://www.cnbc.com/2026/12/31/trump-mulls-resuming-iran-strikes.html",
+   "domain": "cnbc.com",
+   "seendate": "20261231T161500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "After US airstrikes , an uneasy calm in Havana",
+   "url": "https://www.dw.com/en/after-us-airstrikes-an-uneasy-calm-in-havana/a-80325266",
+   "domain": "dw.com",
+   "seendate": "20261231T161500Z",
+   "sourcecountry": "Germany"
+  },
+  {
+   "title": "Putin Arctic Plans Under Threat As Tankers Pile Up",
+   "url": "https://www.newsweek.com/putin-arctic-plans-under-threat-tankers-pile-up-12903428",
+   "domain": "newsweek.com",
+   "seendate": "20261231T161500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "European Markets Close On Mixed Note",
+   "url": "https://www.rttnews.com/3726328/european-markets-close-on-mixed-note.aspx",
+   "domain": "rttnews.com",
+   "seendate": "20261231T161500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "FTSE 100 ends the year 10 % up despite war and rising interest rates",
+   "url": "https://www.aol.co.uk/articles/ftse-100-ends-10-despite-154521000.html",
+   "domain": "aol.co.uk",
+   "seendate": "20261231T161500Z",
+   "sourcecountry": "United Kingdom"
+  },
+  {
+   "title": "How the Canada - U . S . relationship blew up in 2026",
+   "url": "https://www.bnnbloomberg.ca/business/politics/2026/12/31/how-the-canada-us-relationship-blew-up-in-2026/",
+   "domain": "bnnbloomberg.ca",
+   "seendate": "20261231T161500Z",
+   "sourcecountry": "Canada"
+  },
+  {
+   "title": "U . S . Stocks May See Further Downside Amid Soaring Crude Oil Prices",
+   "url": "https://www.rttnews.com/3726310/u-s-stocks-may-see-further-downside-amid-soaring-crude-oil-prices.aspx",
+   "domain": "rttnews.com",
+   "seendate": "20261231T161500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "How the Markets Won Brazil Third Round - International Viewpoint",
+   "url": "https://internationalviewpoint.org/How-the-Markets-Won-Brazil-s-Third-Round",
+   "domain": "internationalviewpoint.org",
+   "seendate": "20261231T161500Z",
+   "sourcecountry": "United States"
+  },
+  {
+   "title": "From  no new war to military strikes around the world : Trump dramatic reversal | U . S . ",
+   "url": "https://english.elpais.com/usa/2026-12-31/from-no-new-wars-to-military-strikes-around-the-world-trumps-dramatic-reversal.html",
+   "domain": "english.elpais.com",
+   "seendate": "20261231T160000Z",
+   "sourcecountry": "Spain"
+  },
   {
    "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
    "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss",
@@ -35,10 +378,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "FTSE 100 equals its best annual streak ever; oil price jumps 5% as Trump ‘weighs fresh attacks on Iran’ - business live",
-   "url": "https://www.theguardian.com/business/live/2026/dec/31/stock-markets-2926-ftse-100-wall-street-europe-gold-oil-bitcoin-latest-news-updates",
-   "domain": "theguardian.com",
-   "seendate": "20261231T142143Z",
+   "title": "Palestinian-American detained by Israel on hunger strike, says family",
+   "url": "https://www.aljazeera.com/news/2026/12/31/palestinian-american-detained-by-israel-on-hunger-strike-says-family?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20261231T154430Z",
    "sourcecountry": ""
   },
   {
@@ -56,24 +399,17 @@
    "sourcecountry": ""
   },
   {
-   "title": "Oil prices spike after reports Trump considering new strikes on Iran",
-   "url": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261231T083921Z",
-   "sourcecountry": ""
-  },
-  {
    "title": "Oil prices jump 6% on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years",
    "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
    "domain": "cnbc.com",
-   "seendate": "20261231T130221Z",
+   "seendate": "20261231T165254Z",
    "sourcecountry": ""
   },
   {
    "title": "10-year Treasury yield jumps above 5.1% as oil rallies on Iran report",
    "url": "https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html",
    "domain": "cnbc.com",
-   "seendate": "20261231T144229Z",
+   "seendate": "20261231T171931Z",
    "sourcecountry": ""
   }
  ]
