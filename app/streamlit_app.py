@@ -458,7 +458,7 @@ def goal_inputs():
         age = number('age', 'Age now', start['age'], goal.LIMITS['age'], 1)
     with right:
         stop = number('stop_age', 'Age to stop working', start['stop_age'], goal.STOP, 1,
-                      help='The history can calculate 3 to 20 years ahead.')
+                      help='The history can calculate 1 to 20 years ahead.')
     left, right = st.columns(2)
     with left:
         saved = number('saved', 'Own savings now (kr)', round(own), (0, goal.SAVED_MAX))
@@ -662,6 +662,8 @@ def show_goal():
                  f'Workplace pot at {stop}: {savings_nok(outcome.workplace)}',
                  f'{savings_month(outcome.start)} to {savings_month(outcome.end)}')
                 for outcome in (result.worst, result.middle, result.best))
+    if stop - age < 3:
+        st.write(goal.SHORT_PERIOD)
     st.caption('Both pots use the same mix. Monthly payments rise with prices. After stopping, '
                'both pots only keep up with prices. Own savings top up the lowest years first.')
     goal_chart(inputs, stop, result)
@@ -766,7 +768,9 @@ def show_plan():
         return
     work = sum(row.amount_nok for row in rows if row.name.startswith('Pension:'))
     total = sum(row.amount_nok for row in rows)
-    inputs |= {'saved': total - work, 'workplace': work}
+    inputs = my_plan.accounts(inputs | {'saved': total - work, 'workplace': work}, rows)
+    for name in inputs.get('ask', {}).get('missing', []):
+        st.warning(safe(f'Left out of ASK: {name}. Use the exact name of a holding outside your workplace pension.'))
     prices = fund_histories(rows, worths)
     now, following = my_plan.to_do(rows, worths, problems, inputs, date.today())
 

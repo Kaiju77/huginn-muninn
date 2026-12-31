@@ -54,7 +54,16 @@ def gain_share(own, saved, payments, payout_years, paid_in=None):
     gain yet."""
     if own <= 0:
         return 0.0
-    keep = (1 + PRICE_RISE) ** (-1 / 12)
-    paid = (saved if paid_in is None else paid_in) * keep ** len(payments) + sum(
-        amount * keep ** (len(payments) - i) for i, amount in enumerate(payments))
+    paid = paid_at_stop(saved, payments, paid_in)
     return max(0.0, 1 - paid * (1 + PRICE_RISE) ** (-payout_years / 2) / own)
+
+
+def paid_at_stop(saved, payments, paid_in=None):
+    keep = (1 + PRICE_RISE) ** (-1 / 12)
+    return (saved if paid_in is None else paid_in) * keep ** len(payments) + sum(
+        amount * keep ** (len(payments) - i) for i, amount in enumerate(payments))
+
+
+def ask_withdrawal(amount, paid):
+    """Share gain this year and unspent deposits in next year's buying power."""
+    return max(0, amount - paid), max(0, paid - amount) / (1 + PRICE_RISE)

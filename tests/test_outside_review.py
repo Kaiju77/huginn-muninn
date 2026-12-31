@@ -40,7 +40,7 @@ class StopAgeTest(unittest.TestCase):
             return goal.load(path, TODAY)
 
     def test_the_choice_is_kept_as_the_years_pass(self):
-        for years, reason in ((0, None), (1, 'less than 3 years ahead'), (3, 'no saving period left')):
+        for years, reason in ((0, None), (1, None), (2, None), (3, 'no saving period left')):
             born = date(TODAY.year - years, 1, 1).isoformat()
             values = self.load(age=41, age_on=born, stop_age=44, until_age=87)
             self.assertEqual((values['age'], values['stop_age']), (41 + years, 44))

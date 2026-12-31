@@ -111,8 +111,20 @@ class NeededTest(unittest.TestCase):
         self.assertGreater(result.worst.income, 9000)
         self.assertEqual(result.needed_worst, 0)
 
+    def test_last_months(self):
+        given = dict(self.inputs, share=100, fee=0)
+        for months in (12, 24, 35, 36):
+            stop = 60
+            result = goal.plan(series([0.01] * months), dict(given, age=stop - months / 12), stop)
+            factor = 1.01 ** months
+            self.assertAlmostEqual(result.middle.own, 50000 * factor + 1010 * (factor - 1) / .01)
+        with self.assertRaisesRegex(ValueError, '1 to 20'):
+            goal.plan(UNEVEN, dict(given, age=60 - 11 / 12), 60)
+        self.assertEqual(goal.stop_range(61), (62, 81))
+        self.assertEqual(goal.table_ages(61, 63), [62, 63, 65, 67])
+
     def test_years_outside_the_history_are_refused(self):
-        for years in (2, 21, 11):
+        for years in (0, 21, 11):
             with self.assertRaises(ValueError):
                 goal.plan(UNEVEN, self.inputs, 57 + years)
 
@@ -173,6 +185,12 @@ class StartingValuesTest(unittest.TestCase):
                                                  share=60, fee=0.5))
         self.path.write_text('\ufeff{"monthly": 500}', encoding='utf-8')
         self.assertEqual(goal.load(self.path)['monthly'], 500)
+
+    def test_last_year_defaults_and_job(self):
+        self.assertEqual(self.load({'age': 65})['stop_age'], 66)
+        values = self.load({'age': 64, 'new_job': {'from': '2027-05'}})
+        self.assertEqual(values['new_job']['months'], 11)
+        self.assertTrue(values['new_job']['last_month'])
 
     def test_new_values(self):
         values = self.load({'age': 80, 'stop_age': 99, 'employer': 100, 'until_age': 71,

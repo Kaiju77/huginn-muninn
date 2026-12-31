@@ -23,6 +23,18 @@ def nok(amount):
 
 
 class YearlyTest(unittest.TestCase):
+    def test_ask_deposits_come_out_first(self):
+        self.assertEqual(tax.ask_withdrawal(100, 100), (0, 0))
+        self.assertEqual(tax.ask_withdrawal(100, 0), (100, 0))
+        # Of 151 paid in, 51 remains after year one and buys 50 the next year.
+        paid, gains = 151, []
+        for _ in range(3):
+            gain, paid = tax.ask_withdrawal(100, paid)
+            gains.append(gain)
+        self.assertEqual(gains, [0, 50, 100])
+        self.assertEqual(sum(gains), 300 - (151 - 1))
+        self.assertAlmostEqual(tax.ask_withdrawal(0, 102)[1], 100)
+
     def test_published_examples(self):
         for pension, before, credit, after in ((250000, 26369, 37600, 0), (300000, 40769, 35087, 5682),
                                                (350000, 55898, 26737, 29161), (500000, 102548, 8529, 94019)):
@@ -56,6 +68,36 @@ class InHandTest(unittest.TestCase):
     def inputs(self, **changes):
         return goal.DEFAULTS | {'age': 55, 'stop_age': 67, 'monthly': 2000, 'employer': 1000, 'wanted': 25000,
                                 'state_pension': {67: 20000}, 'saved': 100000, 'workplace': 300000, 'until_age': 87} | changes
+
+    def test_ask_and_ordinary_withdrawals(self):
+        # Three years at 200,000 from each account. ASK deposits at the stop are 302,000.
+        base = self.inputs(age=66, until_age=70, saved=1200000, paid_in=0, share=60,
+                           monthly=0, employer=0, workplace=0, state_pension={}, fee=0)
+        rates = series([0] * 12)
+        plain = goal.plan(rates, base, 67)
+        for share, ordinary_shares in ((60, 40000), (30, 0), (100, 200000)):
+            given = base | {'share': share, 'ask': {'saved': 600000, 'fraction': .5, 'paid_in': 302000 * 1.02}}
+            flat = tuple(savings.Month(row.month, 0, 0) for row in rates)
+            plan = goal.plan(flat, given, 67)
+            self.assertEqual(plan.middle.income, 400000 / 12)
+            hand = my_plan.in_hand(plan, given, 67, 70)
+            # The final year has no deposits left. All ASK gains count as shares.
+            due = .22 * ((200000 + ordinary_shares) * 1.72 + 200000 - ordinary_shares - tax.RATES.personal)
+            self.assertAlmostEqual(hand.least, (400000 - due) / 12)
+            self.assertAlmostEqual(hand.tax, due / 12)
+        empty = base | {'ask': {'saved': 0, 'fraction': 0}}
+        self.assertEqual(my_plan.in_hand(plain, base, 67, 70),
+                         my_plan.in_hand(goal.plan(rates, empty, 67), empty, 67, 70))
+
+    def test_ask_deposits_cover_first_year_before_tax(self):
+        rates = series([0] * 12)
+        given = self.inputs(age=66, saved=400000, monthly=0, workplace=0, employer=0,
+                            state_pension={}, fee=0, ask={'saved': 400000, 'fraction': 1, 'paid_in': 408000})
+        plan = goal.plan(rates, given, 67)
+        self.assertAlmostEqual(my_plan.in_hand(plan, given, 67, 68, 400000 / 12).tax, 0)
+        given['ask']['paid_in'] = 0
+        self.assertAlmostEqual(my_plan.in_hand(plan, given, 67, 68, 400000 / 12).tax,
+                               tax.yearly(0, 400000, old_age=False) / 12)
 
     def test_a_pension_alone_is_the_tax_on_it(self):
         given = self.inputs(saved=0, monthly=0, workplace=0, employer=0)

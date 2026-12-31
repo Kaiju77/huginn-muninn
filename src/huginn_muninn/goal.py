@@ -12,7 +12,9 @@ from typing import NamedTuple
 from src.huginn_muninn import holdings, savings
 
 
-AHEAD = (3, 20)  # years from now to the stop age, as far as the history carries
+SHORT_PERIOD = ('The range only covers the time until you stop working. After that, we assume your savings '
+                'just keep up with prices, so a later fall is missing from these figures.')
+AHEAD = (1, 20)  # years from now to the stop age, as far as the history carries
 STOP = (19, 99)  # stop ages that are kept as chosen, also when the history cannot calculate them
 SAVED_MAX = 1_000_000_000
 MONEY = (0, 10_000_000)
@@ -31,6 +33,7 @@ class Outcome(NamedTuple):
     workplace: float
     start: str
     end: str
+    ask: float = 0.0
 
 
 class Plan(NamedTuple):
@@ -102,6 +105,13 @@ def load(path=None, today=None):
     values.update(payments(found))
     if _within(found.get('paid_in'), (0, SAVED_MAX)):
         values['paid_in'] = round(found['paid_in'])
+    ask = found.get('ask')
+    if isinstance(ask, dict) and isinstance(ask.get('holdings'), list):
+        names = [name for name in ask['holdings'] if isinstance(name, str) and name.strip()]
+        if names:
+            values['ask'] = {'holdings': list(dict.fromkeys(names))}
+            if _within(ask.get('paid_in'), (0, SAVED_MAX)):
+                values['ask']['paid_in'] = round(ask['paid_in'])
     if _within(found.get('wanted'), MONEY):
         values['wanted'] = round(found['wanted'])
     if isinstance(found.get('fall_rule'), str) and found['fall_rule'].strip():
@@ -113,6 +123,8 @@ def load(path=None, today=None):
             first = date.fromisoformat(job.get('from') + '-01')
             now = today or date.today()
             months = (first.year - now.year) * 12 + first.month - now.month
+            if months == 12 * (int(stop) - values['age']) - 1:
+                new['last_month'] = True
             new['months'] = max(0, min(12 * (int(stop) - values['age']) - 1, months))
         except (ValueError, TypeError):
             pass
@@ -136,13 +148,10 @@ def stop_range(age):
 
 def not_covered(age, stop, until):
     """Why the history cannot calculate this stop age, in words, or None. The age is never changed."""
-    low, high = stop_range(age)
+    _, high = stop_range(age)
     kept = f'You chose to stop working at {stop}, and that choice is kept. '
     if stop <= age:
         return kept + f'You are {age} now, so there is no saving period left to calculate.'
-    if stop < low:
-        return kept + (f'It is less than {AHEAD[0]} years ahead. The history here is only used for {AHEAD[0]} to '
-                       f'{AHEAD[1]} years of saving, so no income is shown.')
     if stop > high:
         return kept + (f'It is more than {AHEAD[1]} years ahead. The history since 1991 is too short for that, '
                        'so no income is shown.')
@@ -191,9 +200,9 @@ def breakdown(bases, own, wanted):
 
 
 def plan(series, inputs, stop, job=None):
-    months = (stop - inputs['age']) * 12
-    if not 36 <= months <= 240 or stop >= inputs['until_age']:
-        raise ValueError('Choose a stop age 3 to 20 years ahead and before the final age.')
+    months = round((stop - inputs['age']) * 12)
+    if not 12 <= months <= 240 or stop >= inputs['until_age']:
+        raise ValueError('Choose a stop age 1 to 20 years ahead and before the final age.')
     rates = savings._mix(series, inputs['share'] / 100, inputs['fee'] / 100)
     if len(rates) < months:
         raise ValueError('There are too few complete months for this saving period.')
@@ -202,6 +211,7 @@ def plan(series, inputs, stop, job=None):
         raise ValueError('The new job must start before you stop.')
     pay = job or inputs
     state, source = pension(inputs['state_pension'] | pay['state_pension'], stop)
+    account = inputs.get('ask', {})
     outcomes, needed = [], []
     for start in range(len(rates) - months + 1):
         # Growth of the initial balance and each of the two payment streams.
@@ -212,12 +222,16 @@ def plan(series, inputs, stop, job=None):
             after = (after + (i >= change)) * (1 + rate)
         fixed = a * inputs['saved'] + before * inputs['monthly']
         own = fixed + after * pay['monthly']
+        ask = 0.0
+        if 'fraction' in account:
+            payments = before * inputs['monthly'] + after * pay['monthly']
+            ask = min(own, a * account['saved'] + payments * account['fraction'])
         work = a * inputs['workplace'] + before * inputs['employer'] + after * pay['employer']
         bases = [sum(pair) for pair in pensions(stop, inputs['until_age'], inputs['state_age'], state, work)]
         target = 12 * sum(max(0, inputs['wanted'] - base) for base in bases)
         needed.append(max(0, (target - fixed) / after))
         outcomes.append(Outcome(level(bases, own), own, work, series[start].month,
-                                series[start + months - 1].month))
+                                series[start + months - 1].month, ask))
     outcomes.sort(key=lambda row: row.income)
     # Lower median income requires the upper median contribution.
     needed.sort(reverse=True)

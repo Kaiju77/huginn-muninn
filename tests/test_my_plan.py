@@ -149,6 +149,59 @@ class ChangeTest(unittest.TestCase):
 class TrackTest(unittest.TestCase):
     rates = series([0.004, -0.003, 0.006] * 80)
 
+    def test_ask_file_and_matching(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'goal.json'
+            for bad in (True, 12, [], 'Fund', {}, {'holdings': 'Fund'}, {'holdings': [[], None]}):
+                path.write_text(json.dumps({'ask': bad}))
+                self.assertNotIn('ask', goal.load(path))
+            names = ['Fund', 'Fund', 'fund', 'Pension: X', None]
+            path.write_text(json.dumps({'ask': {'holdings': names, 'paid_in': True}}))
+            rows = [fund(amount_nok=25000, monthly_nok=0), fund(name='Other', monthly_nok=0, amount_nok=75000),
+                    fund(name='Pension: X')]
+            given = my_plan.accounts(inputs(ask=goal.load(path)['ask']), rows)
+            self.assertEqual(given['ask']['missing'], ['fund', 'Pension: X'])
+            self.assertEqual(given['ask']['saved'], 25000)
+            self.assertEqual(given['ask']['fraction'], .25)
+            self.assertNotIn('paid_in', given['ask'])
+            self.assertIn('25000 kr as paid in', my_plan.gain_text(given, nok))
+
+    def test_ask_text_asks_only_for_what_is_missing(self):
+        def text(**changes):
+            return my_plan.gain_text(inputs(saved=100, **changes), nok)
+        full = {'saved': 60, 'fraction': 1, 'paid_in': 50}
+        self.assertNotIn('goal.json', text(ask=full, paid_in=30))
+        self.assertIn('other savings we count 30 kr', text(ask=full, paid_in=30))
+        self.assertIn('goal.json', text(ask=full))
+        self.assertNotIn('other savings', text(ask=full | {'saved': 100}))
+        self.assertNotIn('goal.json', text(ask=full | {'saved': 100}))
+        # Only names that are not in the list: the same text as without an ASK.
+        self.assertEqual(text(ask={'saved': 0, 'fraction': 0}), text())
+
+    def test_ask_follows_changed_payments(self):
+        rows = [fund(amount_nok=25000, monthly_nok=600), fund(name='Other', amount_nok=75000, monthly_nok=400)]
+        job = {'months': 6, 'monthly': 5000, 'employer': 500, 'state_pension': {}}
+        base = inputs(age=59, fee=0, new_job=job, wanted=0)
+        given = my_plan.accounts(base | {'ask': {'holdings': ['Fund'], 'paid_in': 5000}}, rows)
+        rates = series([0] * 24)
+        plan = goal.plan(rates, given, 60, job)
+        self.assertAlmostEqual(plan.middle.ask, 25000 + 6 * 600 + 6 * 3000)
+        self.assertEqual(plan.middle.income, goal.plan(rates, base, 60, job).middle.income)
+        levers = my_plan.levers(rates, given, 60)
+        self.assertEqual(len(levers), 4)
+        for lever in levers:
+            self.assertIsNotNone(lever.hand)
+        new = next(lever for lever in levers if 'new job' in lever.label)
+        self.assertEqual(new.hand, my_plan.in_hand(plan, given, 60, 87, job=job))
+        changed = given | {'monthly': 3000}
+        plan = goal.plan(rates, changed, 60)
+        self.assertAlmostEqual(plan.middle.ask, 25000 + 12 * 1800)
+        self.assertEqual(my_plan.goal_in_hand(rates, given, 9000, 3000, 60),
+                         my_plan.in_hand(plan, changed, 60, 87, 9000))
+        long, short = my_plan.tracks(rates, given, 60)
+        self.assertEqual(short.plan.middle.ask, long.plan.middle.ask)
+        self.assertIn('77', my_plan.shorter_body(short, given, 60, nok, long))
+
     def test_colours_follow_worst_and_middle(self):
         varied = series([0.02] * 60 + [-0.005] * 60 + [0.01] * 120)
         plan = goal.plan(varied, inputs(), 60)
@@ -181,6 +234,16 @@ class TrackTest(unittest.TestCase):
         text = my_plan.levers_card([lever], track, inputs(), nok)
         self.assertIn(f'<span>{now + 300} kr</span>', text)
         self.assertIn('+300 kr a month', text)
+
+    def test_last_working_year(self):
+        given = inputs(age=59, new_job={'months': 6, 'monthly': 5000})
+        labels = [lever.label for lever in my_plan.levers(self.rates, given, 60)]
+        self.assertIn('Work one more year', labels)
+        self.assertTrue(any('new job in 6 months' in label for label in labels))
+        last = given | {'new_job': {'months': 11, 'last_month': True, 'monthly': 5000}}
+        self.assertTrue(any('new job in 11 months' in lever.label for lever in my_plan.levers(self.rates, last, 60)))
+        track = my_plan.tracks(self.rates, given, 60)[0]
+        self.assertIn('uncertainty', my_plan.meaning_body(track, given, 60, 229, 20, nok))
 
     def test_one_more_year_needs_the_history(self):
         labels = [lever.label for lever in my_plan.levers(self.rates[:120], inputs(new_job={}), 60)]
@@ -399,6 +462,19 @@ class MonthAgoTest(unittest.TestCase):
         self.assertAlmostEqual(found.paid, paid - then)
         self.assertAlmostEqual(found.market, now - paid)
         self.assertEqual(found.older, 0)
+
+    def test_month_ago_rewinds_the_ask_too(self):
+        found, given = self.month(ask={'holdings': ['Fund'], 'saved': 572000, 'fraction': 1})
+        self.assertAlmostEqual(found.before.plan.middle.ask, found.before.plan.middle.own)
+        self.assertAlmostEqual(found.now.plan.middle.ask, found.now.plan.middle.own)
+        self.assertEqual(found.older, 0)
+        self.assertEqual(found.market, self.month()[0].market)
+
+    def test_birthday_with_one_year_left(self):
+        found, given = self.month(age_then=58, age=59)
+        self.assertEqual(found.now.plan, goal.plan(self.rates, given, 60))
+        self.assertAlmostEqual(found.before.plan.middle.income + found.older + found.paid + found.market,
+                               found.now.plan.middle.income)
 
     def test_a_year_older_is_told_apart(self):
         found, given = self.month(age_then=49)

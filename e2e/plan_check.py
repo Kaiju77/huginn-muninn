@@ -144,10 +144,15 @@ def main():
                     expect(status.locator('.hm-pill')).to_have_text(re.compile('provisional$'))
                     expect(status).to_contain_text('for working until 67, not 62')
                     assert page.evaluate(FITS)
-                    # A stop age that has come too close is kept, and the page says why there is no income.
-                    fill(stop_age=52, paid_in=1000)
+                    for stop in (51, 52, 53):
+                        fill(stop_age=stop)
+                        open_page(page, url)
+                        expect(card(page, 'In short')).to_contain_text(f'stop working at {stop}')
+                        expect(card(page, 'In short').locator('.hm-sum')).to_contain_text('kr a month')
+                        expect(page.get_by_text('The range only covers', exact=False)).to_have_count(int(stop < 53))
+                    fill(stop_age=50, paid_in=1000)
                     open_page(page, url)
-                    expect(page.get_by_text('You chose to stop working at 52, and that choice is kept.')).to_be_visible()
+                    expect(page.get_by_text('You chose to stop working at 50, and that choice is kept.')).to_be_visible()
                     expect(card(page, 'In short')).to_have_count(0)
                     fill(paid_in=1000)
                     open_page(page, url)
@@ -170,6 +175,17 @@ def main():
                     open_page(page, url)
                     expect(card(page, 'This month')).to_contain_text('over six months old')
 
+                    amounts = []
+                    for settings in ({}, {'ask': {'holdings': ['Share fund', 'Unknown', 'Pension: Bond fund']}}):
+                        fill(monthly=25000, **settings)
+                        open_page(page, url)
+                        summary = card(page, 'In short')
+                        after = re.search(r'After tax, at least about (.+?) kr', summary.inner_text())
+                        amounts.append((number(summary.locator('.hm-sum').inner_text()), number(after.group(1))))
+                    assert amounts[0][0] == amounts[1][0] and amounts[0][1] != amounts[1][1], amounts
+                    for name in ('Unknown', 'Pension: Bond fund'):
+                        expect(page.get_by_text(f'Left out of ASK: {name}', exact=False)).to_be_visible()
+
                 fill()
                 with browser.new_context(viewport={'width': 360, 'height': 800}, color_scheme='dark', is_mobile=True,
                                          has_touch=True) as context:
@@ -182,6 +198,14 @@ def main():
                     for title in ('If the money only had to last until 77', 'What do the numbers mean?',
                                   'What changed since last month', 'News in the world'):
                         more(page, title)
+                    page.wait_for_function(FITS)
+                    fill(ask={'holdings': ['Share fund'], 'paid_in': 35000})
+                    page.reload()
+                    page.get_by_test_id('stExpandSidebarButton').click(timeout=60_000)
+                    page.get_by_text('My plan', exact=True).click(timeout=60_000)
+                    page.get_by_test_id('stSidebarCollapseButton').click(timeout=60_000)
+                    expect(card(page, 'In short')).to_contain_text('same percentage from each account', timeout=60_000)
+                    expect(more(page, 'What do the numbers mean?')).to_contain_text('shielding deduction')
                     page.wait_for_function(FITS)
             finally:
                 browser.close()

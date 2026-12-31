@@ -170,6 +170,22 @@ def tracks(series, inputs, stop):
     return found
 
 
+def accounts(inputs, rows):
+    """Use today's payment split for every alternative plan."""
+    ask = inputs.get('ask')
+    if not ask:
+        return inputs
+    own = [row for row in rows if not row.name.startswith('Pension:')]
+    chosen = [row for row in own if row.name in ask['holdings']]
+    names = {row.name for row in chosen}
+    missing = [name for name in ask['holdings'] if name not in names]
+    saved = sum(row.amount_nok for row in chosen)
+    monthly = sum(row.monthly_nok for row in own)
+    fraction = (sum(row.monthly_nok for row in chosen) / monthly if monthly else
+                saved / inputs['saved'] if inputs['saved'] else 0)
+    return inputs | {'ask': ask | {'saved': saved, 'fraction': min(1, fraction), 'missing': missing}}
+
+
 def in_hand(plan, inputs, stop, until, income=None, job=None):
     """What is left after tax in a typical period, for ``income`` a month or for what the plan gives.
     None when the pensions alone give more than ``income`` every year. Worked out for every period before the
@@ -179,18 +195,36 @@ def in_hand(plan, inputs, stop, until, income=None, job=None):
 
     if income is not None and min(sum(pair) for pair in pensions(plan.middle)) > income:
         return None
-    months = (stop - inputs['age']) * 12
+    months = round((stop - inputs['age']) * 12)
     change = job['months'] if job else 0
     payments = [inputs['monthly']] * change + [(job or inputs)['monthly']] * (months - change)
     shares = inputs['share'] / 100
+    ask = inputs.get('ask', {})
+    fraction = ask.get('fraction', 0)
+    deposits = 0
+    if 'saved' in ask:
+        deposits = tax.paid_at_stop(ask['saved'], [p * fraction for p in payments], ask.get('paid_in'))
+        payments = [p * (1 - fraction) for p in payments]
+    ordinary = inputs['saved'] - ask.get('saved', 0)
     least, most = [], []
     for outcome in plan.outcomes:
-        gain = tax.gain_share(outcome.own, inputs['saved'], payments, until - stop, inputs.get('paid_in'))
+        balance = outcome.own - outcome.ask
+        gain = tax.gain_share(balance, ordinary, payments, until - stop, inputs.get('paid_in'))
+        # Equal growth and proportional withdrawals keep this split constant.
+        part = outcome.ask / outcome.own if outcome.own else 0
+        share = shares
+        if outcome.ask and balance:
+            share = max(0, min(1, (shares * outcome.own - outcome.ask) / balance))
+        paid = deposits
         left, taxes = [], []
         for state, work in pensions(outcome):
             pension = 12 * (state + work)
             top_up = max(0, 12 * (outcome.income if income is None else income) - pension)
-            due = tax.yearly(pension, top_up * gain * shares, top_up * gain * (1 - shares), state > 0)
+            ask_gain = 0
+            if part:
+                ask_gain, paid = tax.ask_withdrawal(top_up * part, paid)
+            other_gain = top_up * (1 - part) * gain
+            due = tax.yearly(pension, ask_gain + other_gain * share, other_gain * (1 - share), state > 0)
             taxes.append(due / 12)
             left.append((pension + top_up - due) / 12)
         least.append(min(left))
@@ -210,6 +244,19 @@ def hand_text(hand, income, nok):
 
 def gain_text(inputs, nok):
     """What the tax on own savings takes as paid in, in words; '' without savings."""
+    if inputs.get('ask', {}).get('saved'):
+        ask = inputs['ask']
+        saved = ask['saved']
+        ordinary = inputs['saved'] - saved
+        blank = 'paid_in' not in ask or (ordinary > 0 and inputs.get('paid_in') is None)
+        return (f'Share savings account (ASK): {nok(saved)} today. We count {nok(ask.get("paid_in", saved))} as paid in. '
+                'That comes out first, tax free. We take the same percentage from each account each year. '
+                'This is an example, not advice on which to use first. '
+                + (f'For your other savings we count {nok(inputs.get("paid_in", ordinary))} as paid in. '
+                   if ordinary > 0 else '')
+                + ('Where you have not filled in what you paid in, we use the value today, with no gain yet. If part of '
+                   'it is gain, the tax will be higher. In goal.json, ask.paid_in is for the ASK and paid_in is for '
+                   'the rest.' if blank else '')).strip()
     if not inputs['saved']:
         return ''
     if inputs.get('paid_in') is None:
@@ -242,7 +289,8 @@ def _new_job(inputs, stop):
         return None, ''
     job = {name: inputs[name] for name in ('monthly', 'employer')} | {'state_pension': {}, 'months': 6}
     job |= inputs['new_job']
-    if job['months'] >= (stop - inputs['age']) * 12 - 1:  # a later start is cut to the month before
+    last = (stop - inputs['age']) * 12 - 1
+    if job['months'] > last or (job['months'] == last and not job.get('last_month')):
         return None, ''
     return job, 'now' if not job['months'] else f'in {job["months"]} month' + 's' * (job['months'] != 1)
 
@@ -375,6 +423,13 @@ def month_ago(series, inputs, stop, age_then, rows, worths, history, today):
         found = change([row for row in rows if row.name.startswith('Pension:') == work], worths, history, today)
         then[pot] = max(0, inputs[pot] - (found.now - found.before if found else 0))
         paid[pot] = then[pot] + (found.paid if found else 0)
+    if 'saved' in inputs.get('ask', {}):
+        ask = inputs['ask']
+        chosen = [row for row in rows if row.name in ask['holdings'] and not row.name.startswith('Pension:')]
+        found = change(chosen, worths, history, today)
+        saved = max(0, ask['saved'] - (found.now - found.before if found else 0))
+        then['ask'] = ask | {'saved': min(then['saved'], saved)}
+        paid['ask'] = ask | {'saved': min(paid['saved'], saved + (found.paid if found else 0))}
     # One thing changes at a time: the age, then the payments, then the market.
     steps = [tracks(series, given, stop)[0] for given in
              (inputs | then | {'age': age_then}, inputs | then, inputs | paid, inputs)]
@@ -477,6 +532,8 @@ def summary_card(track, inputs, stop, nok):
             + f'<div class="hm-sum">{escape(nok(middle))} a month</div>'
             + para(f"until you are {track.until}, before tax and in today's money. "
                    + hand_text(in_hand(plan, inputs, stop, track.until), plan.middle.income, nok)))
+    if years < 3:
+        body += para(goal.SHORT_PERIOD)
     if gain_text(inputs, nok):
         body += para(gain_text(inputs, nok), True)
     if not wanted:
@@ -489,7 +546,7 @@ def summary_card(track, inputs, stop, nok):
     else:
         more = goal.round_up(plan.needed_middle) - inputs['monthly']
         said = (f'The goal you chose is {nok(wanted)} a month before tax, so {missing(plan.middle.income, wanted, nok)} a month is missing. Saving about {nok(more)} '
-                f'more a month from now on would have closed the gap in a typical period. You have {years} years to '
+                f'more a month from now on would have closed the gap in a typical period. You have {years} year{"" if years == 1 else "s"} to '
                 'change this.')
     body += para(said) + income_range(track, wanted, 1.15 * max(wanted, plan.best.income, 1), nok)
     body += para('Dot: a typical period since 1991. Band: from the worst to the best.' + (' Line: your goal.' if wanted else ''), True)
@@ -543,11 +600,13 @@ def shorter_body(track, inputs, stop, nok, main):
 def meaning_body(track, inputs, stop, starts, separate, nok):
     """What the words and numbers on the page mean."""
     years = stop - inputs['age']
+    certainty = (f'{separate} periods fit without overlapping. Most of the uncertainty is in the years after you stop.'
+                 if years < 3 else
+                 f'The periods overlap, and only {separate} of them {"fits" if separate == 1 else "fit"} without overlapping.')
     return inner(
-        para(f'Typical and worst: your plan was tried on {starts} periods of {years} years since 1991, one starting '
+        para(f'Typical and worst: your plan was tried on {starts} periods of {years} year{"" if years == 1 else "s"} since 1991, one starting '
              'each month. Half gave more than the typical amount and half gave less. The worst is the lowest of them all.')
-        + para(f'How sure is it? Not very. The periods overlap, and only {separate} of them '
-               f'{"fits" if separate == 1 else "fit"} without overlapping. So the page shows no chance of reaching the goal, '
+        + para(f'How sure is it? Not very. {certainty} So the page shows no chance of reaching the goal, '
                'and the future can be worse than the worst period here.')
         + para("Today's money: what the amount would buy today, with price rises taken out. Your payments are counted as "
                'rising with prices.')
@@ -555,6 +614,8 @@ def meaning_body(track, inputs, stop, starts, separate, nok):
                'prices. At least means the year that leaves the least; other years can leave more. A low pension is taxed little. Pensions are taxed as pension. Of your own savings only the gain is taxed, 37.84% on shares and '
                '22% on the rest. Prices are assumed to rise 2% a year. Not counted: tax on wealth, debt or other '
                'deductions, and later changes in the rules. The calculator at skatteetaten.no is more exact.')
+        + (para('We leave out the shielding deduction, so tax may be a little too high. We also leave out '
+                'individual pension savings (IPS) and wealth tax.') if 'ask' in inputs else '')
         + para(after_text(track, inputs, stop, nok))
         + para('To try other numbers, use the My goal page.'))
 

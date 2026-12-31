@@ -140,6 +140,13 @@ def check_filled(page, url, directory):
     # The stop age stays as chosen when the age changes; the page says why it cannot be calculated.
     enter(page, 'Age now', 50)
     expect(ages(page)).to_have_text(['60 (chosen)', '62', '65', '67'])
+    for age in (59, 58, 57):
+        enter(page, 'Age now', age)
+        if age == 59:
+            expect(field(page, 'New job starts in how many months?')).to_have_value('11')
+        expect(page.get_by_text(f'separate {60 - age}-year period', exact=False)).to_be_visible()
+        expect(page.locator('.savings-amount')).to_have_count(3)
+        expect(page.get_by_text('The range only covers', exact=False)).to_have_count(int(age > 57))
     enter(page, 'Age now', 60)
     expect(field(page, 'Age to stop working')).to_have_value('60')
     expect(page.get_by_text('You chose to stop working at 60, and that choice is kept.')).to_be_visible()
@@ -153,7 +160,7 @@ def check_filled(page, url, directory):
     expect(heading(page, 'If you stop at 63')).to_be_visible()
     enter(page, 'Age to stop working', 66)
     expect(heading(page, 'If you stop at 66')).to_be_visible()
-    expect(ages(page)).to_have_text(['65', '66 (chosen)', '67'])
+    expect(ages(page)).to_have_text(['62', '65', '66 (chosen)', '67'])
 
     expect(field(page, 'New job: If working until 62 (kr)')).to_have_value('7000')
     # Typed numbers survive a look at another view, and go nowhere else.
