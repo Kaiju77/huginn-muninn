@@ -103,7 +103,7 @@ An independent reviewer recomputed the main figures with its own code; they matc
 ## 2026-12-24: review round 34 (Sonnet reviewer agent; the public front page and README, PLAN item 15; every claim checked against the code)
 
 Checked and held: the counts, the chart's direction, no look-ahead, escaping, no private figures or keys, the site build by inspection.
-1. The live log and its report held a few Tiingo closes, which may not be passed on. Prices are no longer written for those assets; scoring reads them from the series. Test: `PrivatePriceTest`. Older commits still hold them.
+1. The live log and its report held a few Tiingo closes, which may not be passed on. Prices are no longer written for those assets; scoring reads them from the series. Test: `PrivatePriceTest`. Older commits still held them until the history was rewritten on 31 December 2026.
 2. "At most 2.5% by luck" is only true with exact intervals; with 8 to 15 cases they are approximate. Page, README and scorecard say so.
 3. The one win does not hold on the rule-based list. Now said beside it. Test: `test_a_win_the_rule_based_list_does_not_share_is_said_beside_it`.
 4. The Backtest page shows a smaller set with ordinary intervals. The front page now says so.

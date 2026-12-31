@@ -68,6 +68,7 @@ Kai, for his own decisions. The public site is a portfolio piece framed as "hist
 - **2026-12-27:** the tech-shock base rates stay out of the public brief (Kai followed the recommendation): none of the 15 backtest cells beats the baseline. Headlines only, `TECH_FIGURES_IN_BRIEF` stays off. Look again only if a cell beats the baseline.
 - **2026-12-30:** Kai found the shortened brief still not readable for a layman: "I need it served up to me in simple clear terms", with clear, fast signals, what they mean and how to use them. The brief opens in everyday words (PLAN item 19); figures stand behind a click. The rule of no buy or sell calls stands.
 - **2026-12-30:** conflicts outside the Middle East (the US strike on Cuba was missing) are shown in the brief as plain headlines marked "no history yet" (Kai: "Yes, as headlines"). They get no base rates, colours or signals.
+- **2026-12-31:** the old Tiingo prices are removed from the public history (Kai: "yes remove if it's not needed").
 
 ## Still open
 
