@@ -1,5 +1,9 @@
 # Review log
 
+## 2026-12-31: review round 48 (main session on Codex Astra's build of PLAN items 23 and 24; 870 tests)
+
+One finding, fixed with a test: the text about the share savings account told how to fill in `goal.json` also when all was filled in, and showed an account of 0 kr when no name matched. Checked: figures without `ask` are identical to the old code on the real history (four made-up plans, with changes, goals and after-tax amounts); income before tax is the same with and without an ASK.
+
 ## 2026-12-31: review round 47 (Sonnet reviewer agent; radar colours and exact goal, PLAN item 22; 859 tests)
 
 Five findings, none in the interval or the savings advice. Fixed: "less than 100 kr" could disagree with the amounts shown; a change could read "+0 kr a month. Reaches your goal."; My holdings did not say that the usual share is uncertain too. Left as they are: goals that are not whole hundreds beside rounded amounts, and a difference of under half a krone between My plan and My goal.
