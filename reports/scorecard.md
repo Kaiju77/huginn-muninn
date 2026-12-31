@@ -1,6 +1,6 @@
 # Scorecard
 
-Generated 2026-12-30.
+Generated 2026-12-31.
 
 One opener per episode. Lower Brier scores are better. The difference is tool minus baseline.
 Each family uses 20,000 bootstrap draws per cell and Bonferroni intervals (1 − 0.05 / eligible cells). At least eight paired outcomes are required.
@@ -75,7 +75,7 @@ Live: 0 cells with at least eight separate cases. If the tool had no edge anywhe
 | List | Asset | Days | n | Tool right | Baseline right | Tool Brier | Baseline Brier | Difference | Interval | Status | Live scored | Live paired | Live difference | Live status |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | tech-shock | btc | 5 | 42 (40 separate) | 20 | 20 | 0.26255 | 0.25582 | 0.0067253 | -0.065975 to 0.084752 | no better than the baseline | 0 | 0 | — | too few |
-| tech-shock | btc | 20 | 41 (35 separate) | 17 | 19 | 0.26356 | 0.25975 | 0.0038075 | -0.0491 to 0.068962 | no better than the baseline | 0 | 0 | — | too few |
+| tech-shock | btc | 20 | 42 (36 separate) | 18 | 19 | 0.26253 | 0.26132 | 0.0012078 | -0.050857 to 0.063171 | no better than the baseline | 0 | 0 | — | too few |
 | tech-shock | btc | 60 | 17 (7 separate) | 7 | 8 | 0.25807 | 0.26406 | -0.0059973 | -0.062472 to 0.021533 | too few | 0 | 0 | — | too few |
 | tech-shock | cyber | 5 | 39 (37 separate) | 21 | 22 | 0.25905 | 0.24672 | 0.012327 | -0.0077045 to 0.031533 | no better than the baseline | 0 | 0 | — | too few |
 | tech-shock | cyber | 20 | 37 (32 separate) | 24 | 24 | 0.24932 | 0.2289 | 0.020419 | -0.046233 to 0.10088 | no better than the baseline | 0 | 0 | — | too few |

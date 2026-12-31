@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-30T23:02:55+00:00",
+ "fetched_at": "2026-12-31T14:51:15+00:00",
  "query": "feeds only (world_conflicts.relevant)",
  "sources": {
   "gdelt": "none",
@@ -7,10 +7,17 @@
  },
  "articles": [
   {
-   "title": "Analysis: Vance and Rubio navigate 2028 election tightrope after Cuba attack",
-   "url": "https://www.bbc.co.uk/news/articles/c9gkkg7pr32no?at_medium=RSS&at_campaign=rss",
+   "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
+   "url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
    "domain": "bbc.co.uk",
-   "seendate": "20261230T184924Z",
+   "seendate": "20261231T083533Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
+   "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261231T105237Z",
    "sourcecountry": ""
   },
   {
@@ -21,6 +28,13 @@
    "sourcecountry": ""
   },
   {
+   "title": "Analysis: Vance and Rubio navigate 2028 election tightrope after Cuba attack",
+   "url": "https://www.bbc.co.uk/news/articles/c9gkkg7pr32no?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261230T184924Z",
+   "sourcecountry": ""
+  },
+  {
    "title": "What reasons are US leaders giving for Cuba strikes?",
    "url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
    "domain": "bbc.co.uk",
@@ -28,80 +42,17 @@
    "sourcecountry": ""
   },
   {
-   "title": "US strike on Havana in maps and images",
-   "url": "https://www.bbc.co.uk/news/articles/ckg55yr1yv29o?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261229T133452Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Cuban president vows never to surrender as world leaders condemn Trump’s airstrikes",
-   "url": "https://www.theguardian.com/world/2026/dec/30/cuban-president-vows-never-to-surrender-as-world-leaders-condemn-trumps-airstrike",
-   "domain": "theguardian.com",
-   "seendate": "20261230T192249Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Ukraine hit by huge missile and drone attack shortly before start of ceasefire",
-   "url": "https://www.theguardian.com/world/2026/dec/30/ukraine-hit-by-huge-missile-and-drone-attack-on-eve-of-new-year-ceasefire",
-   "domain": "theguardian.com",
-   "seendate": "20261230T160246Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Badenoch and Farage criticised for silence over US attack on Cuba",
-   "url": "https://www.theguardian.com/politics/2026/dec/30/badenoch-farage-criticised-for-silence-us-attack-on-cuba",
-   "domain": "theguardian.com",
-   "seendate": "20261230T183032Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "CCTV captures moment of US strikes on Cuban shipyard – video",
-   "url": "https://www.theguardian.com/world/video/2026/dec/29/cctv-captures-moment-of-us-strike-on-cuban-shipyard-video",
-   "domain": "theguardian.com",
-   "seendate": "20261229T092957Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Sudan presents UN with evidence of drone attacks from Ethiopia",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-sudan-accuses-ethiopia-rsf-attacks?traffic_source=rss",
+   "title": "Why was JD Vance missing when Trump announced the Cuba strikes?",
+   "url": "https://www.aljazeera.com/news/2026/12/31/why-was-jd-vance-missing-when-trump-announced-the-cuba-strikes?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261230T214832Z",
+   "seendate": "20261231T134220Z",
    "sourcecountry": ""
   },
   {
-   "title": "Will the US strike on Cuba bolster China’s claim on Taiwan?",
-   "url": "https://www.aljazeera.com/video/inside-story/2026/12/30/will-the-us-strike-on-cuba-bolster-chinas-claim-on-taiwan?traffic_source=rss",
+   "title": "‘I just want it to end’: Cubans reflect on the US strikes in Havana",
+   "url": "https://www.aljazeera.com/features/longform/2026/12/31/i-just-want-it-to-end-cubans-reflect-on-the-us-strikes-in-havana?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261230T210010Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Three Colombian soldiers killed in drone attacks blamed on rebel group",
-   "url": "https://www.aljazeera.com/news/2026/12/30/three-colombian-soldiers-killed-in-drone-attacks-blamed-on-rebel-group?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261230T204140Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Russia strikes Kyiv, damaging kindergarten ahead of New Year ceasefire",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-russia-strikes-kyiv-kindergarten-ceasefire?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261230T153135Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Germany questions legality of US strikes on Cuba",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/germany-questions-legality-of-us-strikes-on-cuba?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20261230T150212Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "American Airlines pauses Cuba flights until at least Jan. 2, following post-attack ban by FAA",
-   "url": "https://www.cnbc.com/2026/12/28/cuba-flights-halted-after-us-attack.html",
-   "domain": "cnbc.com",
-   "seendate": "20261229T111930Z",
+   "seendate": "20261231T131906Z",
    "sourcecountry": ""
   }
  ]

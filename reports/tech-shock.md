@@ -2,17 +2,17 @@
 
 _Historical base rates, not a forecast or advice. You make the decisions._
 
-Generated 2026-12-30; prices to 2026-12-30.
+Generated 2026-12-31; prices to 2026-12-31.
 
 50 cases in the study.
 Entry is the first close on or after the public date. "Higher" means the asset closed above its entry close after that many trading days. Cases whose periods overlap share price moves and count as one separate period in the interval. Below 8 there is no percentage. The baseline is the same asset on ordinary days (non-overlapping windows). A case before the asset's first close, or without enough days after it, is skipped for that asset and counted.
 
-## Bitcoin (prices to 2026-12-30)
+## Bitcoin (prices to 2026-12-31)
 
 | Horizon | n | Share higher (95% CI) | Median and range | Skipped | Baseline n | Baseline share (95% CI) |
 |---|---|---|---|---|---|---|
 | 5 trading days | 50 in 48 separate periods | 46% (33% to 60%) | -0.6% (-30.1% to +33.2%) | 0 | 797 | 53% (50% to 57%) |
-| 20 trading days | 49 in 43 separate periods | 47% (33% to 61%) | -3.6% (-40.0% to +83.8%) | 1 | 199 | 57% (50% to 63%) |
+| 20 trading days | 50 in 44 separate periods | 46% (32% to 60%) | -3.5% (-40.0% to +83.8%) | 0 | 199 | 57% (50% to 63%) |
 | 60 trading days | 48 in 15 separate periods | 50% (27% to 73%) | -1.8% (-47.5% to +171.8%) | 2 | 66 | 56% (44% to 67%) |
 
 ## Cybersecurity (CIBR) (prices to 2026-12-30)
@@ -47,7 +47,7 @@ Entry is the first close on or after the public date. "Higher" means the asset c
 | 20 trading days | 49 in 43 separate periods | 65% (50% to 78%) | +1.9% (-7.5% to +15.8%) | 1 | 339 | 65% (60% to 70%) |
 | 60 trading days | 48 in 13 separate periods | 69% (42% to 87%) | +4.1% (-17.2% to +22.6%) | 2 | 113 | 64% (55% to 72%) |
 
-## Bitcoin: crypto-hack cases only (prices to 2026-12-30)
+## Bitcoin: crypto-hack cases only (prices to 2026-12-31)
 
 | Horizon | n | Share higher (95% CI) | Median and range | Skipped | Baseline n | Baseline share (95% CI) |
 |---|---|---|---|---|---|---|
@@ -55,7 +55,7 @@ Entry is the first close on or after the public date. "Higher" means the asset c
 | 20 trading days | 32 | 50% (34% to 66%) | -0.4% (-35.5% to +82.9%) | 0 | 199 | 57% (50% to 63%) |
 | 60 trading days | 31 in 14 separate periods | 52% (28% to 74%) | +1.4% (-47.5% to +119.6%) | 1 | 66 | 56% (44% to 67%) |
 
-## Bitcoin: cyberattack cases only (prices to 2026-12-30)
+## Bitcoin: cyberattack cases only (prices to 2026-12-31)
 
 | Horizon | n | Share higher (95% CI) | Median and range | Skipped | Baseline n | Baseline share (95% CI) |
 |---|---|---|---|---|---|---|

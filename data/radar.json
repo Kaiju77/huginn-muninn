@@ -1,15 +1,10 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "categories": [
   {
    "label": "Middle East conflict",
    "category_id": "mideast-conflict",
    "events": [
-    {
-     "title": "Iran dismisses US proposal of direct talks as propaganda to ‘prepare ground for another attack’",
-     "link": "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks",
-     "note": "unconfirmed, needs your approval"
-    },
     {
      "title": "Attacks on vessels in Strait of Hormuz",
      "link": "https://english.aawsat.com/world/5358062-iran-says-3-oil-tankers-struck-mines-strait-hormuz",
@@ -21,11 +16,6 @@
      "note": "unconfirmed, needs your approval"
     },
     {
-     "title": "Iran dismisses leaked US talks proposal as spin before ‘another attack’",
-     "link": "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks",
-     "note": "unconfirmed, needs your approval"
-    },
-    {
      "title": "Tankers exploded after hitting mines in Strait of Hormuz",
      "link": "https://en.apa.az/asia/five-tankers-catch-fire-after-hitting-mines-in-strait-of-hormuz-545405",
      "note": "unconfirmed, needs your approval"
@@ -33,6 +23,26 @@
     {
      "title": "Projectile struck tanker near Saudi Aramco Jazan refinery",
      "link": "https://www.gdnonline.com:443/Details/1417220",
+     "note": "unconfirmed, needs your approval"
+    },
+    {
+     "title": "Two oil tankers struck naval mines in Strait of Hormuz",
+     "link": "https://www.hellenicshippingnews.com/two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-irgc-says/",
+     "note": "unconfirmed, needs your approval"
+    },
+    {
+     "title": "Houthis launch attacks on Saudi ports, airport and power station",
+     "link": "https://www.dailygazette.com/hv360/ap/business/airstrikes-reported-across-yemen-and-saudi-arabia-and-other-mideast-news/article_2aefdd48-058c-518d-9d17-ce063fba29c1.html",
+     "note": "unconfirmed, needs your approval"
+    },
+    {
+     "title": "US considers major strikes on Iran",
+     "link": "https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports",
+     "note": "unconfirmed, needs your approval"
+    },
+    {
+     "title": "Houthis attack Saudi ports and Yemen city Taiz",
+     "link": "https://www.theguardian.com/world/2026/dec/30/yemens-houthis-attack-saudi-ports-airport-and-power-station",
      "note": "unconfirmed, needs your approval"
     }
    ],

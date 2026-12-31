@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-30T23:02:55+00:00",
+ "fetched_at": "2026-12-31T14:51:15+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -7,10 +7,31 @@
  },
  "articles": [
   {
+   "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
+   "url": "https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261231T015239Z",
+   "sourcecountry": ""
+  },
+  {
    "title": "Google says cutting-edge AI code stolen in Christmas hack",
    "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
    "domain": "bbc.co.uk",
    "seendate": "20261230T104735Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Crypto hack losses more than tripled to a record high in 2026 with overall theft at $10 billion",
+   "url": "https://www.cnbc.com/2026/12/31/crypto-hack-losses-2026.html",
+   "domain": "cnbc.com",
+   "seendate": "20261231T032620Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Asian bank cyberattacks led to $20 million in unauthorized transfers. Customers could face longer waits",
+   "url": "https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html",
+   "domain": "cnbc.com",
+   "seendate": "20261230T075023Z",
    "sourcecountry": ""
   },
   {
@@ -28,31 +49,31 @@
    "sourcecountry": ""
   },
   {
-   "title": "Asian bank cyberattacks led to $20 million in unauthorized transfers. Customers could face longer waits",
-   "url": "https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html",
-   "domain": "cnbc.com",
-   "seendate": "20261230T075023Z",
+   "title": "France pulls the plug on state websites amid ‘unprecedented’ hacks",
+   "url": "https://therecord.media/france-cyberattacks-website-offline",
+   "domain": "therecord.media",
+   "seendate": "20261231T141500Z",
    "sourcecountry": ""
   },
   {
-   "title": "Rhode Island cancels New Year court dates after cyberattack",
-   "url": "https://therecord.media/rhode-island-cancels-court-dates-after-incident",
+   "title": "Spanish soccer federation hit by cyberattack ahead of winter transfer window",
+   "url": "https://therecord.media/spain-football-rfef-cyberattack",
    "domain": "therecord.media",
-   "seendate": "20261230T195500Z",
+   "seendate": "20261231T131500Z",
    "sourcecountry": ""
   },
   {
-   "title": "Singapore grapples with wave of cyberattacks as HIV treatment provider discloses ransom demand",
-   "url": "https://therecord.media/singapore-cyberattacks-hiv-ai",
+   "title": "European banks shut off online services as cyberattacks surge",
+   "url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
    "domain": "therecord.media",
-   "seendate": "20261230T183000Z",
+   "seendate": "20261231T110000Z",
    "sourcecountry": ""
   },
   {
-   "title": "Slovakia confirms cyberattack on government systems",
-   "url": "https://therecord.media/slovakia-cyberattack-government-office",
-   "domain": "therecord.media",
-   "seendate": "20261230T131500Z",
+   "title": "Zoho confirms data breach after hackers compromise employee accounts",
+   "url": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261231T144530Z",
    "sourcecountry": ""
   },
   {
@@ -119,13 +140,6 @@
    "sourcecountry": ""
   },
   {
-   "title": "Red Hat takes Ansible Galaxy offline following security breach",
-   "url": "https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261229T122842Z",
-   "sourcecountry": ""
-  },
-  {
    "title": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Deposit Bug in Its Software",
    "url": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug",
    "domain": "decrypt.co",
@@ -144,13 +158,6 @@
    "url": "https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model",
    "domain": "decrypt.co",
    "seendate": "20261229T203457Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Who Are Lazarus Group and TraderTraitor? Inside North Korea's Hacking Groups",
-   "url": "https://decrypt.co/resources/who-are-lazarus-group-and-tradertraitor-inside-north-koreas-hacking-groups",
-   "domain": "decrypt.co",
-   "seendate": "20261229T120104Z",
    "sourcecountry": ""
   }
  ]
