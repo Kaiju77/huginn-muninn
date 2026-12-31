@@ -457,6 +457,28 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Built 31 December 2026:* `difference` and `colour` in `radar.py`; `reaches` and `missing` in `my_plan.py`. *Effect:* none of the colours in the radar of 30 December changed; Henry Hub gas stays red, but only just (its interval against the usual share is -39 to -0.4 points). My holdings says that the usual share is uncertain too. Left: a goal that is not a whole hundred can still stand beside a rounded amount up to 50 kr off. Review round 47.
 
+23. **My plan through the last working years** (outside review, `docs/archive/ASTRA-REVIEW-2026-12-29.md`, section D1; Kai, 31 December 2026: have Astra build its large suggestions). Design 31 December.
+
+   *What:* today both pages stop showing an income when the stop age is less than 3 years ahead. They shall go on until 1 year is left. Ages are whole years, so the shortest period is 12 months. When the stop age is reached (`stop <= age`) the present sentence stays; a page for the years after stopping is not part of this.
+
+   *How:* `goal.AHEAD` becomes (1, 20) and `goal.plan` takes 12 to 240 months. The choice of stop age is still never changed (item 18). Check everything that builds on the old limit: `not_covered`, `stop_range`, `table_ages`, the default stop age in `load`, `_one_more_year`, `_new_job` (a job that starts before the stop), `month_ago` when the age went up in the month, and both pages' own limits and texts.
+
+   *Honest about short periods:* the worst and best lie close together when little time is left, which can look safer than it is. With under 3 years left, My plan and My goal say in one or two plain sentences beside the income that the range covers only the time until the stop, and that the savings are counted as only keeping up with prices after it, so a fall after the stop is not in the figures. "How sure is it?" in `meaning_body` must be true for short periods too: there can be many separate periods, and the uncertainty is then mostly in the years after the stop. Still no chance of reaching the goal is shown, however many periods there are.
+
+   *Checks:* unit: 12, 24 and 35/36 months against hand-worked growth; 11 months refused; the stop age 1, 2 and 3 years ahead; a new job and one more year with 1 year left; a birthday in the month; results for 3 years and more are exactly as before. `e2e/plan_check.py` and `e2e/goal_check.py`: 1 and 2 years left show an income and the sentence, 3 years do not show the sentence, the stop age reached still says so. eye: does Kai understand what the narrow range does not cover?
+
+24. **Tax by type of account** (outside review, section D3; same message from Kai). Design 31 December.
+
+   *Why:* the tax now treats all own savings as one ordinary fund account, where every withdrawal carries its share of the gain. In a share savings account (aksjesparekonto, ASK) what was paid in comes out first, free of tax, and all after that is taxed (skatteetaten.no, share savings account; Skatte-ABC A-10-1). So the early years after the stop are taxed less and the later ones more.
+
+   *Input:* one optional key in the private `goal.json`: `ask`, an object with `holdings` (names exactly as in the holdings list) and `paid_in` (kroner paid in for what is there today, optional). The value today and the monthly payments of those holdings come from the holdings list, so they stay fresh. Own savings that are not named are an ordinary account, and the present `paid_in` is then for that part only. Without `ask` every figure and text is exactly as before. A name that is not in the list, or that is a workplace pension (`Pension:`), is not counted, and My plan says which one. A broken value never takes the page down.
+
+   *How:* the two parts are followed apart until the stop, with the same growth (the page's one mix); a changed saving a month (levers, slider, new job) is split as today's payments are, and as today's values when there are none. After the stop each year's withdrawal is taken from both in proportion to what they hold, and the page says so; it is not advice on the order. ASK: paid in first, and what is left of it loses 2% a year to price rises, year by year; the rest is a share gain (1.72 x 22%), whatever the mix. Ordinary account: as today; its share part is what is left of the mix after ASK, never below 0 or above 100%. `in_hand` still works out every period in history before the middle is taken, and "at least" is still the year that leaves the least. Income before tax does not change at all.
+
+   *Not counted, and said on the page:* the shielding deduction (so a little too much tax), individual pension savings (IPS), wealth tax. New tax rates: none.
+
+   *Checks:* unit in `tests/test_tax.py` and `tests/test_my_plan.py`: hand-worked ASK payouts (no gain gives no tax; all gain; the year when paid in runs out; the total taxed over all years equals value minus paid in after price rises); the whole of own savings in one ordinary account equals today's figures to the krone; unknown and pension names; broken `ask` values; levers, slider, new job, shorter payout and `month_ago` with an ASK. `e2e/plan_check.py`: a plan with an ASK shows the sentence and another after-tax amount than without, the same income before tax, and fits a phone. eye: is it clear what to fill in, and that the order is not advice?
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).
