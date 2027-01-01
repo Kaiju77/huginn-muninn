@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-31T18:18:11+00:00",
+ "fetched_at": "2027-01-01T15:14:29+00:00",
  "query": "feeds only (world_conflicts.relevant)",
  "sources": {
   "gdelt": "none",
@@ -7,17 +7,17 @@
  },
  "articles": [
   {
-   "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
-   "url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261231T083533Z",
-   "sourcecountry": ""
-  },
-  {
    "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
    "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
    "domain": "bbc.co.uk",
    "seendate": "20261231T105237Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "'This is no way to live': Cubans call for change after US strikes",
+   "url": "https://www.bbc.co.uk/news/videos/cqe882jrwwweo?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261231T175120Z",
    "sourcecountry": ""
   },
   {
@@ -28,6 +28,13 @@
    "sourcecountry": ""
   },
   {
+   "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
+   "url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20261231T211228Z",
+   "sourcecountry": ""
+  },
+  {
    "title": "Analysis: Vance and Rubio navigate 2028 election tightrope after Cuba attack",
    "url": "https://www.bbc.co.uk/news/articles/c9gkkg7pr32no?at_medium=RSS&at_campaign=rss",
    "domain": "bbc.co.uk",
@@ -35,31 +42,31 @@
    "sourcecountry": ""
   },
   {
-   "title": "What reasons are US leaders giving for Cuba strikes?",
-   "url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261230T114344Z",
+   "title": "Cuba releases dissident arrested shortly after US attack on Havana base",
+   "url": "https://www.theguardian.com/world/2026/dec/31/cuban-authorities-release-activist-manuel-cuesta-morua",
+   "domain": "theguardian.com",
+   "seendate": "20261231T182438Z",
    "sourcecountry": ""
   },
   {
-   "title": "Al Jazeera staff honour colleague killed in Sudan drone strike",
-   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-clip-al-jazeera-cameraman-killed-sudan-drone-strike?traffic_source=rss",
+   "title": "Russia bookends ceasefires with attacks so Ukraine gets no respite",
+   "url": "https://www.aljazeera.com/news/2027/1/1/russia-bookends-ceasefires-with-attacks-so-ukraine-gets-no-respite?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261231T161215Z",
+   "seendate": "20270101T125259Z",
    "sourcecountry": ""
   },
   {
-   "title": "Why was JD Vance missing when Trump announced the Cuba strikes?",
-   "url": "https://www.aljazeera.com/news/2026/12/31/why-was-jd-vance-missing-when-trump-announced-the-cuba-strikes?traffic_source=rss",
+   "title": "Cuba ready for ‘serious’ US talks after attack: What do Havana, Trump want?",
+   "url": "https://www.aljazeera.com/news/2027/1/1/cuba-ready-for-serious-us-talks-after-attack-what-do-havana-trump-want?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261231T134220Z",
+   "seendate": "20270101T103701Z",
    "sourcecountry": ""
   },
   {
-   "title": "‘I just want it to end’: Cubans reflect on the US strikes in Havana",
-   "url": "https://www.aljazeera.com/features/longform/2026/12/31/i-just-want-it-to-end-cubans-reflect-on-the-us-strikes-in-havana?traffic_source=rss",
+   "title": "Why is Trump invoking a Cold War-era anti-communist law after Cuba attack?",
+   "url": "https://www.aljazeera.com/news/2027/1/1/why-is-trump-invoking-a-cold-war-era-anti-communist-law-after-cuba-attack?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20261231T131906Z",
+   "seendate": "20270101T103100Z",
    "sourcecountry": ""
   }
  ]

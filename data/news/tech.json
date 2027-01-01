@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-31T18:18:11+00:00",
+ "fetched_at": "2027-01-01T15:14:29+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -14,10 +14,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "Google says cutting-edge AI code stolen in Christmas hack",
-   "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261230T104735Z",
+   "title": "Chemist Warehouse says customer data stolen in cyber-attack as it shuts down website",
+   "url": "https://www.theguardian.com/technology/2027/jan/01/chemist-warehouse-says-customer-data-stolen-in-cyber-attack-as-it-shuts-down-website",
+   "domain": "theguardian.com",
+   "seendate": "20270101T065816Z",
    "sourcecountry": ""
   },
   {
@@ -25,13 +25,6 @@
    "url": "https://www.cnbc.com/2026/12/31/crypto-hack-losses-2026.html",
    "domain": "cnbc.com",
    "seendate": "20261231T032620Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Asian bank cyberattacks led to $20 million in unauthorized transfers. Customers could face longer waits",
-   "url": "https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html",
-   "domain": "cnbc.com",
-   "seendate": "20261230T075023Z",
    "sourcecountry": ""
   },
   {
@@ -60,6 +53,20 @@
    "url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
    "domain": "therecord.media",
    "seendate": "20261231T110000Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
+   "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20270101T133139Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+   "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+   "domain": "bleepingcomputer.com",
+   "seendate": "20261231T205654Z",
    "sourcecountry": ""
   },
   {
@@ -98,41 +105,6 @@
    "sourcecountry": ""
   },
   {
-   "title": "26-year-old Linux glibc flaw gives hackers root on most distros",
-   "url": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261230T125152Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Coinbase says Christmas Day hack didn't affect customer funds",
-   "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261230T091632Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
-   "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261230T081411Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "PaperCut patches seven flaws exploited in zero-day attacks",
-   "url": "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261229T203645Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
-   "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261229T191732Z",
-   "sourcecountry": ""
-  },
-  {
    "title": "How AI and Quantum Fears Crashed Bitcoin in 2026",
    "url": "https://decrypt.co/385788/how-ai-quantum-fears-crashed-bitcoin-2026",
    "domain": "decrypt.co",
@@ -144,20 +116,6 @@
    "url": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug",
    "domain": "decrypt.co",
    "seendate": "20261230T163658Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Coinbase Hacker Prepped for 19 Months, Stole $87 Million, Analysts Say",
-   "url": "https://decrypt.co/385765/coinbase-hacker-19-months-preparations-estimates-loss",
-   "domain": "decrypt.co",
-   "seendate": "20261229T213603Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "FBI Investigates Hack That Stole Code From Google’s Most Powerful AI Model",
-   "url": "https://decrypt.co/385781/fbi-investigates-hack-stole-code-google-most-powerful-ai-model",
-   "domain": "decrypt.co",
-   "seendate": "20261229T203457Z",
    "sourcecountry": ""
   }
  ]

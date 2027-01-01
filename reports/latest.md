@@ -1,4 +1,4 @@
-# Daily market brief, 2026-12-31
+# Daily market brief, 2027-01-01
 
 ## One weak signal today
 
@@ -10,15 +10,16 @@ It passed our test on past events, but a wider list of events did not confirm it
 
 ### What happened
 
-- [Attacks on vessels in Strait of Hormuz](https://english.aawsat.com/world/5358062-iran-says-3-oil-tankers-struck-mines-strait-hormuz) (not confirmed yet)
-- [Saudi airstrike on Yemen Red Sea port city](https://www.wgauradio.com/news/world/10-year-old/6AO7OVT4EQ457P2WUWLMHSCW2I/) (not confirmed yet)
-- [Tankers exploded after hitting mines in Strait of Hormuz](https://en.apa.az/asia/five-tankers-catch-fire-after-hitting-mines-in-strait-of-hormuz-545405) (not confirmed yet)
-- and 5 more
+- [Two oil tankers struck naval mines in Strait of Hormuz](https://www.hellenicshippingnews.com/two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-irgc-says/) (not confirmed yet)
+- [Houthis launch attacks on Saudi ports, airport and power station](https://www.dailygazette.com/hv360/ap/business/airstrikes-reported-across-yemen-and-saudi-arabia-and-other-mideast-news/article_2aefdd48-058c-518d-9d17-ce063fba29c1.html) (not confirmed yet)
+- [US considers major strikes on Iran](https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports) (not confirmed yet)
+- and 2 more
 
 ### Conflicts elsewhere
 
-- **Cuba** · [Watch: On the ground in Cuba after US strikes](https://www.bbc.co.uk/news/videos/c83vv9ry3v1ro?at_medium=RSS&at_campaign=rss) (6 headlines)
-- **Sudan** · [Al Jazeera cameraman killed in drone strike on hotel in Sudan](https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss) (2 headlines)
+- **Cuba** · [Cuba ready for ‘serious’ US talks after attack: What do Havana, Trump want?](https://www.aljazeera.com/news/2027/1/1/cuba-ready-for-serious-us-talks-after-attack-what-do-havana-trump-want?traffic_source=rss) (5 headlines)
+- **Russia and Ukraine** · [Russia bookends ceasefires with attacks so Ukraine gets no respite](https://www.aljazeera.com/news/2027/1/1/russia-bookends-ceasefires-with-attacks-so-ukraine-gets-no-respite?traffic_source=rss) (1 headline)
+- **Sudan** · [Al Jazeera cameraman killed in drone strike on hotel in Sudan](https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss) (1 headline)
 
 No history yet: we have no past cases to compare these with, so they are news, not signals.
 
@@ -60,7 +61,7 @@ The percentages show how often prices rose or shares beat the market. n counts c
 
 **Middle East conflict**
 
-- 8 unconfirmed, listed under "Event screen" below
+- 5 unconfirmed, listed under "Event screen" below
 
 | Price rose | After similar events | In ordinary periods |
 |---|---|---|
@@ -81,7 +82,7 @@ The percentages show how often prices rose or shares beat the market. n counts c
 | **Defence (ITA)** · 20 days<br />🟡 No clear difference<br />No better than usual (past events, 8 cases) | **50%** · n=16 · 8 of 16<br />95% CI 28%–72%<br />median -0.2% · range -15.8% to +7.8% | **63%** · n=259<br />95% CI 57%–69%<br />range -35.0% to +17.9% |
 | **Defence (ITA)** · 5 days | **53%** · n=17 · 9 of 17<br />95% CI 31%–74%<br />median +0.0% · range -4.9% to +1.9% | **58%** · n=1039<br />95% CI 55%–61%<br />range -26.0% to +17.8% |
 
-18 tech and security headlines; base rates are not shown in this brief.
+11 tech and security headlines; base rates are not shown in this brief.
 
 ## Recent events
 
@@ -167,25 +168,23 @@ Track record: 5 days: no better than the baseline in the backtest (12 cases); 20
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 33 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 38 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
-- `c-20261230-hormuz-gulf`: [Attacks on vessels in Strait of Hormuz](https://english.aawsat.com/world/5358062-iran-says-3-oil-tankers-struck-mines-strait-hormuz) (attack,2 sites, may belong to episode 2026-hormuz-gulf-1112)
-- `c-20261230-yemen-red-sea`: [Saudi airstrike on Yemen Red Sea port city](https://www.wgauradio.com/news/world/10-year-old/6AO7OVT4EQ457P2WUWLMHSCW2I/) (airstrike,3 sites)
-- `c-20261230-hormuz-gulf-2`: [Tankers exploded after hitting mines in Strait of Hormuz](https://en.apa.az/asia/five-tankers-catch-fire-after-hitting-mines-in-strait-of-hormuz-545405) (attack,2 sites, may belong to episode 2026-hormuz-gulf-1112)
-- `c-20261230-saudi`: [Projectile struck tanker near Saudi Aramco Jazan refinery](https://www.gdnonline.com:443/Details/1417220) (attack,2 sites)
 - `c-20261231-hormuz-gulf`: [Two oil tankers struck naval mines in Strait of Hormuz](https://www.hellenicshippingnews.com/two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-irgc-says/) (attack,2 sites, may belong to episode 2026-hormuz-gulf-1112)
 - `c-20261231-saudi`: [Houthis launch attacks on Saudi ports, airport and power station](https://www.dailygazette.com/hv360/ap/business/airstrikes-reported-across-yemen-and-saudi-arabia-and-other-mideast-news/article_2aefdd48-058c-518d-9d17-ce063fba29c1.html) (attack,3 sites)
 - `c-20261231-iran`: [US considers major strikes on Iran](https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports) (attack,2 sites, may belong to episode 2026-hormuz-gulf-1112)
 - `c-20261231-yemen-red-sea`: [Houthis attack Saudi ports and Yemen city Taiz](https://www.theguardian.com/world/2026/dec/30/yemens-houthis-attack-saudi-ports-airport-and-power-station) (attack,2 sites)
+- `c-20270101-gaza`: [Israeli airstrikes kill Palestinians in Gaza](https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss) (airstrike,2 sites, may belong to episode 2026-gaza-1211)
 
 To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
 
 <details markdown="1">
 <summary>Other reports outside the conflict study</summary>
 
-- US President Trump considers major strikes on Iran (talks, iran, [source](https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports))
+- US weighs new strikes on Iran (other, iran, [source](https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports))
+- Iran hosts Pakistan and Saudi Arabia for security talks (talks, iran, [source](https://www.samaa.tv/2087363201-iran-to-host-pakistan-saudi-arabia-3-other-countries-for-security-talks))
 
 </details>
 
@@ -193,30 +192,33 @@ To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and
 
 No headline today about a CEO leaving a large listed company.
 
-No 8-K item 5.02 filing from these companies in the last 3 days.
+**Filed with the SEC (8-K item 5.02: an officer or director leaves or joins; a person reads the filing):**
+
+
+Other officer or director filings: INTC (2026-12-31)
 
 ## Tech and security
 
 **Tech and security headlines (check the headline; a person decides):**
 
+- [New iOS exploit kit "d0wnp0ur" targets iPhones to steal session cookies](https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/) (bleepingcomputer.com)
+- [Chemist Warehouse says customer data stolen in cyber-attack as it shuts down website](https://www.theguardian.com/technology/2027/jan/01/chemist-warehouse-says-customer-data-stolen-in-cyber-attack-as-it-shuts-down-website) (theguardian.com)
+- [Virginia declares state of emergency over escalating AI cyberattacks](https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/) (bleepingcomputer.com)
 - [Anthropic confirms failed cyberattacks amid Google AI breach](https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/) (bleepingcomputer.com)
 - [How AI and Quantum Fears Crashed Bitcoin in 2026](https://decrypt.co/385788/how-ai-quantum-fears-crashed-bitcoin-2026) (decrypt.co)
-- [Vail Resorts data breach exposed personal info of 8.9 million guests](https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/) (bleepingcomputer.com)
-- [Zoho confirms data breach after hackers compromise employee accounts](https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/) (bleepingcomputer.com)
-- [France pulls the plug on state websites amid ‘unprecedented’ hacks](https://therecord.media/france-cyberattacks-website-offline) (therecord.media)
-- and 13 more
+- and 6 more
 
 Base rates for tech and security shocks are not shown in this brief.
 
 ## Headlines (GDELT)
 
-Fetched 2026-12-31 18:18 UTC, covering the previous 36 hours.
+Fetched 2027-01-01 15:14 UTC, covering the previous 36 hours.
 
-- [Crude oil prices retreat from highs , India fuel price relief hinges on 2027 outlook](http://www.bignewsnetwork.com/news/279535822/crude-oil-prices-retreat-from-highs-india-fuel-price-relief-hinges-on-2027-outlook) (bignewsnetwork.com)
-- [Oil price jumps after Trump said to be weighing up fresh strikes on Iran](https://www.aol.co.uk/articles/oil-price-jumps-trump-said-170515000.html) (aol.co.uk)
-- [Ayuda in the time of energy emergency](https://www.philstar.com/headlines/2027/01/01/2580288/ayuda-time-energy-emergency) (philstar.com)
-- [Iran says new US attack would threaten the whole region](https://www.wahpetondailynews.com/news/national/iran-says-new-us-attack-would-threaten-the-whole-region) (wahpetondailynews.com)
-- [Iran Army chief warns of](http://www.bignewsnetwork.com/news/279535841/iran-army-chief-warns-of-more-crushing-response-if-enemy-repeats-mistake) (bignewsnetwork.com)
+- [Israeli strikes in Gaza kill at least 14](https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank) (theguardian.com)
+- [Trump Says Iran Copied My Term as Tehran Declares Itself Locked and Loaded for Possible US Strikes](https://www.ibtimes.co.uk/trump-iran-locked-loaded-us-strikes-araghchi-warning-1842297) (ibtimes.co.uk)
+- [Sussex £100 energy payment : Who qualifies and when will it arrive ?](https://www.theargus.co.uk/news/26857054.sussex-100-energy-payment-qualifies-will-arrive/) (theargus.co.uk)
+- [Trump Says No New Strikes on Iran Imminent as Tehran Warns of Retaliation](https://www.theepochtimes.com/world/trump-says-no-new-strikes-on-iran-imminent-as-tehran-warns-of-retaliation-6143599) (theepochtimes.com)
+- [Trump says nothing imminent on Iran amid worries of new strikes – The Irish Times](https://www.irishtimes.com/world/us/2027/01/01/trump-say-nothing-imminent-on-iran-amid-worries-of-new-strikes/) (irishtimes.com)
 
 Headlines from the same day are context. They do not prove why a price moved.
 
