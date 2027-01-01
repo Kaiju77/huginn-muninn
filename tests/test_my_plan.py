@@ -245,6 +245,24 @@ class TrackTest(unittest.TestCase):
         track = my_plan.tracks(self.rates, given, 60)[0]
         self.assertIn('uncertainty', my_plan.meaning_body(track, given, 60, 229, 20, nok))
 
+    def test_growth_is_explained_with_the_plans_own_amounts(self):
+        def text(rates=self.rates, separate=2, **changes):
+            given = inputs(**changes)
+            return my_plan.growth_body(my_plan.tracks(rates, given, 60)[0], given, 60, separate, nok)
+        flat = text(series([0] * 130), fee=0)  # without growth, what went in is what comes out
+        self.assertEqual(flat.count('<span>220000 kr</span>'), 4)
+        grown = text(series([0.01] * 130), fee=0)
+        pot = 100000 * 1.01 ** 120 + 1000 * sum(1.01 ** i for i in range(1, 121))
+        self.assertEqual(grown.count(f'<span>{my_plan.hundreds(pot)} kr</span>'), 3)
+        self.assertIn('<span>220000 kr</span>', grown)
+        self.assertIn('2 10-year periods have passed', grown)
+        self.assertIn('1 10-year period has passed', text(separate=1))
+        self.assertNotIn('Your plan is set', grown)
+        self.assertIn('60% shares; the rest', text(share=60))
+        self.assertIn('0% shares, so it uses', text(share=0))
+        self.assertNotIn('a month for', text(monthly=0))
+        self.assertNotIn('Savings today plus', text(monthly=0, saved=0))
+
     def test_one_more_year_needs_the_history(self):
         labels = [lever.label for lever in my_plan.levers(self.rates[:120], inputs(new_job={}), 60)]
         self.assertNotIn('Work one more year', labels)

@@ -104,6 +104,13 @@ def main():
                     expect(card(page, 'In short')).to_contain_text('until you are 87')
                     expect(more(page, 'If the money only had to last until 77')).to_contain_text('over fewer years')
                     expect(more(page, 'What do the numbers mean?')).to_contain_text('periods of 15 years since 1991')
+                    growth = more(page, 'Does this count that my money grows?')
+                    expect(growth).to_contain_text('15-year period')
+                    put_in, worst, typical, best = [number(text) for text in
+                                                    growth.locator('.hm-line span:last-child').all_inner_texts()]
+                    assert put_in > 180000 and worst <= typical <= best, (put_in, worst, typical, best)
+                    if os.environ.get('HM_SHOT'):
+                        growth.screenshot(path=os.environ['HM_SHOT'])
                     expect(card(page, 'If the market falls')).to_contain_text(RULE)  # as text, not as markup
                     expect(more(page, 'News in the world')).to_contain_text('5 of 19 cases')
                     helps = [number(text) for text in

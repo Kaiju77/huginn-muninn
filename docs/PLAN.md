@@ -313,6 +313,10 @@ The older roadmap is `ROADMAP.md`; the step-by-step history is `NEXT.md`; review
 
    *Built 31 December 2026* by Codex Astra 6.3 (medium), reviewed in the main session: `ask` in `goal.load`, `accounts` in `my_plan.py`, `Outcome.ask`, `paid_at_stop` and `ask_withdrawal` in `tax.py`. Decisions: (1) with neither savings nor monthly payments today, new savings count as the ordinary account; (2) a name given twice counts once; (3) the page says how to fill in `goal.json` only while something is missing; (4) if no name matches a holding, the page warns and shows the ordinary text. *Effect:* "at least" is lower with an ASK than without for the same gain, because the tax comes in the last years. Left: `paid_in` is not raised by later payments, so read it again now and then (too low gives a little too much tax). Review round 48.
 
+25. **Does this count that my money grows?** (Kai, 2 January 2027: asked it after reading My plan, and said yes to the explanation on the page.)
+
+   *Built 2 January 2027:* `growth_body` in `my_plan.py`, a section under Show more, and one line in "In short" that points to it. It says that shares in all developed countries since 1991 are used and not Kai's own funds, and shows savings today plus payments against the own savings at the stop in the worst, typical and best period. *Checks:* `tests/test_my_plan.py` (no growth gives back what went in; a hand-worked case), `e2e/plan_check.py`. Review round 49. eye: does it answer the question?
+
 ## Later ideas (not scheduled)
 
 - See `ideas.md` (investor-commentary panel, CEO exits) and `ROADMAP.md` v3 (live intake).

@@ -255,13 +255,13 @@ def gain_text(inputs, nok):
                 + (f'For your other savings we count {nok(inputs.get("paid_in", ordinary))} as paid in. '
                    if ordinary > 0 else '')
                 + ('Where you have not filled in what you paid in, we use the value today, with no gain yet. If part of '
-                   'it is gain, the tax will be higher. In goal.json, ask.paid_in is for the ASK and paid_in is for '
+                   'it is gain, the tax may be higher. In goal.json, ask.paid_in is for the ASK and paid_in is for '
                    'the rest.' if blank else '')).strip()
     if not inputs['saved']:
         return ''
     if inputs.get('paid_in') is None:
         return (f'The tax counts all of the {nok(inputs["saved"])} you have saved yourself today as paid in, with no gain '
-                'yet. If part of it is gain, the tax will be higher. To count it, fill in what you paid in '
+                'yet. If part of it is gain, the tax may be higher. To count it, fill in what you paid in '
                 '(paid_in in goal.json).')
     return (f'The tax counts {nok(inputs["paid_in"])} as paid in for the {nok(inputs["saved"])} you have saved yourself '
             'today.')
@@ -532,6 +532,8 @@ def summary_card(track, inputs, stop, nok):
             + f'<div class="hm-sum">{escape(nok(middle))} a month</div>'
             + para(f"until you are {track.until}, before tax and in today's money. "
                    + hand_text(in_hand(plan, inputs, stop, track.until), plan.middle.income, nok)))
+    body += para('This counts that your money grows until you stop. See "Does this count that my money grows?" further '
+                 'down.', True)
     if years < 3:
         body += para(goal.SHORT_PERIOD)
     if gain_text(inputs, nok):
@@ -595,6 +597,37 @@ def shorter_body(track, inputs, stop, nok, main):
         if provisional(track.plan, stop) and track.colour != 'red':
             text += f' This is provisional: it counts the state pension for working until {track.plan.source}.'
     return inner(para(text) + para(after_text(track, inputs, stop, nok)))
+
+
+def growth_body(track, inputs, stop, separate, nok):
+    """Whether growth is counted, where it comes from, and what it did to the own savings in this plan."""
+    years = stop - inputs['age']
+    span = f'{years}-year'
+    saved, monthly = inputs['saved'], inputs['monthly']
+    paid = saved + monthly * round(years * 12)
+    share = f'{inputs["share"]:g}'
+    mix = {'100': '', '0': ' Your plan is set to 0% shares, so it uses Norwegian interest rates instead, with no fee.'}.get(
+        share, f' Your plan is set to {share}% shares; the rest follows Norwegian interest rates, with no fee.')
+    body = para('Yes, until you stop working. The page does not use how your own funds have done, because a few years say '
+                'little about a long plan. It uses the history of shares in all developed countries since 1991, '
+                'in kroner, with price rises and your yearly fee taken off. That is close to what a global index fund '
+                f'owns.{mix}')
+    if paid:
+        pots = sorted(outcome.own for outcome in track.plan.outcomes)
+        what = ' and '.join(filter(None, (f'the {nok(hundreds(saved))} you have saved yourself' if saved else '',
+                                          f'{nok(monthly)} a month for {years} year{"" if years == 1 else "s"}'
+                                          if monthly else '')))
+        body += (para(f'Your own savings when you stop, from {what}, in today\'s money:')
+                 + line('Savings today plus what you pay in', escape(nok(hundreds(paid))))
+                 + ''.join(line(f'{name} {span} period', escape(nok(hundreds(pot)))) for name, pot in (
+                     ('Worst', pots[0]), ('Typical', pots[(len(pots) - 1) // 2]), ('Best', pots[-1])))
+                 + para('Your workplace pension grows in the same way, but is not in these amounts.', True))
+    return inner(body + para(
+        'After you stop, the page assumes that the money only keeps up with prices. If it stays invested, it can grow more, '
+        'or fall. All your funds are counted alike, but each can grow more or less than this, and bond funds normally grow less '
+        'than shares. And this is '
+        f'what has happened, not what will: {separate} {span} period{" has" if separate == 1 else "s have"} passed '
+        'since 1991 without overlapping.'))
 
 
 def meaning_body(track, inputs, stop, starts, separate, nok):

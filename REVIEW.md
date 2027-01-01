@@ -1,5 +1,9 @@
 # Review log
 
+## 2027-01-02: review round 49 (Codex Astra 6.3, low, read-only; the growth explanation on My plan, PLAN item 25; 871 tests)
+
+The amounts are right. Four wordings, all fixed: "what you put in" also held gains in today's savings; tax "will" be higher is now "may"; the sentence about bond funds did not fit a plan with few shares; the yearly fee is only taken from the share part.
+
 ## 2026-12-31: review round 48 (main session on Codex Astra's build of PLAN items 23 and 24; 870 tests)
 
 One finding, fixed with a test: the text about the share savings account told how to fill in `goal.json` also when all was filled in, and showed an account of 0 kr when no name matched. Checked: figures without `ask` are identical to the old code on the real history (four made-up plans, with changes, goals and after-tax amounts); income before tax is the same with and without an ASK.

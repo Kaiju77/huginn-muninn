@@ -780,7 +780,7 @@ def show_plan():
                                  + (my_plan.para(following, True) if following else '')))
     with more:
         st.subheader('Show more')
-        shorter, meaning = st.container(), st.container()
+        shorter, growth, meaning = (st.container() for _ in range(3))
         with st.expander('What changed since last month'):
             plan_change = st.container()
             st.subheader('Your money')
@@ -807,6 +807,8 @@ def show_plan():
                 goal_slider(loaded.series, inputs, stop, found[0])
         plan_change.subheader('Your plan')
         plan_change.html(plan_since(loaded.series, inputs, stop, rows, worths, prices))
+        with growth.expander('Does this count that my money grows?'):
+            st.html(my_plan.growth_body(found[0], inputs, stop, len(loaded.series) // months, savings_nok))
         with meaning.expander('What do the numbers mean?'):
             st.html(my_plan.meaning_body(found[0], inputs, stop, len(loaded.series) - months + 1,
                                          len(loaded.series) // months, savings_nok))
