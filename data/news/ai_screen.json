@@ -2,46 +2,34 @@
  "date": "2027-01-01",
  "ok": true,
  "model": "openai/gpt-oss-120b",
- "headlines": 38,
+ "headlines": 28,
  "candidates": [
   {
-   "candidate_id": "c-20270101-gaza",
-   "date_public": "2027-01-01",
-   "title": "Israeli airstrikes kill Palestinians in Gaza",
+   "candidate_id": "c-20270102-gaza",
+   "date_public": "2027-01-02",
+   "title": "Israeli airstrikes kill dozens of Palestinians in Gaza",
    "region": "gaza",
    "episode_hint": "2026-gaza-1211",
-   "source_url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
-   "n_sites": 2,
+   "source_url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-attacks-kill-seven-relatives-of-al-jazeera-reporter-in-gaza?traffic_source=rss",
+   "n_sites": 4,
    "status": "pending",
-   "urls": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss|https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank",
+   "urls": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-attacks-kill-seven-relatives-of-al-jazeera-reporter-in-gaza?traffic_source=rss|https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss|https://www.cp24.com/news/world/2027/01/01/iran-will-meet-with-regional-foreign-ministers-as-tensions-rise-and-other-mideast-news/|https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank",
    "event_type": "airstrike"
-  },
-  {
-   "candidate_id": "c-20270102-hormuz-gulf",
-   "date_public": "2027-01-02",
-   "title": "Tanker attacks and mines in Strait of Hormuz",
-   "region": "hormuz-gulf",
-   "episode_hint": "2026-hormuz-gulf-1112",
-   "source_url": "https://www.qatar-tribune.com/article/272417/latest-news/two-indian-seafarers-reported-missing-after-liberian-flagged-tanker-attacked-near-strait-of-hormuz",
-   "n_sites": 5,
-   "status": "pending",
-   "urls": "https://avenuemail.in/two-indians-missing-after-tanker-attack-in-hormuz-strait/|https://www.islamicinvitationturkey.com/iranian-navy-says-two-oil-tankers-hit-mines-east/|https://www.prokerala.com/news/articles/a1856198.html|https://www.qatar-tribune.com/article/272417/latest-news/two-indian-seafarers-reported-missing-after-liberian-flagged-tanker-attacked-near-strait-of-hormuz|https://www.thenationalnews.com/news/uae/2027/01/01/indian-consulate-in-dubai-focuses-on-safety-of-sailors-after-tanker-attack-in-strait-of-hormuz/",
-   "event_type": "attack"
   }
  ],
  "notes": [
   {
-   "title": "US weighs new strikes on Iran",
+   "title": "Iran holds regional talks amid rising tensions",
    "region": "iran",
-   "event_type": "other",
+   "event_type": "talks",
    "url": "https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports",
    "sites": 7
   },
   {
-   "title": "Iran hosts Pakistan and Saudi Arabia for security talks",
-   "region": "iran",
-   "event_type": "talks",
-   "url": "https://www.samaa.tv/2087363201-iran-to-host-pakistan-saudi-arabia-3-other-countries-for-security-talks",
+   "title": "Iraqi government clashes with factions over weapons",
+   "region": "iraq",
+   "event_type": "other",
+   "url": "https://english.aawsat.com/arab-world/5359269-conflicting-understandings-between-iraqi-govt-and-factions-over-weapons",
    "sites": 1
   }
  ],

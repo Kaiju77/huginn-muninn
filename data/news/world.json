@@ -1,5 +1,5 @@
 {
- "fetched_at": "2027-01-01T15:14:29+00:00",
+ "fetched_at": "2027-01-01T18:36:07+00:00",
  "query": "feeds only (world_conflicts.relevant)",
  "sources": {
   "gdelt": "none",
@@ -42,10 +42,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "Cuba releases dissident arrested shortly after US attack on Havana base",
-   "url": "https://www.theguardian.com/world/2026/dec/31/cuban-authorities-release-activist-manuel-cuesta-morua",
-   "domain": "theguardian.com",
-   "seendate": "20261231T182438Z",
+   "title": "Cuba’s Castro makes first address since US attack",
+   "url": "https://www.aljazeera.com/news/2027/1/1/cubas-castro-makes-first-address-since-us-attack?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20270101T153023Z",
    "sourcecountry": ""
   },
   {
@@ -53,20 +53,6 @@
    "url": "https://www.aljazeera.com/news/2027/1/1/russia-bookends-ceasefires-with-attacks-so-ukraine-gets-no-respite?traffic_source=rss",
    "domain": "aljazeera.com",
    "seendate": "20270101T125259Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Cuba ready for ‘serious’ US talks after attack: What do Havana, Trump want?",
-   "url": "https://www.aljazeera.com/news/2027/1/1/cuba-ready-for-serious-us-talks-after-attack-what-do-havana-trump-want?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20270101T103701Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Why is Trump invoking a Cold War-era anti-communist law after Cuba attack?",
-   "url": "https://www.aljazeera.com/news/2027/1/1/why-is-trump-invoking-a-cold-war-era-anti-communist-law-after-cuba-attack?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20270101T103100Z",
    "sourcecountry": ""
   }
  ]

@@ -13,11 +13,11 @@ It passed our test on past events, but a wider list of events did not confirm it
 - [Two oil tankers struck naval mines in Strait of Hormuz](https://www.hellenicshippingnews.com/two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-irgc-says/) (not confirmed yet)
 - [Houthis launch attacks on Saudi ports, airport and power station](https://www.dailygazette.com/hv360/ap/business/airstrikes-reported-across-yemen-and-saudi-arabia-and-other-mideast-news/article_2aefdd48-058c-518d-9d17-ce063fba29c1.html) (not confirmed yet)
 - [US considers major strikes on Iran](https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports) (not confirmed yet)
-- and 2 more
+- and 3 more
 
 ### Conflicts elsewhere
 
-- **Cuba** · [Cuba ready for ‘serious’ US talks after attack: What do Havana, Trump want?](https://www.aljazeera.com/news/2027/1/1/cuba-ready-for-serious-us-talks-after-attack-what-do-havana-trump-want?traffic_source=rss) (5 headlines)
+- **Cuba** · ['This is no way to live': Cubans call for change after US strikes](https://www.bbc.co.uk/news/videos/cqe882jrwwweo?at_medium=RSS&at_campaign=rss) (3 headlines)
 - **Russia and Ukraine** · [Russia bookends ceasefires with attacks so Ukraine gets no respite](https://www.aljazeera.com/news/2027/1/1/russia-bookends-ceasefires-with-attacks-so-ukraine-gets-no-respite?traffic_source=rss) (1 headline)
 - **Sudan** · [Al Jazeera cameraman killed in drone strike on hotel in Sudan](https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss) (1 headline)
 
@@ -61,7 +61,7 @@ The percentages show how often prices rose or shares beat the market. n counts c
 
 **Middle East conflict**
 
-- 5 unconfirmed, listed under "Event screen" below
+- 6 unconfirmed, listed under "Event screen" below
 
 | Price rose | After similar events | In ordinary periods |
 |---|---|---|
@@ -168,7 +168,7 @@ Track record: 5 days: no better than the baseline in the backtest (12 cases); 20
 
 ## Event screen
 
-AI screen (groq openai/gpt-oss-120b) read 38 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
+AI screen (groq openai/gpt-oss-120b) read 28 relevant headlines; every result is checked by code (region, cited headlines, 2+ sites).
 
 **Possible new events (need your approval):**
 
@@ -177,14 +177,15 @@ AI screen (groq openai/gpt-oss-120b) read 38 relevant headlines; every result is
 - `c-20261231-iran`: [US considers major strikes on Iran](https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports) (attack,2 sites, may belong to episode 2026-hormuz-gulf-1112)
 - `c-20261231-yemen-red-sea`: [Houthis attack Saudi ports and Yemen city Taiz](https://www.theguardian.com/world/2026/dec/30/yemens-houthis-attack-saudi-ports-airport-and-power-station) (attack,2 sites)
 - `c-20270101-gaza`: [Israeli airstrikes kill Palestinians in Gaza](https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss) (airstrike,2 sites, may belong to episode 2026-gaza-1211)
+- `c-20270101-israel`: [Palestinian-American goes on hunger strike in Israeli detention](https://www.theguardian.com/world/2026/dec/31/palestinian-american-goes-on-hunger-strike-in-israeli-detention) (5 sites, may belong to episode 2026-gaza-1211)
 
 To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
 
 <details markdown="1">
 <summary>Other reports outside the conflict study</summary>
 
-- US weighs new strikes on Iran (other, iran, [source](https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports))
-- Iran hosts Pakistan and Saudi Arabia for security talks (talks, iran, [source](https://www.samaa.tv/2087363201-iran-to-host-pakistan-saudi-arabia-3-other-countries-for-security-talks))
+- Iran holds regional talks amid rising tensions (talks, iran, [source](https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports))
+- Iraqi government clashes with factions over weapons (other, iraq, [source](https://english.aawsat.com/arab-world/5359269-conflicting-understandings-between-iraqi-govt-and-factions-over-weapons))
 
 </details>
 
@@ -201,24 +202,24 @@ Other officer or director filings: INTC (2026-12-31)
 
 **Tech and security headlines (check the headline; a person decides):**
 
+- [Is Your Bitcoin Exposed to Quantum Computers? Here's How to Check](https://decrypt.co/385787/is-your-bitcoin-exposed-quantum-computers-how-to-check) (decrypt.co)
 - [New iOS exploit kit "d0wnp0ur" targets iPhones to steal session cookies](https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/) (bleepingcomputer.com)
 - [Chemist Warehouse says customer data stolen in cyber-attack as it shuts down website](https://www.theguardian.com/technology/2027/jan/01/chemist-warehouse-says-customer-data-stolen-in-cyber-attack-as-it-shuts-down-website) (theguardian.com)
 - [Virginia declares state of emergency over escalating AI cyberattacks](https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/) (bleepingcomputer.com)
 - [Anthropic confirms failed cyberattacks amid Google AI breach](https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/) (bleepingcomputer.com)
-- [How AI and Quantum Fears Crashed Bitcoin in 2026](https://decrypt.co/385788/how-ai-quantum-fears-crashed-bitcoin-2026) (decrypt.co)
 - and 6 more
 
 Base rates for tech and security shocks are not shown in this brief.
 
 ## Headlines (GDELT)
 
-Fetched 2027-01-01 15:14 UTC, covering the previous 36 hours.
+Fetched 2027-01-01 18:36 UTC, covering the previous 36 hours.
 
-- [Israeli strikes in Gaza kill at least 14](https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank) (theguardian.com)
-- [Trump Says Iran Copied My Term as Tehran Declares Itself Locked and Loaded for Possible US Strikes](https://www.ibtimes.co.uk/trump-iran-locked-loaded-us-strikes-araghchi-warning-1842297) (ibtimes.co.uk)
-- [Sussex £100 energy payment : Who qualifies and when will it arrive ?](https://www.theargus.co.uk/news/26857054.sussex-100-energy-payment-qualifies-will-arrive/) (theargus.co.uk)
-- [Trump Says No New Strikes on Iran Imminent as Tehran Warns of Retaliation](https://www.theepochtimes.com/world/trump-says-no-new-strikes-on-iran-imminent-as-tehran-warns-of-retaliation-6143599) (theepochtimes.com)
-- [Trump says nothing imminent on Iran amid worries of new strikes – The Irish Times](https://www.irishtimes.com/world/us/2027/01/01/trump-say-nothing-imminent-on-iran-amid-worries-of-new-strikes/) (irishtimes.com)
+- [Conflicting Understandings Between Iraqi Govt and Factions Over Weapons](https://english.aawsat.com/arab-world/5359269-conflicting-understandings-between-iraqi-govt-and-factions-over-weapons) (english.aawsat.com)
+- [Jon Medved reflects on a lifetime of building Israel Start - Up Nation](https://www.jpost.com:443/business-and-innovation/all-news/article-919921) (jpost.com)
+- [Iran will meet with regional foreign ministers as tensions rise , and other Mideast news](http://www.reflector.com/news/national/iran-will-meet-with-regional-foreign-ministers-as-tensions-rise-and-other-mideast-news/article_e4e20c60-6abe-588c-b9a1-b0ea251f67b0.html) (reflector.com)
+- [Saudi Arabia Sets Financing Needs at $67 . 5 Billion for 2027](https://english.aawsat.com/business/5359250-saudi-arabia-sets-financing-needs-675-billion-2027) (english.aawsat.com)
+- [Mideast : Iran tensions , Israel strikes Palestinians in Gaza](https://www.cp24.com/news/world/2027/01/01/iran-will-meet-with-regional-foreign-ministers-as-tensions-rise-and-other-mideast-news/) (cp24.com)
 
 Headlines from the same day are context. They do not prove why a price moved.
 

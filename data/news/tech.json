@@ -1,5 +1,5 @@
 {
- "fetched_at": "2027-01-01T15:14:29+00:00",
+ "fetched_at": "2027-01-01T18:36:07+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
@@ -25,13 +25,6 @@
    "url": "https://www.cnbc.com/2026/12/31/crypto-hack-losses-2026.html",
    "domain": "cnbc.com",
    "seendate": "20261231T032620Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Google says the Gemini hack was material. It hasn’t said why",
-   "url": "https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html",
-   "domain": "cnbc.com",
-   "seendate": "20261230T182415Z",
    "sourcecountry": ""
   },
   {
@@ -91,17 +84,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "Princess Cruises phishing emails use real customer booking data",
-   "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261230T163142Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
-   "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
-   "domain": "bleepingcomputer.com",
-   "seendate": "20261230T152618Z",
+   "title": "Is Your Bitcoin Exposed to Quantum Computers? Here's How to Check",
+   "url": "https://decrypt.co/385787/is-your-bitcoin-exposed-quantum-computers-how-to-check",
+   "domain": "decrypt.co",
+   "seendate": "20270101T160104Z",
    "sourcecountry": ""
   },
   {
@@ -109,13 +95,6 @@
    "url": "https://decrypt.co/385788/how-ai-quantum-fears-crashed-bitcoin-2026",
    "domain": "decrypt.co",
    "seendate": "20261231T160103Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Deposit Bug in Its Software",
-   "url": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug",
-   "domain": "decrypt.co",
-   "seendate": "20261230T163658Z",
    "sourcecountry": ""
   }
  ]
