@@ -1,5 +1,5 @@
 {
- "fetched_at": "2027-01-01T18:36:07+00:00",
+ "fetched_at": "2027-01-02T14:01:24+00:00",
  "query": "feeds only (world_conflicts.relevant)",
  "sources": {
   "gdelt": "none",
@@ -7,10 +7,24 @@
  },
  "articles": [
   {
-   "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
-   "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
+   "title": "Cuba says drones targeted in US strikes were for defensive use",
+   "url": "https://www.bbc.co.uk/news/articles/c94ggked2rzjo?at_medium=RSS&at_campaign=rss",
    "domain": "bbc.co.uk",
-   "seendate": "20261231T105237Z",
+   "seendate": "20270101T181802Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Myanmar rings in new year with Rain, the biggest K-pop act to perform since the coup",
+   "url": "https://www.bbc.co.uk/news/articles/ck9ddqyqg8gwo?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20270102T023352Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Inside Havana shipyard targeted by US strikes",
+   "url": "https://www.bbc.co.uk/news/videos/c6pww7z5782ko?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20270101T171238Z",
    "sourcecountry": ""
   },
   {
@@ -21,38 +35,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "Watch: On the ground in Cuba after US strikes",
-   "url": "https://www.bbc.co.uk/news/videos/c83vv9ry3v1ro?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261230T195903Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
-   "url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261231T211228Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Analysis: Vance and Rubio navigate 2028 election tightrope after Cuba attack",
-   "url": "https://www.bbc.co.uk/news/articles/c9gkkg7pr32no?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261230T184924Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Cuba’s Castro makes first address since US attack",
-   "url": "https://www.aljazeera.com/news/2027/1/1/cubas-castro-makes-first-address-since-us-attack?traffic_source=rss",
+   "title": "Colombia’s president says strike on drug trafficking group kills 31",
+   "url": "https://www.aljazeera.com/news/2027/1/2/colombias-president-says-strike-on-drug-trafficking-group-kills-31?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20270101T153023Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Russia bookends ceasefires with attacks so Ukraine gets no respite",
-   "url": "https://www.aljazeera.com/news/2027/1/1/russia-bookends-ceasefires-with-attacks-so-ukraine-gets-no-respite?traffic_source=rss",
-   "domain": "aljazeera.com",
-   "seendate": "20270101T125259Z",
+   "seendate": "20270102T094813Z",
    "sourcecountry": ""
   }
  ]

@@ -1,6 +1,6 @@
 # Scorecard
 
-Generated 2027-01-01.
+Generated 2027-01-02.
 
 One opener per episode. Lower Brier scores are better. The difference is tool minus baseline.
 Each family uses 20,000 bootstrap draws per cell and Bonferroni intervals (1 − 0.05 / eligible cells). At least eight paired outcomes are required.

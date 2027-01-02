@@ -1,39 +1,24 @@
 {
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "ok": true,
  "model": "openai/gpt-oss-120b",
  "headlines": 28,
  "candidates": [
   {
-   "candidate_id": "c-20270102-gaza",
+   "candidate_id": "c-20270102-iran",
    "date_public": "2027-01-02",
-   "title": "Israeli airstrikes kill dozens of Palestinians in Gaza",
-   "region": "gaza",
-   "episode_hint": "2026-gaza-1211",
-   "source_url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-attacks-kill-seven-relatives-of-al-jazeera-reporter-in-gaza?traffic_source=rss",
-   "n_sites": 4,
+   "title": "US and Israel conduct airstrikes on multiple sites in Iran",
+   "region": "iran",
+   "episode_hint": "2026-hormuz-gulf-1112",
+   "source_url": "https://www.bbc.co.uk/news/videos/cw622nvrj0r2o?at_medium=RSS&at_campaign=rss",
+   "n_sites": 3,
    "status": "pending",
-   "urls": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-attacks-kill-seven-relatives-of-al-jazeera-reporter-in-gaza?traffic_source=rss|https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss|https://www.cp24.com/news/world/2027/01/01/iran-will-meet-with-regional-foreign-ministers-as-tensions-rise-and-other-mideast-news/|https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank",
+   "urls": "https://www.aljazeera.com/features/2027/1/2/as-us-israel-resume-strikes-on-iran-what-happens-next?traffic_source=rss|https://www.aljazeera.com/gallery/2027/1/2/photos-aftermath-of-us-israeli-strikes-on-iran?traffic_source=rss|https://www.aljazeera.com/news/2027/1/2/iran-pledges-military-response-after-new-us-israel-attacks-on-key-officials?traffic_source=rss|https://www.aljazeera.com/news/2027/1/2/new-wave-of-us-iran-strikes-disrupts-air-travel-across-middle-east?traffic_source=rss|https://www.aljazeera.com/news/2027/1/2/who-was-saeed-jalili-top-iranian-official-confirmed-dead-in-strikes?traffic_source=rss|https://www.aljazeera.com/news/2027/1/2/world-reacts-to-renewed-us-israeli-attacks-on-iran?traffic_source=rss|https://www.aljazeera.com/video/newsfeed/2027/1/2/three-reasons-the-us-used-the-mother-of-all-bombs-on-iran?traffic_source=rss|https://www.aljazeera.com/video/newsfeed/2027/1/2/us-israeli-strikes-hit-cities-across-iran-as-casualties-mount?traffic_source=rss|https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss|https://www.bbc.co.uk/news/videos/c699915z3329o?at_medium=RSS&at_campaign=rss|https://www.bbc.co.uk/news/videos/cw622nvrj0r2o?at_medium=RSS&at_campaign=rss|https://www.cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html|https://www.cnbc.com/2027/01/02/middle-east-flights-disrupted-as-us-and-israel-resume-iran-strikes-.html",
    "event_type": "airstrike"
   }
  ],
- "notes": [
-  {
-   "title": "Iran holds regional talks amid rising tensions",
-   "region": "iran",
-   "event_type": "talks",
-   "url": "https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports",
-   "sites": 7
-  },
-  {
-   "title": "Iraqi government clashes with factions over weapons",
-   "region": "iraq",
-   "event_type": "other",
-   "url": "https://english.aawsat.com/arab-world/5359269-conflicting-understandings-between-iraqi-govt-and-factions-over-weapons",
-   "sites": 1
-  }
- ],
- "rejected": 2,
+ "notes": [],
+ "rejected": 3,
  "error": "",
  "provider": "groq"
 }

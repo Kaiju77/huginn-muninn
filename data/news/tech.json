@@ -1,18 +1,11 @@
 {
- "fetched_at": "2027-01-01T18:36:07+00:00",
+ "fetched_at": "2027-01-02T14:01:24+00:00",
  "query": "feeds only (tech_relevant)",
  "sources": {
   "gdelt": "none",
   "feeds": 15
  },
  "articles": [
-  {
-   "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
-   "url": "https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261231T015239Z",
-   "sourcecountry": ""
-  },
   {
    "title": "Chemist Warehouse says customer data stolen in cyber-attack as it shuts down website",
    "url": "https://www.theguardian.com/technology/2027/jan/01/chemist-warehouse-says-customer-data-stolen-in-cyber-attack-as-it-shuts-down-website",
@@ -21,31 +14,10 @@
    "sourcecountry": ""
   },
   {
-   "title": "Crypto hack losses more than tripled to a record high in 2026 with overall theft at $10 billion",
-   "url": "https://www.cnbc.com/2026/12/31/crypto-hack-losses-2026.html",
-   "domain": "cnbc.com",
-   "seendate": "20261231T032620Z",
-   "sourcecountry": ""
-  },
-  {
    "title": "France pulls the plug on state websites amid ‘unprecedented’ hacks",
    "url": "https://therecord.media/france-cyberattacks-website-offline",
    "domain": "therecord.media",
    "seendate": "20261231T141500Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Spanish soccer federation hit by cyberattack ahead of winter transfer window",
-   "url": "https://therecord.media/spain-football-rfef-cyberattack",
-   "domain": "therecord.media",
-   "seendate": "20261231T131500Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "European banks shut off online services as cyberattacks surge",
-   "url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
-   "domain": "therecord.media",
-   "seendate": "20261231T110000Z",
    "sourcecountry": ""
   },
   {

@@ -1,4 +1,4 @@
-# Daily market brief, 2027-01-01
+# Daily market brief, 2027-01-02
 
 ## One weak signal today
 
@@ -10,16 +10,16 @@ It passed our test on past events, but a wider list of events did not confirm it
 
 ### What happened
 
-- [Two oil tankers struck naval mines in Strait of Hormuz](https://www.hellenicshippingnews.com/two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-irgc-says/) (not confirmed yet)
-- [Houthis launch attacks on Saudi ports, airport and power station](https://www.dailygazette.com/hv360/ap/business/airstrikes-reported-across-yemen-and-saudi-arabia-and-other-mideast-news/article_2aefdd48-058c-518d-9d17-ce063fba29c1.html) (not confirmed yet)
-- [US considers major strikes on Iran](https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports) (not confirmed yet)
-- and 3 more
+- [Israeli airstrikes kill Palestinians in Gaza](https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss) (not confirmed yet)
+- [Tanker attacks and mines in Strait of Hormuz](https://www.qatar-tribune.com/article/272417/latest-news/two-indian-seafarers-reported-missing-after-liberian-flagged-tanker-attacked-near-strait-of-hormuz) (not confirmed yet)
+- [Palestinian-American goes on hunger strike in Israeli detention](https://www.theguardian.com/world/2026/dec/31/palestinian-american-goes-on-hunger-strike-in-israeli-detention) (not confirmed yet)
+- and 1 more
 
 ### Conflicts elsewhere
 
-- **Cuba** · ['This is no way to live': Cubans call for change after US strikes](https://www.bbc.co.uk/news/videos/cqe882jrwwweo?at_medium=RSS&at_campaign=rss) (3 headlines)
-- **Russia and Ukraine** · [Russia bookends ceasefires with attacks so Ukraine gets no respite](https://www.aljazeera.com/news/2027/1/1/russia-bookends-ceasefires-with-attacks-so-ukraine-gets-no-respite?traffic_source=rss) (1 headline)
-- **Sudan** · [Al Jazeera cameraman killed in drone strike on hotel in Sudan](https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss) (1 headline)
+- **Cuba** · [Inside Havana shipyard targeted by US strikes](https://www.bbc.co.uk/news/videos/c6pww7z5782ko?at_medium=RSS&at_campaign=rss) (2 headlines)
+- **Colombia** · [Colombia’s president says strike on drug trafficking group kills 31](https://www.aljazeera.com/news/2027/1/2/colombias-president-says-strike-on-drug-trafficking-group-kills-31?traffic_source=rss) (1 headline)
+- **Myanmar** · [Myanmar rings in new year with Rain, the biggest K-pop act to perform since the coup](https://www.bbc.co.uk/news/articles/ck9ddqyqg8gwo?at_medium=RSS&at_campaign=rss) (1 headline)
 
 No history yet: we have no past cases to compare these with, so they are news, not signals.
 
@@ -61,7 +61,7 @@ The percentages show how often prices rose or shares beat the market. n counts c
 
 **Middle East conflict**
 
-- 6 unconfirmed, listed under "Event screen" below
+- 4 unconfirmed, listed under "Event screen" below
 
 | Price rose | After similar events | In ordinary periods |
 |---|---|---|
@@ -82,7 +82,7 @@ The percentages show how often prices rose or shares beat the market. n counts c
 | **Defence (ITA)** · 20 days<br />🟡 No clear difference<br />No better than usual (past events, 8 cases) | **50%** · n=16 · 8 of 16<br />95% CI 28%–72%<br />median -0.2% · range -15.8% to +7.8% | **63%** · n=259<br />95% CI 57%–69%<br />range -35.0% to +17.9% |
 | **Defence (ITA)** · 5 days | **53%** · n=17 · 9 of 17<br />95% CI 31%–74%<br />median +0.0% · range -4.9% to +1.9% | **58%** · n=1039<br />95% CI 55%–61%<br />range -26.0% to +17.8% |
 
-11 tech and security headlines; base rates are not shown in this brief.
+3 tech and security headlines; base rates are not shown in this brief.
 
 ## Recent events
 
@@ -172,22 +172,12 @@ AI screen (groq openai/gpt-oss-120b) read 28 relevant headlines; every result is
 
 **Possible new events (need your approval):**
 
-- `c-20261231-hormuz-gulf`: [Two oil tankers struck naval mines in Strait of Hormuz](https://www.hellenicshippingnews.com/two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-irgc-says/) (attack,2 sites, may belong to episode 2026-hormuz-gulf-1112)
-- `c-20261231-saudi`: [Houthis launch attacks on Saudi ports, airport and power station](https://www.dailygazette.com/hv360/ap/business/airstrikes-reported-across-yemen-and-saudi-arabia-and-other-mideast-news/article_2aefdd48-058c-518d-9d17-ce063fba29c1.html) (attack,3 sites)
-- `c-20261231-iran`: [US considers major strikes on Iran](https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports) (attack,2 sites, may belong to episode 2026-hormuz-gulf-1112)
-- `c-20261231-yemen-red-sea`: [Houthis attack Saudi ports and Yemen city Taiz](https://www.theguardian.com/world/2026/dec/30/yemens-houthis-attack-saudi-ports-airport-and-power-station) (attack,2 sites)
 - `c-20270101-gaza`: [Israeli airstrikes kill Palestinians in Gaza](https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss) (airstrike,2 sites, may belong to episode 2026-gaza-1211)
+- `c-20270102-hormuz-gulf`: [Tanker attacks and mines in Strait of Hormuz](https://www.qatar-tribune.com/article/272417/latest-news/two-indian-seafarers-reported-missing-after-liberian-flagged-tanker-attacked-near-strait-of-hormuz) (attack,5 sites, may belong to episode 2026-hormuz-gulf-1112)
 - `c-20270101-israel`: [Palestinian-American goes on hunger strike in Israeli detention](https://www.theguardian.com/world/2026/dec/31/palestinian-american-goes-on-hunger-strike-in-israeli-detention) (5 sites, may belong to episode 2026-gaza-1211)
+- `c-20270102-iran`: [US and Israel conduct airstrikes on multiple sites in Iran](https://www.bbc.co.uk/news/videos/cw622nvrj0r2o?at_medium=RSS&at_campaign=rss) (airstrike,3 sites, may belong to episode 2026-hormuz-gulf-1112)
 
 To add one: GitHub, then Actions, then **approve-event**, then Run workflow, and paste the id.
-
-<details markdown="1">
-<summary>Other reports outside the conflict study</summary>
-
-- Iran holds regional talks amid rising tensions (talks, iran, [source](https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports))
-- Iraqi government clashes with factions over weapons (other, iraq, [source](https://english.aawsat.com/arab-world/5359269-conflicting-understandings-between-iraqi-govt-and-factions-over-weapons))
-
-</details>
 
 ## CEO exits
 
@@ -205,21 +195,18 @@ Other officer or director filings: INTC (2026-12-31)
 - [Is Your Bitcoin Exposed to Quantum Computers? Here's How to Check](https://decrypt.co/385787/is-your-bitcoin-exposed-quantum-computers-how-to-check) (decrypt.co)
 - [New iOS exploit kit "d0wnp0ur" targets iPhones to steal session cookies](https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/) (bleepingcomputer.com)
 - [Chemist Warehouse says customer data stolen in cyber-attack as it shuts down website](https://www.theguardian.com/technology/2027/jan/01/chemist-warehouse-says-customer-data-stolen-in-cyber-attack-as-it-shuts-down-website) (theguardian.com)
-- [Virginia declares state of emergency over escalating AI cyberattacks](https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/) (bleepingcomputer.com)
-- [Anthropic confirms failed cyberattacks amid Google AI breach](https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/) (bleepingcomputer.com)
-- and 6 more
 
 Base rates for tech and security shocks are not shown in this brief.
 
 ## Headlines (GDELT)
 
-Fetched 2027-01-01 18:36 UTC, covering the previous 36 hours.
+Fetched 2027-01-02 14:01 UTC, covering the previous 36 hours.
 
-- [Conflicting Understandings Between Iraqi Govt and Factions Over Weapons](https://english.aawsat.com/arab-world/5359269-conflicting-understandings-between-iraqi-govt-and-factions-over-weapons) (english.aawsat.com)
-- [Jon Medved reflects on a lifetime of building Israel Start - Up Nation](https://www.jpost.com:443/business-and-innovation/all-news/article-919921) (jpost.com)
-- [Iran will meet with regional foreign ministers as tensions rise , and other Mideast news](http://www.reflector.com/news/national/iran-will-meet-with-regional-foreign-ministers-as-tensions-rise-and-other-mideast-news/article_e4e20c60-6abe-588c-b9a1-b0ea251f67b0.html) (reflector.com)
-- [Saudi Arabia Sets Financing Needs at $67 . 5 Billion for 2027](https://english.aawsat.com/business/5359250-saudi-arabia-sets-financing-needs-675-billion-2027) (english.aawsat.com)
-- [Mideast : Iran tensions , Israel strikes Palestinians in Gaza](https://www.cp24.com/news/world/2027/01/01/iran-will-meet-with-regional-foreign-ministers-as-tensions-rise-and-other-mideast-news/) (cp24.com)
+- [Trump says the U.S. has launched new airstrikes against Iran, as Tehran retaliates](https://www.cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html) (cnbc.com)
+- [Fate of Iran’s supreme leader remains unclear as Tehran retaliates for US-Israeli attacks – live](https://www.theguardian.com/world/live/2027/jan/01/explosions-iran-tehran-cities-us-israel-military-operations) (theguardian.com)
+- [What we know about US and Israel's latest strikes on Iran](https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss) (bbc.co.uk)
+- [Missiles over occupied West Bank as Iran retaliates for US-Israeli strikes](https://www.aljazeera.com/video/newsfeed/2027/1/2/missiles-over-occupied-west-bank-as-iran-retaliates-for-us-israeli-strikes?traffic_source=rss) (aljazeera.com)
+- [White House intelligence release offers little to back Trump justification for Iran attack](https://www.theguardian.com/us-news/2027/jan/02/white-house-intelligence-release-trump-attack-iran) (theguardian.com)
 
 Headlines from the same day are context. They do not prove why a price moved.
 

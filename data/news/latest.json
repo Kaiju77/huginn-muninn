@@ -1,366 +1,205 @@
 {
- "fetched_at": "2027-01-01T18:36:07+00:00",
+ "fetched_at": "2027-01-02T14:01:24+00:00",
  "query": "(oil OR crude OR brent OR opec OR \"natural gas\" OR lng) (iran OR israel OR saudi OR iraq OR yemen OR houthi OR gaza OR lebanon OR syria OR hormuz OR \"red sea\" OR qatar OR uae OR libya OR norway OR equinor OR \"north sea\") sourcelang:english",
  "sources": {
-  "gdelt": "ok",
+  "gdelt": "failed",
   "feeds": 15
  },
  "articles": [
   {
-   "title": "Conflicting Understandings Between Iraqi Govt and Factions Over Weapons",
-   "url": "https://english.aawsat.com/arab-world/5359269-conflicting-understandings-between-iraqi-govt-and-factions-over-weapons",
-   "domain": "english.aawsat.com",
-   "seendate": "20270101T181500Z",
-   "sourcecountry": "Syria"
-  },
-  {
-   "title": "Jon Medved reflects on a lifetime of building Israel Start - Up Nation",
-   "url": "https://www.jpost.com:443/business-and-innovation/all-news/article-919921",
-   "domain": "jpost.com",
-   "seendate": "20270101T181500Z",
-   "sourcecountry": "Israel"
-  },
-  {
-   "title": "Your Taxes : How the judges got angry in wartime compensation cases",
-   "url": "https://www.jpost.com:443/business-and-innovation/banking-and-finance/article-919990",
-   "domain": "jpost.com",
-   "seendate": "20270101T181500Z",
-   "sourcecountry": "Israel"
-  },
-  {
-   "title": "Iran will meet with regional foreign ministers as tensions rise , and other Mideast news",
-   "url": "http://www.reflector.com/news/national/iran-will-meet-with-regional-foreign-ministers-as-tensions-rise-and-other-mideast-news/article_e4e20c60-6abe-588c-b9a1-b0ea251f67b0.html",
-   "domain": "reflector.com",
-   "seendate": "20270101T181500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Saudi Arabia Sets Financing Needs at $67 . 5 Billion for 2027",
-   "url": "https://english.aawsat.com/business/5359250-saudi-arabia-sets-financing-needs-675-billion-2027",
-   "domain": "english.aawsat.com",
-   "seendate": "20270101T181500Z",
-   "sourcecountry": "Syria"
-  },
-  {
-   "title": "AP News Summary at 12 : 43 p . m . EST",
-   "url": "https://www.cadillacnews.com/ap/national/ap-news-summary-at-12-43-p-m-est/article_1be1045b-4808-594d-8594-7b4050b827bb.html",
-   "domain": "cadillacnews.com",
-   "seendate": "20270101T181500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Mideast : Iran tensions , Israel strikes Palestinians in Gaza",
-   "url": "https://www.cp24.com/news/world/2027/01/01/iran-will-meet-with-regional-foreign-ministers-as-tensions-rise-and-other-mideast-news/",
-   "domain": "cp24.com",
-   "seendate": "20270101T181500Z",
-   "sourcecountry": "Canada"
-  },
-  {
-   "title": "State Department Claims Historic 2026 Victories for Americans",
-   "url": "https://www.miragenews.com/state-department-claims-historic-2026-victories-1801367/",
-   "domain": "miragenews.com",
-   "seendate": "20270101T181500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Retail gasoline prices rise in Cambodia , diesel edges down",
-   "url": "http://www.cambodiantimes.com/news/279537188/retail-gasoline-prices-rise-in-cambodia-diesel-edges-down",
-   "domain": "cambodiantimes.com",
-   "seendate": "20270101T181500Z",
-   "sourcecountry": "Cambodia"
-  },
-  {
-   "title": "Experts say US had no legal basis for attacking Cuba",
-   "url": "http://www.myanmarnews.net/news/279532158/experts-say-us-had-no-legal-basis-for-attacking-cuba",
-   "domain": "myanmarnews.net",
-   "seendate": "20270101T181500Z",
-   "sourcecountry": "Myanmar"
-  },
-  {
-   "title": "Another year , another weird economy . Let unpack – Daily Herald",
-   "url": "https://www.dailyherald.com/2027/01/01/another-year-another-weird-economy-lets-unpack/",
-   "domain": "dailyherald.com",
-   "seendate": "20270101T181500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Legal experts question Trump justification for strikes on Cuba",
-   "url": "http://www.iranherald.com/news/279532158/legal-experts-question-trump-s-justification-for-strikes-on-cuba",
-   "domain": "iranherald.com",
-   "seendate": "20270101T181500Z",
-   "sourcecountry": "Iran"
-  },
-  {
-   "title": "US Stocks Log Worst Final Trading Day in Over a Decade as $81 Oil and 15 % Copper Tariff Hit Wall Street",
-   "url": "https://www.ibtimes.co.uk/us-stocks-worst-year-end-session-oil-copper-tariff-1842319",
-   "domain": "ibtimes.co.uk",
-   "seendate": "20270101T181500Z",
-   "sourcecountry": "United Kingdom"
-  },
-  {
-   "title": "World Insights : 10 defining questions for the Middle East in 2027",
-   "url": "http://www.iranherald.com/news/279537419/world-insights-10-defining-questions-for-the-middle-east-in-2027",
-   "domain": "iranherald.com",
-   "seendate": "20270101T181500Z",
-   "sourcecountry": "Iran"
-  },
-  {
-   "title": "China and Russia push into the Arctic : melting ice opens a new sea route for Ocean giants that could reshape global trade",
-   "url": "https://www.cronista.com/en/today/china-and-russia-push-into-the-arctic-melting-ice-opens-a-new-sea-route-for-ocean-giants-that-could-reshape-global-trade/",
-   "domain": "cronista.com",
-   "seendate": "20270101T180000Z",
-   "sourcecountry": "Argentina"
-  },
-  {
-   "title": "Make 2027 the Year of Renewed and Emboldened American Anti - Imperialism",
-   "url": "https://www.thenation.com/article/politics/anti-imperialism-marco-rubio/",
-   "domain": "thenation.com",
-   "seendate": "20270101T180000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "JONAH GOLDBERG : Trump lies about Cuba are insulting",
-   "url": "https://edmontonsun.com/opinion/columnists/trumps-lies-about-cuba-are-insulting/",
-   "domain": "edmontonsun.com",
-   "seendate": "20270101T180000Z",
-   "sourcecountry": "Canada"
-  },
-  {
-   "title": "Iran will meet with regional foreign ministers as tensions rise",
-   "url": "https://www.newindianexpress.com/world/2027/Jan/01/iran-will-meet-with-regional-foreign-ministers-as-tensions-rise",
-   "domain": "newindianexpress.com",
-   "seendate": "20270101T180000Z",
-   "sourcecountry": "India"
-  },
-  {
-   "title": "AP News Summary at 12 : 34 p . m . EST",
-   "url": "http://www.hngnews.com/nation_world/ap-news-summary-at-12-34-p-m-est/article_98ada57a-2fda-55c1-b42b-100ff5a26438.html",
-   "domain": "hngnews.com",
-   "seendate": "20270101T180000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Jamie Stiehm - The Mining Gazette",
-   "url": "https://www.mininggazette.com/opinion/columns/2027/01/jamie-stiehm-36/",
-   "domain": "mininggazette.com",
-   "seendate": "20270101T180000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Another year , another weird economy . Let unpack – Paradise Post",
-   "url": "https://www.paradisepost.com/2027/01/01/another-year-another-weird-economy-lets-unpack/",
-   "domain": "paradisepost.com",
-   "seendate": "20270101T174500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "By bombing Cuba , Trump just torpedoed Rubio presidential hopes",
-   "url": "https://www.flcourier.com/commentaries/by-bombing-cuba-trump-just-torpedoed-rubios-presidential-hopes/article_2cf73753-5150-4ec8-84ae-32a46ab9fc8e.html",
-   "domain": "flcourier.com",
-   "seendate": "20270101T174500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Map Shows Cuba Allies As Regime Braces For Further Strikes",
-   "url": "https://www.newsweek.com/map-shows-cubas-allies-as-regime-braces-for-further-strikes-12908187",
-   "domain": "newsweek.com",
-   "seendate": "20270101T174500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Iran to meet with regional diplomats as tensions rise , and other Mideast news",
-   "url": "https://www.wsbradio.com/news/world/israeli-strikes-kill/W433IOQSN42APN2HFEUNL6DS7M/",
-   "domain": "wsbradio.com",
-   "seendate": "20270101T174500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Saudi Arabia triples maximum fine for leaking wartime secrets",
-   "url": "https://www.thenationalnews.com/news/mena/2027/01/01/saudi-arabia-triples-maximum-fine-for-leaking-wartime-secrets/",
-   "domain": "thenationalnews.com",
-   "seendate": "20270101T174500Z",
+   "title": "What we know about US and Israel's latest strikes on Iran",
+   "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20270102T133605Z",
    "sourcecountry": ""
   },
   {
-   "title": "Experts : US strike on Cuba almost certainly violated international law",
-   "url": "http://www.bignewsnetwork.com/news/279532158/experts-us-strike-on-cuba-almost-certainly-violated-international-law",
-   "domain": "bignewsnetwork.com",
-   "seendate": "20270101T174500Z",
-   "sourcecountry": "United States"
+   "title": "Watch: Moment strikes hit Iran, sending clouds of smoke into sky",
+   "url": "https://www.bbc.co.uk/news/videos/cw622nvrj0r2o?at_medium=RSS&at_campaign=rss",
+   "domain": "bbc.co.uk",
+   "seendate": "20270102T065312Z",
+   "sourcecountry": ""
   },
   {
-   "title": "Israeli strikes kill 14 Palestinians , and other Mideast news",
-   "url": "https://www.yankton.net/news/national_ap/article_544efe22-a507-5567-a381-32d843bae6fd.html",
-   "domain": "yankton.net",
-   "seendate": "20270101T173000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Trump says  nothing imminent  on Iran strikes as Tehran seeks regional talks | National",
-   "url": "https://www.mvariety.com/news/national/trump-says-nothing-imminent-on-iran-strikes-as-tehran-seeks-regional-talks/article_4c9654e2-ec80-4465-811d-417eacfd595f.html",
-   "domain": "mvariety.com",
-   "seendate": "20270101T173000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Another year , another weird economy . Let unpack – Monterey Herald",
-   "url": "https://www.montereyherald.com/2027/01/01/another-year-another-weird-economy-lets-unpack/",
-   "domain": "montereyherald.com",
-   "seendate": "20270101T173000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Editorials : Hoping for better - The Cherokee Chronicle Times",
-   "url": "http://www.chronicletimes.com/stories/editorials-hoping-for-better,227777",
-   "domain": "chronicletimes.com",
-   "seendate": "20270101T173000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "The year ahead : What the world can expect in 2027",
-   "url": "https://www.ideastream.org/2027-01-01/the-year-ahead-what-the-world-can-expect-in-2027",
-   "domain": "ideastream.org",
-   "seendate": "20270101T173000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "What Next for Cuba ? ",
-   "url": "https://pjmedia.com/eric-florack/2027/01/01/whats-next-for-cuba-n4960965",
-   "domain": "pjmedia.com",
-   "seendate": "20270101T173000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "US war in Iran to blame for falling visitor numbers to Stonehenge , says English Heritage",
-   "url": "https://www.independent.co.uk/news/uk/home-news/stonehenge-visitor-numbers-english-heritage-b3106430.html",
-   "domain": "independent.co.uk",
-   "seendate": "20270101T173000Z",
-   "sourcecountry": "United Kingdom"
-  },
-  {
-   "title": "Burnham accused of  colossal failure  on energy bills | Politics | News",
-   "url": "https://www.express.co.uk/news/politics/2278410/andy-burnham-energy-bills-colossal-failure-reform",
-   "domain": "express.co.uk",
-   "seendate": "20270101T173000Z",
-   "sourcecountry": "United Kingdom"
-  },
-  {
-   "title": "US stocks stumble to end 2026 , down for fourth straight day",
-   "url": "https://www.mvariety.com/business/business_news/us-stocks-stumble-to-end-2026-down-for-fourth-straight-day/article_e7aa4301-3b2f-4420-8b0d-7645bb41d1d2.html",
-   "domain": "mvariety.com",
-   "seendate": "20270101T173000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "FIIs and DIIs begin 2027 as net sellers for Indian equities",
-   "url": "https://www.moneycontrol.com/news/business/markets/fiis-and-diis-begin-2027-as-net-sellers-for-indian-equities-14115142.html",
-   "domain": "moneycontrol.com",
-   "seendate": "20270101T171500Z",
-   "sourcecountry": "India"
-  },
-  {
-   "title": "Another year , another weird economy . Let unpack – Canon City Daily Record",
-   "url": "https://www.canoncitydailyrecord.com/2027/01/01/another-year-another-weird-economy-lets-unpack/",
-   "domain": "canoncitydailyrecord.com",
-   "seendate": "20270101T171500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Iran says 13 ships hit mines near Hormuz over past two nights",
-   "url": "https://www.surinametimes.com/artikel/iran-says-13-ships-hit-mines-near-hormuz-over-past-two-nights",
-   "domain": "surinametimes.com",
-   "seendate": "20270101T171500Z",
-   "sourcecountry": "Suriname"
-  },
-  {
-   "title": "Wall Street Review : Stocks Lose Momentum in Final Week of 2026 Despite Annual Gains",
-   "url": "https://www.theepochtimes.com/business/wall-street-review-stocks-lose-momentum-in-final-week-of-2026-despite-annual-gains-6143493",
-   "domain": "theepochtimes.com",
-   "seendate": "20270101T164500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Inside The Church That Israeli Settlers Attacked In Palestine",
-   "url": "https://dailycaller.com/2027/01/01/church-israeli-settlers-attack/",
-   "domain": "dailycaller.com",
-   "seendate": "20270101T164500Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Wars , hacks and the AI race top investor 2027 geopolitical risk watch list",
-   "url": "https://www.businesstimes.com.sg/international/wars-hacks-and-ai-race-top-investors-2027-geopolitical-risk-watch-list",
-   "domain": "businesstimes.com.sg",
-   "seendate": "20270101T164500Z",
-   "sourcecountry": "Singapore"
-  },
-  {
-   "title": "Iran to host talks with regional powers as Trump weighs strikes",
-   "url": "https://www.sun-sentinel.com/2027/01/01/iran-to-host-talks-with-regional-powers-as-trump-weighs-strikes/",
-   "domain": "sun-sentinel.com",
-   "seendate": "20270101T163000Z",
-   "sourcecountry": "United States"
-  },
-  {
-   "title": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say",
+   "title": "Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say",
    "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
    "domain": "bbc.co.uk",
-   "seendate": "20270101T162245Z",
+   "seendate": "20270101T222053Z",
    "sourcecountry": ""
   },
   {
-   "title": "'Nothing imminent' planned against Iran, Trump says after reports he was weighing strikes",
-   "url": "https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&at_campaign=rss",
+   "title": "How fresh attacks on Iran by US and Israel have unfolded",
+   "url": "https://www.bbc.co.uk/news/videos/c699915z3329o?at_medium=RSS&at_campaign=rss",
    "domain": "bbc.co.uk",
-   "seendate": "20270101T061343Z",
+   "seendate": "20270102T111504Z",
    "sourcecountry": ""
   },
   {
-   "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
-   "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss",
-   "domain": "bbc.co.uk",
-   "seendate": "20261231T123317Z",
-   "sourcecountry": ""
-  },
-  {
-   "title": "Israeli strikes in Gaza kill at least 18 Palestinians",
-   "url": "https://www.theguardian.com/world/2027/jan/01/israel-gaza-strikes-west-bank",
+   "title": "Strikes on Cuba and Iran prove the dangers of Trump’s lame-duck presidency",
+   "url": "https://www.theguardian.com/us-news/2027/jan/02/bombings-cuba-iran-signal-dangerous-final-two-years-donald-trump-presidency",
    "domain": "theguardian.com",
-   "seendate": "20270101T155635Z",
+   "seendate": "20270102T090135Z",
    "sourcecountry": ""
   },
   {
-   "title": "Oil price jumps after Trump said to be weighing up fresh strikes on Iran",
-   "url": "https://www.theguardian.com/business/2026/dec/31/oil-price-donald-trump-weighing-up-fresh-strikes-iran",
+   "title": "Albanese says resumption of Middle East conflict ‘deeply concerning’ while calling on Iran to halt attacks",
+   "url": "https://www.theguardian.com/australia-news/2027/jan/02/albanese-says-resumption-of-middle-east-conflict-deeply-concerning-while-calling-on-iran-to-halt-attacks-ntwnfb",
    "domain": "theguardian.com",
-   "seendate": "20261231T170515Z",
+   "seendate": "20270102T035206Z",
    "sourcecountry": ""
   },
   {
-   "title": "Palestinian-American goes on hunger strike in Israeli detention",
-   "url": "https://www.theguardian.com/world/2026/dec/31/palestinian-american-goes-on-hunger-strike-in-israeli-detention",
+   "title": "Fate of Iran’s supreme leader remains unclear as Tehran retaliates for US-Israeli attacks – live",
+   "url": "https://www.theguardian.com/world/live/2027/jan/01/explosions-iran-tehran-cities-us-israel-military-operations",
    "domain": "theguardian.com",
-   "seendate": "20261231T132424Z",
+   "seendate": "20270102T134623Z",
    "sourcecountry": ""
   },
   {
-   "title": "Iran says it is ‘locked and loaded’ after reports Trump is planning large-scale attack",
-   "url": "https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports",
+   "title": "White House intelligence release offers little to back Trump justification for Iran attack",
+   "url": "https://www.theguardian.com/us-news/2027/jan/02/white-house-intelligence-release-trump-attack-iran",
    "domain": "theguardian.com",
-   "seendate": "20261231T114309Z",
+   "seendate": "20270102T131523Z",
    "sourcecountry": ""
   },
   {
-   "title": "Two Palestinian children injured during Israeli settler attack in West Bank",
-   "url": "https://www.aljazeera.com/news/2027/1/1/two-palestinian-children-injured-during-israeli-settler-attack-in-west-bank?traffic_source=rss",
+   "title": "Burnham urged Trump to consider ‘alternatives’ to Iran attacks in call",
+   "url": "https://www.theguardian.com/politics/2027/jan/02/burnham-urged-trump-to-consider-alternatives-to-iran-attacks-in-call",
+   "domain": "theguardian.com",
+   "seendate": "20270102T124606Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Why Trump’s renewed attack on Iran’s leadership is a huge gamble",
+   "url": "https://www.theguardian.com/world/2027/jan/02/trump-renewed-attack-iran-top-brass-huge-gamble",
+   "domain": "theguardian.com",
+   "seendate": "20270102T120049Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Trump reportedly meets with aides to discuss options for new strikes on Iran",
+   "url": "https://www.theguardian.com/world/2027/jan/01/iran-diplomacy-us-israel",
+   "domain": "theguardian.com",
+   "seendate": "20270101T224852Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Missiles over occupied West Bank as Iran retaliates for US-Israeli strikes",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/missiles-over-occupied-west-bank-as-iran-retaliates-for-us-israeli-strikes?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20270101T170640Z",
+   "seendate": "20270102T132432Z",
    "sourcecountry": ""
   },
   {
-   "title": "New Year attacks kill seven relatives of Al Jazeera reporter in Gaza",
-   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-attacks-kill-seven-relatives-of-al-jazeera-reporter-in-gaza?traffic_source=rss",
+   "title": "How Trump calculated it was time to launch strikes against Iran again",
+   "url": "https://www.aljazeera.com/features/2027/1/2/how-trump-calculated-it-was-time-to-launch-strikes-against-iran-again?traffic_source=rss",
    "domain": "aljazeera.com",
-   "seendate": "20270101T125402Z",
+   "seendate": "20270102T131036Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Photos: Aftermath of US-Israeli strikes on Iran",
+   "url": "https://www.aljazeera.com/gallery/2027/1/2/photos-aftermath-of-us-israeli-strikes-on-iran?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20270102T120801Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "World reacts to renewed US-Israeli attacks on Iran",
+   "url": "https://www.aljazeera.com/news/2027/1/2/world-reacts-to-renewed-us-israeli-attacks-on-iran?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20270102T111959Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "New wave of US-Iran strikes disrupts air travel across Middle East",
+   "url": "https://www.aljazeera.com/news/2027/1/2/new-wave-of-us-iran-strikes-disrupts-air-travel-across-middle-east?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20270102T104357Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "As US, Israel resume strikes on Iran, what happens next?",
+   "url": "https://www.aljazeera.com/features/2027/1/2/as-us-israel-resume-strikes-on-iran-what-happens-next?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20270102T100045Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Iran pledges military response after new US-Israel attacks on key officials",
+   "url": "https://www.aljazeera.com/news/2027/1/2/iran-pledges-military-response-after-new-us-israel-attacks-on-key-officials?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20270102T090312Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Photos: Iranians rally against new wave of US and Israeli strikes",
+   "url": "https://www.aljazeera.com/gallery/2027/1/2/photos-tehran-protests-erupt-against-us-and-israeli-strikes-on-iran?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20270102T085750Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Three reasons the US used the ‘Mother of All Bombs’ on Iran",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/three-reasons-the-us-used-the-mother-of-all-bombs-on-iran?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20270102T084847Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Alerts issued as Iran attacks Gulf nations in response to US-Israel strikes",
+   "url": "https://www.aljazeera.com/news/2027/1/2/alerts-issued-as-iran-attacks-gulf-nations-in-response-to-us-israel-strikes?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20270102T084248Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Iranians take to streets in show of defiance following US-Israel strikes",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/iranians-take-to-streets-in-show-of-defiance-following-us-israel-strikes?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20270102T083702Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Abdul El-Sayed criticises Trump Iran strikes, calls to end war",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/abdul-el-sayed-criticises-trump-iran-strikes-calls-to-end-war?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20270102T083240Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "US-Israeli strikes hit cities across Iran as casualties mount",
+   "url": "https://www.aljazeera.com/video/newsfeed/2027/1/2/us-israeli-strikes-hit-cities-across-iran-as-casualties-mount?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20270102T081306Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Who was Saeed Jalili, top Iranian official confirmed dead in strikes?",
+   "url": "https://www.aljazeera.com/news/2027/1/2/who-was-saeed-jalili-top-iranian-official-confirmed-dead-in-strikes?traffic_source=rss",
+   "domain": "aljazeera.com",
+   "seendate": "20270102T080111Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Trump says the U.S. has launched new airstrikes against Iran, as Tehran retaliates",
+   "url": "https://www.cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html",
+   "domain": "cnbc.com",
+   "seendate": "20270102T134910Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "Flights across the Middle East disrupted after U.S. and Israel resume Iran strikes",
+   "url": "https://www.cnbc.com/2027/01/02/middle-east-flights-disrupted-as-us-and-israel-resume-iran-strikes-.html",
+   "domain": "cnbc.com",
+   "seendate": "20270102T104200Z",
+   "sourcecountry": ""
+  },
+  {
+   "title": "UK withdraws embassy staff from Iran as Trump weighs major military strikes",
+   "url": "https://www.cnbc.com/2027/01/01/iran-war-uk-embassy-trump-strait-hormuz-oil.html",
+   "domain": "cnbc.com",
+   "seendate": "20270101T210148Z",
    "sourcecountry": ""
   },
   {

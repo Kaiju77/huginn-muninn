@@ -1,38 +1,28 @@
 {
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "categories": [
   {
    "label": "Middle East conflict",
    "category_id": "mideast-conflict",
    "events": [
     {
-     "title": "Two oil tankers struck naval mines in Strait of Hormuz",
-     "link": "https://www.hellenicshippingnews.com/two-oil-tankers-hit-naval-mines-in-strait-of-hormuz-irgc-says/",
-     "note": "unconfirmed, needs your approval"
-    },
-    {
-     "title": "Houthis launch attacks on Saudi ports, airport and power station",
-     "link": "https://www.dailygazette.com/hv360/ap/business/airstrikes-reported-across-yemen-and-saudi-arabia-and-other-mideast-news/article_2aefdd48-058c-518d-9d17-ce063fba29c1.html",
-     "note": "unconfirmed, needs your approval"
-    },
-    {
-     "title": "US considers major strikes on Iran",
-     "link": "https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports",
-     "note": "unconfirmed, needs your approval"
-    },
-    {
-     "title": "Houthis attack Saudi ports and Yemen city Taiz",
-     "link": "https://www.theguardian.com/world/2026/dec/30/yemens-houthis-attack-saudi-ports-airport-and-power-station",
-     "note": "unconfirmed, needs your approval"
-    },
-    {
      "title": "Israeli airstrikes kill Palestinians in Gaza",
      "link": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
      "note": "unconfirmed, needs your approval"
     },
     {
+     "title": "Tanker attacks and mines in Strait of Hormuz",
+     "link": "https://www.qatar-tribune.com/article/272417/latest-news/two-indian-seafarers-reported-missing-after-liberian-flagged-tanker-attacked-near-strait-of-hormuz",
+     "note": "unconfirmed, needs your approval"
+    },
+    {
      "title": "Palestinian-American goes on hunger strike in Israeli detention",
      "link": "https://www.theguardian.com/world/2026/dec/31/palestinian-american-goes-on-hunger-strike-in-israeli-detention",
+     "note": "unconfirmed, needs your approval"
+    },
+    {
+     "title": "US and Israel conduct airstrikes on multiple sites in Iran",
+     "link": "https://www.bbc.co.uk/news/videos/cw622nvrj0r2o?at_medium=RSS&at_campaign=rss",
      "note": "unconfirmed, needs your approval"
     }
    ],
